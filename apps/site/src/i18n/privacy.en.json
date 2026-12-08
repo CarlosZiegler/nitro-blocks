@@ -1,0 +1,113 @@
+{
+  "title": "Privacy policy",
+  "description": "How the NitroUI Kit example app and the nitroui.zietec.dev website handle personal data.",
+  "updated": "Last updated: 2 December 2026",
+  "summary": "The NitroUI Kit example app collects no personal data and sends nothing from your device to us. If you test it through TestFlight, Apple shares the testing information described below with us. This website sets no cookies and uses no analytics or tracking.",
+  "sections": [
+    {
+      "id": "responsible",
+      "title": "Who is responsible",
+      "body": [
+        "ZIETEC, operated by Carlos Ziegler, is responsible for the NitroUI Kit example app and this website. Contact: [info@zietec.io](mailto:info@zietec.io)."
+      ],
+      "items": [],
+      "after": []
+    },
+    {
+      "id": "scope",
+      "title": "What this policy covers",
+      "body": [
+        "The NitroUI Kit example app for iOS (bundle ID `dev.zietec.nitroui.example`), including the builds distributed through TestFlight, and the website nitroui.zietec.dev."
+      ],
+      "items": [],
+      "after": []
+    },
+    {
+      "id": "app",
+      "title": "The example app",
+      "body": [
+        "The app demonstrates the NitroUI Kit components. Its Fernway banking screens show fixed sample data that is built into the app: every account, card, balance and transaction is fictional. There is no sign-in, no user account and no real money."
+      ],
+      "items": [],
+      "after": []
+    },
+    {
+      "id": "app-data",
+      "title": "Data the app collects",
+      "body": [
+        "None. We checked the app's source code, its iOS project and the libraries it ships with:"
+      ],
+      "items": [
+        "It contains no analytics, advertising, crash-reporting or tracking software.",
+        "Its code makes no network requests, so nothing you do in the app is sent to us or to anyone else.",
+        "It does not ask for access to your location, camera, photos, contacts, microphone or notifications, and it does not read your clipboard or any device or advertising identifier.",
+        "It saves nothing you type or choose. Text in the demo fields and settings such as the light or dark appearance stay in memory and are gone when the app closes."
+      ],
+      "after": [
+        "A few demo links open https://example.com in your browser when you tap them. That page is loaded by your browser, not by the app."
+      ]
+    },
+    {
+      "id": "testflight",
+      "title": "Testing through TestFlight",
+      "body": [
+        "If you test the app through TestFlight, Apple collects crash logs and usage data and makes the following available to us in App Store Connect:"
+      ],
+      "items": [
+        "your name and email address if we invited you by email (testers who join through a public link appear as anonymous);",
+        "whether you accepted the invitation and installed the app, and the app version;",
+        "the number of sessions and crashes, crash reports, and your device model and system version;",
+        "any feedback, comments and screenshots you choose to send."
+      ],
+      "after": [
+        "We use this information only to test and improve the app and do not pass it on. Apple's handling is described in the [TestFlight Terms of Service](https://www.apple.com/legal/internet-services/itunes/testflight/) and the [Apple Privacy Policy](https://www.apple.com/legal/privacy/)."
+      ]
+    },
+    {
+      "id": "website",
+      "title": "This website",
+      "body": [
+        "The site is hosted on Cloudflare. To deliver and protect the pages, Cloudflare processes the technical data that every browser sends with a request, such as your IP address, the requested address, the time and your browser's user agent. See the [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/).",
+        "The site sets no cookies and contains no analytics, advertising or tracking scripts. Fonts, videos and the search index come from the site itself, and search runs in your browser. If you switch between light and dark appearance, your browser keeps that choice in its local storage; it is not sent to us."
+      ],
+      "items": [],
+      "after": []
+    },
+    {
+      "id": "tracking",
+      "title": "No tracking, no advertising",
+      "body": [
+        "We do not track you across apps or websites, show advertising, or sell personal data."
+      ],
+      "items": [],
+      "after": []
+    },
+    {
+      "id": "children",
+      "title": "Children",
+      "body": [
+        "The app and the website are not directed at children. The app collects no personal data from anyone, children included."
+      ],
+      "items": [],
+      "after": []
+    },
+    {
+      "id": "requests",
+      "title": "Questions and requests",
+      "body": [
+        "You can ask us at any time which information about you we received through TestFlight, and ask us to correct or delete it or to remove you as a tester. Write to [info@zietec.io](mailto:info@zietec.io). If you live in the European Union, you can also contact your data protection authority."
+      ],
+      "items": [],
+      "after": []
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": [
+        "If the app or the website starts handling data differently, we update this page and the date at the top."
+      ],
+      "items": [],
+      "after": []
+    }
+  ]
+}

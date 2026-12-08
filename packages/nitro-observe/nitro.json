@@ -1,0 +1,7 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["observe"],
+  "apple": { "moduleName": "NitroObserve" },
+  "android": { "namespace": ["observe"], "cxxLibName": "NitroObserve" },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

@@ -1,0 +1,183 @@
+---
+title: Nitro Cloud
+description: Record store builds, update adoption, launch health and crashes for a NitroUI app in a dashboard you host.
+---
+
+Nitro Cloud is a self-hostable dashboard for NitroUI apps. It records which binary reached the store, which HBC each install ran, and what happened after launch. It runs on your own Cloudflare account as one Worker, a D1 database and a private R2 bucket.
+
+The app keeps talking to the update server directly. If Nitro Cloud, GitHub sign-in or the network is down, launches, offline starts and update checks work as before.
+
+Two producers report to it. `nitro-ship` sends build attempts, store submissions and OTA publications. `nitro-observe` sends launch, update and crash events from the native host. Both follow the versioned contract in `nitro-cloud-contract`.
+
+<CloudScreenshotGallery />
+
+## Architecture
+
+<InfraDiagram name="nitro-cloud" />
+
+## Quickstart
+
+1. Deploy one Worker with D1 and private R2, then sign in with GitHub. [Self-host Nitro Cloud](/docs/self-host-nitro-cloud/)
+2. Create a project and register each platform and release bundle ID with an admin credential. Copy each app's public ingest key from Settings.
+3. Create a project reporting token in Settings, then configure a local copy of `nitro-ship.json` and generate each app's Release observation resource. [Connect your producers](/docs/self-host-nitro-cloud/#4-sign-in-and-connect-your-producers)
+4. Check Builds after a test build and Health after a fresh Release install. Use a project `read` token for diagnostics through MCP, the CLI or the management API. [Nitro Cloud for agents](/docs/nitro-cloud-agents/)
+
+## Run it locally
+
+Run these commands from the repository root. The optional seed loads fictional builds, releases, sessions and crashes into local D1.
+
+```sh
+cp -n apps/nitro-cloud/.dev.vars.example apps/nitro-cloud/.dev.vars
+pnpm --filter nitro-cloud db:migrate:local
+pnpm --filter nitro-cloud db:seed:local
+pnpm --filter nitro-cloud dev
+```
+
+The dashboard runs on `http://127.0.0.1:8790`. With `DEV_LOGIN=1`, the sign-in page offers a local developer sign-in on `127.0.0.1` and `localhost` only. Never set it in production.
+
+## Report builds from Nitro Ship
+
+Use a project token with `builds:write` for builds and submissions. Add `updates:write` if the same job reports OTA publications. Set `cloud.url` and `cloud.projectId` in the local config and supply a secret reference or inject `NITRO_CLOUD_TOKEN`.
+
+Each build gets a UUIDv7 before it starts. A build that fails before an artifact exists is still recorded. Reports carry the commit, phases, runtime descriptor, embedded HBC digest and a redacted error line with the last 16 KiB of output. Local paths, e-mail addresses and tokens are removed before anything leaves the Mac.
+
+A report that cannot be delivered waits in `.nitro-ship/cloud-outbox` and is sent on the next run. A Cloud outage never fails a build, submit or update. Set `"uploadArtifacts": true` to keep the IPA or AAB in the private R2 bucket, up to 95 MB. Set `NITRO_CLOUD_DISABLED=1` to skip reporting for one run.
+
+## Record launches
+
+`nitro-observe` records launch and update events in the native host, before JavaScript starts. A bundle that never boots is still attributed to the update that failed.
+
+- `session_started` names the bundle the process selected: the embedded bundle or an update, with its SHA-256.
+- `ota_offered`, `ota_staged`, `ota_executed` and `ota_ready` follow an update from the server offer to a confirmed launch.
+- `ota_rejected` records a refused manifest or bundle.
+- `ota_rolled_back` records a launched update that was quarantined.
+- `launch_fallback` records a failed candidate that selection skipped for an older bundle.
+- `launch_failed` records a Release bundle that failed to evaluate or mount.
+
+Events wait in a local queue of at most 1 MiB and seven days, excluded from backup. Uploads run off the main thread in batches: after launch, on foreground and on `flush()`. Failed uploads back off and retry later.
+
+## Configure the resource
+
+Install `nitro-observe` as an app dependency and run `nitro-ui prepare`. Add `nitro-observe.json` to the Release app resources, at the iOS bundle root and in Android `assets/`.
+
+```json
+{
+  "endpoint": "https://cloud.example.com",
+  "ingestKey": "nik_…",
+  "requireConsent": true
+}
+```
+
+The endpoint must use HTTPS. The ingest key is public, and Settings lists one for each app. Without a valid resource the module is disabled: it writes no files and opens no connections. Debug iOS builds ignore the resource.
+
+The example app generates this resource during Release builds from `apps/example/nitro-cloud.local.json` or the corresponding `NITRO_OBSERVE_*` environment variables. Builds omit the resource when the endpoint or the platform's ingest key is missing. When consent is required, allow sharing under **Theme lab → Diagnostics**. [Release configuration](/docs/self-host-nitro-cloud/#4-sign-in-and-connect-your-producers)
+
+## Wire the native host
+
+Call three hooks from the host. On iOS, `NitroUIAppDelegate` selects the Release bundle inside `super.application(_:didFinishLaunchingWithOptions:)`, so start observation before that call.
+
+```swift
+override func releaseBundleURL(embeddedURL: URL) -> URL {
+  let url = NitroOtaRuntime.selectReleaseBundle(embeddedURL: embeddedURL)
+  NitroObserveRuntime.bundleSelected(
+    updateId: NitroOtaRuntime.launchUpdateId, sha256: NitroOtaRuntime.launchBundleSha256
+  )
+  return url
+}
+
+override func releaseBundleDidFail(error: Error) {
+  NitroOtaRuntime.releaseBundleDidFail()
+  NitroObserveRuntime.launchFailed(error: String(describing: error))
+}
+
+override func application(
+  _ application: UIApplication,
+  didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
+) -> Bool {
+  if NitroObserveRuntime.start(
+    runtimeFingerprint: NitroOtaRuntime.runtimeFingerprint, channel: NitroOtaRuntime.channel
+  ) {
+    NitroOtaRuntime.addNativeListener(NitroObserveRuntime.recordOtaNotice)
+  }
+  return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+}
+```
+
+`start` returns true on the first call in the process, so the update listener is registered once. `bundleSelected` records `session_started`, plus a `launch_fallback` for each candidate that selection rejected or rolled back. `launchFailed` runs after `NitroOtaRuntime.releaseBundleDidFail()` and writes the queue before it returns. With the error, it also records the JavaScript error as a `js_fatal` crash of the update that failed.
+
+On Android, make the same calls in `MainActivity`. Call `start` with `applicationContext` in `onCreate`, after `super.onCreate`, and register `NitroObserveRuntime::recordOtaNotice`. Call `bundleSelected` in `resolveReleaseBundleFile`, after `NitroOtaRuntime.selectReleaseBundle()`. Override `releaseBundleDidFail(error: Throwable)` and pass `error.toString()` to `launchFailed`.
+
+## Report crashes
+
+Each crash belongs to the session that crashed. It counts toward the app version, the build and the OTA update or embedded bundle that was running, even when a rollback or an app update happened before the report was sent. No signal handlers are installed, and no third-party crash SDK is used.
+
+- `native_crash`: iOS reads MetricKit crash diagnostics on the next launch. Android reads `ApplicationExitInfo` on the next launch (Android 11 and later), with tombstone frames for native crashes on Android 12 and later, and records JVM exceptions with a chained uncaught-exception handler.
+- `anr` and `low_memory`: Android application-not-responding exits and low-memory kills.
+- `hang`, `cpu_exception` and `disk_exception`: MetricKit hang, CPU and disk-write diagnostics on iOS.
+- `js_fatal`: launch failures and uncaught React render errors.
+- `js_error`: errors caught by an error boundary, thrown by timers, from unhandled promise rejections, or passed to `captureError`.
+
+`native_crash`, `js_fatal` and `anr` end a session. They are the crashes behind the crash-free rates. MetricKit delivers nothing on the iOS simulator, so test native iOS crashes on a device.
+
+Install the JavaScript handler once, before `registerApp`:
+
+```ts
+import { NitroObserve, captureError, installErrorHandler } from "nitro-observe";
+
+const observe = new NitroObserve();
+installErrorHandler(observe);
+
+export function readDraft(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    captureError(observe, error);
+    return undefined;
+  }
+}
+```
+
+In Release builds, NitroUI handles errors thrown inside native callbacks such as presses and gestures itself. Record those with `captureError`.
+
+## Symbolicate JavaScript stacks
+
+Release bundles are Hermes bytecode, so a JavaScript frame only carries a bytecode offset. When `cloud` is set in `nitro-ship.json` and reporting is on, `nitro-ship` asks the bundler to keep a source map for each store build and each OTA update and tries to upload it. A map the bundler did not keep, an invalid or oversized map, or one the Cloud refuses is skipped with a warning, so some bundles have no map. When the Cloud has the map of the bundle that crashed, it resolves frames to TypeScript files, lines and functions.
+
+Crashes are grouped by their top symbolicated frames, without line numbers, so a JavaScript or JVM crash keeps its group in the next release. A crash whose bundle has no usable map, because the upload was skipped, failed or has not reached the Cloud yet, is shown with bytecode offsets.
+
+<InfraDiagram name="nitro-cloud-crashes" />
+
+## Ask for consent
+
+With `requireConsent`, nothing is recorded until the app calls `setConsent(true)`. Without it, the module collects until `setConsent(false)`. Withdrawing consent stops collection and deletes the queue and the install id. The choice is stored on the device.
+
+Create a `NitroObserve` object from `nitro-observe` to call these from JavaScript. `getConsent()` returns `"granted"`, `"denied"` or `"unset"`. `isEnabled()` is false when the app has no valid resource. `flush()` resolves to true when the queue is empty afterwards.
+
+## Read the dashboard
+
+- **Builds**: one row per `nitro-ship` build attempt, including attempts that failed before an artifact existed. A build shows its phases, commit, redacted log tail, runtime fingerprint, embedded HBC digest and other builds with the same fingerprint. Its QR code opens TestFlight, Play Console or a 24-hour download link.
+- **Submissions**: each App Store Connect or Google Play upload with the status the store confirmed. An upload is not a review.
+- **Channels and updates**: signed publications from `nitro-ship update`, with the rollout, sequence, rollback target and history of each channel. The update server stays the source of truth. Lowering a rollout only limits future offers.
+- **Adoption funnel**: for each update, offered, staged, executed and confirmed, with rejections, rollbacks and launch failures. Counts are distinct pseudonymous installs.
+- **Launch health**: failed launches, fallbacks and rollbacks, and recent sessions with the code each launch ran.
+- **Crashes**: crash-free sessions and users per app version and per OTA update, the top crash groups, and the affected device models and OS versions. A group's page shows the symbolicated stack of its latest crash, occurrences per day and the releases it appeared in.
+
+<CloudScreenshot screen="build-detail" />
+
+<CloudScreenshot screen="updates" />
+
+<CloudScreenshot screen="crash-detail" />
+
+## Privacy
+
+- Each device sends a random install id for each app. The Worker stores only `HMAC-SHA256(INSTALL_HASH_SALT, appId:installId.toLowerCase())` and never writes the raw id.
+- Events carry the app id and version, build number, runtime fingerprint, channel, OS major and minor version, the hardware model identifier such as `iPhone16,2` or `Pixel 7a`, the update involved and an enumerated reason. They carry no names, accounts, e-mail addresses, device names, locales, IP addresses or free text.
+- Crash reports carry frames with file and binary base names, never device paths. Error messages are scrubbed on the device and again by the Cloud: e-mail addresses, URL query strings, secrets, UUIDs, home directories and long numbers are replaced, and messages are cut to 300 characters.
+- Source maps hold project-relative paths and no source code.
+- Raw events, sessions, installs and crashes are deleted after 14 days. Daily aggregates and crash groups are deleted after 90 days, source maps after 365 days, artifacts after `ARTIFACT_RETENTION_DAYS` (30 by default).
+- API tokens and browser sessions are stored as SHA-256 digests. Signing seeds, App Store Connect keys and keystores never reach the Cloud.
+- For EU data residency, create the D1 database and the R2 bucket with an EU jurisdiction.
+
+A persistent pseudonymous id can still be personal data under the GDPR and LGPD. Document the purpose and legal basis in your privacy policy, declare diagnostics in the stores, and keep `requireConsent` where your market or purpose needs consent.
+
+See [Ship a JavaScript update](/docs/ota-updates/) for channels, rollout and rollback.

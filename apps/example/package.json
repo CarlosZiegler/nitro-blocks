@@ -1,0 +1,41 @@
+{
+  "name": "example",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "postinstall": "nitro-ui prepare",
+    "start": "nitro-ui start",
+    "ios": "nitro-ui ios",
+    "android": "nitro-ui android",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test scripts/",
+    "test:ios": "nitro-ui test --platform ios",
+    "test:ios-ui": "node scripts/run-ios-ui.mjs",
+    "ship": "node scripts/ship.mjs",
+    "ship:doctor": "node scripts/ship.mjs doctor",
+    "ship:ios": "node scripts/ship.mjs release --platform ios",
+    "ship:android": "node scripts/ship.mjs release --platform android",
+    "ship:dry": "node scripts/ship.mjs release --platform all --dry-run"
+  },
+  "dependencies": {
+    "app-examplesupport": "workspace:*",
+    "nitro-foldable": "workspace:*",
+    "nitro-observe": "workspace:*",
+    "nitro-ota": "workspace:*",
+    "nitro-ota-ui": "workspace:*",
+    "nitro-ui-cli": "0.3.0",
+    "nitro-ui-core": "0.3.0",
+    "nitro-ui-glass": "0.3.0",
+    "nitro-ui-navigation": "0.3.0",
+    "nitro-ui-renderer": "0.3.0",
+    "nitroui-kit": "workspace:*",
+    "react": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "nitro-ship": "workspace:*",
+    "typescript": "7.0.2",
+    "nitro-ui-harness": "0.3.0"
+  }
+}

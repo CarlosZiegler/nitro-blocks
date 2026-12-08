@@ -1,0 +1,92 @@
+---
+title: Lists and grids
+description: Recycle long lists and grids, refresh them with a pull, and let people reorder items by key.
+---
+
+## Pick the collection [#choose]
+
+| Content | Use |
+| --- | --- |
+| A few settings rows | [ListGroup](/docs/components/list-row/) inside a `ScrollView` |
+| Many rows from data | The renderer's `List` with `ListRow` rows |
+| Many tiles | [Grid](/docs/components/grid/) |
+| Rows a person arranges | [ReorderableList](/docs/components/reorderable-list/) |
+| Tiles a person arranges | [ReorderableGrid](/docs/components/reorderable-grid/) |
+
+List rows have no built-in swipe actions. Put secondary actions in a [Menu](/docs/components/menu/) or an explicit row button.
+
+<Diagram name="lists-and-grids" />
+
+
+## Pull to refresh [#pull-to-refresh]
+
+`List` takes a `refreshControl` on vertical lists: the native refresh control on iOS and the swipe-to-refresh layout on Android. Start one request per pull, keep `refreshing` true until it finishes, and offer a button for people who do not pull.
+
+```tsx
+import { useLayoutEffect, useRef, useState } from "react";
+import { createListDataSource, List, type ListItem } from "nitro-ui-renderer";
+import { Button } from "nitroui-kit/button";
+import { ListRow } from "nitroui-kit/list-row";
+import { announce } from "nitroui-kit/semantics";
+
+type Transfer = { key: string; title: string };
+type Rows = { intro: null; transfer: Transfer };
+
+export function Transfers({ load }: { load: () => Promise<Transfer[]> }) {
+  const [transfers, setTransfers] = useState<Transfer[]>([]);
+  const [refreshing, setRefreshing] = useState(false);
+  const pending = useRef(false);
+  const [source] = useState(() => createListDataSource<Rows>());
+  useLayoutEffect(() => {
+    const rows: ListItem<Rows>[] = [{ key: "intro", type: "intro", data: null }];
+    for (const transfer of transfers) rows.push({ key: transfer.key, type: "transfer", data: transfer });
+    source.replaceData(rows, true);
+  }, [source, transfers]);
+
+  const refresh = async () => {
+    if (pending.current) return;
+    pending.current = true;
+    setRefreshing(true);
+    try {
+      const next = await load();
+      setTransfers(next);
+      announce(`${next.length} transfers`);
+    } finally {
+      pending.current = false;
+      setRefreshing(false);
+    }
+  };
+
+  return (
+    <List
+      dataSource={source}
+      refreshControl={{ refreshing, onRefresh: refresh }}
+      renderers={{
+        intro: () => <Button.Root label="Check now" busy={refreshing} onPress={refresh} />,
+        transfer: ({ item }) => <ListRow.Root itemKey={item.data.key} label={item.data.title} />,
+      }}
+    />
+  );
+}
+```
+
+The announcement is the only feedback a screen reader user gets from a pull. In an app, each of these strings comes from its string catalog. The example app opens this pattern from the last section of its ListGroup screen.
+
+
+## Grids [#grids]
+
+[Grid](/docs/components/grid/) builds rows of fixed height on the same recycled `List`. Give it `columns` or a `minItemWidth`, and an `itemHeight`. `scrollToKey` brings an item's row to the top, and `onVisibleRangeChange` reports the items on screen with a reason: `scroll`, `resize` or `dataChange`. When a rotation changes the column count, the first visible item stays in view.
+
+## Reorder by key [#reorder]
+
+[ReorderableList](/docs/components/reorderable-list/) and [ReorderableGrid](/docs/components/reorderable-grid/) share one model. A drag, a VoiceOver or TalkBack action, a controller call and an agent step all end in the same move, named by keys: `moveBefore(key, beforeKey)`, `moveAfter`, `moveToStart` and `moveToEnd`.
+
+| Event | Carries |
+| --- | --- |
+| `onReorderRequest` | The move and `{ source, reason }`. `preventDefault()` refuses it. |
+| `onReorderCommit` | One accepted move, after the owner renders the new `order` when controlled. |
+| `onReorderCancel` | `cancel`, `refused` or `itemRemoved`. |
+
+`source` is `user`, `agent` or `api`; `reason` is `drag`, `accessibilityAction` or `command`. If the dragged item leaves the data during a drag, the drag ends as `itemRemoved` instead of dropping something else.
+
+Strings for the move actions and the position announcement are required props. The kit plays one impact on pickup and one tick on drop for touch only, and reduced motion keeps the drag under the finger but stops the indicator from sliding and the grid's items from rocking.

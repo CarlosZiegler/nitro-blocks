@@ -1,0 +1,40 @@
+---
+title: Icons
+description: Every SF Symbol name that also draws on Android, with the kit's own Android glyph for each and what happens to the rest.
+---
+
+`Icon` takes an SF Symbol name. iOS draws that symbol from the system. Android has no SF Symbols, so the kit draws its own glyph for the names in the gallery below. The gallery is generated from the kit source at build time, so a glyph added to the kit appears here with its names.
+
+## How a name resolves
+
+| Platform | What `Icon` draws |
+| --- | --- |
+| iOS | The system SF Symbol with that name. |
+| Android | The `fallback` image when you pass one, otherwise the kit glyph for the name or one of its aliases. |
+| Android, no kit glyph | Nothing: `Icon` renders `null` and leaves no space. Pass `fallback` for every name marked iOS only. |
+
+<Callout kind="tip">
+
+`hasIcon(symbol)` tells you at runtime whether the current platform draws a name without a `fallback`.
+
+</Callout>
+
+```tsx
+import { Icon, hasIcon } from "nitroui-kit/icon";
+import type { ImageLoader } from "nitro-ui-renderer/hybrids";
+
+export function SignalIcon({ wifi }: { wifi: ImageLoader }) {
+  // "wifi" has no kit glyph, so Android draws the asset you pass.
+  return <Icon symbol="wifi" fallback={wifi} size={22} />;
+}
+
+export const drawsShare = hasIcon("square.and.arrow.up");
+```
+
+## SF Symbols on this site
+
+SF Symbols belong to Apple, which licenses them only for building apps for Apple platforms. This site therefore shows their names, not their images. To see a name as iOS draws it, look it up in Apple's [SF Symbols app](https://developer.apple.com/sf-symbols/). The Android glyphs below are drawn for the kit and ship with it under the MIT license.
+
+## Gallery
+
+<IconGallery />

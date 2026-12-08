@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "nitro-ota-server",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-03",
+  // Template only. Do not put an account id, an API token, or the signing seed here.
+  // Create the bucket in the Cloudflare dashboard, then set ADMIN_TOKEN and
+  // TRUSTED_PUBLIC_KEYS with `wrangler secret put`. Local development reads
+  // .dev.vars, which is gitignored. See .dev.vars.example.
+  "workers_dev": false,
+  "r2_buckets": [
+    {
+      "binding": "OTA",
+      "bucket_name": "nitro-ota"
+    }
+  ]
+}

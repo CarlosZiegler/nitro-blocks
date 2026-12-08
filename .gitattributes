@@ -1,0 +1,2 @@
+apps/site/content/translations/*.json merge=i18n-union
+apps/site/src/i18n/*.json merge=i18n-union

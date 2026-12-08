@@ -1,0 +1,94 @@
+---
+title: Charts
+description: Pick a chart family, format its values for the reader, and know how the native host draws, animates and speaks it.
+---
+
+## Pick the chart [#choose]
+
+| Question | Use |
+| --- | --- |
+| How did a value move over time? | [LineChart](/docs/components/line-chart/), with `variant="area"` for a volume |
+| How do categories compare? | [BarChart](/docs/components/bar-chart/), grouped or stacked |
+| What share does each part take? | [RingChart](/docs/components/ring-chart/) |
+| Which way is a number trending, inside a row or a card? | [Sparkline](/docs/components/sparkline/) |
+| What is the value right now, as it streams in? | [LiveLine](/docs/components/live-line/) |
+| How far along is one value? | [Gauge](/docs/components/gauge/) or [Progress](/docs/components/progress/) |
+
+<Figure shot="line-chart" alt="An area chart that rises over time." caption="LineChart in the example app." />
+
+## Values and text [#formatting]
+
+Every label is user-facing text. Pass `categories`, series `label`s, `summary` and `statusText` from the app's string catalog. `formatValue` formats numbers for the axis, the tooltip, the readout and VoiceOver; the default prints plain digits with no grouping, currency or unit, because those depend on the reader's locale.
+
+```tsx
+import { LineChart } from "nitroui-kit/line-chart";
+
+const euros = (value: number) => `€${Math.round(value / 100)}`;
+
+export function Spending({ days, totals }: { days: string[]; totals: number[] }) {
+  return (
+    <LineChart.Root
+      label="Spent this month"
+      categories={days}
+      series={[{ key: "spent", label: "Spent", values: totals }]}
+      variant="area"
+      formatValue={euros}
+    />
+  );
+}
+```
+
+For common formats, `nitroui-kit/charts` builds formatters on `Intl.NumberFormat`: `formatCompact` (`12.4K`), `formatCurrency` (`€1,234.50`, or `$1.2K` with `compact`), `formatPercent` for ratios, and `numberFormat(options)` for anything else. Pass a `locale` to match the app's language; where the runtime has no `Intl` they fall back to plain digits.
+
+Series colors come from `tokens.chart.series` in order. Give a series its own `color` only when the color carries meaning the reader already knows, such as gains and losses with `tokens.chart.positive` and `tokens.chart.negative`. See [Theming](/docs/theming/) for the palette.
+
+## Large data and streams [#large-data]
+
+A line chart switches to samples on its own above 2,000 points per series; `rendering="samples"` forces it. Up to about one point per pixel every sample is drawn. Above that, `reduction` picks how the line is reduced: `lttb` (the default) keeps the silhouette of a smooth series with one point per two pixels, and `minmax` keeps every bucket's lowest and highest value for dense or financial data where a single spike must stay visible. Both reducers keep their buckets anchored to the data, so the line does not shimmer while a window scrolls.
+
+Scrubbing stays native: the crosshair snaps to the nearest sample on every frame and the part of the line right of it dims (`scrubFade`). JavaScript receives the selection at most 30 times a second, which keeps the tooltip and the readout current without a callback per frame.
+
+For live data, push into a stream instead of rebuilding an array:
+
+```tsx
+import { useEffect } from "react";
+import { LiveLine, useLiveStream } from "nitroui-kit/live-line";
+
+export function Throughput({ subscribe }: { subscribe: (listener: (value: number) => void) => () => void }) {
+  const stream = useLiveStream(2000);
+  useEffect(() => subscribe((value) => stream.push(value)), [subscribe, stream]);
+  return <LiveLine.Root label="Requests per second" stream={stream} interval={1 / 60} />;
+}
+```
+
+`push` appends to the native ring buffer and causes no React render; the readout follows the stream ten times a second. Keep LineChart for history people scrub through and LiveLine for the last few thousand values. VoiceOver and TalkBack read a large chart as 24 ranges, each with its first and last category and its lowest and highest value, and the Audio Graph plays the mean of each range.
+
+## Motion [#motion]
+
+- **Reveal.** A line traces in from the left, bars grow one category after another and a ring sweeps open, over `motion.duration.reveal` (0.9 s). Bars are staggered by `motion.duration.stagger` and the whole wave stays near a third of a second.
+- **Change.** New data morphs from what is on screen over the length of `motion.spring.smooth`, so a second change continues from the first. A line whose point count changed fades in instead.
+- **Live.** A streaming line slides left by one slot per value over the interval on the view's display clock, so it never stops between values; a burst drains faster instead of falling behind. The value domain eases toward the data instead of jumping, and the oldest edge fades out.
+- **Numbers.** Readouts, the LiveLine value and the ring's center roll digit by digit; the ring's total counts up while it sweeps open.
+- **Series.** A legend item hides or shows its series: the line fades and the value axis refits to the rest.
+- **Reduced motion.** Every change lands at once, nothing loops and the live dot stops pulsing. Turn it on during a reveal and the chart shows its final state.
+
+Read [Motion and feel](/docs/motion-and-feel/) for the second-tap and haptics checks every interaction should pass.
+
+## Touch [#touch]
+
+A sideways drag, or touch and hold, scrubs a line chart: the crosshair, dots and tooltip snap to the nearest point and each new point ticks once. A vertical drag still scrolls the page. Bars and ring segments select with a tap, and a second tap clears. Every change reports its [action source](/docs/controllers/#detailssource-and-preventdefault) and `details.reason` (`scrub`, `release`, `tap`, `accessibility` or `action`).
+
+## Accessibility [#accessibility]
+
+A chart is one adjustable element named by its `label`. It reads the `summary` until a point is selected; swiping up and down steps through the points and reads each one's label, built from the category and the formatted values unless you pass `formatPoint`. On iOS the chart also provides an `AXChartDescriptor`, so VoiceOver can describe the data and play it as an Audio Graph. On Android each point is a virtual TalkBack node. Axis labels, tooltips and readouts are hidden from assistive tech because the chart already speaks them.
+
+## Chart math [#math]
+
+`nitroui-kit/charts` exports the pure functions the families use: `valueAxis` and `ticks` for nice domains, `curvePath` for monotone, linear or step curves, `stackValues`, `bands`, `nearestIndex` for snapping, `createLiveBuffer`, `pushLive` and `liveDomain` for streams, and `lttb`, `minMax`, `samplePath` and `sampleBins` for large data. They are the reference the native core is tested against. Use them for a custom chart drawn with the same rules.
+
+```tsx
+import { ticks, valueAxis } from "nitroui-kit/charts";
+
+const axis = valueAxis([12, 40, 33], { includeZero: true });
+const labels = ticks(axis.min, axis.max, 4);
+```

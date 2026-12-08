@@ -1,0 +1,101 @@
+.changelog-actions {
+  flex-wrap: wrap;
+  row-gap: 0.25rem;
+}
+
+.changelog-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 24px;
+  min-height: 24px;
+}
+
+.prose .changelog-month {
+  margin-block: 2rem;
+}
+
+.prose .changelog-month h2 {
+  margin-block: 0;
+  padding-block-end: 0.6rem;
+  border-bottom: 1px solid var(--rule-2);
+  color: var(--ink-2);
+  font-size: 1.15rem;
+}
+
+.changelog-entry {
+  padding-block: 1.5rem;
+}
+
+.changelog-entry + .changelog-entry {
+  border-top: 1px solid var(--rule-2);
+}
+
+.prose .changelog-entry h3 {
+  margin-block: 0 0.65rem;
+  font-size: clamp(1.35rem, 3vw, 1.65rem);
+  line-height: 1.25;
+}
+
+.prose .changelog-entry h3:target {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+.changelog-meta,
+.prose ul.changelog-tags,
+.prose ul.changelog-families {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.65rem;
+  font-size: 0.82rem;
+}
+
+.prose :is(ul.changelog-tags, ul.changelog-families) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prose :is(.changelog-tags, .changelog-families) li {
+  margin: 0;
+  padding: 0;
+}
+
+.changelog-meta time {
+  color: var(--ink-3);
+}
+
+.prose .changelog-tags .changelog-tag {
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--rule-2);
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-weight: 550;
+}
+
+.prose ul.changelog-families {
+  margin-block-start: 0.65rem;
+}
+
+.changelog-families a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 24px;
+  min-height: 24px;
+}
+
+@media (pointer: coarse) {
+  .changelog-actions a,
+  .changelog-families a {
+    min-width: 44px;
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+}
+
+.prose .changelog-entry > :last-child {
+  margin-block-end: 0;
+}

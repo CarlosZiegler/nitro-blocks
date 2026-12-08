@@ -1,0 +1,20 @@
+dependencies {
+  implementation "androidx.lifecycle:lifecycle-runtime:2.6.1"
+  implementation "com.google.crypto.tink:tink-android:1.24.0"
+  implementation "com.google.code.gson:gson:2.13.2"
+  testImplementation "junit:junit:4.13.2"
+  testImplementation "org.robolectric:robolectric:4.15.1"
+}
+
+def otaAndroid = buildscript.sourceFile.parentFile
+android.sourceSets.test.java.srcDir(new File(otaAndroid, "src/test/java"))
+def localVectors = new File(otaAndroid, "../spec/test-vectors").canonicalFile
+def externalVectors = providers.environmentVariable("NITRO_OTA_VECTOR_DIR")
+tasks.withType(Test).configureEach {
+  systemProperty "nitroOtaVectors", localVectors.path
+  inputs.dir(localVectors)
+  inputs.file(new File(otaAndroid, "../test/launch-fixtures.json"))
+  if (externalVectors.isPresent()) {
+    inputs.dir(file(externalVectors.get()))
+  }
+}

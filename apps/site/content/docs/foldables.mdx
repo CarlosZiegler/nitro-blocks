@@ -1,0 +1,198 @@
+---
+title: Foldables & iPhone Duo
+description: Adapt NitroUI screens to iPhone Duo, Galaxy Z Fold and Z Flip with size classes, fold postures and fold-safe layouts.
+---
+
+`nitro-foldable` reports the app window's size classes, the fold that crosses it, the hinge status and the iPhone Duo vertical bar. The `nitroui-kit/foldable` primitives use it to place panes, media and overlays around the fold. Both work on phones without a hinge: the window is flat and nothing splits.
+
+## Install [#install]
+
+```bash
+pnpm add nitro-foldable
+```
+
+Rebuild the native project after adding the package. `nitroui-kit/foldable` lists `nitro-foldable` as an optional peer dependency, so apps that never import it do not need it.
+
+## Usage [#usage]
+
+```tsx
+import { useState, type ReactNode } from "react";
+import { FoldAwareSplit } from "nitroui-kit/foldable";
+
+export function Mail({ list, message }: { list: ReactNode; message: ReactNode }) {
+  const [reading, setReading] = useState(false);
+  return (
+    <FoldAwareSplit.Root compactPane={reading ? "secondary" : "primary"}>
+      <FoldAwareSplit.Primary label="Inbox">{list}</FoldAwareSplit.Primary>
+      <FoldAwareSplit.Secondary label="Message">{message}</FoldAwareSplit.Secondary>
+    </FoldAwareSplit.Root>
+  );
+}
+```
+
+Read the layout with a hook. There is no provider: every caller shares one native observer, and the first render reads the native state synchronously.
+
+```tsx
+import { Text } from "nitro-ui-renderer";
+import { usePosture, useWindowLayout, useWindowSizeClass } from "nitro-foldable";
+
+export function PostureLabel() {
+  const posture = usePosture();
+  const { width, isWide } = useWindowSizeClass();
+  const separating = useWindowLayout((layout) => layout.isSeparating);
+  return <Text>{`${posture} · ${width}${isWide ? " · two panes" : ""}${separating ? " · avoid the fold" : ""}`}</Text>;
+}
+```
+
+## Anatomy [#anatomy]
+
+| Part | Description |
+| --- | --- |
+| `FoldAwareSplit.Root` | Measures its frame and arranges two panes around the fold. |
+| `FoldAwareSplit.Primary` | The leading pane in book posture, the upper one in tabletop. |
+| `FoldAwareSplit.Secondary` | The trailing pane in book posture, the lower one in tabletop. |
+| `TabletopLayout.Root` | Arranges media and its controls around the fold. |
+| `TabletopLayout.Content` | The chart, video or viewfinder. |
+| `TabletopLayout.Controls` | The controls for the content. |
+| `FoldSafeContainer` | Pads its content onto one side of a separating fold. |
+| `FoldSafeOverlays` | Keeps the kit's overlays on one side of a separating fold. |
+| `FoldToolbarDock` | Positions a floating toolbar. |
+
+## Props [#props]
+
+### FoldAwareSplit.Root [#props-split-root]
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `compactPane` | `"primary" \| "secondary" \| "stack"` | `"primary"` | What a compact window shows. |
+| `ratio` | `number` | `0.4` | Share of a wide window for the primary pane when no fold divides it. |
+| `minPaneWidth` | `number` | `280` | Narrowest pane a width split may produce. |
+| `tabletop` | `boolean` | `true` | Stack the panes above and below a separating horizontal fold. |
+| `foldGutter` | `number` | `0` | Extra points kept clear on each side of the fold. |
+| `onSplitChange` | `(split, details) => void` | — | Called after the arrangement changes, with the reason `posture` or `resize`. |
+| `layout`, `style` | View props | — | Applied to the root view. |
+
+### FoldAwareSplit.Primary and Secondary [#props-split-panes]
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | — | Spoken name of the pane's group. |
+| `layout`, `style` | View props | — | Applied to the pane. Pad content here, not on the root. |
+
+### TabletopLayout [#props-tabletop]
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `spacing` | `number` | `spacing.md` | Points between content and controls when nothing folds. |
+| `label` | `string` | — | Spoken name of `Content` or `Controls`. |
+| `layout`, `style` | View props | — | Applied to each part. |
+
+### FoldSafeContainer [#props-safe-container]
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `pane` | `"auto" \| "leading" \| "trailing" \| "top" \| "bottom" \| "none"` | `"auto"` | Which side of a separating fold holds the content. |
+| `safeArea` | `boolean` | `true` | Keep content inside the safe area, which includes the iPhone Duo vertical bar. |
+| `occlusions` | `boolean` | `true` | Keep content off cameras, the Dynamic Island and cutouts. |
+
+### FoldSafeOverlays and FoldToolbarDock [#props-overlays]
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `pane` (`FoldSafeOverlays`) | `"auto" \| "leading" \| "trailing" \| "top" \| "bottom"` | `"auto"` | The side overlays use. |
+| `offset` (`FoldToolbarDock`) | `number` | `spacing.md` | Points from the safe area. |
+| `children` (`FoldToolbarDock`) | `(dock) => ReactNode` | — | Receives `bottom`, `left` or `right`. |
+
+## Variants [#variants]
+
+`FoldAwareSplit` places two panes. In book posture and on an open foldable it divides at the fold, so each pane fills one half of the display. In tabletop it stacks the panes above and below the fold. A wide window without a fold splits by `ratio`. A compact window shows one pane, chosen with `compactPane`.
+
+`TabletopLayout` keeps a chart, video or viewfinder on the upright half and its controls on the flat half. In book posture the two parts sit on either side of the fold. Without a separating fold the content takes the free height above the controls.
+
+## States [#states]
+
+The posture is `flat`, `book`, `tabletop`, `closed` or `unknown`. Width classes use the Android breakpoints: compact below 600, medium to 839, expanded to 1199, large to 1599, then extra large. Height classes are compact below 480, medium to 899, then expanded. The iPhone Duo outer display is compact and its inner display is medium in portrait and expanded in landscape.
+
+`hinge` is the fold in window coordinates, and `panes` splits the window around a separating fold. `verticalBarEdge` tells where iPhone Duo puts its vertical bar, and `occlusions` lists cameras, the Dynamic Island and cutouts.
+
+Both panes stay mounted, so scroll position and entered text survive every posture change. A hidden pane is invisible to touch and to screen readers. When the fold moves a pane, it springs to its new place with the `smooth` motion token; Reduce Motion replaces the move with a short fade. `onSplitChange` reports each new arrangement with the reason `posture` or `resize`.
+
+## Customization [#customization]
+
+`FoldSafeContainer` pads its content onto one side of a separating fold, inside the safe area and clear of occlusions. Use it for forms, empty states and custom floating views.
+
+Mount `FoldSafeOverlays` once under the theme. Custom dialogs on iOS and dialogs on Android center in the part of the selected pane left by the system bars and keyboard. Toasts and anchored popovers fit within the selected pane. iOS system alerts and sheets use platform placement. `useFoldSafeSheetDetents` keeps sheet heights below a tabletop fold.
+
+`useAdaptiveGridPanes()` returns one frame and column count per side of a vertical fold. Render a separate `Grid.Root` in each frame and pass its `columns`. The available width determines how many columns each pane gets. With no vertical fold, the hook returns one grid frame. Use `useAdaptiveColumns()` for an undivided grid.
+
+`FoldToolbarDock` positions a floating toolbar at the bottom, or beside the iPhone Duo vertical bar when the system reports one. Its children receive the dock edge, so the toolbar can stack its actions in a column there.
+
+For screen-level navigation, NitroUI 0.3.0 adds `Split.Navigator`. Pass `useFoldSidebarWidth()` as its `sidebarWidth` so the column divider sits on the fold.
+
+## Hooks and testing API [#api]
+
+| Export | Returns |
+| --- | --- |
+| `useWindowLayout(selector?)` | The whole layout, or the selected value. Re-renders when it changes. |
+| `usePosture()` | `flat`, `book`, `tabletop`, `closed` or `unknown`. |
+| `useWindowSizeClass()` | `{ width, height, isWide }`. |
+| `useHingeAngle({ enabled })` | `{ angle, status }` in degrees, or `null`. |
+| `getWindowLayout()`, `subscribeWindowLayout()` | The same data outside React. |
+
+`useHingeAngle({ enabled })` streams the angle for motion and haptics. The Android sensor and the iOS angle forwarding run only while an enabled caller is mounted. Do not lay out from the angle.
+
+The primitives are layout containers and register no agent controls; agents reach the controls inside the panes.
+
+`nitro-foldable/testing` replaces the native module with posture presets: `phone`, `duoClosed`, `duoFlat`, `duoBook`, `duoTabletop`, `foldClosed`, `foldFlat`, `foldBook`, `foldTabletop`, `flipFlat`, `flipTabletop` and `dualScreen`.
+
+```tsx
+import { mockWindowLayout, setMockWindowLayout } from "nitro-foldable/testing";
+import { foldSplitLayout } from "nitroui-kit/foldable";
+
+setMockWindowLayout("foldTabletop");
+const layout = mockWindowLayout("duoBook");
+const split = foldSplitLayout({ x: 0, y: 0, width: 951, height: 669 }, layout);
+```
+
+## Accessibility [#accessibility]
+
+Give each pane a `label` when its content does not name itself; screen readers announce it as a group. Keep touch targets at least 44 points on iOS and 48 dp on Android, support Dynamic Type and honor Reduce Motion.
+
+## Platform notes [#platform]
+
+On iOS the module reads the active window scene's key window, never the main screen. On iOS 27.1 and later it uses the fold region, the hinge interaction and the vertical bar trait. Older SDKs and older iOS versions report a flat window with size classes.
+
+On Android, Jetpack WindowManager reports folds that cross the window. Tracking follows each new Activity, so it continues after fold, unfold and rotation. When no fold crosses the window, a single hinge sensor reading tells a closed device from a window that does not span the fold. Samsung Flex Mode is the half-open state with a horizontal fold, reported as `tabletop`.
+
+### Pixel 9 Pro Fold emulator [#android-demo]
+
+<Figure clip="foldables-flat" caption="The inner display is fully open. Layout reports the hinge and window state." />
+
+<Figure clip="foldables-book" caption="In book posture, the note list and its detail sit on opposite sides of the fold." />
+
+<Figure clip="foldables-tabletop" caption="In tabletop posture, the chart sits above the fold and the controls sit below it." />
+
+<Figure clip="foldables-split" caption="The Split navigator places its sidebar divider at the vertical fold." />
+
+<Figure clip="foldables-closed" caption="The cover display shows a single pane while the device is folded closed." />
+
+### Design rules [#design-rules]
+
+These rules summarize the iPhone Duo and iOS Human Interface Guidelines, Android's adaptive app quality guidelines and Samsung's foldable guidance.
+
+- Do keep every feature and its state on both displays and in every posture. Folding should change how much is visible, not what is possible.
+- Do lay out from size classes, the safe area and the fold region. Don't check for a specific device or display.
+- Don't place text or controls on the fold while it separates the display, and keep dialogs and menus on one side of it.
+- Do prefer small adjustments when the device folds or unfolds. Keep text and control sizes stable and avoid moving controls far.
+- Place a separate grid on each side so every cell fits within its pane.
+- Do put media on the upright half and controls on the flat half in tabletop.
+- Don't override where the system puts the iPhone Duo vertical bar. It stays on the camera edge, also in right-to-left languages.
+- Do give every icon-only action a title, because a crowded bar moves it into a menu that shows the title.
+- Don't drive layout from the hinge angle. Use it for motion, haptics and other effects.
+
+## Related [#related]
+
+- [Lists and grids](/docs/lists-and-grids/)
+- [Motion and feel](/docs/motion-and-feel/)
+- [Accessibility](/docs/accessibility/)
+- [Platform support](/docs/platform-support/)

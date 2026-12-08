@@ -1,0 +1,22 @@
+{
+  "name": "nitro-ota-server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Cloudflare Worker that serves signed NitroUI over-the-air updates from R2.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test test",
+    "dev": "wrangler dev --local --ip 127.0.0.1 --port 8787"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "nitro-ota-publish": "workspace:*",
+    "typescript": "7.0.2",
+    "wrangler": "4.169.1"
+  }
+}

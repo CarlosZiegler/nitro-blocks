@@ -1,0 +1,2 @@
+# Keep already-published compatibility bundles byte-for-byte intact on every checkout.
+compat/** -text -whitespace linguist-generated

@@ -1,0 +1,5 @@
+# Copy to .dev.vars for `pnpm dev`. Do not commit .dev.vars.
+# ADMIN_TOKEN authorizes publish requests. The local Worker trusts only the
+# public half of the committed test key. Never deploy that key.
+ADMIN_TOKEN=replace-with-a-long-random-token
+TRUSTED_PUBLIC_KEYS={"test-2026-12":"Fh0d3bFNMLkWBnwoWmc-w9sSCU6A-EBKy2DNMI7cK5k"}

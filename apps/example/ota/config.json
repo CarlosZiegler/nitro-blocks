@@ -1,0 +1,5 @@
+{
+  "channel": "production",
+  "baseURL": "https://ota.example.com",
+  "publicKeys": {}
+}

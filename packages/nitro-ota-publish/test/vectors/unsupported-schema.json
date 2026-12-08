@@ -1,0 +1,18 @@
+{
+  "name": "unsupported-schema",
+  "verdict": "unsupported-schema",
+  "context": {
+    "now": "2026-12-03T12:00:00.000Z",
+    "runtimeFingerprint": "147edd30192cd02e65aa67c195c3caa2c8a1461dac73ceb46adb466b3c0c8be9",
+    "highestSequence": 1,
+    "publicKeys": {
+      "test-2026-12": "Fh0d3bFNMLkWBnwoWmc-w9sSCU6A-EBKy2DNMI7cK5k"
+    }
+  },
+  "envelope": {
+    "manifest": "eyJzY2hlbWEiOjIsImFwcElkIjoiZGV2LmV4YW1wbGUub3RhIiwicGxhdGZvcm0iOiJpb3MiLCJjaGFubmVsIjoicHJvZHVjdGlvbiIsInJ1bnRpbWVGaW5nZXJwcmludCI6IjE0N2VkZDMwMTkyY2QwMmU2NWFhNjdjMTk1YzNjYWEyYzhhMTQ2MWRhYzczY2ViNDZhZGI0NjZiM2MwYzhiZTkiLCJmcmFtZXdvcmtJZCI6IjExMWNjZWNjZGU5MWYxYjNiOTFhOTRjZWQ0YjcyMzY0NDU4ZmI4NzhlMjI0NjhiNzgxMDhmMGNhNjY3OThiNGUiLCJoYmNWZXJzaW9uIjoxMDAsInVwZGF0ZUlkIjoiMDE5YWYwMDAtMDAwMC03MDAwLTgwMDAtMDAwMDAwMDAwMDAyIiwic2VxdWVuY2UiOjIsImNyZWF0ZWRBdCI6IjIwMjYtMTItMDNUMDA6MDA6MDAuMDAwWiIsImV4cGlyZXNBdCI6IjIwMjctMDMtMDNUMDA6MDA6MDAuMDAwWiIsImxhdW5jaEFzc2V0Ijp7ImtleSI6Im1haW4iLCJzaGEyNTYiOiJmYmY5MTYxNGVkOWNmMmI0YTQyODkxOWM1NzUzNGE5NTQwOGE5MGVjYWExZTVhN2FiNzBiNzY3ZTU1MmE0ZDIyIiwic2l6ZSI6MTIsImNvbnRlbnRUeXBlIjoiYXBwbGljYXRpb24vdm5kLmhlcm1lcy5oYmMiLCJ1cmwiOiJodHRwczovL290YS5leGFtcGxlLnRlc3QvdjEvYmxvYnMvZmJmOTE2MTRlZDljZjJiNGE0Mjg5MTljNTc1MzRhOTU0MDhhOTBlY2FhMWU1YTdhYjcwYjc2N2U1NTJhNGQyMiJ9LCJhc3NldHMiOltdLCJtZXRhZGF0YSI6eyJyb2xsb3V0IjoxMDB9fQ",
+    "keyId": "test-2026-12",
+    "alg": "ed25519",
+    "sig": "aPiRQYIDFS4SL1UFJXpnrkp5AsyTM6C03qUfutbTPJlUEa_MKxCgZKnYGfERkEdD3WnsqtNNx808bWlL0Q9NBg"
+  }
+}

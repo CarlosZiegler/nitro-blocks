@@ -1,0 +1,16 @@
+.scratch/
+.source/
+.generated/
+dist/
+.wrangler/
+.tanstack/
+/public/_astro/
+/public/markdown/
+/public/pagefind/
+/public/search/
+/public/sitemap-*.xml
+/public/feeds/
+/public/_redirects
+/public/sitemap.xml
+/public/llms.txt
+/compat/

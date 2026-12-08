@@ -1,0 +1,124 @@
+---
+title: Self-host OTA updates
+description: Serve signed JavaScript updates from a Cloudflare Worker and a private R2 bucket you control.
+---
+
+Follow the [OTA architecture and device lifecycle](/docs/ota-updates/) to see how a signed update reaches an installed app. Set up a separate hostname, bucket, admin token and signing key for staging.
+
+## 1. Prepare the checkout
+
+Use a NitroUI workspace checkout with Node.js 26, Bun 1.4.4 and pnpm 12.15.0. Wrangler 4.169.1 comes from the lockfile. Install Xcode 27 for iOS or Java 17 and the Android SDK and NDK specified by your app for Android.
+
+This guide uses `packages/nitro-ota-server`, which contains the Worker implementation and a minimal Wrangler configuration for a separate staging deployment. `apps/ota-server` wraps the same Worker and provides a deployment template with a custom domain and public keys in its configuration.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm --filter nitro-ota-server test
+pnpm --filter nitro-ota-publish test
+pnpm --filter nitro-ota-server exec wrangler deploy --dry-run
+```
+
+Run the local Worker in your first terminal. The fixture key is public test material. Keep it on loopback and use fresh keys for every hosted environment.
+
+```sh
+cp -n packages/nitro-ota-server/.dev.vars.example packages/nitro-ota-server/.dev.vars
+pnpm --filter nitro-ota-server dev
+```
+
+In a second terminal, check that the empty channel returns `204 No Content`.
+
+```sh
+curl -i 'http://127.0.0.1:8787/v1/com.example.myapp/ios/beta/latest?fingerprint=0000000000000000000000000000000000000000000000000000000000000000&install=local-proof'
+```
+
+## 2. Create the R2 bucket and Worker
+
+After the owner approves the target Cloudflare account, enable R2 and add the domain to that account. Authenticate Wrangler and check the account before creating the bucket. Choose a unique Worker and bucket name for your environment. Keep direct bucket access private.
+
+```sh
+cd packages/nitro-ota-server
+pnpm exec wrangler login
+pnpm exec wrangler whoami
+pnpm exec wrangler r2 bucket create nitro-ota-staging
+```
+
+Edit `wrangler.jsonc`. Keep the binding named `OTA` and set `bucket_name` to the new bucket. Set the Worker `name`, keep `workers_dev` false, and add your custom domain. The zone must be in the same Cloudflare account.
+
+```json
+{
+  "routes": [{ "pattern": "ota-staging.example.com", "custom_domain": true }]
+}
+```
+
+## 3. Pin the signing key and set the admin token
+
+From the repository root, generate a fresh Ed25519 key on your Mac. Confirm the app ID before creating a Keychain entry. The command displays the public key and key ID. The signing seed stays in Keychain.
+
+```sh
+bun packages/nitro-ota-publish/bin/nitro-ota-keys.js generate --app-id com.example.myapp
+```
+
+Generate a high-entropy admin token in your secret manager. Store it as `ADMIN_TOKEN` on the Worker and in the publisher's secret store. Set `TRUSTED_PUBLIC_KEYS` to a JSON object mapping the key ID to its raw base64url public key. Use Wrangler's input prompt and keep secrets out of shell tracing, logs and git. A missing token blocks admin requests and a missing trust map blocks promotion.
+
+```sh
+cd packages/nitro-ota-server
+pnpm exec wrangler deploy
+pnpm exec wrangler secret put ADMIN_TOKEN
+pnpm exec wrangler secret put TRUSTED_PUBLIC_KEYS
+```
+
+For a CI publisher on Linux, create a separate staging seed with the publisher's `generateSigningKey`. Store the JSON fields `keyId` and `privateKeySeedBase64url` in the CI secret store and materialize them in a temporary mode-0600 file referenced by `NITRO_OTA_KEY_FILE`. Keep the seed off the Worker and out of the app.
+
+Run this from the checkout root with an existing private parent directory. Import the file into the CI secret store and remove the temporary copy.
+
+```sh
+node --input-type=module - "$HOME/.config/nitro-staging-ed25519.json" <<'JS'
+import { writeFileSync } from "node:fs";
+import { generateSigningKey } from "./packages/nitro-ota-publish/src/index.ts";
+const { keyId, privateKeySeedBase64url, publicKeyBase64url } = generateSigningKey("staging-1");
+writeFileSync(process.argv[2], JSON.stringify({ keyId, privateKeySeedBase64url }), {
+  mode: 0o600,
+  flag: "wx",
+});
+console.log({ keyId, publicKeyBase64url });
+JS
+```
+
+## 4. Ship a compatible test binary
+
+Wire the native startup and readiness hooks in the [OTA integration guide](/docs/ota-updates/#device-lifecycle). Include `nitro-ota.json` in the Release app resources with the HTTPS origin, a test channel, the runtime descriptor and `publicKeys` containing the same public key. Set `ota.server` and `ota.keyId` in `nitro-ship.json`. Ship a test binary using the [store release guide](/docs/publish-your-app/) and keep the Nitro Ship build registry and artifact for each platform.
+
+## 5. Verify and deliver the first update
+
+From the prepared app directory, make a JavaScript-only change and preview it against the recorded store build. If the CLI reports a runtime or asset mismatch, ship a new store baseline. Repeat for Android using `--platform android`.
+
+```sh
+bun run nitro-ship update --platform ios --channel beta --rollout 100 --dry-run --json
+```
+
+After the owner approves the update, inject `NITRO_OTA_ADMIN_TOKEN` from the secret store and repeat without `--dry-run`. A successful promotion returns an update ID and sequence. Open an eligible test install, stage the update and start a fresh process. Confirm the change runs, readiness is reported and the app still launches offline.
+
+## Rotation and troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Admin request is denied | Match `NITRO_OTA_ADMIN_TOKEN` to the selected Worker's `ADMIN_TOKEN`. Check the origin and use the secret store. |
+| Promotion rejects the signature | Match the publisher key ID and public key to the Worker's `TRUSTED_PUBLIC_KEYS`. |
+| Promotion returns 412 | Another publisher moved the channel. Review the current release and retry from its sequence. |
+| Update check returns 204 | Check the app ID, platform, channel, fingerprint, expiry and rollout cohort. An empty channel also returns 204. |
+| A blob returns 404 | Check the `OTA` binding and that the signed update's SHA-256 object exists. |
+| App falls back to embedded | Check the binary's public keys, runtime compatibility, readiness hook and startup failures. |
+
+Rotate the admin token on the Worker and update its copy in each publisher and Nitro Cloud instance that uses it. Plan a short publishing pause while the copies change. Existing clients use the public update endpoint.
+
+For signing rotation, pin the new public key on the Worker and in a new store binary before signing with it. Use separate channels for older binaries when they share the same runtime fingerprint and still need the old key. Keep the old public key available for those clients and retain the old seed securely for authorized releases until they are retired. For a suspected compromise, stop promotions, revoke the Worker trust entry and ship a new binary with the revised trust set. Removing a Worker key leaves already shipped clients' pins in place.
+
+## Do it with an agent
+
+Clone the [GitHub repository](https://github.com/CarlosZiegler/nitro-ui-sdk) and install the skill into your app project from that checkout.
+
+```sh
+npx skills add /path/to/nitro-ui-sdk --skill nitro-ota-self-host
+```
+
+> Use the nitro-ota-self-host skill to prepare staging OTA for my app. Check my runtime, channels and public key pins, run the local Worker tests and an offline update dry run if a store baseline exists. Give me the exact owner steps and wait for approval before touching an account or publishing.

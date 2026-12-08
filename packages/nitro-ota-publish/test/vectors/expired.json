@@ -1,0 +1,42 @@
+{
+  "name": "expired",
+  "verdict": "expired",
+  "context": {
+    "now": "2026-12-03T12:00:00.000Z",
+    "runtimeFingerprint": "147edd30192cd02e65aa67c195c3caa2c8a1461dac73ceb46adb466b3c0c8be9",
+    "highestSequence": 1,
+    "publicKeys": {
+      "test-2026-12": "Fh0d3bFNMLkWBnwoWmc-w9sSCU6A-EBKy2DNMI7cK5k"
+    }
+  },
+  "envelope": {
+    "manifest": "eyJzY2hlbWEiOjEsImFwcElkIjoiZGV2LmV4YW1wbGUub3RhIiwicGxhdGZvcm0iOiJpb3MiLCJjaGFubmVsIjoicHJvZHVjdGlvbiIsInJ1bnRpbWVGaW5nZXJwcmludCI6IjE0N2VkZDMwMTkyY2QwMmU2NWFhNjdjMTk1YzNjYWEyYzhhMTQ2MWRhYzczY2ViNDZhZGI0NjZiM2MwYzhiZTkiLCJmcmFtZXdvcmtJZCI6IjExMWNjZWNjZGU5MWYxYjNiOTFhOTRjZWQ0YjcyMzY0NDU4ZmI4NzhlMjI0NjhiNzgxMDhmMGNhNjY3OThiNGUiLCJoYmNWZXJzaW9uIjoxMDAsInVwZGF0ZUlkIjoiMDE5YWYwMDAtMDAwMC03MDAwLTgwMDAtMDAwMDAwMDAwMDAzIiwic2VxdWVuY2UiOjIsImNyZWF0ZWRBdCI6IjIwMjUtMDEtMDFUMDA6MDA6MDAuMDAwWiIsImV4cGlyZXNBdCI6IjIwMjUtMDYtMDFUMDA6MDA6MDAuMDAwWiIsImxhdW5jaEFzc2V0Ijp7ImtleSI6Im1haW4iLCJzaGEyNTYiOiJmYmY5MTYxNGVkOWNmMmI0YTQyODkxOWM1NzUzNGE5NTQwOGE5MGVjYWExZTVhN2FiNzBiNzY3ZTU1MmE0ZDIyIiwic2l6ZSI6MTIsImNvbnRlbnRUeXBlIjoiYXBwbGljYXRpb24vdm5kLmhlcm1lcy5oYmMiLCJ1cmwiOiJodHRwczovL290YS5leGFtcGxlLnRlc3QvdjEvYmxvYnMvZmJmOTE2MTRlZDljZjJiNGE0Mjg5MTljNTc1MzRhOTU0MDhhOTBlY2FhMWU1YTdhYjcwYjc2N2U1NTJhNGQyMiJ9LCJhc3NldHMiOltdLCJtZXRhZGF0YSI6eyJyb2xsb3V0IjoxMDB9fQ",
+    "keyId": "test-2026-12",
+    "alg": "ed25519",
+    "sig": "2Ig2ZNNH2kbvvVKFZNtWD71rmrDhyyCNAkfDhe415d0WWOJGARweBH0ySYljIQy84yP-Zpm3kpsCkfOF-0XiDg"
+  },
+  "manifest": {
+    "schema": 1,
+    "appId": "dev.example.ota",
+    "platform": "ios",
+    "channel": "production",
+    "runtimeFingerprint": "147edd30192cd02e65aa67c195c3caa2c8a1461dac73ceb46adb466b3c0c8be9",
+    "frameworkId": "111cceccde91f1b3b91a94ced4b72364458fb878e22468b78108f0ca66798b4e",
+    "hbcVersion": 100,
+    "updateId": "019af000-0000-7000-8000-000000000003",
+    "sequence": 2,
+    "createdAt": "2025-01-01T00:00:00.000Z",
+    "expiresAt": "2025-06-01T00:00:00.000Z",
+    "launchAsset": {
+      "key": "main",
+      "sha256": "fbf91614ed9cf2b4a428919c57534a95408a90ecaa1e5a7ab70b767e552a4d22",
+      "size": 12,
+      "contentType": "application/vnd.hermes.hbc",
+      "url": "https://ota.example.test/v1/blobs/fbf91614ed9cf2b4a428919c57534a95408a90ecaa1e5a7ab70b767e552a4d22"
+    },
+    "assets": [],
+    "metadata": {
+      "rollout": 100
+    }
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "title": "Componentes nativos para NitroUI",
+  "description": "NitroUI é o framework React da Margelo para apps nativos de iOS e Android. NitroUI Kit oferece {count} famílias de componentes para esse framework.",
+  "hero": {
+    "firstLine": "NitroUI Kit",
+    "secondLine": "Componentes nativos para NitroUI",
+    "intro": "NitroUI é o framework React da Margelo para apps nativos de iOS e Android. NitroUI Kit oferece {count} famílias de componentes para esse framework.",
+    "start": "Primeiros passos",
+    "components": "Ver componentes",
+    "study": "Material da superfície",
+    "material": "Material da superfície",
+    "glass": "Vidro",
+    "opaque": "Opaco",
+    "art": "Vista explodida da marca NitroUI Kit, com uma tampa gravada suspensa sobre um núcleo âmbar canelado e uma base de grafite.",
+    "tour": "Assistir ao tour do catálogo",
+    "dialog": "Tour do catálogo",
+    "movie": "Gravação sem áudio do simulador de iOS mostrando controles, apresentações e Liquid Glass no app de exemplo do NitroUI Kit.",
+    "close": "Fechar o tour",
+    "comparison": "NitroUI comparado a React Native / Expo",
+    "testflight": "Experimente no iPhone (TestFlight)"
+  },
+  "appDemo": {
+    "eyebrow": "Rodando no iOS",
+    "title": "Veja o app em movimento",
+    "intro": "Clipes curtos gravados direto do app de exemplo. Controles nativos, shaders Metal, gráficos em tempo real, sheets redimensionáveis e reinício OTA.",
+    "switcherLabel": "Cenas do aplicativo de exemplo",
+    "pause": "Pausar prévia",
+    "play": "Reproduzir prévia",
+    "scenes": [
+      {
+        "label": "Componentes",
+        "tag": "Controles nativos",
+        "headline": "Interruptores, caixas e estado real",
+        "summary": "ControlField combina interruptores e caixas de seleção nativos com rótulos, estados desabilitados e ações por controlador no UIKit.",
+        "link": "Explorar ControlField",
+        "alt": "Gravação sem áudio do ControlField alternando interruptores e caixas de seleção nativos no app de exemplo do NitroUI Kit."
+      },
+      {
+        "label": "Efeitos",
+        "tag": "Shaders Metal",
+        "headline": "Superfícies animadas na GPU",
+        "summary": "ThinkingOrb, LiquidMetal e BorderBeam rodam direto no Metal e RenderEffect, fora da thread JavaScript.",
+        "link": "Explorar ThinkingOrb",
+        "alt": "Gravação sem áudio dos estados do shader Metal ThinkingOrb animando com suavidade no modo escuro do app de exemplo."
+      },
+      {
+        "label": "LiveLine",
+        "tag": "Streaming a 120 Hz",
+        "headline": "Gráficos ao vivo com toque",
+        "summary": "LiveLine avança no display link, acompanha a tendência com selos dinâmicos e permite percorrer cada ponto com retorno tátil.",
+        "link": "Explorar LiveLine",
+        "alt": "Gravação sem áudio do gráfico de preços em tempo real LiveLine atualizando no modo escuro."
+      },
+      {
+        "label": "Sheets",
+        "tag": "Rota modal nativa",
+        "headline": "Alturas parcial, total e em etapas",
+        "summary": "Sheets abrem uma rota modal nativa com alturas parcial, total ou em etapas no iOS, dimensionamento modal da plataforma no Android e fechamento por gesto.",
+        "link": "Explorar Sheet",
+        "alt": "Gravação sem áudio de uma sheet nativa do iOS abrindo e alternando entre meia altura e tela cheia."
+      },
+      {
+        "label": "OTA",
+        "tag": "nitro-ota",
+        "headline": "Atualizações assinadas com “Reiniciar agora”",
+        "summary": "Baixe um bundle Hermes assinado com Ed25519 em segundo plano e troque o runtime em execução com um toque.",
+        "link": "Ler sobre atualizações OTA",
+        "alt": "Gravação sem áudio da tela de atualizações baixando um pacote OTA assinado e exibindo o botão Reiniciar agora."
+      }
+    ]
+  },
+  "gallery": {
+    "title": "No simulador de iOS",
+    "intro": "Três controles do aplicativo em execução. Abra um deles para ver suas partes e props.",
+    "specimens": [
+      {
+        "slug": "glass-surface",
+        "name": "Toolbar",
+        "mode": "Liquid Glass",
+        "alt": "Botões translúcidos de voltar, compartilhar, editar e escrever, com um botão Done azul, sobre o fundo da barra de ferramentas da caixa de entrada."
+      },
+      {
+        "slug": "gauge",
+        "name": "Gauge",
+        "mode": "Arco nativo",
+        "alt": "Um anel azul indica 64% de armazenamento; ao lado, um anel verde indica 100% de conclusão."
+      },
+      {
+        "slug": "color-picker",
+        "name": "ColorPicker",
+        "mode": "UIColorWell",
+        "alt": "O seletor da cor de destaque da marca, com o seletor de cor do sistema, o valor #0054C6 e sete amostras selecionáveis."
+      }
+    ]
+  },
+  "why": {
+    "title": "Como os controles funcionam",
+    "host": "Controles nativos",
+    "hostText": "Switch monta um UISwitch. O UIKit cuida do toque, do movimento do seletor e da acessibilidade. O React controla o valor.",
+    "glass": "Materiais do sistema",
+    "glassText": "Controles flutuantes podem usar o material do sistema. Veja onde ele está disponível e como comparar as duas aparências.",
+    "model": "Partes nomeadas",
+    "modelText": "As partes compartilham o estado, e um controlador expõe suas ações. Um resolvedor de estilos tipado aplica os tokens, o tamanho e o estado a cada parte.",
+    "hostLink": "Suporte por plataforma",
+    "glassLink": "Vidro e alternativa opaca",
+    "modelLink": "Controladores e valores"
+  },
+  "code": {
+    "title": "Um interruptor, três formas de acioná-lo",
+    "text": "Um toque, um controlador ou um agente pode acionar o mesmo interruptor. O manipulador de alterações recebe a origem de cada ação.",
+    "agent": "Com AgentProvider, um agente encontra o interruptor pela função e pelo rótulo e usa o mesmo controlador para acioná-lo.",
+    "link": "Conheça a API do agente",
+    "file": "Notifications.tsx",
+    "label": "Exemplo em React com um interruptor nativo, um controlador e partes nomeadas"
+  },
+  "palette": {
+    "title": "Um tema com a sua marca",
+    "intro": "Estas amostras usam Slate. Defina suas cores claras e escuras, fontes e padrões de componentes em um só tema.",
+    "link": "Personalize o tema",
+    "caption": "Amostras de tokens de cor de Slate",
+    "light": "Claro",
+    "dark": "Escuro"
+  },
+  "ship": {
+    "eyebrow": "nitro-ship",
+    "title": "Compile, assine e envie direto do seu Mac",
+    "intro": "Paridade com EAS Build, Submit, Credentials e Update sem fila hospedada. Segredos ficam no Keychain, 1Password ou variáveis de ambiente do CI.",
+    "switcherLabel": "Plataforma do fluxo de publicação",
+    "compareLink": "Comparar nitro-ship com EAS",
+    "guideLink": "Publicar seu app",
+    "points": [
+      {
+        "term": "Builds locais",
+        "detail": "Gera IPAs, AABs e APKs universais assinados com Xcode e Gradle aproveitando seus caches locais."
+      },
+      {
+        "term": "Assinatura por chave de API",
+        "detail": "Usa chaves de API da App Store Connect com escopo restrito e audita perfis vencidos — sem login com Apple ID."
+      },
+      {
+        "term": "Envio para as lojas",
+        "detail": "Sincroniza números de build, envia para grupos do TestFlight e escalona lançamentos percentuais no Google Play."
+      },
+      {
+        "term": "Bundles OTA assinados",
+        "detail": "Compila bytecode Hermes, valida o fingerprint do runtime e publica rollouts assinados com Ed25519."
+      }
+    ],
+    "tracks": [
+      {
+        "label": "iOS",
+        "aria": "Comandos nitro-ship para publicar no TestFlight do iOS",
+        "note": "Simule qualquer publicação com --dry-run ou saída --json. Os registros locais ficam em .nitro-ship/."
+      },
+      {
+        "label": "Android",
+        "aria": "Comandos nitro-ship para publicar no Google Play do Android",
+        "note": "Gera o AAB da Play Store e um APK universal assinado para emuladores e testadores internos."
+      },
+      {
+        "label": "OTA",
+        "aria": "Comando nitro-ship para publicar uma atualização OTA assinada",
+        "note": "Compila o bytecode em diretório temporário, confere o fingerprint do runtime e assina offline com a chave no Keychain."
+      }
+    ]
+  },
+  "cloud": {
+    "eyebrow": "Nitro Cloud",
+    "title": "Acompanhe builds, atualizações e a saúde do app",
+    "intro": "Hospede o Nitro Cloud na sua conta Cloudflare com um Worker, D1 e R2 privado. Veja as etapas de build, a adoção OTA, a saúde na inicialização e as falhas no mesmo painel.",
+    "link": "Ler docs do Nitro Cloud",
+    "switcherLabel": "Telas do painel Nitro Cloud",
+    "shots": [
+      {
+        "label": "Visão geral",
+        "caption": "Resumo do lançamento com taxa de sucesso de builds, tempo até testadores, adoção OTA e sessões sem falha de inicialização.",
+        "alt": "Tela Visão geral do Nitro Cloud mostrando taxa de sucesso de builds, tempo até testadores, adoção OTA, sessões sem falha de inicialização e dispositivos ativos."
+      },
+      {
+        "label": "Atualizações",
+        "caption": "Curva de adoção por instalações distintas, taxa de rollback e funil Oferecido -> Baixado -> Executado -> Confirmado por atualização.",
+        "alt": "Tela de detalhe de atualização do Nitro Cloud com curva de adoção, funil de quatro etapas e motivos de falha."
+      },
+      {
+        "label": "Builds",
+        "caption": "Etapas e duração do build, resumo do IPA ou AAB e fingerprint do runtime para cada tentativa.",
+        "alt": "Detalhes de um build no Nitro Cloud com etapas e resumo do artefato IPA."
+      },
+      {
+        "label": "Saúde na abertura",
+        "caption": "Sessões sem falha de inicialização, falhas de abertura, rollbacks e rejeições registrados pelo nitro-observe no host nativo.",
+        "alt": "Tela Saúde na abertura do Nitro Cloud mostrando sessões sem falha de inicialização, rollbacks, falhas de abertura ao longo do tempo e falhas por motivo."
+      },
+      {
+        "label": "Falhas",
+        "caption": "Investigue falhas agrupadas e veja os frames TypeScript de um erro JavaScript.",
+        "alt": "Detalhes de uma falha no Nitro Cloud com stack trace JavaScript simbolicado."
+      }
+    ],
+    "pillars": [
+      {
+        "title": "Builds e artefatos",
+        "detail": "Cada tentativa do nitro-ship, inclusive falhas, com commit, fingerprint do runtime e armazenamento opcional em R2 privado."
+      },
+      {
+        "title": "Funil de adoção OTA",
+        "detail": "Sincroniza com seu servidor de atualizações para medir instalações oferecidas, baixadas, executadas, confirmadas e rollbacks."
+      },
+      {
+        "title": "Acesso para agentes",
+        "detail": "Conecte MCP, a CLI do Nitro Ship e as skills para gerenciar projetos e investigar a saúde das versões."
+      }
+    ]
+  },
+  "coverage": {
+    "title": "famílias de componentes",
+    "intro": "Explore campos, botões, coleções e outros componentes por categoria.",
+    "link": "Explorar todos os componentes"
+  },
+  "start": {
+    "title": "Crie sua primeira tela",
+    "intro": "O guia cobre NitroUI 0.3.0, acesso antecipado e a primeira tela.",
+    "link": "Abrir o guia de configuração",
+    "framework": "Explorar o framework NitroUI"
+  },
+  "showcase": {
+    "title": "Conheça o Fernway",
+    "text": "O Fernway é um app bancário de demonstração feito só com componentes do NitroUI Kit, com contas, cartões e transações fictícios.",
+    "movie": "Tour sem áudio do Fernway no simulador de iOS: início, análise de gastos, filtros de transações, digitação de valor e cartões."
+  },
+  "credit": {
+    "title": "Agradecimentos",
+    "text": "O NitroUI Kit se inspira na abordagem do {name}, um projeto da Vercel Labs: cada componente começa como um primitivo que declara seu comportamento e suas partes nomeadas.",
+    "name": "UI SDK"
+  },
+  "infrastructure": {
+    "title": "Controle sua infraestrutura",
+    "agent": "Configure com seu agente",
+    "guide": "Leia o guia de configuração",
+    "moreScreens": "Veja a saúde de inicialização e as falhas",
+    "ota": {
+      "title": "OTA em infraestrutura própria",
+      "description": "Distribua atualizações JavaScript assinadas por um Worker e um bucket sob seu controle.",
+      "prompt": "Use a skill nitro-ota-self-host para preparar OTA em homologação. Verifique o runtime e a assinatura e faça um teste a seco antes de acessar minha conta na nuvem."
+    },
+    "cloud": {
+      "title": "Nitro Cloud em infraestrutura própria",
+      "description": "Acompanhe builds, adoção de OTA e falhas no seu painel.",
+      "prompt": "Use a skill nitro-cloud-self-host para verificar o Nitro Cloud localmente e planejar a implantação na UE e a integração do app. Peça aprovação antes de alterar recursos remotos."
+    },
+    "ship": {
+      "title": "Publicação local nas lojas",
+      "description": "Gere, assine e envie versões para iOS e Android a partir do seu próprio Mac.",
+      "prompt": "Use a skill nitro-ship para verificar minha configuração de assinatura com o doctor e pré-visualizar uma versão com um dry run. Aguarde minha aprovação antes de enviar qualquer coisa para uma loja."
+    }
+  }
+}

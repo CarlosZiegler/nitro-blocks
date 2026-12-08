@@ -1,0 +1,25 @@
+packages:
+  - apps/example
+  - apps/nitro-cloud
+  - apps/ota-server
+  - apps/site
+  - packages/*
+  - apps/example/Modules/*
+
+# Packages must be public for two days before they can be installed.
+# NitroUI packages are exempt: the owner tracks NitroUI releases as soon as they ship.
+minimumReleaseAge: 2880
+minimumReleaseAgeExclude:
+  - nitro-*
+  - nitrogen
+  - create-nitro-ui
+
+allowBuilds:
+  esbuild: true
+  sharp: false
+  workerd: true
+patchedDependencies:
+  nitro-ui-bundler@0.3.0: patches/nitro-ui-bundler@0.3.0.patch
+  nitro-ui-glass@0.3.0: patches/nitro-ui-glass@0.3.0.patch
+  nitro-ui-renderer@0.3.0: patches/nitro-ui-renderer@0.3.0.patch
+  nitro-ui-runtime@0.3.0: patches/nitro-ui-runtime@0.3.0.patch

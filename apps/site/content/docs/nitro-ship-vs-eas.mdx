@@ -1,0 +1,55 @@
+---
+title: nitro-ship vs EAS
+description: What nitro-ship does like Expo Application Services, what it does differently, and what is still missing.
+---
+
+`nitro-ship` covers the release loop of Expo Application Services (EAS) on your own Mac: build, credentials, submit and over-the-air updates. It has no hosted service. This comparison is current as of December 2026 and follows the [EAS documentation](https://docs.expo.dev/eas/).
+
+## Feature matrix
+
+| Capability | nitro-ship | Status |
+| --- | --- | --- |
+| Build profiles | `nitro-ship.json` profiles with `store`, `internal` and `simulator` distribution, like `eas.json`. | Equal |
+| Local builds | `build` archives with Xcode and Gradle on your Mac, like `eas build --local`. | Equal |
+| Hosted builds and build queue | Not available. Run `nitro-ship` on your own Mac instead. | Missing |
+| Build caching | Xcode and Gradle reuse their local caches on the same Mac. There is no shared remote cache. | Partial |
+| Environment and secrets per profile | `profiles.<name>.env` holds public values. Secrets are Keychain, 1Password, environment or file references. There are no hosted environment variables. | Partial |
+| Build numbers | Store profiles take the next build number from App Store Connect or Google Play. `version` sets the native values. | Equal |
+| iOS signing | Xcode automatic signing through the API key creates the distribution certificate and profiles on demand. `credentials` audits their expiry and `--repair --yes` removes stale profiles. | Partial |
+| Apple ID sign-in with two-factor authentication | Not supported by design. Only App Store Connect API keys are used. | Not planned |
+| Push notification key (APNs) | Create it in the developer portal. Apple's API cannot create keys. | Missing |
+| Ad hoc devices | `devices add --via-url` prints a registration URL and QR code, `devices add --udid` registers directly, and `devices` lists them. Renaming and removal stay in the developer portal. | Partial |
+| Internal install links | Android builds include a universal APK. iOS ad hoc builds are installed from Xcode or Apple Configurator. There are no hosted install pages. | Partial |
+| Android upload key | `credentials` generates or imports the upload keystore and keeps it in the Keychain. | Equal |
+| TestFlight submission | `submit` uploads with `asc`, waits for processing and assigns external groups. | Equal |
+| Google Play submission | `submit` sets the track, release status, staged rollout percentage and review handling. | Equal |
+| Store metadata and screenshots | Not available. EAS Metadata covers App Store text only. | Missing |
+| Build history and dashboard | Local artifact records in `.nitro-ship/`. A Nitro Cloud dashboard is in progress. | Partial |
+| Over-the-air updates | `update` publishes signed JavaScript updates with rollout and rollback to a server you run. See [Ship a JavaScript update](/docs/ota-updates/). | Equal |
+
+## Apple ID sign-in [#apple-id]
+
+EAS can sign in with an Apple ID and a two-factor code to create certificates, profiles and push keys. That sign-in uses Apple's private web session endpoints, the same approach as fastlane. `nitro-ship` uses only the public App Store Connect API with a team API key.
+
+- An API key can be scoped, revoked and rotated without touching a person's Apple ID. An Apple ID session carries the person's full account access.
+- The App Store Connect API is the interface Apple documents for automation. Private endpoints change without notice and can break releases.
+- Two-factor prompts and expiring sessions do not fit unattended releases. An API key works the same in a terminal and in CI.
+
+The cost is the push notification key. Apple's API cannot create it, so you create it once in the developer portal.
+
+## Google Play [#google-play]
+
+The Play Developer API needs an app that exists in Play Console. Google's API guide asks for one manual upload before the API is used. EAS reports that a first upload through the API also works when the release is a draft. Upload the first bundle in Play Console. That also sets up Play App Signing. Until the app's setup tasks are complete, Play accepts only `draft` releases.
+
+```sh
+nitro-ship submit --platform android --track production --rollout 10
+```
+
+## Roadmap [#roadmap]
+
+- Hosted install pages and QR codes for internal builds, served by Nitro Cloud.
+- Build history in the Nitro Cloud dashboard.
+- Store metadata and screenshots through `asc`.
+- Promoting, raising and halting Google Play rollouts from the CLI.
+
+[Publish your app](/docs/publish-your-app/)

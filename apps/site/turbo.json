@@ -1,0 +1,29 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/registry/distribution.json",
+        "$TURBO_ROOT$/packages/nitroui-kit/src/**",
+        "$TURBO_ROOT$/packages/nitroui-kit/test/*.test.ts",
+        "$TURBO_ROOT$/packages/nitroui-kit/ios/**/*.swift",
+        "$TURBO_ROOT$/packages/nitroui-kit/android/**/*.kt",
+        "$TURBO_ROOT$/apps/example/src/demos/*.tsx",
+        "$TURBO_ROOT$/apps/example/__tests__/*.tsx"
+      ]
+    },
+    "typecheck": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/registry/distribution.json",
+        "$TURBO_ROOT$/packages/nitroui-kit/src/**",
+        "$TURBO_ROOT$/packages/nitroui-kit/test/*.test.ts",
+        "$TURBO_ROOT$/packages/nitroui-kit/ios/**/*.swift",
+        "$TURBO_ROOT$/packages/nitroui-kit/android/**/*.kt",
+        "$TURBO_ROOT$/apps/example/src/demos/*.tsx",
+        "$TURBO_ROOT$/apps/example/__tests__/*.tsx"
+      ]
+    }
+  }
+}

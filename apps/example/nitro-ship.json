@@ -1,0 +1,72 @@
+{
+  "app": {
+    "name": "NitroUI",
+    "version": "1.0.0"
+  },
+  "ios": {
+    "project": "ios/NitroUI.xcodeproj",
+    "scheme": "NitroUI",
+    "bundleIdentifier": "com.example.nitroui",
+    "appStoreConnect": {
+      "apiKey": {
+        "keyId": "REPLACE_WITH_KEY_ID",
+        "issuerId": "REPLACE_WITH_ISSUER_ID",
+        "privateKey": {
+          "keychain": {
+            "service": "nitro-ship",
+            "account": "com.example.nitroui.app-store-connect"
+          }
+        }
+      }
+    }
+  },
+  "android": {
+    "projectDir": "android",
+    "applicationId": "com.example.nitroui",
+    "keystore": {
+      "path": {
+        "keychain": {
+          "service": "nitro-ship.android.com.example.nitroui",
+          "account": "upload-keystore-path"
+        }
+      },
+      "storePassword": {
+        "keychain": {
+          "service": "nitro-ship.android.com.example.nitroui",
+          "account": "upload-store-password"
+        }
+      },
+      "keyAlias": "upload",
+      "keyPassword": {
+        "keychain": {
+          "service": "nitro-ship.android.com.example.nitroui",
+          "account": "upload-key-password"
+        }
+      }
+    },
+    "play": {
+      "serviceAccount": {
+        "keychain": {
+          "service": "nitro-ship.android.com.example.nitroui",
+          "account": "play-service-account"
+        }
+      },
+      "track": "internal"
+    }
+  },
+  "ota": {
+    "server": "https://ota.example.com",
+    "keyId": "REPLACE_WITH_OTA_KEY_ID"
+  },
+  "profiles": {
+    "development": {
+      "distribution": "simulator"
+    },
+    "preview": {
+      "distribution": "internal"
+    },
+    "production": {
+      "distribution": "store"
+    }
+  }
+}

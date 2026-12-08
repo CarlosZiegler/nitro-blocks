@@ -1,0 +1,6 @@
+# Copy to .dev.vars for `wrangler dev`. Do not commit .dev.vars.
+# ADMIN_TOKEN authorizes publish requests. TRUSTED_PUBLIC_KEYS is a JSON map of
+# key id to the raw Ed25519 public key, base64url. The value below is the
+# public half of the committed test fixture. Do not deploy the test seed.
+ADMIN_TOKEN=replace-with-a-long-random-token
+TRUSTED_PUBLIC_KEYS={"test-2026-12":"Fh0d3bFNMLkWBnwoWmc-w9sSCU6A-EBKy2DNMI7cK5k"}

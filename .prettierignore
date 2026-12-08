@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+**/nitrogen/generated/**
+**/.nitro/**
+**/dist/**
+apps/example/ios/**
+apps/example/android/**
+*.md

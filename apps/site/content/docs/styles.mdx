@@ -1,0 +1,97 @@
+---
+title: Styling components
+description: Override a part with styles, reuse an override across your app, or render your own part.
+---
+
+Every family takes a `styles` prop: a map from part name to a resolver. A resolver receives the current tokens, variant, size and state, and returns NitroUI view props for that part. Because it reads the state, a custom style still follows dark mode, disabled, pressed, selected and invalid without extra props.
+
+## Overriding a part
+
+Your resolver runs after the family's defaults and any [component defaults](/docs/theming/#components) for the same part. The results merge one level deep: your `layout` keys replace the default's `layout` keys, and the same for `style` and `text`. Anything you do not return keeps its default.
+
+```tsx
+import { Button, type ButtonProps } from "nitroui-kit/button";
+
+const pill: ButtonProps["styles"] = {
+  root: ({ tokens, state }) => ({
+    layout: { paddingHorizontal: tokens.spacing.xxl },
+    style: {
+      cornerRadius: tokens.radius.pill,
+      opacity: state.disabled ? tokens.opacity.disabled : 1,
+    },
+  }),
+  label: () => ({ text: { fontWeight: "bold" } }),
+};
+
+export function Continue({ onPress }: { onPress(): void }) {
+  return <Button.Root label="Continue" styles={pill} onPress={onPress} />;
+}
+```
+
+Define `styles` outside the component or memoize it. Families that resolve parts with `usePartStyles` cache each part until tokens, variant, size, a state field or the `styles` object changes, so passing a fresh object every render invalidates that cache. (Callers that invoke `resolvePartStyle` directly recompute on each render.)
+
+
+## Reuse a style across your app
+
+Export a wrapper and import it wherever you need the same defaults. Use [Theming](/docs/theming/) to change tokens across families.
+
+```tsx
+import { Button, type ButtonProps } from "nitroui-kit/button";
+
+const appButtonStyles: ButtonProps["styles"] = {
+  root: ({ tokens }) => ({ style: { cornerRadius: tokens.radius.control } }),
+  label: () => ({ text: { fontWeight: "bold" } }),
+};
+
+export function AppButton(props: ButtonProps) {
+  return <Button.Root {...props} styles={props.styles ?? appButtonStyles} />;
+}
+```
+
+## What each resolver receives
+
+The state fields are listed on every component page under **Customization**. Common ones:
+
+| Field | Families (examples) | Meaning |
+| --- | --- | --- |
+| `disabled` | Button, Switch, Slider | The control is disabled. Families may dim its appearance. |
+| `busy` | Button, IconButton | The busy prop is set, or an accepted asynchronous press is pending. |
+| `checked` | Checkbox, Switch | On or off; Checkbox also has `"mixed"`. |
+| `selected` | Chip, ListGroup rows, Tabs | The item is the current selection. |
+| `value` | Slider, RadioGroup, SegmentedControl, Select | The current value. Slider also has `min`, `max` and `step`. |
+| `open` | Dialog, Menu, Select, Sheet | The presentation is showing. |
+| `focused`, `invalid` | SecureField and the text editors | Editing focus and validation. |
+
+## Custom children in a part
+
+Compound parts are ordinary components, so you can replace one with your own. To keep the family's styles, read them with the family's `use<Name>Part` hook and accept a typed `part` prop, so the caller can say which slot your component fills:
+
+```tsx
+import { Text } from "nitro-ui-renderer";
+import type { PartProps } from "nitroui-kit/parts";
+import { Button, useButtonPart, type ButtonPart } from "nitroui-kit/button";
+
+function Price({ amount, ...props }: PartProps<ButtonPart> & { amount: string }) {
+  const { text, ...view } = useButtonPart(props, "trailing");
+  return (
+    <Text {...view} {...text}>
+      {amount}
+    </Text>
+  );
+}
+
+export function PurchaseButton({ buy }: { buy(): void }) {
+  return (
+    <Button.Root label="Buy for 4.99" onPress={buy}>
+      <Button.Label>Buy</Button.Label>
+      <Price amount="4.99" />
+    </Button.Root>
+  );
+}
+```
+
+`useButtonPart` throws outside `Button.Root`, so a misplaced part fails loudly in development.
+
+## OS-drawn parts
+
+Native hosts own part of their drawing: UIKit draws the switch track and thumb, the slider, the picker wheel and the date picker. Their parts accept the colors and sizes the native view supports (for example a switch's `control` part reads `text.color` as its active track color) and ignore the rest. Each family's page says which parts are native.

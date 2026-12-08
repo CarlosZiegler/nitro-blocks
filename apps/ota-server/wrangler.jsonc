@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Template for your own update server. Replace each value marked REPLACE and see README.md.
+  // Never put an API token, the admin token or a signing seed in this file.
+  //
+  // REPLACE: the Worker name shown in the Cloudflare dashboard.
+  "name": "nitro-ota",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-03",
+  // Add "account_id" here, or export CLOUDFLARE_ACCOUNT_ID, when your login has several accounts.
+  "workers_dev": false,
+  "observability": { "enabled": true },
+  // REPLACE: a hostname on a zone in the same Cloudflare account. Wrangler creates the DNS record
+  // and the certificate on the first deploy.
+  "routes": [{ "pattern": "ota.example.com", "custom_domain": true }],
+  "r2_buckets": [
+    {
+      "binding": "OTA",
+      // REPLACE: the bucket created with `wrangler r2 bucket create`.
+      "bucket_name": "nitro-ota"
+    }
+  ],
+  "vars": {
+    // REPLACE: JSON object of key id to raw Ed25519 public key (base64url), as printed by
+    // `nitro-ota-keys generate`. Public keys are not secret, so the pin is reviewed in git.
+    // An empty object makes every promote fail closed.
+    "TRUSTED_PUBLIC_KEYS": "{}"
+  }
+  // ADMIN_TOKEN is a secret: `wrangler secret put ADMIN_TOKEN`. Local development reads .dev.vars.
+  //
+  // Keep your real deployment values out of git: copy this file to wrangler.private.jsonc (git-ignored),
+  // fill it in and deploy with `wrangler deploy --config wrangler.private.jsonc`.
+}

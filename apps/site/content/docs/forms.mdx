@@ -1,0 +1,82 @@
+---
+title: Forms
+description: Validate fields, show accessible errors and submit multiple values together.
+---
+
+Keep the field values in React state and validate them together when the user presses Submit. Use the `error` prop on [TextField](/docs/components/text-field/) for its built-in message. In a custom layout, put [FieldError](/docs/components/field-error/) beside the input and pass the same message to the editor so it can read the error when focused.
+
+## Validate and submit with Zod
+
+Install Zod in your app directory.
+
+```sh
+bun add zod@4
+```
+
+This form validates the name and email in one pass. Each field clears its message when edited. Submit calls `onSave` only with validated values. Return the save promise to keep the button busy while it runs.
+
+```tsx
+import { useState } from "react";
+import { View } from "nitro-ui-renderer";
+import { Button } from "nitroui-kit/button";
+import { FieldError } from "nitroui-kit/field-error";
+import { Input } from "nitroui-kit/input";
+import { Label } from "nitroui-kit/label";
+import { TextField } from "nitroui-kit/text-field";
+import { z } from "zod";
+
+const profile = z.object({
+  name: z.string().trim().min(1, "Enter your name."),
+  email: z.string().trim().pipe(z.email("Enter a valid email address.")),
+});
+
+type Profile = z.infer<typeof profile>;
+type Errors = Partial<Record<keyof Profile, string>>;
+
+export function ProfileForm({ onSave }: { onSave: (values: Profile) => Promise<void> }) {
+  const [values, setValues] = useState<Profile>({ name: "", email: "" });
+  const [errors, setErrors] = useState<Errors>({});
+
+  function update(field: keyof Profile, value: string) {
+    setValues((current) => ({ ...current, [field]: value }));
+    setErrors((current) => ({ ...current, [field]: undefined }));
+  }
+
+  function submit() {
+    const result = profile.safeParse(values);
+    if (!result.success) {
+      const { fieldErrors } = z.flattenError(result.error);
+      setErrors({ name: fieldErrors.name?.[0], email: fieldErrors.email?.[0] });
+      return;
+    }
+    setErrors({});
+    return onSave(result.data);
+  }
+
+  return (
+    <View layout={{ gap: 16 }}>
+      <TextField.Root
+        label="Name"
+        value={values.name}
+        onValueChange={(value) => update("name", value)}
+        error={errors.name}
+      />
+      <View layout={{ gap: 4 }}>
+        <Label.Root text="Email" />
+        <Input.Root
+          label="Email"
+          keyboard="email"
+          contentType="email"
+          value={values.email}
+          onValueChange={(value) => update("email", value)}
+          error={errors.email}
+        />
+        <FieldError.Root>{errors.email}</FieldError.Root>
+      </View>
+      <Button.Root label="Submit" busyLabel="Saving" onPress={submit} />
+    </View>
+  );
+}
+```
+
+Localize validation messages the same way you localize field labels.

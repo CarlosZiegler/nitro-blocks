@@ -1,0 +1,7 @@
+{
+  // The local simulation imports nitro-ship from source, so it is checked without the Worker's
+  // generated environment types.
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "types": ["node", "bun"] },
+  "include": ["simulate-local.ts"]
+}

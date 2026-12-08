@@ -1,0 +1,154 @@
+---
+title: Self-host Nitro Cloud
+description: Run the NitroUI build, update, launch health and crash dashboard on your Cloudflare account.
+---
+
+See the [Nitro Cloud architecture](/docs/nitro-cloud/#architecture) for the reporting and device paths. Use a separate hostname and private storage for each installation.
+
+## 1. Validate locally
+
+Use a NitroUI workspace checkout with Node.js 26, Bun 1.4.4 and pnpm 12.15.0. Wrangler 4.169.1 is installed from the lockfile. Run the following from the repository root.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm --filter nitro-cloud test
+cp -n apps/nitro-cloud/.dev.vars.example apps/nitro-cloud/.dev.vars
+pnpm --filter nitro-cloud db:migrate:local
+pnpm --filter nitro-cloud dev
+```
+
+Open `http://127.0.0.1:8790` and use the local developer sign-in. Create a test project and check that `/healthz` responds. Keep `DEV_LOGIN=1` on loopback only.
+
+## 2. Create D1 and private R2 in the EU
+
+After the owner approves the account and hostname, enable R2 and add your DNS zone to Cloudflare. Authenticate and verify the account before creating resources. EU is a jurisdiction selected when creating both resources. A location hint gives no equivalent residency guarantee.
+
+```sh
+cd apps/nitro-cloud
+pnpm exec wrangler login
+pnpm exec wrangler whoami
+pnpm exec wrangler d1 create nitro-cloud --jurisdiction eu
+pnpm exec wrangler r2 bucket create nitro-cloud-artifacts --jurisdiction eu
+```
+
+If your Cloudflare credentials can access several accounts, set `CLOUDFLARE_ACCOUNT_ID` in your shell or configure `account_id` for the target in Wrangler. An interactive run can wait at an account picker and look hung. A non-interactive run needs an explicit account. For a named Wrangler environment, set `CLOUDFLARE_ENV` or pass `--env`, and verify that environment's account, D1 and R2 bindings. [Wrangler environment variables](https://developers.cloudflare.com/workers/wrangler/system-environment-variables/)
+
+In `wrangler.jsonc`, enter the database name and UUID under binding `DB`. Keep `migrations_dir` set to `migrations`. Use the bucket name and `"jurisdiction": "eu"` under binding `ARTIFACTS`. Keep R2 public access disabled. Add the custom domain below, keep `workers_dev` false, and retain the rate limits and cron trigger.
+
+```json
+{
+  "routes": [{ "pattern": "cloud.example.com", "custom_domain": true }]
+}
+```
+
+[D1 data location](https://developers.cloudflare.com/d1/configuration/data-location/) · [R2 data location](https://developers.cloudflare.com/r2/reference/data-location/) · [Workers custom domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
+
+## 3. Set up GitHub sign-in, secrets and migrations
+
+Have the owner create a GitHub OAuth App with homepage `https://cloud.example.com` and callback `https://cloud.example.com/auth/github/callback`.
+
+Store `ADMIN_GITHUB_IDS` as a Worker secret with `wrangler secret put ADMIN_GITHUB_IDS` or choose **Secret** in the Cloudflare dashboard. Use the owner's numeric GitHub user ID from `gh api users/<owner-login> -q .id`. To authorize several administrators, supply comma-separated IDs.
+
+Only GitHub IDs listed in `ADMIN_GITHUB_IDS` grant administrator access. If the binding is missing or contains no numeric IDs, that access is denied. A configured binding without numeric IDs also logs an error. Existing viewers and publishers can still sign in.
+
+On an existing installation, set the `ADMIN_GITHUB_IDS` secret before deploying and remove the obsolete `ADMIN_GITHUB_LOGINS` binding. The HTTPS session now uses the `__Host-nc_session` cookie, so dashboard users with an earlier session must sign in again after upgrading.
+
+In the Cloudflare dashboard, set Worker secrets `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` and `INSTALL_HASH_SALT` before inviting users. Generate at least 32 random characters for the salt and keep a protected backup. Rotation resets install continuity. For OTA channel sync, also set `OTA_ADMIN_TOKEN` to the value on that OTA Worker. Never reuse your signing seed as a token.
+
+Set `OTA_ADMIN_ORIGINS` to a comma-separated list of trusted OTA origins when enabling authenticated channel sync.
+
+From `apps/nitro-cloud`, confirm the remote D1 target. For an existing database, save the D1 Time Travel bookmark before applying migrations. Apply every pending D1 migration before deploying a new Worker version. Migration `0005_management.sql` rebuilds `api_tokens` for account credentials and preserves existing token IDs and digests. [D1 Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/)
+
+```sh
+pnpm exec wrangler d1 time-travel info DB
+pnpm exec wrangler d1 migrations list DB --remote
+pnpm exec wrangler d1 migrations apply DB --remote
+pnpm run deploy
+```
+
+After the first deployment, set the secrets in the Worker dashboard or run these commands from `apps/nitro-cloud`. Enter each value at Wrangler's prompt. Keep the service unannounced until the secrets, sign-in and bindings are verified.
+
+```sh
+pnpm exec wrangler secret put GITHUB_CLIENT_ID
+pnpm exec wrangler secret put GITHUB_CLIENT_SECRET
+pnpm exec wrangler secret put INSTALL_HASH_SALT
+pnpm exec wrangler secret put ADMIN_GITHUB_IDS
+```
+
+## 4. Sign in and connect your producers
+
+The owner signs in to initialize the installation. The installation administrator can then add other members by GitHub ID in D1, as described in the README. A rejected sign-in does not store a GitHub profile.
+
+Create a project. With existing projects, open the project switcher and choose **New project**.
+
+<CloudScreenshot screen="projects" />
+
+<CloudScreenshot screen="create-project" />
+
+Register the iOS bundle ID and Android application ID for your Release builds with `nitro-ship cloud apps register` or `apps_register` using an admin credential. Alternatively, the first build report enrolls its bundle ID and platform. Settings lists each app and its public ingest key. [Registration commands](/docs/nitro-cloud-agents/#cli-reference)
+
+<CloudScreenshot screen="settings" />
+
+Create a project token under **New API token**. Use `builds:write` for builds and submissions and `updates:write` for OTA publications. Copy the token when it appears and inject `NITRO_CLOUD_TOKEN` from your secret store. Use a separate `read` or `admin` credential for management. [Token scopes](/docs/nitro-cloud-agents/#set-up-access)
+
+<CloudScreenshot screen="tokens" />
+
+Copy your complete app config to an ignored `nitro-ship.local.json` alongside `nitro-ship.json`. Add this block to the copy and pass `--config nitro-ship.local.json` to Nitro Ship from the app directory. Keep the real project ID in the ignored copy.
+
+```json
+{
+  "cloud": {
+    "url": "https://cloud.example.com",
+    "projectId": "prj_exampleproject",
+    "token": { "env": "NITRO_CLOUD_TOKEN" }
+  }
+}
+```
+
+Install `nitro-observe`, run `bun run nitro-ui prepare`, and wire native start, OTA notices, bundle selection and failure callbacks. Generate `nitro-observe.json` from local untracked config or CI environment values at build time. Put the file at the iOS Release bundle root and in Android Release assets. Set `endpoint` to the Cloud HTTPS origin, `ingestKey` to that platform's public key and `requireConsent` according to your app's consent flow. Only the public ingest key belongs in the binary.
+
+The example app's Release hooks run `apps/example/observe/resource.ts`. Copy `apps/example/nitro-cloud.local.json.example` to the ignored `apps/example/nitro-cloud.local.json` and fill in the `observe` settings. Set the `cloud` settings in the same file to enable build reporting through `pnpm ship` from the example app directory. For loopback proofs, the example uses `NITRO_OBSERVE_TEST_ENDPOINT` and `NITRO_OBSERVE_TEST_KEY` on iOS simulators, or `NITRO_OBSERVE_ANDROID_TEST_ENDPOINT` and `NITRO_OBSERVE_ANDROID_TEST_KEY` on Android emulators. These test overrides require the platform's loopback address.
+
+Set the OTA origin and channels for each app in Settings. Configure the matching `OTA_ADMIN_TOKEN` and list the exact origin in `OTA_ADMIN_ORIGINS`. The 15-minute cron syncs channels and removes expired data.
+
+Use the example app's `ios/NitroUI/AppDelegate.swift` and Android `MainActivity.kt` as host references. Call `NitroObserveRuntime.start` before JavaScript, register the OTA listener, report the selected bundle with `bundleSelected` and report early failures with `launchFailed`.
+
+## 5. Verify the data path
+
+Check `/healthz`, sign in, and confirm a scoped test build appears under Builds with its platform and runtime. Launch an enrolled Release install and allow time for its native batch to arrive. Confirm a session under Health. After a test OTA is delivered, check the adoption funnel for the matching platform, channel and runtime.
+
+<CloudScreenshot screen="overview" />
+<CloudScreenshot screen="builds" />
+<CloudScreenshot screen="adoption" />
+<CloudScreenshot screen="health" />
+<CloudScreenshot screen="crashes" />
+
+The dashboard captures show Acme Notes, a fictional project seeded into local D1.
+
+## Behaviors to know and troubleshooting
+
+Keep R2 private and use separate publisher and ingest credentials. Nitro Cloud hashes install IDs with your salt and redacts crash messages. Raw device data expires after 14 days, daily aggregates and crash groups after 90 days and source maps after 365 days. Private build artifacts expire after 30 days by default. EU storage jurisdiction covers the D1 and R2 resources. Review request processing, access, retention and diagnostic disclosures for your own installation.
+
+| Symptom | Check |
+| --- | --- |
+| Wrangler waits at an account prompt | Set `CLOUDFLARE_ACCOUNT_ID` or configure `account_id`. Use `CLOUDFLARE_ENV` or `--env` when selecting a named environment. |
+| A Worker upgrade fails after deploy | Check that the selected D1 database has the pending migrations. Record a Time Travel bookmark and migrate before deploying. |
+| GitHub sign-in fails | Check the exact HTTPS callback, both client secrets and the numeric GitHub user ID in `ADMIN_GITHUB_IDS`. |
+| Builds stay empty | Check the project ID, token scope and `NITRO_CLOUD_DISABLED`. A failed report queues in the CLI outbox for its next run. |
+| Health or crashes stay empty | Check the Release resource, app ingest key and consent state. Bring the app to the foreground to flush its queue. |
+| OTA channel state is stale | Match the configured OTA origin against `OTA_ADMIN_ORIGINS`, and check the channels, `OTA_ADMIN_TOKEN` and cron logs. |
+| Crash frames show bytecode offsets | Check that Nitro Ship uploaded the source map for the crash's bundle SHA-256. |
+
+Keep project IDs, ingest keys and bearer secrets out of Git. The ingest key is public in the shipped app. Keep bearer credentials in your secret store. See [agent and API troubleshooting](/docs/nitro-cloud-agents/#behaviors-to-know) for scopes and MCP errors.
+
+## Do it with an agent
+
+After setup, connect automation with an account or project token. [Nitro Cloud for agents](/docs/nitro-cloud-agents/)
+
+Clone the [GitHub repository](https://github.com/CarlosZiegler/nitro-ui-sdk) and install the skill into your app project from that checkout.
+
+```sh
+npx skills add /path/to/nitro-ui-sdk --skill nitro-cloud-self-host
+```
+
+> Use the nitro-cloud-self-host skill to set up my Nitro Cloud dashboard. Run the local migrations and verify sign-in, then plan the EU bindings, OAuth and producer integrations. Wait for approval before creating remote resources, applying remote migrations or deploying.

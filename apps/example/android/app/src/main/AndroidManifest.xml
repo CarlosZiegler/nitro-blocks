@@ -1,0 +1,14 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+  <!-- Predictive back (Android 13+): NitroUI 0.3.0 animates stack headers during the gesture. -->
+  <application android:label="@string/app_name" android:theme="@style/NitroUITheme" android:enableOnBackInvokedCallback="true" android:supportsRtl="true">
+    <!-- uiMode is handled in place so the in-app Light/Dark switch keeps the navigation stack; see MainActivity. -->
+    <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:configChanges="uiMode">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>

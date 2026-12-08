@@ -1,0 +1,113 @@
+{
+  "title": "Política de privacidade",
+  "description": "Como o app de exemplo do NitroUI Kit e o site nitroui.zietec.dev tratam dados pessoais.",
+  "updated": "Última atualização: 2 de dezembro de 2026",
+  "summary": "O app de exemplo do NitroUI Kit não coleta dados pessoais e não envia nada do seu aparelho para nós. Se você testar o app pelo TestFlight, a Apple compartilha conosco as informações de teste descritas abaixo. Este site não usa cookies, análises de uso nem rastreamento.",
+  "sections": [
+    {
+      "id": "responsible",
+      "title": "Quem é o responsável",
+      "body": [
+        "A ZIETEC, operada por Carlos Ziegler, é responsável pelo app de exemplo do NitroUI Kit e por este site. Contato: [info@zietec.io](mailto:info@zietec.io)."
+      ],
+      "items": [],
+      "after": []
+    },
+    {
+      "id": "scope",
+      "title": "O que esta política abrange",
+      "body": [
+        "O app de exemplo do NitroUI Kit para iOS (bundle ID `dev.zietec.nitroui.example`), incluindo as versões distribuídas pelo TestFlight, e o site nitroui.zietec.dev."
+      ],
+      "items": [],
+      "after": []
+    },
+    {
+      "id": "app",
+      "title": "O app de exemplo",
+      "body": [
+        "O app demonstra os componentes do NitroUI Kit. As telas bancárias do Fernway mostram dados de exemplo fixos que já vêm dentro do app: todas as contas, cartões, saldos e transações são fictícios. Não há login, conta de usuário nem dinheiro de verdade."
+      ],
+      "items": [],
+      "after": []
+    },
+    {
+      "id": "app-data",
+      "title": "Dados que o app coleta",
+      "body": [
+        "Nenhum. Verificamos o código-fonte do app, o projeto iOS e as bibliotecas que acompanham o app:"
+      ],
+      "items": [
+        "Ele não contém software de análise de uso, publicidade, relatórios de falhas nem rastreamento.",
+        "O código dele não faz requisições de rede, então nada do que você faz no app é enviado para nós nem para mais ninguém.",
+        "Ele não pede acesso à sua localização, câmera, fotos, contatos, microfone ou notificações, e não lê a área de transferência nem nenhum identificador do aparelho ou de publicidade.",
+        "Ele não salva nada do que você digita ou escolhe. O texto dos campos de demonstração e ajustes como a aparência clara ou escura ficam apenas na memória e somem quando o app é fechado."
+      ],
+      "after": [
+        "Alguns links de demonstração abrem https://example.com no seu navegador quando você toca neles. Essa página é carregada pelo navegador, não pelo app."
+      ]
+    },
+    {
+      "id": "testflight",
+      "title": "Testes pelo TestFlight",
+      "body": [
+        "Se você testar o app pelo TestFlight, a Apple coleta registros de falhas e dados de uso e nos disponibiliza o seguinte no App Store Connect:"
+      ],
+      "items": [
+        "seu nome e endereço de e-mail, se convidamos você por e-mail (quem entra por um link público aparece como anônimo);",
+        "se você aceitou o convite e instalou o app, e a versão do app;",
+        "o número de sessões e de falhas, os relatórios de falhas, o modelo do aparelho e a versão do sistema;",
+        "qualquer feedback, comentário ou captura de tela que você decidir enviar."
+      ],
+      "after": [
+        "Usamos essas informações apenas para testar e melhorar o app e não as repassamos a terceiros. O tratamento pela Apple está descrito nos [Termos de Serviço do TestFlight](https://www.apple.com/legal/internet-services/itunes/testflight/) e na [Política de Privacidade da Apple](https://www.apple.com/legal/privacy/)."
+      ]
+    },
+    {
+      "id": "website",
+      "title": "Este site",
+      "body": [
+        "O site é hospedado na Cloudflare. Para entregar e proteger as páginas, a Cloudflare processa os dados técnicos que todo navegador envia com uma requisição, como seu endereço IP, o endereço solicitado, o horário e o user agent do navegador. Consulte a [Política de Privacidade da Cloudflare](https://www.cloudflare.com/privacypolicy/).",
+        "O site não define cookies e não contém scripts de análise de uso, publicidade ou rastreamento. Fontes, vídeos e o índice de busca vêm do próprio site, e a busca roda no seu navegador. Se você alternar entre a aparência clara e a escura, o navegador guarda essa escolha no armazenamento local; ela não é enviada para nós."
+      ],
+      "items": [],
+      "after": []
+    },
+    {
+      "id": "tracking",
+      "title": "Sem rastreamento, sem publicidade",
+      "body": [
+        "Não rastreamos você entre apps ou sites, não exibimos publicidade e não vendemos dados pessoais."
+      ],
+      "items": [],
+      "after": []
+    },
+    {
+      "id": "children",
+      "title": "Crianças",
+      "body": [
+        "O app e o site não são direcionados a crianças. O app não coleta dados pessoais de ninguém, inclusive de crianças."
+      ],
+      "items": [],
+      "after": []
+    },
+    {
+      "id": "requests",
+      "title": "Dúvidas e solicitações",
+      "body": [
+        "Você pode nos perguntar a qualquer momento quais informações sobre você recebemos pelo TestFlight e pedir que as corrijamos ou excluamos, ou que removamos você como testador. Escreva para [info@zietec.io](mailto:info@zietec.io). Se você mora na União Europeia, também pode contatar a autoridade de proteção de dados do seu país."
+      ],
+      "items": [],
+      "after": []
+    },
+    {
+      "id": "changes",
+      "title": "Alterações nesta política",
+      "body": [
+        "Se o app ou o site passarem a tratar dados de outra forma, atualizamos esta página e a data no topo."
+      ],
+      "items": [],
+      "after": []
+    }
+  ]
+}

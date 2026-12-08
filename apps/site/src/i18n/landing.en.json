@@ -1,0 +1,257 @@
+{
+  "title": "Native components for NitroUI",
+  "description": "NitroUI is Margelo’s React framework for native iOS and Android apps. NitroUI Kit provides {count} component families for it.",
+  "hero": {
+    "firstLine": "NitroUI Kit",
+    "secondLine": "Native components for NitroUI",
+    "intro": "NitroUI is Margelo’s React framework for native iOS and Android apps. NitroUI Kit provides {count} component families for it.",
+    "start": "Get started",
+    "components": "Browse components",
+    "study": "Surface material",
+    "material": "Surface material",
+    "glass": "Glass",
+    "opaque": "Opaque",
+    "art": "An exploded study of the NitroUI Kit mark, with an engraved lid suspended above a fluted amber core and graphite base.",
+    "tour": "Watch catalog tour",
+    "dialog": "Catalog tour",
+    "movie": "Silent iOS simulator recording showing controls, presentations and Liquid Glass in the NitroUI Kit example app.",
+    "close": "Close tour",
+    "comparison": "NitroUI vs React Native / Expo",
+    "testflight": "Try it on iPhone (TestFlight)"
+  },
+  "appDemo": {
+    "eyebrow": "Running on iOS",
+    "title": "See the app in motion",
+    "intro": "Short recordings straight from the example app. Native controls, Metal shaders, streaming charts, resizable sheets and over-the-air restarts.",
+    "switcherLabel": "Example app scenes",
+    "pause": "Pause preview",
+    "play": "Play preview",
+    "scenes": [
+      {
+        "label": "Components",
+        "tag": "Native controls",
+        "headline": "Real switches, checkboxes and state",
+        "summary": "ControlField pairs native switches and checkboxes with labels, disabled states and controller actions on UIKit.",
+        "link": "Explore ControlField",
+        "alt": "Silent recording of ControlField toggling native switches and checkboxes in the NitroUI Kit example app."
+      },
+      {
+        "label": "Effects",
+        "tag": "Metal shaders",
+        "headline": "GPU-rendered motion surfaces",
+        "summary": "ThinkingOrb, LiquidMetal and BorderBeam run directly on Metal and RenderEffect off the JavaScript thread.",
+        "link": "Explore ThinkingOrb",
+        "alt": "Silent recording of ThinkingOrb Metal shader states animating smoothly in dark mode in the example app."
+      },
+      {
+        "label": "LiveLine",
+        "tag": "120 Hz streaming",
+        "headline": "Real-time charts with touch scrub",
+        "summary": "LiveLine advances on the display link, tracks trend badges and lets you scrub any tick with haptic feedback.",
+        "link": "Explore LiveLine",
+        "alt": "Silent recording of the LiveLine real-time streaming price chart updating and responding in dark mode."
+      },
+      {
+        "label": "Sheets",
+        "tag": "Native modal route",
+        "headline": "Half, full and stepped heights",
+        "summary": "Sheets open a native modal route with half, full or stepped heights on iOS and platform modal sizing on Android, with swipe-to-dismiss.",
+        "link": "Explore Sheet",
+        "alt": "Silent recording of a native iOS sheet opening and moving between half and full height detents."
+      },
+      {
+        "label": "OTA",
+        "tag": "nitro-ota",
+        "headline": "Signed updates with “Restart now”",
+        "summary": "Stage an Ed25519-signed Hermes bundle in the background, then swap the running runtime in place with one tap.",
+        "link": "Read OTA updates",
+        "alt": "Silent recording of the Updates screen downloading a signed over-the-air bundle and showing the Restart now prompt."
+      }
+    ]
+  },
+  "gallery": {
+    "title": "Inside the iOS simulator",
+    "intro": "Three controls from the running app. Open one for its parts and props.",
+    "specimens": [
+      {
+        "slug": "glass-surface",
+        "name": "Toolbar",
+        "mode": "Liquid Glass",
+        "alt": "Translucent back, share, edit and compose buttons with a blue Done button over the Inbox toolbar backdrop."
+      },
+      {
+        "slug": "gauge",
+        "name": "Gauge",
+        "mode": "Native arc",
+        "alt": "A blue ring reads 64% Storage beside a green ring reading 100% Done."
+      },
+      {
+        "slug": "color-picker",
+        "name": "ColorPicker",
+        "mode": "UIColorWell",
+        "alt": "The Brand accent picker with its system color well, the #0054C6 value and seven selectable swatches."
+      }
+    ]
+  },
+  "why": {
+    "title": "How the controls work",
+    "host": "Native hosts",
+    "hostText": "A Switch mounts a UISwitch. UIKit owns tracking, thumb motion and accessibility while React owns the value.",
+    "glass": "System materials",
+    "glassText": "Floating controls can use the system material. See where it’s available and how to preview both appearances.",
+    "model": "Named parts",
+    "modelText": "Named parts share state and a controller exposes their actions. A typed styles resolver maps tokens, size and state to each part.",
+    "hostLink": "Platform support",
+    "glassLink": "Glass and fallback",
+    "modelLink": "Controllers and values"
+  },
+  "code": {
+    "title": "One switch, three inputs",
+    "text": "A finger, a controller and an agent can all toggle the same switch. The change handler receives the source of each action.",
+    "agent": "With AgentProvider, an agent can find the switch by role and label, then act on the same controller.",
+    "link": "Read the agent API",
+    "file": "Notifications.tsx",
+    "label": "React example with a native switch, a controller and named parts"
+  },
+  "palette": {
+    "title": "One theme, your brand",
+    "intro": "These swatches use Slate. Set your own light and dark colors, fonts and component defaults in one theme.",
+    "link": "Customize your theme",
+    "caption": "Selected color tokens from Slate",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "ship": {
+    "eyebrow": "nitro-ship",
+    "title": "Build, sign and submit from your own Mac",
+    "intro": "EAS Build, Submit, Credentials and Update parity without a hosted build queue. Secrets stay in Keychain, 1Password or CI environment references.",
+    "switcherLabel": "Release workflow platform",
+    "compareLink": "Compare nitro-ship vs EAS",
+    "guideLink": "Publish your app",
+    "points": [
+      {
+        "term": "Local archives",
+        "detail": "Builds signed IPAs, AABs and universal APKs with Xcode and Gradle using your local caches."
+      },
+      {
+        "term": "API-key signing",
+        "detail": "Uses scoped App Store Connect API keys and audits expiring profiles — never an Apple ID session."
+      },
+      {
+        "term": "Store submission",
+        "detail": "Syncs build numbers, uploads to TestFlight groups and stages Google Play percentage rollouts."
+      },
+      {
+        "term": "Signed OTA bundles",
+        "detail": "Compiles Hermes bytecode, verifies the runtime fingerprint and publishes Ed25519-signed rollouts."
+      }
+    ],
+    "tracks": [
+      {
+        "label": "iOS",
+        "aria": "nitro-ship commands for iOS TestFlight release",
+        "note": "Preview any release with --dry-run or machine-readable --json. Local records stay in .nitro-ship/."
+      },
+      {
+        "label": "Android",
+        "aria": "nitro-ship commands for Android Play release",
+        "note": "Produces both the Play Store AAB and a signed universal APK for emulators and internal testers."
+      },
+      {
+        "label": "OTA",
+        "aria": "nitro-ship command to publish a signed OTA update",
+        "note": "Compiles bytecode in a scratch folder, checks the runtime fingerprint and signs offline with your Keychain seed."
+      }
+    ]
+  },
+  "cloud": {
+    "eyebrow": "Nitro Cloud",
+    "title": "Track builds, updates and app health",
+    "intro": "Self-host Nitro Cloud in your Cloudflare account with one Worker, D1 and private R2. See build phases, OTA adoption, launch health and crashes together.",
+    "link": "Read Nitro Cloud docs",
+    "switcherLabel": "Nitro Cloud dashboard views",
+    "shots": [
+      {
+        "label": "Overview",
+        "caption": "Release summary across build success rate, commit-to-testers time, OTA adoption and launch-failure-free sessions.",
+        "alt": "Nitro Cloud Overview dashboard showing build success rate, commit-to-testers time, OTA adoption, launch-failure-free sessions and active devices."
+      },
+      {
+        "label": "Updates",
+        "caption": "Distinct-install adoption curve, bootstrap success, rollback rate and Offered -> Staged -> Launched -> Confirmed funnel per update.",
+        "alt": "Nitro Cloud update detail view showing the adoption curve, four-stage rollout funnel and failure reasons."
+      },
+      {
+        "label": "Builds",
+        "caption": "Build phases and timing, the IPA or AAB summary and the runtime fingerprint for each attempt.",
+        "alt": "Nitro Cloud build detail showing build phases and the IPA artifact summary."
+      },
+      {
+        "label": "Launch health",
+        "caption": "Launch-failure-free sessions, launch failures, rollbacks and rejections recorded by nitro-observe in the native host.",
+        "alt": "Nitro Cloud Launch health screen showing launch-failure-free sessions, rollbacks, failed launch rate over time and failures by reason."
+      },
+      {
+        "label": "Crashes",
+        "caption": "Inspect grouped crashes and the TypeScript frames behind a JavaScript error.",
+        "alt": "Nitro Cloud crash detail with a symbolicated JavaScript stack."
+      }
+    ],
+    "pillars": [
+      {
+        "title": "Builds & artifacts",
+        "detail": "Every nitro-ship attempt, including failed runs, with commit, runtime fingerprint and optional private R2 storage."
+      },
+      {
+        "title": "OTA adoption funnel",
+        "detail": "Syncs with your update server to trace offered, staged, launched and confirmed installs plus automatic rollbacks."
+      },
+      {
+        "title": "Agent access",
+        "detail": "Connect MCP, the Nitro Ship CLI and skills to manage projects and investigate release health."
+      }
+    ]
+  },
+  "coverage": {
+    "title": "component families",
+    "intro": "Browse fields, buttons, collections and more by category.",
+    "link": "Browse all components"
+  },
+  "start": {
+    "title": "Build your first screen",
+    "intro": "The setup guide covers NitroUI 0.3.0, early access and your first screen.",
+    "link": "Open the setup guide",
+    "framework": "Explore the NitroUI framework"
+  },
+  "showcase": {
+    "title": "Meet Fernway",
+    "text": "Fernway is a demo banking app built only from NitroUI Kit components, with fake accounts, cards and transactions.",
+    "movie": "Silent iOS simulator tour of Fernway: home, spending analytics, transaction filters, amount entry and cards."
+  },
+  "credit": {
+    "title": "Acknowledgements",
+    "text": "NitroUI Kit is inspired by the approach of {name}, a Vercel Labs project: each component starts as a primitive that declares its behavior and its named parts.",
+    "name": "UI SDK"
+  },
+  "infrastructure": {
+    "title": "Own your infrastructure",
+    "agent": "Set it up with your agent",
+    "guide": "Read the setup guide",
+    "moreScreens": "See launch health and crashes",
+    "ota": {
+      "title": "Self-hosted OTA",
+      "description": "Deliver signed JavaScript updates from a Worker and bucket you control.",
+      "prompt": "Use the nitro-ota-self-host skill to prepare staging OTA, verify the runtime and signing setup, and run a dry run before touching my cloud account."
+    },
+    "cloud": {
+      "title": "Self-hosted Nitro Cloud",
+      "description": "Trace builds, OTA adoption and crashes in your own dashboard.",
+      "prompt": "Use the nitro-cloud-self-host skill to verify a local Nitro Cloud and plan the EU deployment and app integration. Ask before changing remote resources."
+    },
+    "ship": {
+      "title": "Local store releases",
+      "description": "Build, sign and submit iOS and Android releases from your own Mac.",
+      "prompt": "Use the nitro-ship skill to check my signing setup with doctor and preview a release with a dry run. Wait for my approval before uploading anything to a store."
+    }
+  }
+}

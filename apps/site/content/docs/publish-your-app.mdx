@@ -1,0 +1,43 @@
+---
+title: Publish your app
+description: Build, sign and submit a NitroUI store release with Nitro Ship.
+---
+
+`nitro-ship` comes with the NitroUI workspace tooling and is not yet published on npm. Run these commands from the NitroUI app directory.
+
+```sh
+bun run nitro-ship init
+bun run nitro-ship doctor --platform ios
+bun run nitro-ship release --platform ios
+```
+
+## Configure signing
+
+Set the app identity and release destinations in `nitro-ship.json`. Set up the store accounts and credentials before the first release.
+
+| Platform | Setup |
+| --- | --- |
+| iOS | Set the Apple team and App Store Connect credentials. Use [TestFlight](https://developer.apple.com/testflight/) to distribute the build. |
+| Android | Set the Play track and service account. Register an upload key through [Play App Signing](https://developer.android.com/studio/publish/app-signing). |
+
+Run `nitro-ship credentials --platform ios` or `nitro-ship credentials --platform android` to configure the corresponding credentials. Use `--platform android` for the Android doctor and release commands.
+
+## Build and submit separately
+
+Use `nitro-ship build` to create a signed artifact and `nitro-ship submit` to upload it separately. Keep the build record if you plan to [publish JavaScript updates](/docs/ota-updates/).
+
+```sh
+bun run nitro-ship build --platform android
+```
+
+## Release from your machine
+
+`build`, `submit`, `release` and `update` run locally. They use the Xcode or Gradle toolchain of the machine where you run them and the credential references in `nitro-ship.json`. Pass `--dry-run` to preview a command and `--json` for structured output.
+
+```sh
+bun run nitro-ship build --platform ios --dry-run --json
+bun run nitro-ship release --platform all
+bun run nitro-ship update --platform all --channel staging --rollout 100
+```
+
+`release` and `update` accept `--platform all` to run for both iOS and Android. To automate releases, run the same commands on a machine or CI job you control and supply the credentials from its secret store.

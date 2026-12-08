@@ -1,0 +1,181 @@
+/*
+ * Diagram-design skin for the infrastructure figures (scripts/infra-diagrams.ts).
+ * Every role maps to a site token, so the figures follow light and dark mode through
+ * the site's light-dark() values. The role table is in scripts/infra-diagrams.style-guide.md.
+ * The skin follows diagram-design by Cathryn Lavery (https://github.com/cathrynlavery/diagram-design),
+ * MIT License, Copyright (c) 2025 Cathryn Lavery; the notice is in THIRD-PARTY-NOTICES.md.
+ */
+.infra-figure {
+  --dd-paper: var(--paper);
+  --dd-node: var(--card);
+  --dd-ink: var(--ink);
+  --dd-muted: var(--ink-2);
+  --dd-soft: var(--ink-3);
+  --dd-rule: var(--rule);
+  --dd-accent: var(--accent);
+  --dd-accent-tint: var(--accent-soft);
+  --dd-accent-ink: var(--accent-soft-fg);
+  --dd-blocked: light-dark(#b43a51, #f193a4);
+  --dd-store: color-mix(in srgb, var(--ink) 5%, var(--card));
+  --dd-external: color-mix(in srgb, var(--ink) 3%, var(--paper));
+  margin: 1.5rem 0;
+  min-width: 0;
+}
+.infra-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--rule-2);
+  border-radius: var(--radius-m);
+  background: var(--dd-paper);
+}
+/* The SVG keeps its 680px canvas and scrolls inside the frame on narrow screens. */
+.infra-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-sans);
+}
+.prose .infra-figure figcaption {
+  margin-top: 0.6rem;
+  color: var(--ink-3);
+  font-size: 0.875rem;
+}
+.infra-text {
+  margin-top: 0.5rem;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+.infra-text summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--ink-2);
+}
+.prose .infra-text ul {
+  margin-block: 0.5rem 0;
+}
+
+.infra-figure :is(.infra-zone, .infra-boundary) {
+  fill: none;
+  stroke: var(--dd-rule);
+  stroke-width: 0.8;
+}
+.infra-figure .infra-boundary {
+  stroke: var(--dd-soft);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+.infra-figure :is(.infra-mask, .infra-node-mask) {
+  fill: var(--dd-paper);
+}
+.infra-figure .infra-box {
+  fill: var(--dd-node);
+  stroke: var(--dd-ink);
+  stroke-width: 1;
+}
+.infra-figure .infra-tag-box {
+  fill: none;
+  stroke: var(--dd-node-stroke, var(--dd-ink));
+  stroke-width: 0.8;
+}
+.infra-figure .infra-focal {
+  --dd-node-stroke: var(--dd-accent);
+  --dd-tag-ink: var(--dd-accent-ink);
+}
+.infra-figure .infra-focal .infra-box {
+  fill: var(--dd-accent-tint);
+  stroke: var(--dd-accent);
+}
+.infra-figure .infra-store {
+  --dd-node-stroke: var(--dd-muted);
+}
+.infra-figure .infra-store .infra-box {
+  fill: var(--dd-store);
+  stroke: var(--dd-muted);
+}
+.infra-figure .infra-external {
+  --dd-node-stroke: var(--dd-rule);
+}
+.infra-figure .infra-external .infra-box {
+  fill: var(--dd-external);
+  stroke: var(--dd-rule);
+}
+
+/* Text sets `color` as well as `fill` so the site's contrast audit reads the real ink. */
+.infra-figure text {
+  fill: currentColor;
+}
+.infra-figure .infra-name {
+  color: var(--dd-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+.infra-figure :is(.infra-detail, .infra-legend) {
+  color: var(--dd-muted);
+  font-size: 10px;
+}
+.infra-figure :is(.infra-code, .infra-tag, .infra-label, .infra-eyebrow) {
+  font-family: var(--font-mono);
+}
+.infra-figure .infra-code {
+  color: var(--dd-muted);
+  font-size: 9px;
+}
+.infra-figure .infra-tag {
+  color: var(--dd-tag-ink, var(--dd-muted));
+  font-size: 7px;
+  letter-spacing: 0.08em;
+}
+.infra-figure .infra-label {
+  color: var(--dd-muted);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+}
+.infra-figure .infra-label-blocked {
+  color: var(--dd-blocked);
+}
+.infra-figure .infra-eyebrow {
+  color: var(--dd-soft);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.infra-figure :is(.infra-wire, .infra-optional, .infra-accent, .infra-blocked, .infra-stop, .infra-hairline) {
+  fill: none;
+  stroke: var(--dd-muted);
+  stroke-width: 1.2;
+}
+.infra-figure .infra-optional {
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+}
+.infra-figure .infra-accent {
+  stroke: var(--dd-accent);
+}
+.infra-figure .infra-blocked {
+  stroke: var(--dd-blocked);
+  stroke-dasharray: 4 3;
+}
+.infra-figure .infra-stop {
+  stroke: var(--dd-blocked);
+  stroke-width: 2;
+}
+.infra-figure .infra-hairline {
+  stroke: var(--dd-rule);
+  stroke-width: 0.8;
+}
+.infra-figure .infra-head {
+  fill: var(--dd-muted);
+}
+.infra-figure .infra-head-accent {
+  fill: var(--dd-accent);
+}
+
+@media print {
+  .infra-scroll {
+    overflow-x: visible;
+  }
+  .infra-figure svg {
+    min-width: 0 !important;
+  }
+}

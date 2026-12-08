@@ -1,0 +1,170 @@
+---
+title: OTA updates
+description: Publish a signed JavaScript fix to a NitroUI app already on the App Store or Google Play.
+---
+
+An over-the-air (OTA) update replaces the JavaScript bytecode that an installed NitroUI app loads. The store binary supplies the native code, Static Hermes framework, packaged assets, and embedded JavaScript fallback.
+
+The OTA and Nitro Ship packages come with the NitroUI workspace tooling and are not yet published on npm.
+
+## Architecture
+
+<InfraDiagram name="ota" />
+
+On your Mac, `nitro-ship` builds Hermes bytecode (HBC) and publishes it through the Worker’s admin API. The Worker stores the bytecode by SHA-256, signed envelopes, and channel history in one R2 bucket. On the device, `nitro-ota` checks the HTTPS endpoint using the app ID, platform, channel, runtime fingerprint, and stable install ID.
+
+## Ship your first update [#publish]
+
+### 1. Set up signing and delivery [#run-the-update-server]
+
+Follow [Self-host OTA updates](/docs/self-host-ota/) to generate your signing key and set up the Worker, R2 bucket and admin token.
+
+### 2. Ship and record a test build [#2-ship-and-record-the-store-build]
+
+Wire the native startup and readiness hooks. Package `nitro-ota.json` with the HTTPS origin, the `beta` test channel, runtime descriptor, and public keys. In `nitro-ship.json`, set `ota.server` and `ota.keyId` to select the origin and local signing key when publishing.
+
+From the app directory, build and submit to TestFlight or Google Play internal testing using the [store release workflow](/docs/publish-your-app/). Use the same platform and build for the steps that follow. `nitro-ship build` and `nitro-ship release` record the target when they can read its descriptor or embedded bytecode. Keep the local build record and its artifact for subsequent updates and rollbacks.
+
+```sh
+bun run nitro-ship release --platform ios
+```
+
+### 3. Publish one JavaScript change
+
+Once the test build is available, make a JavaScript-only change and publish from the app directory with Bun installed. A 100% rollout on `beta` makes every matching test install eligible. Use `--platform android` to target the recorded Android build. For an optional compatibility preview, run the update command with `--dry-run` before publishing.
+
+```sh
+NITRO_OTA_ADMIN_TOKEN="$(security find-generic-password -s nitro-ota -a admin.ota.example.com -w)" \
+  bun run nitro-ship update --platform ios --channel beta --rollout 100
+```
+
+Nitro Ship compares the rebuilt `frameworkId` and `hbcVersion` with the store record. It also checks native descriptor fields, including module digests and the runtime fingerprint, when a current descriptor is available. If the record has a native asset inventory, it rejects references to assets missing from that inventory. A legacy record can use a separate fingerprint derived from an unambiguous Static Hermes framework ID in the embedded bytecode.
+
+After reading the channel sequence, Nitro Ship signs the exact manifest bytes with Ed25519, uploads the HBC and envelope, and promotes the signed release with the chosen percentage. The Worker checks the signature and advances the channel with a conditional write. The success line prints the update ID and sequence. Pass `--json` to read `result.updateId` and `result.sequence` in scripts. New manifests expire after 90 days by default. Override the admission window with `--expires-in` or `ota.expiresInDays`.
+
+### 4. Check the test install [#4-check-an-eligible-install]
+
+Open the test build configured for `beta`, stage the update, then start a fresh app process. The [device lifecycle and optional update UI](#device-lifecycle) explain download, restart, and readiness.
+
+## What is automatic vs manual
+
+| When | You do | Nitro handles |
+| --- | --- | --- |
+| One-time infrastructure | Create the R2 bucket, configure and deploy the Worker, generate the signing key, and provision the admin token. | The key CLI stores the seed in Keychain. The Worker serves the configured channels. |
+| First OTA-enabled store build | Wire native startup and readiness, pin the public key in the binary and Worker, and ship the store build. | Nitro Ship records compatibility data. The embedded bundle is available as a fallback. |
+| Each OTA release | Run one `nitro-ship update` command with the target platform, channel, and rollout. | The CLI bundles, checks, signs, uploads, and promotes. The app checks and stages according to its integration, then selects the bundle on a fresh process start. |
+| Optional rollout change or rollback | Publish again with the desired percentage or rollback target. | The Worker selects eligible releases. The app verifies the result before applying it. |
+
+## Security model [#keys]
+
+The private seed stays on the publisher’s machine. CI can read it from a protected `NITRO_OTA_KEY_FILE`. The Worker requires the admin token for admin calls and verifies the envelope against `TRUSTED_PUBLIC_KEYS` at promotion. The installed binary independently verifies with its own pinned `publicKeys`.
+
+The signature covers the manifest, including the bundle’s SHA-256 and size. The app checks app ID, platform, channel, fingerprint, framework ID, and HBC version. The native fingerprint ties JavaScript to the compatible runtime recorded by the build. At admission, the manifest must also be unexpired and advance the locally stored sequence. Already admitted bundles can launch offline after expiry if their trust, compatibility, and integrity still verify.
+
+Rollout, including staging at 0%, is a delivery control, not a security control. Percentages live in the server’s channel state, outside the signed manifest. Whoever controls the CDN or R2 can withhold releases or serve unexpired signed releases beyond their intended cohorts, including older releases whose sequence still exceeds the install’s recorded sequence. Only publish signed releases you are willing to have any matching install run. The app rejects tampered manifests, altered bytecode, incompatible runtimes, and sequences it has already admitted or passed.
+
+To rotate the signing key, add the new public key to the Worker and to a store build, then select the new signing key for builds that trust it. Public keys are outside the fingerprint. If old and new builds share a fingerprint, use separate channels while both need updates so the Worker can route releases signed with the right key. Keep the old key available while serving those builds. To rotate the admin token, replace the Worker secret and the publisher’s stored copy. Token rotation requires no app update.
+
+## Channels and rollout
+
+The Worker computes `SHA-256(installId)` from the UTF-8 bytes of the stable install ID. It reads the first four digest bytes as an unsigned big-endian integer and takes that integer modulo 100 for a bucket from 0 to 99. A release is eligible when the bucket is below `--rollout`. The Worker serves the release to no buckets at 0% and to all matching buckets at 100%. It selects the highest unexpired sequence for the requested app, platform, channel, and fingerprint that includes the install’s bucket.
+
+To widen a rollout, publish the same source again with a higher percentage. If the built bytes are identical, they reuse the same SHA-256 blob under a new signed sequence. Lowering the percentage on a new release leaves earlier eligible releases available. A new store build can have a different fingerprint and receive its own releases on the same channel.
+
+## Rollback
+
+Publish a higher signed sequence to return matching installs to the bundled store bytecode. The device admits and stages the directive through its usual update flow and selects the embedded bundle on the next process start.
+
+```sh
+NITRO_OTA_ADMIN_TOKEN="$(security find-generic-password -s nitro-ota -a admin.ota.example.com -w)" \
+  bun run nitro-ship update --platform ios --channel production --rollout 100 --rollback embedded
+```
+
+`--rollback <updateId>` targets an earlier compatible release on the channel. Installs without that target in verified local storage reject the directive and keep their current bundle. Use `--rollback embedded` at 100% on the affected channel when all matching installs need to leave the release. A failed launch can also trigger local recovery without a new publish.
+
+## Device lifecycle
+
+<OtaDiagram name="lifecycle" />
+
+The native loader applies a staged bundle on the next process start. Call `markReady(updateId)` when JavaScript bootstrap completes. Native code must also report first-screen presentation before the update is healthy. Two unconfirmed attempts exhaust the retry budget. Recovery tries the last verified healthy bundle, then the embedded bundle.
+
+## Show updates in your app
+
+Mount `OtaUpdateProvider` under the kit theme and supply the labels for your locale.
+
+```tsx
+import type { ReactNode } from "react";
+import { View } from "nitro-ui-renderer";
+import { OtaUpdateBanner, OtaUpdateProvider, type OtaUpdateProviderProps } from "nitro-ota-ui";
+import { otaUpdateLabelExamples } from "nitro-ota-ui/labels";
+
+export function AppUpdates({
+  children,
+  onRestart,
+}: {
+  children: ReactNode;
+  onRestart: OtaUpdateProviderProps["onRestart"];
+}) {
+  return (
+    <OtaUpdateProvider labels={otaUpdateLabelExamples.en} onRestart={onRestart}>
+      <View layout={{ flex: 1 }}>
+        {children}
+        <OtaUpdateBanner placement="top" />
+      </View>
+    </OtaUpdateProvider>
+  );
+}
+```
+
+Provide an `onRestart` handler that hands off to your app's process restart or close-and-reopen flow. The installed bundle changes on a fresh process start. Enable `markReadyOnMount` if mounting the provider marks the end of JavaScript bootstrap.
+
+Automatic checks are spaced five minutes apart by default. Metered networks defer automatic checks. Low Power Mode defers checks and downloads. Apps can opt out of those restrictions with `allowMetered` and `allowLowPower`. Android apps can declare `android.permission.ACCESS_NETWORK_STATE` to detect metering.
+
+## Show release details
+
+Use `OtaUpdateStatusRow` in Settings. Wrap the owning navigator in `OtaUpdateSheet` and render `OtaUpdateSheetContent` on its native modal route. `OtaUpdateInfo` renders the same details in a standalone screen.
+
+The banner follows [system accessibility preferences](/docs/accessibility/#system-accessibility-preferences). The provider announces available and staged updates and the result of a manual check. A signed critical update appears at the bottom so the header stays accessible. If it is restricted, fails, or defers a restart, the user can dismiss it until the next foreground.
+
+| Component | Props | Use |
+| --- | --- | --- |
+| `OtaUpdateProvider` | `labels`, `children`, `client`, `onRestart`, `onEvent`, `checkOnLaunch`, `checkOnForeground`, `checkIntervalMs`, `markReadyOnMount`, `allowMetered`, `allowLowPower`, `enforceCritical`, `restartTimeoutMs` | Configure the update flow and policy. |
+| `OtaUpdateBanner` | `placement`, `offset`, `onDetails`, `agentId` | Show available or staged updates above the app. |
+| `OtaUpdateStatusRow` | `onPress`, `agentId` | Display update status in Settings. |
+| `OtaUpdateSheet` | `route`, `api`, `children` | Wrap the navigator for the modal route. |
+| `OtaUpdateSheetContent`, `OtaUpdateInfo` | — | Render details in a sheet or a standalone screen. |
+
+## Add release notes
+
+```sh
+bun run nitro-ship update --platform ios --channel production --rollout 10 \
+  --message "Search and navigation fixes" --changelog CHANGELOG.txt --dry-run
+```
+
+Use one note per line. To generate notes and include the source commit hash, use `--changelog-from-git` in place of `--changelog`. The dry run prints a preview from local Git history. A live publish reads the previous non-rollback release for the same app, platform, channel and runtime fingerprint and signs the notes with the manifest.
+
+Signed release metadata is limited to 8 KiB. Pass `--critical` to request a required update prompt. See [Channels and rollout](#channels-and-rollout) for delivery options.
+
+## FAQ [#faq]
+
+### What can an OTA update ship? [#what-an-update-can-ship]
+
+Use OTA for JavaScript fixes that run on the native runtime already installed, such as a fix to existing validation or copy.
+
+### Which changes require a store build? [#what-an-update-cannot-ship]
+
+Ship native code, added or changed native modules, a new Static Hermes framework or HBC version, new packaged assets, and changes to the binary’s trusted key set through the stores. OTA v1 carries one JavaScript bundle and an empty `assets` list.
+
+### What do store policies allow? [#store-policy-boundary]
+
+Keep OTA fixes within behavior already reviewed. Submit a new store build for changes that introduce or change app features or functionality. Apple restricts downloaded code that does this, and its developer agreement sets conditions for downloaded interpreted code. Google Play restricts self-updates and downloaded executables, with conditions for code running in an interpreter or virtual machine. The app publisher is responsible for compliance. Check the applicable policies before publishing. This guidance is not legal advice. [App Store Review Guideline 2.5.2](https://developer.apple.com/app-store/review/guidelines/#software-requirements) · [Apple Developer Program License Agreement §3.3.1(B)](https://developer.apple.com/support/terms/apple-developer-program-license-agreement/) · [Google Play Device and Network Abuse policy](https://support.google.com/googleplay/android-developer/answer/16559646)
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| The Worker returns `204 No Content` | Check the app ID, platform, channel, and fingerprint. The Worker needs an unexpired release for that runtime whose rollout includes the install’s bucket. |
+| Nitro Ship reports a fingerprint mismatch | Verify the target build and descriptor. Use `--fingerprint` to select an older recorded runtime if that is the intended target. A changed native runtime requires a store build. |
+| The install quarantines an update | Check the launch failure and the readiness hooks. Quarantine follows the bytecode digest within the runtime fingerprint, so republishing the same bytes under a new sequence cannot clear it. Fix the issue and publish changed bytecode. |
+
+Track builds, update adoption, launch health and crashes across every project in [Nitro Cloud](/docs/nitro-cloud/).

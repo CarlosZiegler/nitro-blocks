@@ -1,0 +1,48 @@
+@import "@fontsource-variable/inter";
+@import "./base.css";
+@import "./theme.css";
+@import "./navigation.css";
+@import "./landing.css";
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+  }
+  button {
+    font: inherit;
+  }
+  a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+  :is(h1, h2, h3) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+}
+.marketing {
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+}
+.landing :focus-visible {
+  scroll-margin-block: calc(var(--header-h) + 1rem);
+}
+.landing button:disabled {
+  cursor: default;
+}
+.landing h2[id] {
+  scroll-margin-block-start: calc(var(--header-h) + 3rem);
+}
+@media (max-width: 560px) {
+  .marketing {
+    --header-h: 93px;
+  }
+}

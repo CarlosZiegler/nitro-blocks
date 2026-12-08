@@ -1,0 +1,25 @@
+node_modules/
+.turbo/
+dist/
+.wrangler/
+.nitro/
+.DS_Store
+*.tsbuildinfo
+**/xcuserdata/
+.build/
+.swiftpm/
+android/.gradle/
+android/.kotlin/
+android/local.properties
+android/**/build/
+android/**/.cxx/
+.env*
+!.env.example
+
+# Reference checkouts used for local comparison, never committed
+_ref/
+
+# Private deployment overrides, never committed (see the wrangler.jsonc files and apps/example/README.md)
+wrangler.private.jsonc
+apps/example/nitro-ship.local.json
+apps/example/ota/config.local.json

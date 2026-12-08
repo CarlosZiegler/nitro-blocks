@@ -1,0 +1,13 @@
+# Local development only. Copy to .dev.vars (gitignored).
+# At least 16 random characters. Rotating it makes every install look new.
+INSTALL_HASH_SALT=local-development-salt-change-me
+# Enables /auth/dev-login on 127.0.0.1 and localhost. Never set it in production.
+DEV_LOGIN=1
+# The ADMIN_TOKEN of your nitro-ota-server, used to read channel state.
+OTA_ADMIN_TOKEN=
+# Comma-separated OTA origins that may receive OTA_ADMIN_TOKEN.
+OTA_ADMIN_ORIGINS=
+# A GitHub OAuth app with the callback http://127.0.0.1:8790/auth/github/callback
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+ADMIN_GITHUB_IDS=

@@ -1,0 +1,161 @@
+/* Match Inter's average character width and vertical metrics during font swap. */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  size-adjust: 107.4%;
+  ascent-override: 90.2%;
+  descent-override: 22.48%;
+  line-gap-override: 0%;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Code: the shared frame for Shiki blocks from Markdown and from <Code>. */
+.syntax-code {
+  position: relative;
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px solid var(--rule-2);
+  border-radius: var(--radius-m);
+  background: var(--code-bg) !important;
+  font-size: 13.5px;
+  line-height: 1.65;
+  overflow-x: auto;
+  tab-size: 2;
+  -webkit-overflow-scrolling: touch;
+}
+.syntax-code span {
+  color: var(--shiki-light);
+  font-style: var(--shiki-light-font-style);
+}
+.dark .syntax-code span {
+  color: var(--shiki-dark);
+  font-style: var(--shiki-dark-font-style);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not(.dark) .syntax-code span {
+    color: var(--shiki-dark);
+    font-style: var(--shiki-dark-font-style);
+  }
+}
+.syntax-code:focus-visible {
+  outline-offset: 0;
+}
+
+.code-frame {
+  position: relative;
+}
+.copy-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-s);
+  background: var(--card);
+  color: var(--ink-2);
+  font: 500 12.5px/1 var(--font-sans);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.code-frame:hover .copy-button,
+.code-frame:focus-within .copy-button,
+.copy-button[data-copied],
+.copy-button[data-copy-state] {
+  opacity: 1;
+}
+@media (hover: none) {
+  .copy-button {
+    opacity: 1;
+  }
+}
+.copy-button:hover {
+  color: var(--ink);
+}
+body:not([data-interactive]) .copy-button {
+  visibility: hidden;
+}
+
+/* A phone outline for screenshots and portrait recordings. */
+.phone {
+  position: relative;
+  padding: 9px;
+  border-radius: 46px;
+  background: var(--phone-bezel);
+  box-shadow: var(--shadow-float);
+}
+.phone > :is(img, video, .phone-screen) {
+  width: 100%;
+  height: auto;
+  border-radius: 38px;
+  background: var(--paper-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.cloud-screenshot {
+  overflow: hidden;
+  border: 1px solid var(--rule-2);
+  border-radius: 0.75rem;
+}
+
+.cloud-screenshot picture {
+  display: block;
+}
+
+.cloud-screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  aspect-ratio: 3 / 2;
+}
+
+.cloud-screenshot .cloud-screenshot-dark,
+.dark .cloud-screenshot .cloud-screenshot-light {
+  display: none;
+}
+
+.dark .cloud-screenshot .cloud-screenshot-dark {
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .cloud-screenshot img {
+    aspect-ratio: 390 / 700;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not(.dark) .cloud-screenshot .cloud-screenshot-light {
+    display: none;
+  }
+
+  :root:not(.light):not(.dark) .cloud-screenshot .cloud-screenshot-dark {
+    display: block;
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "title": "Politique de confidentialité",
+  "description": "Comment l’app d’exemple de NitroUI Kit et le site nitroui.zietec.dev traitent les données personnelles.",
+  "updated": "Dernière mise à jour : 2 décembre 2026",
+  "summary": "L’app d’exemple de NitroUI Kit ne collecte aucune donnée personnelle et n’envoie rien de votre appareil vers nous. Si vous la testez via TestFlight, Apple partage avec nous les informations de test décrites ci-dessous. Ce site ne dépose aucun cookie et n’utilise ni mesure d’audience ni suivi.",
+  "sections": [
+    {
+      "id": "responsible",
+      "title": "Responsable",
+      "body": [
+        "ZIETEC, exploitée par Carlos Ziegler, est responsable de l’app d’exemple de NitroUI Kit et de ce site. Contact : [info@zietec.io](mailto:info@zietec.io)."
+      ],
+      "items": [],
+      "after": []
+    },
+    {
+      "id": "scope",
+      "title": "Champ d’application",
+      "body": [
+        "L’app d’exemple de NitroUI Kit pour iOS (bundle ID `dev.zietec.nitroui.example`), y compris les versions distribuées via TestFlight, et le site nitroui.zietec.dev."
+      ],
+      "items": [],
+      "after": []
+    },
+    {
+      "id": "app",
+      "title": "L’app d’exemple",
+      "body": [
+        "L’app présente les composants de NitroUI Kit. Ses écrans bancaires Fernway affichent des données d’exemple fixes intégrées à l’app : tous les comptes, cartes, soldes et transactions sont fictifs. Il n’y a ni connexion, ni compte utilisateur, ni argent réel."
+      ],
+      "items": [],
+      "after": []
+    },
+    {
+      "id": "app-data",
+      "title": "Données collectées par l’app",
+      "body": [
+        "Aucune. Nous avons vérifié le code source de l’app, son projet iOS et les bibliothèques qu’elle embarque :"
+      ],
+      "items": [
+        "Elle ne contient aucun logiciel de mesure d’audience, de publicité, de rapport de plantage ou de suivi.",
+        "Son code n’effectue aucune requête réseau : rien de ce que vous faites dans l’app n’est envoyé à nous ni à qui que ce soit.",
+        "Elle ne demande pas l’accès à votre position, à l’appareil photo, aux photos, aux contacts, au micro ou aux notifications, et ne lit ni le presse-papiers ni aucun identifiant d’appareil ou publicitaire.",
+        "Elle n’enregistre rien de ce que vous saisissez ou choisissez. Le texte des champs de démonstration et les réglages comme l’apparence claire ou sombre restent en mémoire et disparaissent à la fermeture de l’app."
+      ],
+      "after": [
+        "Quelques liens de démonstration ouvrent https://example.com dans votre navigateur lorsque vous les touchez. Cette page est chargée par votre navigateur, pas par l’app."
+      ]
+    },
+    {
+      "id": "testflight",
+      "title": "Tests via TestFlight",
+      "body": [
+        "Si vous testez l’app via TestFlight, Apple collecte des journaux de plantage et des données d’utilisation et met à notre disposition dans App Store Connect :"
+      ],
+      "items": [
+        "vos nom et adresse e-mail si nous vous avons invité par e-mail (les testeurs arrivés par un lien public apparaissent comme anonymes) ;",
+        "si vous avez accepté l’invitation et installé l’app, et la version de l’app ;",
+        "le nombre de sessions et de plantages, les rapports de plantage, ainsi que le modèle de l’appareil et la version du système ;",
+        "les retours, commentaires et captures d’écran que vous choisissez d’envoyer."
+      ],
+      "after": [
+        "Nous utilisons ces informations uniquement pour tester et améliorer l’app et ne les transmettons à personne. Le traitement par Apple est décrit dans les [conditions d’utilisation de TestFlight](https://www.apple.com/legal/internet-services/itunes/testflight/) et dans l’[engagement de confidentialité d’Apple](https://www.apple.com/legal/privacy/)."
+      ]
+    },
+    {
+      "id": "website",
+      "title": "Ce site",
+      "body": [
+        "Le site est hébergé par Cloudflare. Pour diffuser et protéger les pages, Cloudflare traite les données techniques que tout navigateur envoie avec une requête, comme votre adresse IP, l’adresse demandée, l’heure et l’agent utilisateur de votre navigateur. Voir la [politique de confidentialité de Cloudflare](https://www.cloudflare.com/privacypolicy/).",
+        "Le site ne dépose aucun cookie et ne contient aucun script de mesure d’audience, de publicité ou de suivi. Les polices, les vidéos et l’index de recherche proviennent du site lui-même, et la recherche s’exécute dans votre navigateur. Si vous passez de l’apparence claire à l’apparence sombre, votre navigateur conserve ce choix dans son stockage local ; il ne nous est pas envoyé."
+      ],
+      "items": [],
+      "after": []
+    },
+    {
+      "id": "tracking",
+      "title": "Ni suivi, ni publicité",
+      "body": [
+        "Nous ne vous suivons pas d’une app ou d’un site à l’autre, n’affichons aucune publicité et ne vendons aucune donnée personnelle."
+      ],
+      "items": [],
+      "after": []
+    },
+    {
+      "id": "children",
+      "title": "Enfants",
+      "body": [
+        "L’app et le site ne s’adressent pas aux enfants. L’app ne collecte de données personnelles auprès de personne, enfants compris."
+      ],
+      "items": [],
+      "after": []
+    },
+    {
+      "id": "requests",
+      "title": "Questions et demandes",
+      "body": [
+        "Vous pouvez nous demander à tout moment quelles informations vous concernant nous avons reçues via TestFlight, et nous demander de les corriger, de les supprimer ou de vous retirer des testeurs. Écrivez à [info@zietec.io](mailto:info@zietec.io). Si vous vivez dans l’Union européenne, vous pouvez aussi vous adresser à votre autorité de protection des données."
+      ],
+      "items": [],
+      "after": []
+    },
+    {
+      "id": "changes",
+      "title": "Modifications",
+      "body": [
+        "Si l’app ou le site se mettent à traiter les données autrement, nous mettons à jour cette page et la date indiquée en haut."
+      ],
+      "items": [],
+      "after": []
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+node_modules/
+.nitro/
+/.nitro-ship/
+/nitro-cloud.local.json
+/build/nitro-ship/
+/build/nitro-ota/
+.DS_Store
+*.tsbuildinfo
+**/xcuserdata/
+android/.gradle/
+android/.kotlin/
+android/local.properties
+android/**/build/
+android/**/.cxx/

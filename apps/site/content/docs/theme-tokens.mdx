@@ -1,0 +1,79 @@
+---
+title: Theme token reference
+description: Token keys, units and precedence for the NitroUI Kit design system.
+---
+
+## Token map [#token-map]
+
+| Group | Keys | Value |
+| --- | --- | --- |
+| `colors` | `background`, `foreground`, `muted`, `surface`, `surfaceForeground`, `surfaceSecondary`, `surfaceTertiary`, `overlay`, `overlayForeground`, `default`, `defaultForeground` | Native color strings. |
+| `colors` | `accent`, `success`, `warning`, `danger`, each with `Foreground`, `Soft` and `SoftForeground` | Native color strings. |
+| `colors` | `fieldBackground`, `fieldForeground`, `fieldPlaceholder`, `fieldBorder`, `border`, `separator`, `focus`, `link`, `backdrop` | Native color strings. |
+| `text` | `largeTitle`, `title1`, `title2`, `title3`, `headline`, `body`, `callout`, `subheadline`, `footnote`, `caption1`, `caption2` | `fontSize`, `lineHeight`, `fontWeight` and optional `font`. |
+| `fontFamilies` | `body`, `heading` | Bundled font faces by `regular`, `medium`, `semibold` and `bold`. |
+| `spacing` | `none`, `xxs`, `xs`, `sm`, `md`, `lg`, `xl`, `xxl`, `xxxl`, `gutter` | Points or dp. |
+| `radius` | `none`, `xs`, `sm`, `md`, `lg`, `xl`, `xxl`, `full`, `field`, `control`, `card`, `sheet`, `pill` | Points or dp. |
+| `density`, `control` | `compact`, `comfortable`, `spacious` and heights for `sm`, `md`, `lg` | Height in points or dp. Components retain their hit-area rules. |
+| `opacity` | `disabled`, `pressed` | Fraction from 0 to 1. `motion.pressedOpacity` can also set press opacity. |
+| `shadow` | `none`, `surface`, `overlay` | Layers with `offsetX`, `offsetY`, `blurRadius` and `color`. |
+| `motion.duration` | `instant`, `fast`, `normal`, `slow`, `pressIn`, `stateChange`, `exit`, `enter`, `disclosure`, `valueChange`, `stagger`, `shimmerCycle`, `reveal` | Seconds. |
+| `motion.spring`, `motion.easing` | `snappy`, `smooth`, `bouncy` and `enter`, `exit`, `change`, `loop` | Spring duration and damping ratio, or an easing name. |
+| `motion` | `pressedScale`, `pressedOpacity`, `highlightOpacity`, `enterOffset` | Ratios and travel in points or dp. |
+| `chart` | `series`, `positive`, `negative`, `grid`, `axis`, `crosshair`, `track` | Six series colors and semantic data colors. |
+| `materials`, `components` | `glass` and family defaults | Boolean and per-part styling. |
+
+Read the effective values for the active scheme with `useTokens()`. The token names stay the same as your brand changes. [Design system & customization](/docs/theming/).
+
+## Slate color values [#slate-colors]
+
+| Color role | Light | Dark |
+| --- | --- | --- |
+| `background` | `#F5F6F8` | `#090A0C` |
+| `foreground` | `#18181B` | `#F5F5F7` |
+| `muted` | `#51535D` | `#B0B2BD` |
+| `surface` | `#FFFFFF` | `#16171B` |
+| `surfaceForeground` | `#18181B` | `#F5F5F7` |
+| `surfaceSecondary` | `#F0F1F4` | `#202126` |
+| `surfaceTertiary` | `#E5E7ED` | `#292B32` |
+| `overlay` | `#FFFFFF` | `#24252B` |
+| `overlayForeground` | `#18181B` | `#F5F5F7` |
+| `default` | `#E8EAF0` | `#2A2C33` |
+| `defaultForeground` | `#202128` | `#F5F5F7` |
+| `accent` | `#0054C6` | `#76ADFF` |
+| `accentForeground` | `#FFFFFF` | `#07162F` |
+| `accentSoft` | `#E5EFFF` | `#112F57` |
+| `accentSoftForeground` | `#003E99` | `#AFCDFF` |
+| `success` | `#086946` | `#64DDA7` |
+| `successForeground` | `#FFFFFF` | `#052719` |
+| `successSoft` | `#DDF6EA` | `#102F24` |
+| `successSoftForeground` | `#085338` | `#A3EECA` |
+| `warning` | `#8D4900` | `#FBC15F` |
+| `warningForeground` | `#FFFFFF` | `#281800` |
+| `warningSoft` | `#FFF0CC` | `#372914` |
+| `warningSoftForeground` | `#713900` | `#FFDA96` |
+| `danger` | `#AE174B` | `#FF819E` |
+| `dangerForeground` | `#FFFFFF` | `#360B18` |
+| `dangerSoft` | `#FCE5EC` | `#421827` |
+| `dangerSoftForeground` | `#8A123E` | `#FFADC0` |
+| `fieldBackground` | `#FFFFFF` | `#1B1C21` |
+| `fieldForeground` | `#18181B` | `#F5F5F7` |
+| `fieldPlaceholder` | `#60636E` | `#A4A7B3` |
+| `fieldBorder` | `#787B86` | `#7C808E` |
+| `border` | `#787B86` | `#7C808E` |
+| `separator` | `#797C87` | `#7C808E` |
+| `focus` | `#0054C6` | `#82B6FF` |
+| `link` | `#004CB7` | `#93BFFF` |
+| `backdrop` | `#10132266` | `#000000A0` |
+
+## Slate scale values [#slate-scales]
+
+| Group | Token values |
+| --- | --- |
+| `spacing` | `none` 0, `xxs` 2, `xs` 4, `sm` 8, `md` 12, `lg` 16, `xl` 20, `xxl` 24, `xxxl` 32, `gutter` 20 |
+| `radius` | `none` 0, `xs` 4, `sm` 8, `md` 12, `lg` 16, `xl` 22, `xxl` 28, `full` 999, `field` 14, `control` 14, `card` 22, `sheet` 28, `pill` 999 |
+| `control` | `sm` 36, `md` 44, `lg` 52 |
+| `opacity` | `disabled` 0.45, `pressed` 0.7 |
+| `density` | `compact` ×0.8, `comfortable` ×1, `spacious` ×1.25 |
+
+Density-derived spacing and control metrics round to the nearest half point or dp. Native editors and picker triggers retain at least 44 pt on iOS and 48 dp on Android.

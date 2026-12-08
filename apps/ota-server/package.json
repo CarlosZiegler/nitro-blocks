@@ -1,0 +1,22 @@
+{
+  "name": "ota-server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Deployable template for a NitroUI over-the-air update server on Cloudflare Workers and R2.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test test",
+    "dev": "wrangler dev --local --ip 127.0.0.1 --port 8787",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "nitro-ota-server": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "typescript": "7.0.2",
+    "wrangler": "4.169.1"
+  }
+}

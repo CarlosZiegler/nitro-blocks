@@ -1,0 +1,21 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "environment": "bare",
+  "cxxNamespace": [
+    "uikit"
+  ],
+  "apple": {
+    "moduleName": "KitControls"
+  },
+  "android": {
+    "namespace": [
+      "uikit"
+    ],
+    "cxxLibName": "KitControls"
+  },
+  "ignorePaths": [
+    "**/node_modules",
+    "**/.build",
+    "**/.swiftpm"
+  ]
+}

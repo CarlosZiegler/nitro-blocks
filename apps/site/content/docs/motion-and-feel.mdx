@@ -1,0 +1,58 @@
+---
+title: Motion and feel
+description: Choose who owns each interaction, make motion interruptible, and verify feedback on a device.
+---
+
+## Who owns the interaction? [#interaction-ownership]
+
+Let the platform drive the motion and gestures of its widgets and presentations. For a [Sheet](/docs/components/sheet/), the app owns the requested open state and route options. The native route owns presentation, detents, interactive dismissal, and focus. Let that route report dismissal and keep a named close control in the sheet.
+
+The kit owns feedback for custom controls and surfaces. On iOS, the native host behind [PressableFeedback](/docs/components/pressable-feedback/) uses `PressTracker` to follow one finger and cancel when scrolling takes over. Interactive Liquid Glass provides its own press feedback. Keep the action and its accessible state in sync with the gesture.
+
+## Press feedback [#press-feedback]
+
+Every control shows that it was pressed within a frame of the touch. The look depends on the control's shape:
+
+- **Solid and outlined actions** ([Button](/docs/components/button/), [IconButton](/docs/components/icon-button/), [CloseButton](/docs/components/close-button/), [FloatingActionButton](/docs/components/floating-action-button/), [ToggleButton](/docs/components/toggle-button/) and the triggers of overlays) scale to `motion.pressedScale` and fade their content color over the fill to `motion.highlightOpacity`. The tint lightens a dark fill and darkens a light one, so the press reads in both schemes. Interactive Liquid Glass answers the touch itself.
+- **Full-width rows** ([ListRow](/docs/components/list-row/), [Accordion](/docs/components/accordion/) triggers) tint the row behind the content. The text keeps its opacity, so it does not flicker on every tap.
+- **Pressable cards** ([Card](/docs/components/card/)) scale as a whole and keep their text at full opacity.
+- **Compact controls** (chips, tabs, swatches) dim to `motion.pressedOpacity`.
+
+Inside a scroll view a quick tap lands and lifts before the delayed highlight. On iOS the touch tracker keeps a finished tap pressed for 0.1 s, so the press-in is still drawn; Android keeps the view's pressed state for the system's pressed-state duration. A scroll, a drag out of the control or disabling it releases the press at once. Under Reduce Motion, nothing scales: the dim or the tint remains.
+
+## Test the second tap [#interruption]
+
+Tap again before the first animation finishes. Try A → B → C, then reverse to A. Change the target immediately and redirect from the position currently on screen. Check that the selected value, hit target, and accessibility state agree with the final frame.
+
+<Diagram name="motion-and-feel" />
+
+The iOS [Gauge](/docs/components/gauge/) reads the visible arc from the layer’s `presentation()?.strokeEnd` before redirecting it. Send three different values in quick succession and verify that the arc continues from the displayed value and settles at the latest target.
+
+<Figure clip="tabs" caption="Tabs in the example app. Watch the indicator move as selection changes." />
+
+## One haptic per event [#haptics]
+
+Give tactile feedback to the system control, accepted selection, or outcome that owns the event. When a button reports success with a [Toast](/docs/components/toast/) that plays a notification haptic, set the button’s `haptic` to `"none"`. Verify the accepted touch, a canceled or unchanged value, and activation via VoiceOver, TalkBack, and the controller.
+
+## Motion and transparency [#accessibility-preferences]
+
+See [System accessibility preferences](/docs/accessibility/#system-accessibility-preferences).
+
+## Motion tokens [#motion-tokens]
+
+See [Motion tokens](/docs/theming/#motion) for defaults. Read durations with `motionDuration(theme, token)` so your custom animation respects Reduce Motion.
+
+- Use `motion.duration.instant` (0 s) for immediate feedback and `motion.duration.pressIn` (0.08 s) for short compression. Dispatch the action independently of the animation.
+- Use `motion.duration.stateChange` (0.15 s) for color, focus, icon or highlight changes and `motion.duration.exit` (0.15 s) to dismiss a custom surface. Use `motion.duration.enter` (0.25 s) for entry, `motion.duration.disclosure` (0.25 s) for reversible expansion, and `motion.duration.valueChange` (0.22 s) for a committed value.
+- Use `motion.duration.stagger` (0.04 s) between a few decorative elements and keep the total delay near 0.16 s. Skeleton placeholders share one `motion.duration.shimmerCycle` (1.15 s) opacity pulse. `animation="shimmer"` uses that same cycle for the highlight sweep. Stop decorative loops when they leave the screen.
+- `motion.pressedScale` (0.97) and `motion.pressedOpacity` (0.7 of the resting opacity) give compact controls press feedback. Use `motion.highlightOpacity` (0.12) to highlight a whole row at full size and `motion.enterOffset` (8 pt on iOS, 8 dp on Android) for short travel into view.
+- `motion.easing.enter` (`easeOut`) decelerates, `motion.easing.exit` (`easeIn`) accelerates, `motion.easing.change` (`easeInOut`) accelerates then decelerates, and `motion.easing.loop` (`linear`) is constant. Pass one through `motionCurve(easing)` to get the `View.animate` curve. For springs, `motion.spring.snappy` (0.3 s, damping 0.86) and `motion.spring.smooth` (0.45 s, damping 1) cover most interactions. Save `motion.spring.bouncy` (0.5 s, damping 0.68) for occasional emphasis.
+- Platform presentations (sheets, alerts, menus, switches, the navigation stack) have no kit token: they keep UIKit's timing on iOS and the native widget's, window's or fragment's on Android. Use the platform's lifecycle callbacks to observe completion.
+- The [NavigationDrawer](/docs/components/navigation-drawer/), the [Autocomplete](/docs/components/autocomplete/) list and the [Tooltip](/docs/components/tooltip/) run their own transitions on a native spring that a drag or a new request takes over from its current value and velocity. The drawer's scrim is a separate layer that only fades; the list grows from the edge that faces its field and the tooltip from its arrow. Reduce Motion turns each into a fade.
+- The custom [Dialog](/docs/components/dialog/) is the exception: it draws its own panel and overlay. Both enter on `motion.spring.snappy` and leave on a shorter, critically damped spring, the overlay only fades, and a close during the entrance reverses from the current value. Reduce Motion turns this into a crossfade.
+
+## Measure on a device [#device-checks]
+
+- On a physical device, use a release build and record the model, OS version, and refresh rate. Measure touch to first visible feedback and time to settle on both first use and repeated use.
+- Capture frame times and missed frames with Instruments on iOS or Perfetto on Android. Compare the same gesture and content at the device’s frame budget (about 16.7 ms at 60 Hz or 8.3 ms at 120 Hz). Include a rapid reversal, scroll cancellation, and a comparison of glass and opaque surfaces with the same layout.
+- Feel each haptic on hardware. Check that VoiceOver or TalkBack announces each outcome once and that dismissal returns focus to the invoker. See [Accessibility](/docs/accessibility/) for the manual checks and [Platform support](/docs/platform-support/) for current verification coverage.

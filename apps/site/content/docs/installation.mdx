@@ -1,0 +1,93 @@
+---
+title: Installation
+description: Create a NitroUI 0.3.0 app, install the kit and run your first screen.
+---
+
+## Early access
+
+NitroUI Kit is in early access and is not yet published on npm. Until it is, build the package from the [GitHub repository](https://github.com/CarlosZiegler/nitro-ui-sdk): clone it, run `pnpm install` at the root, then run `npm pack` in `packages/nitroui-kit` to create a `.tgz` archive. The registry commands below need the published package.
+
+## Create the app
+
+Install [Bun](https://bun.sh/) and the [NitroUI platform tools](https://nitro-ui.com/). The kit targets NitroUI 0.3.0.
+
+```sh
+bunx create-nitro-ui@0.3.0 MyApp
+cd MyApp
+```
+
+## Install the package
+
+Run these commands from the app directory. Until the package is on npm, replace `nitroui-kit` in the first command with the path to your `.tgz` archive.
+
+```sh
+bun add nitroui-kit nitro-ui-glass@0.3.0
+bun run nitro-ui prepare
+```
+
+`prepare` links the native modules. Rebuild the app after installing or upgrading the kit.
+
+## Wrap the app in ThemeProvider
+
+Replace `src/App.tsx` with this screen. The scaffold’s `src/index.tsx` already registers it.
+
+```tsx
+import { View, useColorScheme } from "nitro-ui-renderer";
+import { ThemeProvider, useTokens } from "nitroui-kit/theme";
+import { Switch } from "nitroui-kit/switch";
+
+function Preferences() {
+  const tokens = useTokens();
+  return (
+    <View
+      layout={{ flex: 1, justifyContent: "center", padding: tokens.spacing.xl }}
+      style={{ background: tokens.colors.background }}
+    >
+      <Switch.Root label="Notifications" defaultValue>
+        <Switch.Label />
+        <Switch.Control />
+      </Switch.Root>
+    </View>
+  );
+}
+
+export function App() {
+  const scheme = useColorScheme() === "dark" ? "dark" : "light";
+  return (
+    <ThemeProvider scheme={scheme}>
+      <Preferences />
+    </ThemeProvider>
+  );
+}
+```
+
+## Run the app
+
+```sh
+bun run start
+```
+
+Press `i` to build and open Debug on an iOS simulator, or `a` with an Android emulator or device connected. You should see a Notifications switch that starts on and toggles when tapped. Keep the dev server running while the Debug app is open.
+
+If the screen is blank, check the dev server for bundling errors and the Xcode console or Android Studio Logcat for startup errors. Check that `src/index.tsx` still calls `registerApp(App)`. If native modules are missing, run `bun run nitro-ui prepare` and rebuild. Reproduce Release startup failures in Debug to see JavaScript errors in the dev server.
+
+## Copy a family into your app
+
+Once the package is on npm, use the registry if you want to edit a family’s source. In the app’s `package.json`, add this registry mapping.
+
+```json
+{
+  "registries": {
+    "@kit": "https://nitroui.zietec.dev/r/{name}.json"
+  }
+}
+```
+
+```sh
+bunx shadcn@4.23.1 add https://nitroui.zietec.dev/r/button.json
+bun run nitro-ui prepare
+```
+
+Import the copied Button from `./ui/button` in files under `src/`. Keep importing `ThemeProvider` from the package.
+
+[Browse components](/docs/components/) · [Customize your theme](/docs/theming/)

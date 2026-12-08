@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Release builds shrink resources, and resources resolved by name at runtime look unused to the
+  shrinker. Keep them explicitly:
+  - NitroUI images and fonts imported from JavaScript (the NitroUI Gradle plugin keeps these too);
+  - app drawables passed by name to the kit, such as SegmentedControl.Icon androidDrawable.
+    Name those kit_icon_* or add them here.
+  Drawables from the android package (ic_menu_*) are not part of the APK and need no rule.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools"
+  tools:keep="@drawable/nitro_image_*,@drawable/nitro_webp_*,@font/nitro_font_*,@drawable/kit_icon_*" />

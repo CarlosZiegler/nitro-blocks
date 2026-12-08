@@ -1,0 +1,71 @@
+---
+title: Libraries, essentials and trends
+description: Look up a React Native or Expo dependency and check which parts carry over to NitroUI on iOS and Android.
+---
+
+Use this matrix to identify which dependencies you can bring to a NitroUI app.
+
+**Built-in** means the SDK exposes the named capability. **Nitro package** means a separate package has a documented NitroUI path. **Portable JavaScript** means the named entry point can generally carry over if its imports and runtime APIs are available. **Community adapter** reports upstream `nitro-expo` coverage. **⚠️** marks a capability or platform that still needs a port, a replacement or validation of a prerelease integration.
+
+Most pure-JavaScript libraries carry over when their dependency graph avoids `react-native`, Expo native bindings and DOM APIs. Inspect the resolved entry point and any platform-specific imports. Use [nitro-networking](https://github.com/margelo/nitro-ui/blob/v0.3.0/packages/nitro-networking/README.md) for the documented networking surface and [nitro-hermes](https://github.com/margelo/nitro-ui/blob/v0.3.0/packages/nitro-hermes/README.md) for the JavaScript runtime. Test persistence, foreground and online signals, streaming, and any globals the library expects.
+
+## Navigation, data and storage
+
+| Purpose | Expo / React Native options | NitroUI today | Notes |
+| --- | --- | --- | --- |
+| Navigation | [Expo Router](https://docs.expo.dev/router/introduction/), [React Navigation](https://reactnavigation.org/) | Nitro package: [nitro-ui-navigation](https://github.com/margelo/nitro-ui/blob/v0.3.0/packages/nitro-ui-navigation/README.md) | Native stacks and tabs. Rebuild routes and test back gestures and restoration. |
+| Links | [expo-linking](https://docs.expo.dev/versions/v58.0.0/sdk/linking/) | Built-in: `Linking.openURL`. ⚠️ Port incoming links. | Wire initial URLs, URL events and OS association files. |
+| Server state | [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/react-native) | Portable JavaScript | Supply app-focus, connectivity and persistence adapters where needed. |
+| App state | [Zustand](https://zustand.docs.pmnd.rs/), [Jotai](https://jotai.org/), [Legend State](https://legendapp.com/open-source/state/) | Portable JavaScript for core state | Use the portable entry points and replace React Native persistence integrations. |
+| Forms and schemas | [React Hook Form](https://react-hook-form.com/), [Zod](https://zod.dev/) | Portable JavaScript | Connect fields through controlled values and events. Check focus handling on the renderer's input component. |
+| Preferences and cache | [react-native-mmkv](https://github.com/mrousavy/react-native-mmkv), [Async Storage](https://github.com/react-native-async-storage/async-storage) | Nitro package: [nitro-mmkv](https://github.com/margelo/nitro-ui/blob/v0.3.0/packages/nitro-mmkv/README.md) | Match the SDK version. The 0.3.0 wrapper stores unencrypted values. Adapt the API and migrate existing data explicitly. |
+| Small secrets | [expo-secure-store](https://docs.expo.dev/versions/v58.0.0/sdk/securestore/) | Community adapter: iOS. ⚠️ Port Android. | Use Keychain / Keystore. Test in-place upgrades with the original storage identifiers. |
+| SQL databases | [expo-sqlite](https://docs.expo.dev/versions/v58.0.0/sdk/sqlite/), [Nitro SQLite](https://sqlite.margelo.com/), [OP-SQLite](https://github.com/OP-Engineering/op-sqlite) | Nitro package: [nitro-sqlite 11.0.0-alpha.1](https://github.com/margelo/nitro-sqlite/releases/tag/v11.0.0-alpha.1). ⚠️ Alpha. | Use the `bare` adapter and check its Nitro Core pin. Test migrations, reopen, rollback and any required extensions. |
+| Files and caches | [expo-file-system](https://docs.expo.dev/versions/v58.0.0/sdk/filesystem/) | ⚠️ Port needed | Start with sandbox files and handle provider URIs and background transfers if used. |
+| App and device information | [expo-application](https://docs.expo.dev/versions/v58.0.0/sdk/application/), [expo-device](https://docs.expo.dev/versions/v58.0.0/sdk/device/), [expo-constants](https://docs.expo.dev/versions/v58.0.0/sdk/constants/) | Built-in: `Platform.OS`. Community adapter: Application on both platforms, Device and Constants on iOS. ⚠️ Other Android metadata. | Keep app configuration in typed app code. The adapter supplies no Expo app config. |
+
+## Views, motion and media
+
+| Purpose | Expo / React Native options | NitroUI today | Notes |
+| --- | --- | --- | --- |
+| Motion and gestures | [Reanimated](https://docs.swmansion.com/react-native-reanimated/), [Gesture Handler](https://docs.swmansion.com/react-native-gesture-handler/), [Moti](https://moti.fyi/) | Built-in: `View.animate`, tap, pan and long press. ⚠️ Port worklet-dependent interactions. | Translate each interaction to [renderer APIs](https://github.com/margelo/nitro-ui/blob/v0.3.0/packages/nitro-ui-renderer/README.md) and test cancellation and scroll arbitration. |
+| Recycled lists | [FlashList](https://shopify.github.io/flash-list/), [Legend List](https://legendapp.com/open-source/list/) | Built-in: `List` with refresh | Verify reuse, row measurement and scrolling on both hosts. [Kit lists and grids](/docs/lists-and-grids/) |
+| Images | [expo-image](https://docs.expo.dev/versions/v58.0.0/sdk/image/) | Built-in: `Image` and `ImageLoader`. ⚠️ Check cache, format and transition needs. | Use assets or load remote bytes and request images at their display size. |
+| Camera | [VisionCamera 5](https://visioncamera.margelo.com/), [expo-camera](https://docs.expo.dev/versions/v58.0.0/sdk/camera/) | ⚠️ Port needed | VisionCamera's Nitro bindings target the React Native host. Port capture separately from the native preview and frame processing. |
+| Pick photos and files | [expo-image-picker](https://docs.expo.dev/versions/v58.0.0/sdk/imagepicker/), [expo-document-picker](https://docs.expo.dev/versions/v58.0.0/sdk/document-picker/) | Community adapter: iOS. ⚠️ Port Android. | Handle permission, cancellation, MIME type and access to the returned URI. |
+| Audio and video | [expo-audio](https://docs.expo.dev/versions/v58.0.0/sdk/audio/), [expo-video](https://docs.expo.dev/versions/v58.0.0/sdk/video/) | ⚠️ Port needed | Use native players, manage audio focus and register a renderer view for video. |
+| Styling and components | [NativeWind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [gluestack](https://gluestack.io/), [Unistyles](https://www.unistyl.es/) | [NitroUI Kit families](/docs/components/). ⚠️ Replace RN-hosted components and styling adapters. | Reuse portable design tokens. Replace view props and event bindings. |
+| Charts and drawing | [Victory Native](https://commerce.nearform.com/open-source/victory-native/), [React Native Skia](https://shopify.github.io/react-native-skia/) | ⚠️ Port needed for these renderers | Use the Kit's [chart families](/docs/charts/) for lines, bars, rings, sparklines and live series. Choose a renderer-native view if you need custom native drawing. |
+| Maps | [react-native-maps](https://github.com/react-native-maps/react-native-maps), [expo-maps](https://docs.expo.dev/versions/v58.0.0/sdk/maps/) | ⚠️ Port needed | Wrap MapKit or the Android map SDK. Connect host lifecycle, annotations and permissions. |
+| Keyboard | [Keyboard Controller](https://kirillzyusko.github.io/react-native-keyboard-controller/) | Built-in: `useKeyboardInset` and `Keyboard.dismiss()`. ⚠️ Port advanced choreography. | Test scroll-to-focus, interactive dismissal, modals and floating keyboards. |
+| Haptics | [expo-haptics](https://docs.expo.dev/versions/v58.0.0/sdk/haptics/) | Community adapter: iOS and Android. Kit controls have internal haptics. | Use a separate public app API for app-owned feedback. |
+| Backdrop effects | [expo-blur](https://docs.expo.dev/versions/v58.0.0/sdk/blur-view/) | Nitro package: [nitro-ui-glass](https://github.com/margelo/nitro-ui/blob/v0.3.0/packages/nitro-ui-glass/README.md). ⚠️ Port general blur. | Liquid Glass uses iOS 26+ with a plain fallback on older iOS and Android. |
+
+## Accounts, device services and delivery
+
+| Purpose | Expo / React Native options | NitroUI today | Notes |
+| --- | --- | --- | --- |
+| Notifications | [expo-notifications](https://docs.expo.dev/versions/v58.0.0/sdk/notifications/) | ⚠️ Port needed | Integrate APNs and FCM. Verify token rotation, permissions, scheduling and cold-start taps. |
+| Browser and OAuth | [Expo AuthSession](https://docs.expo.dev/versions/v58.0.0/sdk/auth-session/), [expo-web-browser](https://docs.expo.dev/versions/v58.0.0/sdk/webbrowser/) | Built-in: external URL opening. Community adapter: WebBrowser on iOS. ⚠️ Port the end-to-end auth session. | Verify managed browser cancellation, redirect delivery and PKCE. |
+| Auth providers | [Clerk Expo SDK](https://clerk.com/docs/expo/getting-started/quickstart), [Better Auth Expo integration](https://www.better-auth.com/docs/integrations/expo) | ⚠️ Port Expo host integrations | Keep supported server APIs and portable clients. Replace native storage, browser and redirect adapters. |
+| Biometrics and crypto | [expo-local-authentication](https://docs.expo.dev/versions/v58.0.0/sdk/local-authentication/), [expo-crypto](https://docs.expo.dev/versions/v58.0.0/sdk/crypto/) | Community adapter: iOS. ⚠️ Port Android. | Use platform biometric and crypto APIs. Verify lockout and secure random generation. |
+| In-app purchases | [RevenueCat](https://www.revenuecat.com/docs/getting-started/installation/reactnative), [react-native-iap](https://github.com/hyodotdev/openiap) | ⚠️ Port needed | Wrap the native RevenueCat SDKs or StoreKit and Play Billing. Exercise purchases and restores in store sandboxes. |
+| Crash reporting and analytics | [Sentry](https://docs.sentry.io/platforms/react-native/), [PostHog](https://posthog.com/docs/libraries/react-native) | ⚠️ Port native integrations | Use native crash SDKs and a JS error hook where required. Verify Release symbolication. Portable event capture can use HTTP. |
+| Internationalization | [i18next](https://www.i18next.com/), [FormatJS](https://formatjs.io/), [expo-localization](https://docs.expo.dev/versions/v58.0.0/sdk/localization/) | Portable JavaScript for translations. Built-in: Hermes `Intl`. ⚠️ Port device preferences. | Verify the required `Intl` APIs. Feed locale changes, time zones and reading direction from the host. |
+| Location and sensors | [expo-location](https://docs.expo.dev/versions/v58.0.0/sdk/location/), [expo-sensors](https://docs.expo.dev/versions/v58.0.0/sdk/sensors/) | Community adapter: Sensors on iOS. ⚠️ Port Android sensors and location. | Separate foreground watches from background modes and test listener cleanup. |
+| Clipboard, sharing and printing | [expo-clipboard](https://docs.expo.dev/versions/v58.0.0/sdk/clipboard/), [expo-sharing](https://docs.expo.dev/versions/v58.0.0/sdk/sharing/), [expo-print](https://docs.expo.dev/versions/v58.0.0/sdk/print/) | Community adapter: iOS. ⚠️ Port Android and incoming shares. | The adapter lacks native clipboard views and incoming share extensions. |
+| Contacts and calendar | [expo-contacts](https://docs.expo.dev/versions/v58.0.0/sdk/contacts/), [expo-calendar](https://docs.expo.dev/versions/v58.0.0/sdk/calendar/) | ⚠️ Port needed | Start with system pickers or editors. Add direct access only for features that need it. |
+| JavaScript updates | [Expo Update](https://docs.expo.dev/eas-update/introduction/), [CodePush migration options](https://docs.expo.dev/eas-update/codepush/) | Kit project: [nitro-ota and nitro-ship update](/docs/ota-updates/) | Signed, self-hosted bytecode delivery. Check the runtime fingerprint and per-platform Release integration. |
+
+## The community Expo adapter
+
+[`nitro-expo` 0.2.0](https://github.com/huextrat/nitro-expo/tree/nitro-expo%400.2.0#compatibility), released December 3, 2026, runs supported SDK 58 module code unchanged on NitroUI 0.2 and 0.3. Its maintainer lists two modules on iOS and Android (Application and Haptics) and 24 more on iOS. Many Android npm releases still require the older React Native-based Expo Modules runtime. Coverage here reflects the maintainer's tests.
+
+Native views, SQLite, notifications, localization and Image Manipulator are unsupported by the adapter. Pin the adapter and module versions. Review its CLI and bundler patches, dependency stand-ins, install hooks, entry-point import and iOS 16.4 minimum before trying it in an app. [NitroUI native modules](https://github.com/margelo/nitro-ui/blob/v0.3.0/packages/nitro-ui-cli/README.md#native-modules)
+
+## What NitroUI and the Kit provide
+
+- NitroUI's [Static Hermes Release split](/docs/nitroui-vs-react-native/#what-changes) compiles framework code ahead of time and loads app bytecode separately.
+- [Liquid Glass](/docs/liquid-glass/) is available through `nitro-ui-glass`. [The Kit catalog](/docs/components/) includes typed native families such as reorderable lists and grids. See the [chart guide](/docs/charts/) for native chart families.
+- [nitro-ship](/docs/publish-your-app/) builds and submits locally.
+- [nitro-ota](/docs/ota-updates/) provides signed JavaScript updates, and [nitro-ota-ui](/docs/ota-updates/#show-updates-in-your-app) adds optional in-app update controls. Both are in early access.

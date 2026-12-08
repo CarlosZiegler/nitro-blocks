@@ -1,0 +1,40 @@
+{
+  "name": "unsupported-schema",
+  "verdict": "unsupported-schema",
+  "context": {
+    "now": "2026-12-03T00:00:00.000Z",
+    "runtimeFingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "highestSequence": 9,
+    "publicKeys": {
+      "test-2026-12": "Fh0d3bFNMLkWBnwoWmc-w9sSCU6A-EBKy2DNMI7cK5k"
+    }
+  },
+  "envelope": {
+    "manifest": "ewogICJzY2hlbWEiOiAyLAogICJhcHBJZCI6ICJjb20uZXhhbXBsZS5uaXRyb3VpIiwKICAicGxhdGZvcm0iOiAiaW9zIiwKICAiY2hhbm5lbCI6ICJwcmV2aWV3IiwKICAicnVudGltZUZpbmdlcnByaW50IjogImFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLAogICJmcmFtZXdvcmtJZCI6ICJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiIiwKICAiaGJjVmVyc2lvbiI6IDEwMCwKICAidXBkYXRlSWQiOiAiMDE5YWU5ZDktYTAwMC03MDAwLTgwMDAtMDAwMDAwMDAwMDAxIiwKICAic2VxdWVuY2UiOiAxMCwKICAiY3JlYXRlZEF0IjogIjIwMjYtMTItMDFUMDA6MDA6MDAuMDAwWiIsCiAgImV4cGlyZXNBdCI6ICIyMDI3LTAxLTAxVDAwOjAwOjAwLjAwMFoiLAogICJsYXVuY2hBc3NldCI6IHsKICAgICJrZXkiOiAibWFpbiIsCiAgICAic2hhMjU2IjogImNjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2MiLAogICAgInNpemUiOiAxMDI0LAogICAgImNvbnRlbnRUeXBlIjogImFwcGxpY2F0aW9uL3ZuZC5oZXJtZXMuaGJjIiwKICAgICJ1cmwiOiAiL3YxL2Jsb2JzL2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2MiCiAgfSwKICAiYXNzZXRzIjogW10sCiAgIm1ldGFkYXRhIjoge30KfQo",
+    "keyId": "test-2026-12",
+    "alg": "ed25519",
+    "sig": "bqpi9sfXdlOHCaJ6DYHvKUJ_SQb0Ha4j1TDVOOnVlXir1zNDRF5FEUJMWWEoES-UHEe9BtUvgmvtFX_-SHgPBw"
+  },
+  "manifest": {
+    "schema": 2,
+    "appId": "com.example.nitroui",
+    "platform": "ios",
+    "channel": "preview",
+    "runtimeFingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "frameworkId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "hbcVersion": 100,
+    "updateId": "019ae9d9-a000-7000-8000-000000000001",
+    "sequence": 10,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "expiresAt": "2027-01-01T00:00:00.000Z",
+    "launchAsset": {
+      "key": "main",
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "size": 1024,
+      "contentType": "application/vnd.hermes.hbc",
+      "url": "/v1/blobs/cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "assets": [],
+    "metadata": {}
+  }
+}

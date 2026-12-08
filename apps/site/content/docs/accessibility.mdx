@@ -1,0 +1,96 @@
+---
+title: Accessibility
+description: How the kit reaches VoiceOver and TalkBack. Native widgets, the Semantics host for custom controls, roles and states, announcements, and what to check by hand.
+---
+
+Interactive and semantic families reach assistive technology through the native host that fits their capability, while purely structural layout containers such as `Surface` render plain renderer `View`s:
+
+- **Native widgets** (switches, sliders, editors and pickers) use platform accessibility. On Android, Stepper uses composed buttons and ColorPicker uses swatches. Sheets are navigation routes.
+- **Pressable action families** (`Button`, `IconButton`, `CloseButton`, `ToggleButton`, `FloatingActionButton`, `LinkButton` and `PressableFeedback`) render through `PressSurface` and its native `PressableHost`, which owns the press interaction, minimum hit target and accessibility traits.
+- **Composed semantic families** (pressable cards, chips, list rows, tabs, accordions, alerts, toasts) wrap their touch target or status region in `Semantics`, a native host view that sets the platform's accessibility properties from React props.
+
+## Accessible names
+
+Give every interactive control an accessible name. On single-control families (`Button`, `IconButton`, `Switch`, `Slider`, `TextField`, and so on), the required `label` prop sets both the spoken name for assistive technology and the `name` agents see in a snapshot. Structured families expose names at more than one level:
+
+- **`Tabs`**: each entry in `items` provides the `label` that VoiceOver and TalkBack announce for that individual tab (and the `name` on that tab's `role: "tab"` agent entry). Passing an optional `label` on `Tabs.Root` names the enclosing `Tabs` group entry (`role: "group"`) for agents (which otherwise defaults to the selected tab's label); VoiceOver still announces each tab from its item `label`.
+- **`Sheet`**: `label` names the trigger button for both assistive technology and agents, while `title` names the open sheet's heading and its `role: "dialog"` agent entry.
+
+<Callout kind="tip">
+
+Keep names stable while a control is busy or disabled; describe the state with the state props, not by changing the name. Icons are decorative and have no name of their own: an `IconButton` is named by its `label`.
+
+</Callout>
+
+## The Semantics host
+
+Use `Semantics` from `nitroui-kit/semantics` for any custom control or meaningful group:
+
+```tsx
+import { useState } from "react";
+
+import { Semantics } from "nitroui-kit/semantics";
+
+export function FavoriteButton() {
+  const [favorite, setFavorite] = useState(false);
+  return (
+    <Semantics
+      role="button"
+      label="Add to favorites"
+      hint="Saves this place to your list."
+      selected={favorite}
+      onActivate={() => setFavorite((on) => !on)}
+      layout={{ minHeight: 44, minWidth: 44, alignItems: "center", justifyContent: "center" }}
+    >
+      {/* the visual content */}
+    </Semantics>
+  );
+}
+```
+
+All props in the table below are optional:
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `label?` | `string` | The spoken name. |
+| `role?` | `SemanticRole` | `button`, `checkbox`, `switch`, `radio`, `tab`, `link`, `image`, `text`, `slider`, `group`, `menuitem`, `alert`, `progressbar` or `search`. |
+| `value?` | `string` | The spoken value, such as "40 percent". |
+| `hint?` | `string` | What happens on activation. |
+| `selected?` | `boolean` | The item is selected. |
+| `checked?` | `"checked" \| "unchecked" \| "mixed"` | Checkbox and switch state. |
+| `disabled?` | `boolean` | Spoken as dimmed or disabled; activation is ignored. |
+| `busy?`, `busyLabel?` | `boolean`, `string` | A long-running action; `busyLabel` is spoken while busy. |
+| `heading?` | `boolean` | Marks a heading for rotor and heading navigation. |
+| `accessibilityHidden?` | `boolean` | Hides decorative content, such as a visual label already spoken by its control. |
+| `actions?` | `{ name, perform }[]` | Custom accessibility actions in the actions rotor. |
+| `onActivate?` | `() => void` | Runs on a tap anywhere on the element, including its text and icons (a nested control keeps its own touches; a scroll cancels the press), as well as VoiceOver or TalkBack double-tap, unless `disabled` is true. |
+| `onActivateWithOrigin?` | `(fromTouch: boolean) => void` | Takes precedence over `onActivate` and distinguishes touch from other activation. |
+| `pressLook?` | `"dim" \| "highlight" \| "scale" \| "none"` | How an activatable element answers a touch. `dim` (default) fades the whole element on iOS. `highlight` tints the background and leaves the text steady, for full-width rows. `scale` adds the button press scale, for a solid control. `none` leaves the press to a wrapper. Android keeps its ripple and also scales for `scale`. |
+
+`Semantics` also accepts every NitroUI view prop (`layout`, `style`, gestures), so it can be the control's root view instead of an extra wrapper.
+
+## Announcements
+
+Announce outcomes that do not move focus, such as a saved form, a failed upload or a toast:
+
+```ts
+import { announce } from "nitroui-kit/semantics";
+
+announce("Draft saved");
+```
+
+FieldError announces a new message by default. Pass `announce={false}` to opt out. Toast announces newly shown content.
+
+## Touch targets
+
+The native pressable host uses a 44-point minimum target. When composing custom controls with `Semantics`, provide the target dimensions in `layout`, as in the example above.
+
+## System accessibility preferences
+
+Reduce Motion removes travel, scaling and decorative loops. Pass `reducedMotion` to `ThemeProvider` to request it from the app. Keep focus, pressed state, selection and loading visible. See [Liquid Glass](/docs/liquid-glass/#when-glass-is-drawn) for Reduce Transparency.
+
+## What to check by hand
+
+- The spoken order of composed rows and cards, and where focus lands after a sheet or dialog closes.
+- Spoken hints, Dynamic Type at the largest sizes, and right-to-left layouts in editors.
+- Labels, actions and focus order with VoiceOver and TalkBack on the platforms you ship.

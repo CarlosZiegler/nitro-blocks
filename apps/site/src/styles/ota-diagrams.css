@@ -1,0 +1,81 @@
+.ota-figure {
+  margin: 1.25rem 0;
+  max-width: 100%;
+  width: min(100%, 30rem);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--radius-m);
+  background: var(--paper);
+}
+.ota-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-sans);
+}
+.ota-figure :is(.node, .boundary, .focus, .activation) {
+  fill: var(--card);
+  stroke: var(--rule);
+}
+.ota-figure .boundary {
+  fill: var(--paper-2);
+  stroke-dasharray: 4 3;
+}
+.ota-figure .activation {
+  fill: var(--paper-3);
+}
+.ota-figure .focus {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+}
+.ota-figure .danger {
+  fill: light-dark(#fce4e7, #46242c);
+  stroke: light-dark(#b43a51, #f193a4);
+}
+.ota-figure .success {
+  fill: light-dark(#e1f3e8, #213c2e);
+  stroke: light-dark(#31784e, #8bcea2);
+}
+.ota-figure .label {
+  fill: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+}
+.ota-figure :is(.detail, .tag, .connector) {
+  fill: var(--ink-2);
+  font-size: 12px;
+}
+.ota-figure :is(.tag, .connector) {
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.015em;
+}
+.ota-figure :is(.wire, .api, .return, .lifeline, .accent-wire) {
+  fill: none;
+  stroke: var(--arrow-color, var(--rule));
+  stroke-width: 1.2;
+}
+.ota-figure .api {
+  --arrow-color: var(--link);
+}
+.ota-figure .return {
+  stroke-dasharray: 5 4;
+}
+.ota-figure .lifeline {
+  stroke-dasharray: 3 3;
+}
+.ota-figure .accent-wire {
+  --arrow-color: var(--accent);
+}
+.ota-figure .arrowhead {
+  fill: var(--arrow-color, var(--rule));
+  stroke: none;
+}
+.ota-figure .mask {
+  fill: var(--paper);
+}
+.ota-figure .point {
+  fill: var(--ink-2);
+}
+.ota-figure .focal-point {
+  fill: var(--accent);
+}

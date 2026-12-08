@@ -1,0 +1,175 @@
+---
+title: Design system & customization
+description: Rebrand NitroUI Kit from one theme with semantic colors, bundled fonts, density, motion and component defaults.
+---
+
+## Rebrand in five minutes [#quick-start]
+
+```tsx
+import { useColorScheme } from "nitro-ui-renderer";
+import { Button } from "nitroui-kit/button";
+import { createTheme, ThemeProvider } from "nitroui-kit/theme";
+
+const brand = createTheme({
+  light: {
+    accent: "#076339", accentForeground: "#FFFFFF",
+    accentSoft: "#DBF4E4", accentSoftForeground: "#084A2D",
+    focus: "#076339", link: "#075E37",
+  },
+  dark: {
+    accent: "#6EE5A4", accentForeground: "#062515",
+    accentSoft: "#143D29", accentSoftForeground: "#B1F7CF",
+    focus: "#6EE5A4", link: "#9AF0BE",
+  },
+  text: { body: { fontSize: 18, lineHeight: 25 } },
+  spacing: { gutter: 20 },
+  radius: { field: 12, card: 16 },
+  materials: { glass: false },
+  components: {
+    button: {
+      variants: {
+        primary: {
+          root: { layout: { paddingHorizontal: 24 }, style: { cornerRadius: 10 } },
+          label: { text: { variant: "headline" } },
+        },
+      },
+    },
+  },
+});
+
+export function App({ onSendTransfer }: { onSendTransfer: () => void }) {
+  const scheme = useColorScheme() === "dark" ? "dark" : "light";
+  return (
+    <ThemeProvider scheme={scheme} theme={brand}>
+      <Button.Root label="Send transfer" onPress={onSendTransfer} />
+    </ThemeProvider>
+  );
+}
+```
+
+Create the theme outside render, as in the example, or memoize it when it depends on settings. Pass the resulting theme to the provider above your screens. Every kit component under that provider reads the current appearance. Use `useTokens()` and `textStyle()` for screens and custom content that should share the same design system.
+
+`createTheme` merges overrides into Slate by default. Pass `base` to extend another preset or a theme you built. Shared overrides apply to both appearances. The `light` and `dark` shortcuts set semantic colors. Use `schemes.light` or `schemes.dark` to specialize any group, including `colors`. An explicit scheme override wins over the corresponding shortcut or shared value. Nested objects merge by key and arrays replace the entire value. In Debug, `createTheme` throws a `TypeError` with the token path when it finds an invalid value.
+
+## Semantic colors [#colors]
+
+| Token | Use |
+| --- | --- |
+| `background`, `foreground`, `muted` | Screen canvas and text hierarchy. |
+| `surface`, `overlay`, `fieldBackground` | Content, floating layers and editors with their paired foregrounds. |
+| `accent`, `success`, `warning`, `danger` | Intent fills and their `Foreground`, `Soft` and `SoftForeground` companions. |
+| `focus`, `link`, `border`, `separator` | Interaction cues and boundaries. |
+
+Set color pairs together and check foreground and focus contrast on the surfaces your brand uses. Colors inside `light` and `dark` are independent.
+
+## Typography [#typography]
+
+| Token | Use |
+| --- | --- |
+| `text.body`, `text.headline`, `text.title2` | Set role size, line height, and weight together or override a single field. |
+| `fontFamilies.body`, `fontFamilies.heading` | Assign bundled faces by weight. Headings cover `largeTitle` and the three title roles. |
+| `text.body.font` | Choose an exact face for a single role. |
+
+Text sizes and line heights use points on iOS and sp on Android. Changing just the role’s font size scales its line height proportionally. NitroUI Kit applies iOS Dynamic Type and Android font scaling. Let text containers grow and check your font at accessibility sizes.
+
+```tsx
+import { Text } from "nitro-ui-renderer";
+import { textStyle, useTokens } from "nitroui-kit/theme";
+
+export function SavingsHeading() {
+  const tokens = useTokens();
+  return <Text {...textStyle(tokens, "title2", tokens.colors.accent)}>Savings</Text>;
+}
+```
+
+In this snippet, `Text` comes from `nitro-ui-renderer`.
+
+## Spacing, radii, density and shadows [#layout]
+
+| Token | Use |
+| --- | --- |
+| `spacing.xs`, `spacing.md`, `spacing.gutter` | Internal gaps, padding and page gutters. |
+| `radius.control`, `radius.field`, `radius.card`, `radius.pill` | Corner radii for common surfaces. |
+| `density`, `control` | Start from compact, comfortable or spacious metrics. Set explicit spacing and control heights over that scale. |
+| `shadow.surface`, `shadow.overlay` | Replace a surface's shadow layers. An empty array removes the shadow. |
+
+## Motion [#motion]
+
+| Token | Use |
+| --- | --- |
+| `motion.duration.pressIn`, `motion.duration.enter`, `motion.duration.exit` | Set time in seconds by interaction. |
+| `motion.spring.snappy`, `motion.spring.smooth`, `motion.spring.bouncy` | Tune spring duration and damping ratio. |
+| `motion.easing`, `motion.pressedScale`, `motion.pressedOpacity` | Set transition curves and press feedback. |
+
+The kit reads motion preferences live. Reduce Motion suppresses travel and decorative motion where the kit provides it. Use `motionDuration(useTheme(), "enter")` for custom animations. It returns zero when either the system or the provider requests reduced motion. UIKit and Android system presentations own their own timing. [Motion and feel](/docs/motion-and-feel/).
+
+## Charts and materials [#charts-and-materials]
+
+| Token | Use |
+| --- | --- |
+| `chart.series` | Replace the six-color categorical palette. A changed accent leads the palette unless you supply the series. Semantic chart colors follow changes to their corresponding palette roles unless you override them. |
+| `chart.positive`, `chart.negative`, `chart.grid`, `chart.axis` | Tune gains and losses, guides, and chart labels. |
+| `materials.glass` | Choose Liquid Glass on eligible surfaces or use the opaque treatment throughout. |
+
+Set different chart colors in `schemes.light.chart` and `schemes.dark.chart` when marks need different contrast. An explicit `ThemeProvider` glass prop takes precedence over the theme default. The system’s Reduce Transparency setting always takes precedence and switches eligible surfaces to their opaque treatment. The provider follows changes live. [Liquid Glass](/docs/liquid-glass/).
+
+## Component defaults [#components]
+
+`components.button.parts` sets defaults for all buttons. `components.button.variants.primary` narrows a default to primary buttons, and `components.button.sizes.lg` narrows it to large buttons. The same fields are available for other families using their own names, variants, sizes and parts. The family pages list which properties each part reads.
+
+The order is family defaults, themed parts, variant, size, and the instance's `styles` prop. Fields merge inside each part's `layout`, `style` and `text`. Use a `text.variant` to apply a typography role while preserving the part's color, then override any text field you need. [Instance styles](/docs/styles/).
+
+Apps with custom families can augment `ComponentThemes` from `nitroui-kit/theme` with their own `ComponentTheme<Part, Variant, Size>` entries. Use the same family key when resolving part styles.
+
+## Bundle your brand fonts [#fonts]
+
+Place licensed TTF or OTF files in your NitroUI app and import each face from your theme module. Release builds package imported faces into the iOS asset catalog and Android font resources. Debug bundles register imported faces at runtime. On iOS with the stock 0.3.0 renderer, native editors and triggers can’t read those runtime faces. [Patch the renderer](#ios-debug-fonts) or verify those hosts in a release build. Android native hosts also look in the renderer’s Debug font cache. When a native host can’t load an asset, it uses the system face and logs the asset name once in Debug.
+
+```ts
+import { createTheme, themes } from "nitroui-kit/theme";
+import regular from "./assets/fonts/Brand-Regular.ttf";
+import bold from "./assets/fonts/Brand-Bold.ttf";
+
+export const brand = createTheme({
+  base: themes.fintech,
+  fontFamilies: {
+    body: { regular, medium: regular, semibold: bold, bold },
+  },
+});
+```
+
+Each import selects the exact face in the file. Map the weights you use, including medium and semibold where applicable. When a weight is absent, the kit searches the family in CSS weight-matching order. For example, a missing semibold face tries bold before medium and regular. An empty family uses the platform font. Assign `null` to a family weight to use the system face for that weight. Platform-owned surfaces such as the calendar and system alert keep their system typography.
+
+### Debug fonts in iOS native hosts [#ios-debug-fonts]
+
+To share Debug faces with iOS native editors and triggers, patch `Sources/NitroUIRenderer/Components/AssetFonts.swift` in `nitro-ui-renderer@0.3.0` with your package manager’s patch command, for example `pnpm patch nitro-ui-renderer@0.3.0`. Change `internal import UIKit` to `public import UIKit` and turn the `AssetFonts` enum into the class below. Keep the rest of the file unchanged, commit the patch and rebuild the iOS app. The kit finds `NitroUIAssetFonts` at runtime and uses the system face when it is missing, so apps without the patch still build.
+
+```swift
+@objc(NitroUIAssetFonts)
+public final class AssetFonts: NSObject {
+  @objc(fontNamed:)
+  public static func font(named name: String) -> UIFont? {
+    try? load(name: name, size: 17)
+  }
+
+  // Keep the existing cache, register and load members unchanged.
+}
+```
+
+## Dark mode and live switching [#dark-mode]
+
+Pass the scheme selected by the app or read the operating system with `useColorScheme()`. If the app forces a scheme, also call `Appearance.setColorScheme()` so platform-owned controls follow your setting. Switch brands by passing a new `theme` value to the same provider. Keep the provider and screen keys stable to preserve input, selection and navigation state.
+
+## Presets [#presets]
+
+| Preset | Character |
+| --- | --- |
+| `themes.slate` | Cool surfaces and blue accents. Used by default. |
+| `themes.fintech` | Green accents, compact spacing, opaque materials and quick press feedback. |
+| `themes.editorial` | Warm paper colors, roomier spacing and square corners. |
+
+Each preset ships with light and dark appearances. Existing apps can also use `themes.ember`.
+
+## Migration [#migration]
+
+Existing `createTokens({ light, dark, radius })` calls and `ThemeProvider tokens={...}` continue to work. A provider given both props uses `theme` and warns in Debug. `createTokens` accepts the new options, and `createTheme` is the equivalent entry point for new code. See the [token reference](/docs/theme-tokens/) for the full map of token groups.

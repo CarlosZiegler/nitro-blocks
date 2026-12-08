@@ -1,0 +1,15 @@
+{
+  "cloud": {
+    "url": "https://cloud.example.com",
+    "projectId": "prj_replacewithyourproject",
+    "token": { "env": "NITRO_CLOUD_TOKEN" }
+  },
+  "observe": {
+    "endpoint": "https://cloud.example.com",
+    "ingestKeys": {
+      "ios": "nik_replacewithyourioskey",
+      "android": "nik_replacewithyourandroidkey"
+    },
+    "requireConsent": true
+  }
+}

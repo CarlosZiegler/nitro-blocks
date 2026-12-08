@@ -1,0 +1,26 @@
+{
+  "name": "nitroui-kit-monorepo",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.15.0",
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "check": "turbo run typecheck test",
+    "test:merge-i18n": "node --test scripts/merge-i18n.test.mjs",
+    "check:all": "pnpm test:merge-i18n && pnpm test:smoke-external-app && pnpm check --continue=always && pnpm --filter nitroui-kit run skill:snippets && pnpm --filter site build && pnpm --filter site exec node scripts/check-all.mjs",
+    "docs:dev": "pnpm --filter site dev",
+    "example:ios": "pnpm --filter example ios",
+    "smoke:external-app": "node scripts/smoke-external-app.mjs",
+    "check:external-app-build": "node scripts/smoke-external-app.mjs --build-only",
+    "test:smoke-external-app": "node --test scripts/smoke-external-app.test.mjs",
+    "format": "prettier --write \"**/*.{ts,tsx,json,css}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,json,css}\""
+  },
+  "devDependencies": {
+    "turbo": "2.11.13",
+    "prettier": "3.10.1"
+  }
+}

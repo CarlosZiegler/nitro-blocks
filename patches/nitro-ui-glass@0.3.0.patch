@@ -1,0 +1,54 @@
+diff --git a/ios/HybridNativeLiquidGlassView.swift b/ios/HybridNativeLiquidGlassView.swift
+index 4d691d0e7d542270efa5ab1ab195b46bccc493a4..d125866cabdaf1df19184563b2daf008c37b7f2f 100644
+--- a/ios/HybridNativeLiquidGlassView.swift
++++ b/ios/HybridNativeLiquidGlassView.swift
+@@ -9,6 +9,7 @@ final class HybridNativeLiquidGlassView: HybridNativeLiquidGlassViewSpec {
+   let layoutNode = LayoutNode()
+   var parentReference: (any HybridViewSpec)?
+   var gestureRecognizers: [any HybridGestureRecognizerSpec] = []
++  private var tintChanged = false
+
+   override init() throws {
+     try super.init()
+@@ -31,20 +32,30 @@ final class HybridNativeLiquidGlassView: HybridNativeLiquidGlassViewSpec {
+
+   var tintColor: Double? {
+     didSet {
++      guard oldValue != tintColor else { return }
+       view.glassTintColor = tintColor.map { UIColor(rgba: UInt32($0)) }
+-      view.updateEffect()
++      tintChanged = true
+     }
+   }
+
+-  var colorScheme: LiquidGlassColorScheme = .system {
+-    didSet {
+-      switch colorScheme {
+-      case .light:
+-        view.overrideUserInterfaceStyle = .light
+-      case .dark:
+-        view.overrideUserInterfaceStyle = .dark
+-      case .system:
+-        view.overrideUserInterfaceStyle = .unspecified
+-      }
++  var colorScheme: LiquidGlassColorScheme = .system
++
++  func afterUpdate() {
++    defer { tintChanged = false }
++    let style: UIUserInterfaceStyle
++    switch colorScheme {
++    case .light: style = .light
++    case .dark: style = .dark
++    case .system: style = .unspecified
++    }
++    guard view.overrideUserInterfaceStyle != style else {
++      if tintChanged { view.updateEffect() }
++      return
++    }
++    // Apply the new scheme and its tint together with the renderer's foreground colors.
++    UIView.performWithoutAnimation {
++      view.overrideUserInterfaceStyle = style
++      view.replaceEffect()
++      view.layoutIfNeeded()
+     }
+   }

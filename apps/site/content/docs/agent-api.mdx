@@ -1,0 +1,192 @@
+---
+title: Agent API
+description: Let an agent read and operate a screen through the same actions as touch. Registry, providers, scopes, snapshot, query and act, redaction of secrets and person-only confirmation.
+---
+
+Every interactive family registers itself with an agent registry when it is mounted under an `AgentProvider`. An agent, or a test, then reads what is on screen and acts on it through the actions touch uses. See [Action sources](/docs/controllers/#detailssource-and-preventdefault) for the value your handlers receive.
+
+
+## Set up a registry
+
+Create one registry for the app (or one per screen, as the example app does), provide it to a screen with a route key, and tell it which route is in front.
+
+```tsx
+import { useLayoutEffect, useState, type ReactNode } from "react";
+import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
+
+export function AgentScreen({ route, focused, children }: { route: string; focused: boolean; children: ReactNode }) {
+  const [registry] = useState(createAgentRegistry);
+
+  useLayoutEffect(() => {
+    registry.setForeground(focused ? route : null);
+  }, [registry, route, focused]);
+
+  return (
+    <AgentProvider registry={registry} route={route}>
+      {children}
+    </AgentProvider>
+  );
+}
+```
+
+Only controls on the foreground route get refs. When the route leaves the foreground, its refs are dropped; when it returns, its controls get new refs.
+
+## Snapshot
+
+`registry.snapshot()` lists every control on the foreground route:
+
+```ts
+import type { AgentRegistry } from "nitroui-kit/agent";
+
+export function inspectScreen(registry: AgentRegistry) {
+  registry.snapshot();
+  // [
+  //   { ref: "control.1.3", component: "Switch", role: "switch", name: "Wi-Fi",
+  //     scope: "network", value: true, state: { disabled: false, checked: true, color: "accent" },
+  //     actions: [{ name: "setChecked", confirm: false }, { name: "toggle", confirm: false }] },
+  //   { ref: "control.1.4", component: "Button", role: "button", name: "Forget network",
+  //     scope: "network", state: { disabled: false, busy: false },
+  //     actions: [{ name: "press", confirm: true }] },
+  // ]
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `ref` | The handle for `act`. Valid until the control unmounts, rebinds or leaves the foreground. |
+| `component`, `role`, `name` | What it is and its accessible name (usually the `label` prop, or `title` / item label on families such as `Sheet` and `Tabs`). |
+| `scope` | The innermost `AgentScope` id, or the route. |
+| `value`, `range`, `text`, `options` | The current value, a slider's range, visible text and a picker's options. |
+| `state` | `disabled`, `selected`, `checked`, `busy` where they apply. |
+| `actions` | Action names, and whether each needs a person's confirmation. Disabled and busy controls list none. |
+
+## Query
+
+`registry.query({ within, role, name, text })` filters the snapshot. `name` and `text` match case-insensitively and also match option names. A text query also searches option keys and the control name. `within` matches a route or any enclosing scope.
+
+```ts
+import type { AgentRegistry } from "nitroui-kit/agent";
+
+export function findControls(registry: AgentRegistry) {
+  registry.query({ role: "button", name: "forget" });
+  registry.query({ within: "network" });
+  registry.query({ text: "Berlin" }); // finds a Select whose options include Berlin
+}
+```
+
+## Act
+
+`registry.act({ steps })` runs steps in order and stops at the first one that is not accepted. It returns one result per step it ran. Always pass refs returned by `snapshot()` or `query()` rather than hard-coding generated ref strings:
+
+```ts
+import type { AgentRegistry } from "nitroui-kit/agent";
+
+export async function runSteps(registry: AgentRegistry) {
+  const [wifi] = registry.query({ role: "switch", name: "wi-fi" });
+  const [forget] = registry.query({ role: "button", name: "forget" });
+
+  if (!wifi || !forget) return [];
+
+  return registry.act({
+    steps: [
+      { ref: wifi.ref, action: "setChecked", args: false },
+      { ref: forget.ref, action: "press" },
+    ],
+  });
+}
+```
+
+| Status | Meaning |
+| --- | --- |
+| `accepted` | The control accepted and dispatched the action (or the value already matched). For synchronous controlled changes, the owner committed the new value; for async handlers such as a button’s `onPress` returning a promise, `accepted` reports dispatch only—not that the async work completed or succeeded. |
+| `requested` | A custom action returned `"requested"` directly without settling via `useSettleChange()`. |
+| `disabled` | The control is disabled or busy. |
+| `refused` | A handler declined it, or a controlled owner kept the old value. |
+| `unavailable` | The control has no such action, or the action is not allowed. |
+| `stale-ref` | The ref no longer points at a mounted control in front. Take a new snapshot. |
+| `invalid-step`, `invalid-arguments` | The step or its `args` failed validation. |
+| `confirmation-required`, `cancelled` | No confirmation handler is configured, another confirmation is already pending, or the person declined it. |
+| `failed` | The action threw. |
+
+<Callout kind="note">
+
+Arguments are validated at runtime by each action's guard (`action(accepts, run)`), because agents do not run the type checker.
+
+</Callout>
+
+## Scopes
+
+`AgentScope` groups controls so an agent can query `within` them, and marks whole regions as secret or hidden from agents.
+
+```tsx
+import { AgentScope } from "nitroui-kit/agent";
+import { Button } from "nitroui-kit/button";
+import { TextField } from "nitroui-kit/text-field";
+
+<AgentScope id="billing">
+  <AgentScope id="card" secret>
+    <TextField.Root label="Card number" />
+    <TextField.Root label="CVC" />
+  </AgentScope>
+</AgentScope>;
+
+<AgentScope id="debug" discoverable={false}>
+  <Button.Root label="Reset cache" onPress={() => {}} />
+</AgentScope>;
+```
+
+## Secrets are redacted
+
+A secret control (SecureField, or anything inside a `secret` scope) reports `value: "[redacted]"`, no text, range or options, and only `disabled` and `busy` in its state. The only action an agent may run on it is `focus`. A secret scope also redacts the control name. A SecureField outside a secret scope still exposes its label. Queries match only the remaining visible information.
+
+## Destructive actions need a person
+
+<Callout kind="danger">
+
+Mark the final delete, pay or send action with a localized `confirm`. When an agent runs it, the registry shows a native confirmation that only a person can approve; the action runs only if they do.
+
+</Callout>
+
+```tsx
+import { Button } from "nitroui-kit/button";
+
+export function DeleteAccountButton({ deleteAccount }: { deleteAccount(): void }) {
+  return (
+    <Button.Root
+      label="Delete account"
+      confirm={{ message: "Delete this account?", approveLabel: "Delete", cancelLabel: "Cancel" }}
+      onPress={() => deleteAccount()}
+    />
+  );
+}
+```
+
+The snapshot lists the action with `confirm: true`. While a confirmation is open, another otherwise available action returns `confirmation-required`. If the control unmounts or leaves the foreground before the person answers, the step returns `stale-ref` and nothing runs. Touch presses never ask: the person is already the one pressing.
+
+## Presentations
+
+Sheets, dialogs and other presentations cover the screen behind them. Wrap their content in `AgentPresentation` so their controls register in the foreground while the covered route is suspended; the kit's presenting families (ActionSheet, Dialog, Menu, Popover, Sheet, Select, DatePicker, TimePicker, DateRangePicker and Calendar.Sheet) do this for you.
+
+## Registering a custom control
+
+Custom controls register with `useAgentControl`. Describe the control and its actions; read the latest props inside `run`, which the registry calls with the `"agent"` source.
+
+```tsx
+import { action, noArgs, useAgentControl } from "nitroui-kit/agent";
+
+function useFavoriteAgent(id: string, favorite: boolean, toggle: (source: "agent") => "accepted" | "refused") {
+  useAgentControl(id, {
+    component: "FavoriteButton",
+    role: "button",
+    name: favorite ? "Remove from favorites" : "Add to favorites",
+    state: { selected: favorite },
+    actions: { toggle: action(noArgs, (_, source) => toggle(source)) },
+  });
+}
+```
+
+The first argument is the control's identity: change it when a reused native cell binds a different record, so old refs go stale.
+
+## Testing the contract
+
+`nitroui-kit/testing` gives a registry and a driver for unit tests, with an injectable confirmation. See [Testing](/docs/testing/).

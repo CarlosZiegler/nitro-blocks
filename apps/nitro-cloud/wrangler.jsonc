@@ -1,0 +1,68 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Template for a self-hosted Nitro Cloud. Replace each value marked REPLACE and see README.md.
+  // Never put the GitHub client secret, the OTA admin token or the install salt in this file.
+  //
+  // REPLACE: the Worker name shown in the Cloudflare dashboard.
+  "name": "nitro-cloud",
+  "main": "./src/server.ts",
+  "compatibility_date": "2026-11-23",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "observability": { "enabled": true },
+  // REPLACE: a hostname on a zone in your account, for example cloud.example.com.
+  // "routes": [{ "pattern": "cloud.example.com", "custom_domain": true }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      // REPLACE: `wrangler d1 create nitro-cloud` prints the id. Pick an EU jurisdiction there if
+      // your users are in the EU.
+      "database_name": "nitro-cloud",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "ARTIFACTS",
+      // REPLACE: a private bucket from `wrangler r2 bucket create`. Never enable public access.
+      "bucket_name": "nitro-cloud-artifacts"
+    }
+  ],
+  "ratelimits": [
+    {
+      // Device ingestion: batches per install and minute.
+      "name": "INGEST_LIMITER",
+      "namespace_id": "1701",
+      "simple": { "limit": 30, "period": 60 }
+    },
+    {
+      "name": "INGEST_IP_LIMITER",
+      "namespace_id": "1702",
+      "simple": { "limit": 120, "period": 60 }
+    },
+    {
+      "name": "INGEST_KEY_LIMITER",
+      "namespace_id": "1703",
+      "simple": { "limit": 300, "period": 60 }
+    },
+    {
+      "name": "INGEST_EDGE_LIMITER",
+      "namespace_id": "1704",
+      "simple": { "limit": 1200, "period": 60 }
+    }
+  ],
+  // Retention cleanup and OTA channel sync.
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "vars": {
+    // Days a private build artifact is kept in R2.
+    "ARTIFACT_RETENTION_DAYS": "30"
+  }
+  // Secrets (wrangler secret put …): GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, INSTALL_HASH_SALT,
+  // OTA_ADMIN_TOKEN and ADMIN_GITHUB_IDS (comma-separated numeric GitHub user IDs of administrators).
+  // OTA_ADMIN_ORIGINS is the comma-separated list of trusted OTA origins.
+  // Local development reads .dev.vars; see .dev.vars.example.
+  //
+  // Keep your real deployment values out of git: copy this file to wrangler.private.jsonc (git-ignored),
+  // fill it in and deploy with `NITRO_CLOUD_WRANGLER_CONFIG=wrangler.private.jsonc pnpm run deploy`.
+}

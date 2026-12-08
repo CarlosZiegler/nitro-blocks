@@ -1,0 +1,165 @@
+---
+title: Nitro Cloud for agents
+description: Manage projects, app enrollment, OTA settings and release diagnostics through MCP, the CLI or the management API.
+---
+
+## Set up access
+
+A dashboard administrator creates the first account credential under **Account automation tokens**. This works from the first-project screen or a project's Settings. Save the token when it appears.
+
+<CloudScreenshot screen="account-tokens" />
+
+| Token | Reach | Who can issue it |
+| --- | --- | --- |
+| Project | One project. An explicit `admin` grant allows project management. | A dashboard administrator, a project `admin` token for its own project, or an account token for a project in its installation. |
+| Account | All projects in one installation, including project creation. It requires `admin` and remains valid while its issuer retains administrator access. | A dashboard administrator, or an account token issuing another account token for the same administrator. |
+
+| Scope | Allows |
+| --- | --- |
+| `read` | Read project data, app registrations and ingest keys, OTA settings, release health and privacy policy. |
+| `builds:write` | Report builds, submissions, artifacts and build source maps with a project token. |
+| `updates:write` | Report OTA publications and update source maps with a project token. |
+| `admin` | Read and manage projects, apps, OTA settings and tokens within the token's reach. |
+
+Minting via MCP, CLI or API requires `admin` plus every scope you want to grant. Select `admin` explicitly. Add reporting scopes explicitly when delegating them, and use project tokens for the reporting endpoints.
+
+The dashboard reveals the plaintext once. List operations return metadata, including the prefix and revocation status. Revoke a lost or replaced token in Settings, with `tokens_revoke`, or with `nitro-ship cloud tokens revoke`. Revocation stops subsequent requests using that token.
+
+<CloudScreenshot screen="token-reveal" />
+
+## Connect an agent
+
+Install the skills from your checkout or an accessible repository URL.
+
+```sh
+npx skills add /path/to/nitro-ui-sdk --skill nitro-cloud --skill nitro-ship
+```
+
+Set `cloud.url` and a `cloud.token` reference in your untracked Nitro Ship config. Use Keychain, 1Password, an environment variable or a file outside the repository. `NITRO_CLOUD_TOKEN` takes precedence. Set `cloud.projectId` for reporting and to supply the default project for CLI commands.
+
+### Streamable HTTP
+
+Point your client at `https://cloud.example.com/mcp` and supply an `Authorization: Bearer …` header from its secret store. The endpoint accepts authenticated POST requests. Tool discovery is scoped to the credential on each request.
+
+For Claude Code, load the token into the shell and register the HTTP endpoint. Claude Code saves the header in its local MCP configuration. Use the stdio option below to keep the value in your credential store.
+
+```sh
+claude mcp add --transport http nitro-cloud https://cloud.example.com/mcp \
+  --header "Authorization: Bearer ${NITRO_CLOUD_TOKEN:?Load the Nitro Cloud token first}"
+```
+
+For Codex, run this command and inject the variable into the Codex process. For Cursor, use a remote server entry in your user MCP settings.
+
+```sh
+codex mcp add nitro-cloud --url https://cloud.example.com/mcp --bearer-token-env-var NITRO_CLOUD_TOKEN
+```
+
+```json
+{
+  "mcpServers": {
+    "nitro-cloud": {
+      "url": "https://cloud.example.com/mcp",
+      "headers": { "Authorization": "Bearer ${env:NITRO_CLOUD_TOKEN}" }
+    }
+  }
+}
+```
+
+### Stdio proxy
+
+Run `nitro-ship mcp` locally. It forwards tool requests to the same Streamable HTTP endpoint using the configured credential. Put Nitro Ship on the client's PATH or give its absolute executable path.
+
+```sh
+claude mcp add --transport stdio nitro-cloud -- nitro-ship mcp --config /path/to/nitro-ship.local.json
+codex mcp add nitro-cloud -- nitro-ship mcp --config /path/to/nitro-ship.local.json
+```
+
+In Cursor's MCP settings, replace the remote server entry with the following.
+
+```json
+{
+  "mcpServers": {
+    "nitro-cloud": {
+      "command": "nitro-ship",
+      "args": ["mcp", "--config", "/path/to/nitro-ship.local.json"]
+    }
+  }
+}
+```
+
+<CloudScreenshot screen="mcp" />
+
+This local MCP client session lists the 20 tools available to a project administrator for the Acme Notes demo project.
+
+### Mint a token over MCP
+
+Run `nitro-ship cloud tokens prepare` with a new private file path outside the repository. Pass the JSON result's `tokenHash` to `tokens_create` with the name, scopes and target project ID. Omit the project ID to mint an account token with an account credential. The server returns the token record ID. The plaintext stays in the private file.
+
+```sh
+nitro-ship cloud tokens prepare --save-token "$PRIVATE_TOKEN_FILE" --json
+```
+
+## CLI reference
+
+Run `nitro-ship cloud --help` for flags. Use `--config` to select your local config and `--project` to override its default project. With `--url`, supply `NITRO_CLOUD_TOKEN`. Use `--account` on token commands to target your account when a default project is configured. `--json` emits one JSON value with `ok` and `result` on success or `code` and `error` on failure.
+
+| Command group | Actions and inputs |
+| --- | --- |
+| `cloud projects` | `list`, `create --name`, `rename --name` |
+| `cloud apps` | `list`, `register --platform --bundle-id`, `ingest-key --app` |
+| `cloud ota` | `get --app`, `set --app --server --channels`, `sync`. Use `--clear` in place of `--server` to remove the origin. |
+| `cloud tokens` | `list`, `create --name --scopes --save-token`, `revoke --token-id`, `prepare --save-token` |
+| `cloud builds` | `list --platform --status` with optional filters, `get --build` |
+| `cloud submissions` | `list` |
+| `cloud updates` | `list`, `get --update` |
+| `cloud health` | `get` |
+| `cloud crashes` | `list`, `get --app --group` |
+| `cloud privacy` | `get` |
+
+This example uses an account token with `admin`, `builds:write` and `updates:write` in `NITRO_CLOUD_TOKEN`. Set `NITRO_CLOUD_URL` to your origin and choose a new private output path for the reporting token.
+
+```sh
+project_id=$(nitro-ship cloud projects create --url "$NITRO_CLOUD_URL" --name "Acme Notes" --json | jq -er .result.id)
+nitro-ship cloud apps register --url "$NITRO_CLOUD_URL" --project "$project_id" --platform ios --bundle-id com.example.notes --json
+nitro-ship cloud apps register --url "$NITRO_CLOUD_URL" --project "$project_id" --platform android --bundle-id com.example.notes --json
+nitro-ship cloud tokens create --url "$NITRO_CLOUD_URL" --project "$project_id" --name ship --scopes builds:write,updates:write --save-token "$PRIVATE_TOKEN_FILE" --json
+```
+
+Put each app's public ingest key in its Release observation resource. Configure the OTA origin and channels with `cloud ota set`. The installation sends its sync credential only to origins configured in `OTA_ADMIN_ORIGINS`. [Device integration](/docs/nitro-cloud/#record-launches)
+
+For crashes, list groups with `crashes_list` and inspect the latest stack with `crash_get`. Use `health_get` and `updates_list` to check a signed rollout. Publish and roll back updates with `nitro-ship update`. [OTA publishing](/docs/ota-updates/)
+
+## Call the API directly
+
+The management API lives under `/api/v1`. Send `Authorization: Bearer …` and pass write inputs as JSON. For token reads and revocation, use the `projectId` query parameter to target a project. Omitting it targets the caller's account.
+
+| Resource | Method and path |
+| --- | --- |
+| Projects | `GET /projects`, `POST /projects`, `PATCH /projects/{projectId}` |
+| Apps and public keys | `GET /projects/{projectId}/apps`, `POST /projects/{projectId}/apps`, `GET /projects/{projectId}/apps/{appId}/ingest-key` |
+| OTA configuration | `GET /projects/{projectId}/apps/{appId}/ota`, `PUT /projects/{projectId}/apps/{appId}/ota`, `POST /projects/{projectId}/ota/sync` |
+| Tokens | `GET /tokens`, `POST /tokens`, `DELETE /tokens/{tokenId}` |
+| Release and launch data | `GET /projects/{projectId}/builds`, `GET /projects/{projectId}/builds/{buildId}`, `GET /projects/{projectId}/submissions`, `GET /projects/{projectId}/updates`, `GET /projects/{projectId}/updates/{updateId}`, `GET /projects/{projectId}/health` |
+| Crashes and privacy | `GET /projects/{projectId}/crashes`, `GET /projects/{projectId}/apps/{appId}/crashes/{groupId}`, `GET /projects/{projectId}/privacy` |
+
+Create or rename a project with a JSON body containing `name`. Register an app with `bundleId` and `platform` (`ios` or `android`). For OTA configuration, send `server` as an HTTPS origin or `null`, plus `channels` as an array of one to ten channel names. Send `{}` to the sync endpoint.
+
+Filter the build list with the optional query parameters `platform` and `status` (`running`, `succeeded`, `failed` or `canceled`). Keep path parameters in the URL only.
+
+`POST /tokens` accepts `name`, `scopes`, an optional `projectId` and an optional `tokenHash`. Providing the SHA-256 digest keeps the plaintext on your machine, as with `--save-token`. Without a digest, the API generates the token and includes it in the creation response.
+
+The privacy endpoint reports effective retention and consent policy. Retention uses installation configuration and consent is set in the app. Management writes record the actor, action, target and time in the D1 audit log.
+
+## Behaviors to know
+
+| Symptom | Check |
+| --- | --- |
+| `apps_list` or `apps_register` is missing or returns HTTP 403 | Management reads require `read` or `admin`. App registration through MCP, CLI or API requires `admin`. A `builds:write` token can still enroll a new app as part of its first build report. |
+| `projects_create` is missing | Use an account token. The project token's tool list omits project creation even with `admin`. |
+| `tokens_create` asks for a digest | Run `nitro-ship cloud tokens prepare` and pass `tokenHash`. MCP never returns the plaintext. |
+| App registration is refused in a second project | Each bundle ID and platform pair belongs to one project across the installation. |
+| Token calls return HTTP 429 | After 20 failed token checks from one client IP in a UTC minute, subsequent checks return 429 with `Retry-After: 60`. Wait before retrying with the corrected credential. |
+| The stdio client reports a generic connection or tool error | The proxy hides upstream HTTP status details, including 401, 403 and 429. Check the URL, token and scopes first. Use the CLI or a direct HTTP client to inspect the status. |
+| A browser or probe gets HTTP 405 at `/mcp` | Use Streamable HTTP over POST. An authenticated GET returns 405 with `Allow: POST`. |
+
+Treat ingest keys as public app configuration and bearer tokens as secrets. Keep real project IDs and keys out of Git. [Local producer configuration](/docs/self-host-nitro-cloud/#4-sign-in-and-connect-your-producers)

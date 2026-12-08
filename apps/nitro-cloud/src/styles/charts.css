@@ -1,0 +1,169 @@
+/* Tailwind v4 for the Bklit and shadcn components, without preflight. */
+@layer theme, base, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "tw-animate-css";
+
+@layer base {
+  :where(button, input) {
+    color: inherit;
+    background-color: transparent;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+}
+
+/* Dark follows the theme switch (data-theme) and, without one, the system setting. */
+@custom-variant dark {
+  :root[data-theme="dark"] & {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) & {
+      @slot;
+    }
+  }
+}
+@source "../components";
+@source "../routes";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --radius-xl: var(--radius-l);
+  --color-card: var(--card-surface);
+  --color-primary: var(--primary);
+  --color-accent: var(--paper-3);
+  --color-accent-foreground: var(--ink);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--ink);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-chart-line-primary: var(--chart-line-primary);
+  --color-chart-line-secondary: var(--chart-line-secondary);
+  --color-chart-brush-border: var(--chart-brush-border);
+  --color-chart-tooltip-background: var(--chart-tooltip-background);
+  --color-chart-tooltip-foreground: var(--chart-tooltip-foreground);
+  --color-chart-tooltip-muted: var(--chart-tooltip-muted);
+  --color-chart-scale-02: var(--chart-scale-02);
+  --color-chart-scale-03: var(--chart-scale-03);
+  --color-chart-scale-04: var(--chart-scale-04);
+  --color-chart-scale-05: var(--chart-scale-05);
+  --color-chart-segment-line: var(--chart-segment-line);
+  --color-chart-segment-background: var(--chart-segment-background);
+  --color-chart-marker-badge-foreground: var(--chart-marker-badge-foreground);
+  --color-chart-marker-badge-background: var(--chart-marker-badge-background);
+  --color-chart-indicator-secondary-color: var(--chart-indicator-secondary-color);
+  --color-chart-indicator-color: var(--chart-indicator-color);
+  --color-chart-scale-pattern-color: var(--chart-scale-pattern-color);
+  --chart-scale-05: var(--chart-scale-05);
+  --chart-scale-04: var(--chart-scale-04);
+  --chart-scale-03: var(--chart-scale-03);
+  --chart-scale-02: var(--chart-scale-02);
+  --color-chart-scale-01: var(--chart-scale-01);
+  --color-chart-scale-mix: var(--chart-scale-mix);
+  --color-chart-label: var(--chart-label);
+  --color-chart-marker-foreground: var(--chart-marker-foreground);
+  --color-chart-marker-border: var(--chart-marker-border);
+  --color-chart-marker-background: var(--chart-marker-background);
+  --chart-tooltip-muted: var(--chart-tooltip-muted);
+  --chart-tooltip-foreground: var(--chart-tooltip-foreground);
+  --chart-tooltip-background: var(--chart-tooltip-background);
+  --chart-brush-border: var(--chart-brush-border);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-crosshair: var(--chart-crosshair);
+  --chart-line-secondary: var(--chart-line-secondary);
+  --chart-line-primary: var(--chart-line-primary);
+  --color-chart-foreground-muted: var(--chart-foreground-muted);
+  --color-chart-foreground: var(--chart-foreground);
+  --color-chart-background: var(--chart-background);
+  --color-chart-negative: var(--chart-negative);
+  --color-chart-positive: var(--chart-positive);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-invert-foreground: var(--invert-foreground);
+  --color-invert: var(--invert);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning: var(--warning);
+  --color-info-foreground: var(--info-foreground);
+  --color-info: var(--info);
+  --color-success-foreground: var(--success-foreground);
+  --color-success: var(--success);
+  --color-destructive-foreground: var(--destructive-foreground);
+}
+
+/*
+ * Bklit chart tokens mapped onto Nitro Cloud's tokens (app.css). light-dark() follows the
+ * color-scheme set by the theme switch, so one block serves both modes.
+ */
+:root {
+  --background: var(--card);
+  --foreground: var(--ink);
+  --muted: var(--paper-2);
+  --muted-foreground: var(--ink-3);
+  --border: var(--rule);
+  --popover: var(--card);
+  --popover-foreground: var(--ink);
+
+  --chart-1: var(--viz-1);
+  --chart-2: var(--viz-2);
+  --chart-3: var(--viz-3);
+  --chart-4: var(--viz-muted);
+  --chart-5: var(--ink);
+  --chart-positive: var(--ok);
+  --chart-negative: var(--viz-bad);
+  --chart-background: var(--card);
+  --chart-foreground: var(--ink);
+  --chart-foreground-muted: var(--ink-3);
+  --chart-line-primary: var(--viz-1);
+  --chart-line-secondary: var(--viz-2);
+  --chart-crosshair: var(--ink-3);
+  --chart-grid: var(--rule-soft);
+  --chart-brush-border: var(--chart-grid);
+  --chart-tooltip-background: var(--card);
+  --chart-tooltip-foreground: var(--ink);
+  --chart-tooltip-muted: var(--ink-3);
+  --chart-marker-background: var(--paper-2);
+  --chart-marker-border: var(--rule);
+  --chart-marker-foreground: var(--ink-2);
+  --chart-label: var(--ink-3);
+  --chart-scale-mix: var(--card);
+  --chart-scale-01: var(--paper-3);
+  --chart-scale-02: color-mix(in oklab, var(--chart-1) 35%, var(--chart-scale-mix));
+  --chart-scale-03: color-mix(in oklab, var(--chart-1) 55%, var(--chart-scale-mix));
+  --chart-scale-04: color-mix(in oklab, var(--chart-1) 78%, var(--chart-scale-mix));
+  --chart-scale-05: var(--chart-1);
+  --chart-scale-pattern-color: var(--card);
+  --chart-indicator-color: var(--ink);
+  --chart-indicator-secondary-color: var(--paper-3);
+  --chart-marker-badge-background: var(--ink);
+  --chart-marker-badge-foreground: var(--paper);
+  --chart-segment-background: light-dark(oklch(0.756 0 0 / 0.06), oklch(0.41 0.0127 248.14 / 0.25));
+  --chart-segment-line: light-dark(oklch(0.5 0 0 / 0.25), oklch(1 0 0 / 0.25));
+  /* ReUI badge and frame tokens, mapped onto Nitro Cloud's status colors (AA on their tints). */
+  --card-surface: var(--card);
+  --primary: var(--accent-strong);
+  --secondary: var(--paper-2);
+  --primary-foreground: var(--accent-ink);
+  --input: var(--rule-strong);
+  --ring: var(--focus);
+  --destructive: var(--bad);
+  --destructive-foreground: var(--bad);
+  --success: var(--ok);
+  --success-foreground: var(--ok);
+  --info-foreground: var(--info);
+  --warning: var(--warn);
+  --warning-foreground: var(--warn);
+  --invert: var(--ink);
+  --invert-foreground: var(--paper);
+}

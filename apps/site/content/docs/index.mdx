@@ -1,0 +1,27 @@
+---
+title: Introduction
+description: Build NitroUI apps with 89 component families that render as native iOS and Android views.
+---
+
+[NitroUI vs React Native / Expo](/docs/nitroui-vs-react-native/) · [Installation](/docs/installation/) · [Components](/docs/components/)
+
+[Try it on iPhone (TestFlight)](https://testflight.apple.com/join/dD1K2Zys)
+
+```tsx
+import { Button } from "nitroui-kit/button";
+import { ThemeProvider } from "nitroui-kit/theme";
+
+export function SaveButton({ onSave }: { onSave(): void }) {
+  return (
+    <ThemeProvider scheme="light">
+      <Button.Root label="Save" onPress={onSave} />
+    </ThemeProvider>
+  );
+}
+```
+
+NitroUI renders UIKit and Android views directly. The kit adds controls, fields, collections and presentations with accessible names and typed styles. See [Platform support](/docs/platform-support/) for availability.
+
+Import each family from its package subpath. Compound parts such as `Button.Root` and `Button.Label` let you change what a control renders. When you need to call a mounted control from code, use a [controller](/docs/controllers/).
+
+`ThemeProvider` uses Slate by default. [Customize your theme](/docs/theming/) or [style a component’s parts](/docs/styles/).

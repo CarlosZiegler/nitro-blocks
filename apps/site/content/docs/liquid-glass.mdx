@@ -1,0 +1,86 @@
+---
+title: Liquid Glass
+description: Where the kit draws Liquid Glass on iOS 26, how MaterialView and MaterialGroup work, and the rules for the opaque fallback on older iOS, Android and reduced transparency.
+---
+
+iOS 26 draws floating controls on Liquid Glass: a material that refracts and tints the content behind it. The kit uses it where iOS does, in the navigation layer that floats above content, and draws an opaque token surface everywhere else.
+
+## Where glass is used
+
+Glass belongs to floating chrome: buttons and toolbars over content, toasts, sheet handles, segmented pills, popovers and system overlays. Card also offers an explicit glass variant.
+
+## When glass is drawn
+
+`ThemeProvider` resolves a single `material` value, which `MaterialView`, `MaterialGroup` and kit-rendered glass surfaces read:
+
+```ts
+import { resolveMaterial } from "nitroui-kit/theme";
+
+const material = resolveMaterial(true, false); // Request glass with reduced transparency off.
+```
+
+| Input | Where it comes from | Effect when it fails |
+| --- | --- | --- |
+| `glass` | The `glass` prop of `ThemeProvider` (default `true`) | `MaterialView`, `MaterialGroup` and kit-rendered glass surfaces draw their opaque fallback. |
+| `isLiquidGlassSupported` | `nitro-ui-glass`: true on iOS 26 and later | Older iOS and Android draw the fallback. |
+| `reducedTransparency` | The live iOS Reduce Transparency setting or the `reducedTransparency` prop | Either one switches kit surfaces to their opaque fallback. |
+
+In the opaque fallback, `MaterialView` renders a `View` whose fill is `fallback?.background ?? tint ?? tokens.colors.overlay` and whose border color is `fallback?.borderColor ?? (tint ? undefined : tokens.colors.border)`. A tinted view without an explicit `fallback.borderColor` draws no default hairline. Whenever a fallback border color resolves, `MaterialView` adds `borderWidth: 1` (`{ borderWidth: 1, ...layout }`), which you can override with `layout.borderWidth`. Explicit `style.background` and `style.borderColor` also override the calculated fill and stroke. Hit areas and accessibility stay on the control inside.
+
+**Rule and exceptions:** turning `glass={false}` on `ThemeProvider` switches kit-rendered glass surfaces—including `Button`'s `glass` and `glass-prominent` variants, `Toast`, `Sheet`'s handle and `Toolbar`—to their opaque token fallback everywhere. Families that read the system material directly (UIKit menus, alerts and action sheets) follow system appearance, not the `glass` prop; `Popover` forwards `ThemeProvider`'s `material` to its native host (`glass={theme.material === "glass"}`), so `glass={false}` replaces its translucent background with `tokens.colors.overlay`.
+
+<GlassComparison />
+
+## MaterialView
+
+`MaterialView` from `nitroui-kit/material` is the one glass primitive. It renders NitroUI's `LiquidGlassView` when the theme's material is `glass`, and a plain `View` with the fallback fill otherwise. It carries no semantics or action; put a labeled control inside it.
+
+```tsx
+import { Icon } from "nitroui-kit/icon";
+import { IconButton } from "nitroui-kit/icon-button";
+import { MaterialView } from "nitroui-kit/material";
+import { useTokens } from "nitroui-kit/theme";
+
+function FloatingShare({ onShare }: { onShare(): void }) {
+  const tokens = useTokens();
+  return (
+    <MaterialView
+      interactive
+      style={{ cornerRadius: tokens.radius.full }}
+      fallback={{ background: tokens.colors.overlay, borderColor: tokens.colors.border }}
+    >
+      <IconButton.Root
+        label="Share"
+        onPress={onShare}
+        icon={({ color, size }) => <Icon symbol="square.and.arrow.up" color={color} size={size} />}
+      />
+    </MaterialView>
+  );
+}
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `effect` | `"regular" \| "clear"` | `"regular"` | The glass effect when glass is drawn. |
+| `interactive` | `boolean` | `false` | The glass reacts to touch. Activation stays with the control inside. |
+| `tint` | `ColorValue` | none | Tints the glass, such as the accent for a prominent glass button. Also the fallback fill when `fallback` is not set (with no default hairline border unless `fallback.borderColor` is given). |
+| `fallback` | `{ background: ColorValue; borderColor?: ColorValue }` | `overlay` fill with `border` hairline (unless `tint` is set) | The opaque fill and optional border when glass is not drawn. A resolved border color adds `borderWidth: 1` unless `layout.borderWidth` overrides it. |
+| `layout`, `style` | NitroUI `SharedViewProps` | none | Applied in both looks. |
+| `gestureRecognizers` | `SharedViewProps["gestureRecognizers"]` | none | Native gesture recognizers forwarded to the glass or fallback view. |
+| `isUserInteractionEnabled` | `boolean` | none | Forwarded to the underlying native view. |
+| `children` | `ReactNode` | none | Optional content inside the material surface. |
+
+## MaterialGroup
+
+Nearby glass shapes look best when they merge into one material, as iOS toolbars do. `MaterialGroup` wraps them in NitroUI's `LiquidGlassContainerView` when glass is drawn and in a plain `View` otherwise. In the fallback, `MaterialGroup` forwards `layout` directly without setting a row direction, so pass `layout={{ flexDirection: "row", ... }}` when you want a horizontal group.
+
+```tsx
+import { MaterialGroup, MaterialView } from "nitroui-kit/material";
+
+<MaterialGroup spacing={12} layout={{ flexDirection: "row", gap: 8 }}>
+  <MaterialView interactive>{/* Light / Dark toggle */}</MaterialView>
+  <MaterialView interactive>{/* Glass on / off toggle */}</MaterialView>
+</MaterialGroup>;
+```
+
+`spacing` (default `16`) is the distance at which shapes start to merge. The example app's floating theme controls are built this way.
