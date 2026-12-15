@@ -51,10 +51,10 @@
     "react@19.3.0"
   ],
   "registryDependencies": [
-    "https://nitroui.zietec.dev/r/button.json",
-    "https://nitroui.zietec.dev/r/carousel.json",
-    "https://nitroui.zietec.dev/r/close-button.json",
-    "https://nitroui.zietec.dev/r/icon-button.json",
-    "https://nitroui.zietec.dev/r/progress.json"
+    "https://nitroblocks.dev/r/button.json",
+    "https://nitroblocks.dev/r/carousel.json",
+    "https://nitroblocks.dev/r/close-button.json",
+    "https://nitroblocks.dev/r/icon-button.json",
+    "https://nitroblocks.dev/r/progress.json"
   ]
 }

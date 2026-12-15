@@ -39,6 +39,6 @@
     "react@19.3.0"
   ],
   "registryDependencies": [
-    "https://nitroui.zietec.dev/r/amount-field.json"
+    "https://nitroblocks.dev/r/amount-field.json"
   ]
 }

@@ -52,12 +52,12 @@
     "react@19.3.0"
   ],
   "registryDependencies": [
-    "https://nitroui.zietec.dev/r/action-sheet.json",
-    "https://nitroui.zietec.dev/r/button.json",
-    "https://nitroui.zietec.dev/r/checkbox.json",
-    "https://nitroui.zietec.dev/r/empty-state.json",
-    "https://nitroui.zietec.dev/r/icon-button.json",
-    "https://nitroui.zietec.dev/r/progress.json",
-    "https://nitroui.zietec.dev/r/skeleton.json"
+    "https://nitroblocks.dev/r/action-sheet.json",
+    "https://nitroblocks.dev/r/button.json",
+    "https://nitroblocks.dev/r/checkbox.json",
+    "https://nitroblocks.dev/r/empty-state.json",
+    "https://nitroblocks.dev/r/icon-button.json",
+    "https://nitroblocks.dev/r/progress.json",
+    "https://nitroblocks.dev/r/skeleton.json"
   ]
 }

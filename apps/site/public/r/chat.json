@@ -57,10 +57,10 @@
     "react@19.3.0"
   ],
   "registryDependencies": [
-    "https://nitroui.zietec.dev/r/avatar.json",
-    "https://nitroui.zietec.dev/r/icon-button.json",
-    "https://nitroui.zietec.dev/r/pressable-feedback.json",
-    "https://nitroui.zietec.dev/r/progress.json",
-    "https://nitroui.zietec.dev/r/text-area.json"
+    "https://nitroblocks.dev/r/avatar.json",
+    "https://nitroblocks.dev/r/icon-button.json",
+    "https://nitroblocks.dev/r/pressable-feedback.json",
+    "https://nitroblocks.dev/r/progress.json",
+    "https://nitroblocks.dev/r/text-area.json"
   ]
 }

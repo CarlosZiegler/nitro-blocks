@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "@nitroui",
-  "homepage": "https://nitroui.zietec.dev",
+  "homepage": "https://nitroblocks.dev",
   "items": [
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
@@ -25,7 +25,7 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/separator.json"
+        "https://nitroblocks.dev/r/separator.json"
       ],
       "files": [
         {
@@ -131,7 +131,7 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/amount-field.json"
+        "https://nitroblocks.dev/r/amount-field.json"
       ],
       "files": [
         {
@@ -227,8 +227,8 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/button.json",
-        "https://nitroui.zietec.dev/r/keypad.json"
+        "https://nitroblocks.dev/r/button.json",
+        "https://nitroblocks.dev/r/keypad.json"
       ],
       "files": [
         {
@@ -280,7 +280,7 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/chip.json"
+        "https://nitroblocks.dev/r/chip.json"
       ],
       "files": [
         {
@@ -489,9 +489,9 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/button.json",
-        "https://nitroui.zietec.dev/r/glass-surface.json",
-        "https://nitroui.zietec.dev/r/link-button.json"
+        "https://nitroblocks.dev/r/button.json",
+        "https://nitroblocks.dev/r/glass-surface.json",
+        "https://nitroblocks.dev/r/link-button.json"
       ],
       "files": [
         {
@@ -533,7 +533,7 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/pressable-feedback.json"
+        "https://nitroblocks.dev/r/pressable-feedback.json"
       ],
       "files": [
         {
@@ -697,11 +697,11 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/avatar.json",
-        "https://nitroui.zietec.dev/r/icon-button.json",
-        "https://nitroui.zietec.dev/r/pressable-feedback.json",
-        "https://nitroui.zietec.dev/r/progress.json",
-        "https://nitroui.zietec.dev/r/text-area.json"
+        "https://nitroblocks.dev/r/avatar.json",
+        "https://nitroblocks.dev/r/icon-button.json",
+        "https://nitroblocks.dev/r/pressable-feedback.json",
+        "https://nitroblocks.dev/r/progress.json",
+        "https://nitroblocks.dev/r/text-area.json"
       ],
       "files": [
         {
@@ -887,9 +887,9 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/button.json",
-        "https://nitroui.zietec.dev/r/icon-button.json",
-        "https://nitroui.zietec.dev/r/pressable-feedback.json"
+        "https://nitroblocks.dev/r/button.json",
+        "https://nitroblocks.dev/r/icon-button.json",
+        "https://nitroblocks.dev/r/pressable-feedback.json"
       ],
       "files": [
         {
@@ -1016,13 +1016,13 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/action-sheet.json",
-        "https://nitroui.zietec.dev/r/button.json",
-        "https://nitroui.zietec.dev/r/checkbox.json",
-        "https://nitroui.zietec.dev/r/empty-state.json",
-        "https://nitroui.zietec.dev/r/icon-button.json",
-        "https://nitroui.zietec.dev/r/progress.json",
-        "https://nitroui.zietec.dev/r/skeleton.json"
+        "https://nitroblocks.dev/r/action-sheet.json",
+        "https://nitroblocks.dev/r/button.json",
+        "https://nitroblocks.dev/r/checkbox.json",
+        "https://nitroblocks.dev/r/empty-state.json",
+        "https://nitroblocks.dev/r/icon-button.json",
+        "https://nitroblocks.dev/r/progress.json",
+        "https://nitroblocks.dev/r/skeleton.json"
       ],
       "files": [
         {
@@ -1118,7 +1118,7 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/calendar.json"
+        "https://nitroblocks.dev/r/calendar.json"
       ],
       "files": [
         {
@@ -1160,8 +1160,8 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/calendar.json",
-        "https://nitroui.zietec.dev/r/icon-button.json"
+        "https://nitroblocks.dev/r/calendar.json",
+        "https://nitroblocks.dev/r/icon-button.json"
       ],
       "files": [
         {
@@ -1203,10 +1203,10 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/button.json",
-        "https://nitroui.zietec.dev/r/chip.json",
-        "https://nitroui.zietec.dev/r/date-picker.json",
-        "https://nitroui.zietec.dev/r/icon-button.json"
+        "https://nitroblocks.dev/r/button.json",
+        "https://nitroblocks.dev/r/chip.json",
+        "https://nitroblocks.dev/r/date-picker.json",
+        "https://nitroblocks.dev/r/icon-button.json"
       ],
       "files": [
         {
@@ -1407,7 +1407,7 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/amount-field.json"
+        "https://nitroblocks.dev/r/amount-field.json"
       ],
       "files": [
         {
@@ -1488,9 +1488,9 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/button.json",
-        "https://nitroui.zietec.dev/r/icon-button.json",
-        "https://nitroui.zietec.dev/r/pressable-feedback.json"
+        "https://nitroblocks.dev/r/button.json",
+        "https://nitroblocks.dev/r/icon-button.json",
+        "https://nitroblocks.dev/r/pressable-feedback.json"
       ],
       "files": [
         {
@@ -1768,8 +1768,8 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/button.json",
-        "https://nitroui.zietec.dev/r/pressable-feedback.json"
+        "https://nitroblocks.dev/r/button.json",
+        "https://nitroblocks.dev/r/pressable-feedback.json"
       ],
       "files": [
         {
@@ -1815,11 +1815,11 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/button.json",
-        "https://nitroui.zietec.dev/r/carousel.json",
-        "https://nitroui.zietec.dev/r/close-button.json",
-        "https://nitroui.zietec.dev/r/icon-button.json",
-        "https://nitroui.zietec.dev/r/progress.json"
+        "https://nitroblocks.dev/r/button.json",
+        "https://nitroblocks.dev/r/carousel.json",
+        "https://nitroblocks.dev/r/close-button.json",
+        "https://nitroblocks.dev/r/icon-button.json",
+        "https://nitroblocks.dev/r/progress.json"
       ],
       "files": [
         {
@@ -2121,7 +2121,7 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/pressable-feedback.json"
+        "https://nitroblocks.dev/r/pressable-feedback.json"
       ],
       "files": [
         {
@@ -2212,7 +2212,7 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/separator.json"
+        "https://nitroblocks.dev/r/separator.json"
       ],
       "files": [
         {
@@ -2279,7 +2279,7 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/segmented-control.json"
+        "https://nitroblocks.dev/r/segmented-control.json"
       ],
       "files": [
         {
@@ -2376,7 +2376,7 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/icon-button.json"
+        "https://nitroblocks.dev/r/icon-button.json"
       ],
       "files": [
         {
@@ -2417,7 +2417,7 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/keypad.json"
+        "https://nitroblocks.dev/r/keypad.json"
       ],
       "files": [
         {
@@ -2503,7 +2503,7 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/dialog.json"
+        "https://nitroblocks.dev/r/dialog.json"
       ],
       "files": [
         {
@@ -2722,8 +2722,8 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/grid.json",
-        "https://nitroui.zietec.dev/r/reorderable-list.json"
+        "https://nitroblocks.dev/r/grid.json",
+        "https://nitroblocks.dev/r/reorderable-list.json"
       ],
       "files": [
         {
@@ -2834,7 +2834,7 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/pressable-feedback.json"
+        "https://nitroblocks.dev/r/pressable-feedback.json"
       ],
       "files": [
         {
@@ -3376,9 +3376,9 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/amount-field.json",
-        "https://nitroui.zietec.dev/r/button.json",
-        "https://nitroui.zietec.dev/r/separator.json"
+        "https://nitroblocks.dev/r/amount-field.json",
+        "https://nitroblocks.dev/r/button.json",
+        "https://nitroblocks.dev/r/separator.json"
       ],
       "files": [
         {
@@ -3544,7 +3544,7 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/separator.json"
+        "https://nitroblocks.dev/r/separator.json"
       ],
       "files": [
         {
@@ -3610,7 +3610,7 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/chip.json"
+        "https://nitroblocks.dev/r/chip.json"
       ],
       "files": [
         {
@@ -3915,8 +3915,8 @@
         "react@19.3.0"
       ],
       "registryDependencies": [
-        "https://nitroui.zietec.dev/r/button.json",
-        "https://nitroui.zietec.dev/r/pressable-feedback.json"
+        "https://nitroblocks.dev/r/button.json",
+        "https://nitroblocks.dev/r/pressable-feedback.json"
       ],
       "files": [
         {

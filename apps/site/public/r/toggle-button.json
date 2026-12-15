@@ -58,7 +58,7 @@
     "react@19.3.0"
   ],
   "registryDependencies": [
-    "https://nitroui.zietec.dev/r/button.json",
-    "https://nitroui.zietec.dev/r/pressable-feedback.json"
+    "https://nitroblocks.dev/r/button.json",
+    "https://nitroblocks.dev/r/pressable-feedback.json"
   ]
 }

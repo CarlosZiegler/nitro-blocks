@@ -40,6 +40,6 @@
     "react@19.3.0"
   ],
   "registryDependencies": [
-    "https://nitroui.zietec.dev/r/dialog.json"
+    "https://nitroblocks.dev/r/dialog.json"
   ]
 }

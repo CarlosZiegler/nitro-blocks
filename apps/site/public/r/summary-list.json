@@ -45,8 +45,8 @@
     "react@19.3.0"
   ],
   "registryDependencies": [
-    "https://nitroui.zietec.dev/r/amount-field.json",
-    "https://nitroui.zietec.dev/r/button.json",
-    "https://nitroui.zietec.dev/r/separator.json"
+    "https://nitroblocks.dev/r/amount-field.json",
+    "https://nitroblocks.dev/r/button.json",
+    "https://nitroblocks.dev/r/separator.json"
   ]
 }

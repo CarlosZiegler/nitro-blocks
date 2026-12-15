@@ -39,8 +39,8 @@
     "react@19.3.0"
   ],
   "registryDependencies": [
-    "https://nitroui.zietec.dev/r/button.json",
-    "https://nitroui.zietec.dev/r/glass-surface.json",
-    "https://nitroui.zietec.dev/r/link-button.json"
+    "https://nitroblocks.dev/r/button.json",
+    "https://nitroblocks.dev/r/glass-surface.json",
+    "https://nitroblocks.dev/r/link-button.json"
   ]
 }
