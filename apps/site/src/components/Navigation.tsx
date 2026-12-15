@@ -3,7 +3,7 @@ import { useTheme } from "next-themes";
 import { Globe, Moon, Sun } from "lucide-react";
 import { languageNames, languageTag, languages, pathFor } from "../lib/languages";
 import { useLocale } from "../lib/locale";
-import { frameworkUrl, frameworkRepositoryUrl } from "../lib/site";
+import { frameworkUrl, frameworkRepositoryUrl, kitRepositoryUrl } from "../lib/site";
 import { changelogPath, changelogTitle } from "../lib/changelog";
 
 export function Logo({ height = 24 }: { height?: number }) {
@@ -63,7 +63,8 @@ export function WipBanner() {
       <div className="wip-banner-inner">
         <span aria-hidden="true" className="wip-banner-dot" />
         <span>
-          {t("NitroUI Kit is a work in progress. The source code will be available soon.")}
+          {t("NitroUI Kit is a work in progress.")}{" "}
+          <a href={kitRepositoryUrl}>{t("View source on GitHub")}</a>
         </span>
       </div>
     </div>
@@ -131,6 +132,7 @@ export function Footer() {
             [changelogTitle, url(changelogPath)],
             ["Community", url("/docs/community/")],
             ["Built for NitroUI", frameworkUrl],
+            ["NitroUI Kit on GitHub", kitRepositoryUrl],
             ["NitroUI on GitHub", frameworkRepositoryUrl],
             ["Privacy policy", url("/privacy/")],
           ].map(([label, href]) => (
