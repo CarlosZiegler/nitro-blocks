@@ -6,7 +6,7 @@ An independent component kit for standalone NitroUI 0.6.1 apps. It pairs native 
 
 ### Install the package
 
-The [installation guide](INSTALL.md) shows how to pack a local tarball and add it to a standalone app. Make `nitro-ui-glass@0.6.1` and `nitro-links@0.6.1` direct app dependencies, then run `bun run nitro-ui prepare` from the app directory to discover and integrate the native modules. Rebuild the app when its native dependencies change. Import components from their family subpaths.
+The [installation guide](INSTALL.md) covers npm releases and local builds for standalone apps. Make `nitro-ui-glass@0.6.1` and `nitro-links@0.6.1` direct app dependencies, then run `bun run nitro-ui prepare` from the app directory to discover and integrate the native modules. Rebuild the app when its native dependencies change. Import components from their family subpaths.
 
 In this monorepo, `apps/example` already depends on the package through the workspace.
 

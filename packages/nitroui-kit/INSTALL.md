@@ -4,7 +4,18 @@ Start with a standalone NitroUI 0.6.1 app and its Bun-based native toolchain. Th
 
 ## Install the package
 
-**Install `nitroui-kit` before running shadcn.** During early access the kit is not published on npm. For an unpublished version, use the [GitHub repository](https://github.com/CarlosZiegler/nitro-ui-sdk) and a local tarball. From the directory containing your app, run the following commands. Skip this step if you already have the archive.
+**Install `nitroui-kit` before running shadcn.** Check the [installation guide](https://nitroui.zietec.dev/docs/installation/) for the current package source.
+
+For a release available on npm, remove any local resolution for the kit and run these commands in the app directory.
+
+```sh
+bun add nitroui-kit nitro-ui-glass@0.6.1 nitro-links@0.6.1
+bun run nitro-ui prepare
+```
+
+### Unpublished versions
+
+For an unpublished version, use the [GitHub repository](https://github.com/CarlosZiegler/nitro-ui-sdk) and a local tarball. From the directory containing your app, run the following commands. Skip this step if you already have the archive.
 
 ```sh
 git clone https://github.com/CarlosZiegler/nitro-ui-sdk.git
@@ -21,7 +32,7 @@ bun add ./vendor/nitroui-kit-0.1.0.tgz nitro-ui-glass@0.6.1 nitro-links@0.6.1
 bun run nitro-ui prepare
 ```
 
-For a version published on npm, omit the archive steps, remove the local resolution if present, and use the package name in `bun add`. The [installation guide](https://nitroui.zietec.dev/docs/installation/) shows the current release commands.
+### Prepare the app
 
 Rebuild the iOS or Android app after changing its native dependencies. The example inside this monorepo already depends on the package through the workspace. A prepared app can use all families through package exports:
 

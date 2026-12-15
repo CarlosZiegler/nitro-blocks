@@ -6,7 +6,7 @@ Copy a family only when the task needs to change its code. To change only how it
 
 ## Steps
 
-1. The package must be installed first (`INSTALL.md`). Before `nitroui-kit` is published to npm, shadcn asks the package manager for the kit version range (`nitroui-kit@^0.1.0`). Use the local archive and Bun `resolutions` entry in [Install the package](../../../INSTALL.md#install-the-package).
+1. The package must be installed first (`INSTALL.md`). The shadcn CLI asks the package manager for the kit version range (`nitroui-kit@^0.1.0`). Only for unpublished versions, use the local archive and Bun `resolutions` entry in [Install the package](../../../INSTALL.md#install-the-package).
 2. From the app directory, add any component directly from its public URL (no `registries` config required) and prepare native code:
 
    ```sh

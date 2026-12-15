@@ -6,7 +6,7 @@ The blobs are a signed-distance shader with a smooth union (Metal on iOS, AGSL o
 
 ## Installation
 
-The npm package is in [early access](https://nitroui.zietec.dev/docs/installation/#early-access). Run this command after public release.
+Check the [installation guide](https://nitroui.zietec.dev/docs/installation/) for availability. For releases on npm, run the following commands.
 
 ```sh
 bun add nitroui-kit nitro-ui-glass@0.6.1 nitro-links@0.6.1
