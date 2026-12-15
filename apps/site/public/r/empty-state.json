@@ -22,8 +22,14 @@
       "content": "/*\nMIT License\n\nCopyright (c) 2026 Carlos Ziegler\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies\nof the Software, and to permit persons to whom the Software is furnished to do\nso, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n\nimport { definePrimitive } from \"nitroui-kit/core\";\nimport type { TextVariant } from \"nitroui-kit/theme\";\n\nexport type EmptyStateSize = \"compact\" | \"regular\";\nexport type EmptyStateVariant = \"plain\";\n\nexport type EmptyStateState = {\n  readonly size: EmptyStateSize;\n};\n\nexport interface EmptyStateActions {\n  getState(): EmptyStateState;\n}\n\nexport const emptyStatePrimitive = definePrimitive<EmptyStateState, EmptyStateActions>()({\n  parts: [\"root\", \"icon\", \"title\", \"description\", \"actions\", \"primary\", \"secondary\"],\n});\n\n/** The description uses the available width and never asks for more than 280 points. */\nexport function emptyStateDescriptionLayout(): {\n  width: \"100%\";\n  maxWidth: number;\n  alignSelf: \"center\";\n} {\n  return { width: \"100%\", maxWidth: 280, alignSelf: \"center\" };\n}\n\n/** Text shown in the tile when `Icon` has no SF Symbol. */\nexport function emptyStateFallbackGlyph(symbol: string): string {\n  if (symbol === \"tray\") return \"∅\";\n  return \"•\";\n}\n\nexport function emptyStateMetrics(size: EmptyStateSize): {\n  tile: number;\n  icon: number;\n  title: TextVariant;\n  body: TextVariant;\n} {\n  if (size === \"compact\") return { tile: 48, icon: 22, title: \"headline\", body: \"footnote\" };\n  return { tile: 72, icon: 32, title: \"title3\", body: \"body\" };\n}\n"
     }
   ],
+  "title": "EmptyState",
+  "description": "Explains an empty screen and offers the next step.",
+  "categories": [
+    "feedback"
+  ],
   "meta": {
-    "license": "MIT"
+    "license": "MIT",
+    "implementation": "composed"
   },
   "dependencies": [
     "nitroui-kit@0.1.0"

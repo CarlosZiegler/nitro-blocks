@@ -22,15 +22,21 @@
       "content": "/*\nMIT License\n\nCopyright (c) 2026 Carlos Ziegler\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies\nof the Software, and to permit persons to whom the Software is furnished to do\nso, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n\nimport { activate, definePrimitive, type ActionDetails, type ActionSource, type ActionStatus } from \"nitroui-kit/core\";\n\nexport type BottomActionBarState = {\n  disabled: boolean;\n  busy: boolean;\n  occluded: boolean;\n};\n\nexport type BottomActionBarActions = {\n  press(source?: ActionSource): ActionStatus;\n};\n\nexport const bottomActionBarPrimitive = definePrimitive<BottomActionBarState, BottomActionBarActions>()({\n  parts: [\"root\", \"notice\", \"summary\", \"price\", \"subtitle\", \"link\", \"action\"],\n});\n\n/**\n * Where the dock sits. A keyboard lift uses margin only: `useKeyboardInset` already excludes the\n * bottom safe area, so padding stays 0 while the keyboard is up and returns with the safe area\n * after it dismisses. `lift` false keeps the bar on the resting inset.\n */\nexport function dockInset(\n  keyboard: number,\n  safeBottom: number,\n  lift: boolean,\n): { marginBottom: number; paddingBottom: number } {\n  if (!lift) return { marginBottom: 0, paddingBottom: safeBottom };\n  if (keyboard > 0) return { marginBottom: keyboard, paddingBottom: 0 };\n  return { marginBottom: 0, paddingBottom: safeBottom };\n}\n\n/** Content scrolls under the dock when its bottom passes the dock's top by more than one point. */\nexport function contentOccludes(contentBottom: number, barTop: number): boolean {\n  return contentBottom > barTop + 1;\n}\n\nexport function pressDock(\n  disabled: boolean,\n  busy: boolean,\n  source: ActionSource,\n  handler: (details: ActionDetails) => void,\n): ActionStatus {\n  return activate(disabled || busy, source, handler);\n}\n\n/** The spoken and visible button label while `rollingValue` is set. Two fraction digits at most. */\nexport function formatRollingValue(value: number): string {\n  return new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(value);\n}\n\nexport type RollingColumn = {\n  from: string;\n  to: string;\n  /** True only when both glyphs are digits and they differ. Everything else snaps. */\n  rolls: boolean;\n};\n\nfunction isDigit(char: string): boolean {\n  return char >= \"0\" && char <= \"9\";\n}\n\n/**\n * Columns aligned from the end, so a price change rolls the digits that moved.\n * Blank padding on both sides is dropped. A length change should remount the row.\n */\nexport function rollingColumns(previous: string, next: string): RollingColumn[] {\n  const width = Math.max(previous.length, next.length);\n  const left = previous.padStart(width, \" \");\n  const right = next.padStart(width, \" \");\n  const columns: RollingColumn[] = [];\n  for (let index = 0; index < width; index += 1) {\n    const from = left[index] ?? \" \";\n    const to = right[index] ?? \" \";\n    if (from === \" \" && to === \" \") continue;\n    columns.push({\n      from: from === \" \" ? \"\" : from,\n      to: to === \" \" ? \"\" : to,\n      rolls: from !== to && isDigit(from) && isDigit(to),\n    });\n  }\n  return columns;\n}\n"
     }
   ],
+  "title": "BottomActionBar",
+  "description": "A docked summary and primary action that turns to glass when content scrolls under it.",
+  "categories": [
+    "actions"
+  ],
   "meta": {
-    "license": "MIT"
+    "license": "MIT",
+    "implementation": "native"
   },
   "dependencies": [
     "nitroui-kit@0.1.0"
   ],
   "registryDependencies": [
-    "@kit/button",
-    "@kit/glass-surface",
-    "@kit/link-button"
+    "https://nitroui.zietec.dev/r/button.json",
+    "https://nitroui.zietec.dev/r/glass-surface.json",
+    "https://nitroui.zietec.dev/r/link-button.json"
   ]
 }

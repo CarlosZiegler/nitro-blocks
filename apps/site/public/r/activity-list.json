@@ -34,13 +34,19 @@
       "content": "/*\nMIT License\n\nCopyright (c) 2026 Carlos Ziegler\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies\nof the Software, and to permit persons to whom the Software is furnished to do\nso, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n\nimport { definePrimitive, type ActionSource, type ActionStatus } from \"nitroui-kit/core\";\nimport type { Money } from \"../amount-field/money\";\n\nexport interface ActivityItem {\n  /** Stable transaction identifier, unique across all sections. */\n  id: string;\n  title: string;\n  /** Localized text such as Pending or Cancelled. */\n  statusLabel?: string;\n  status?: \"completed\" | \"pending\" | \"cancelled\" | \"failed\";\n  /** A short brand mark, initials or symbol. */\n  logo?: string;\n  /** Optional HTTPS logo image. The mark is used until it loads. */\n  logoUrl?: string;\n  amount: Money;\n  secondaryAmount?: Money;\n}\nexport interface ActivitySection {\n  id: string;\n  /** Localized date or date range. */\n  label: string;\n  items: readonly ActivityItem[];\n}\nexport type ActivityListState = { empty: boolean; disabled: boolean; loading: boolean };\nexport type ActivityListActions = {\n  scrollTo(id: string): ActionStatus;\n  select(id: string, source?: ActionSource): ActionStatus;\n};\nexport const activityListPrimitive = definePrimitive<ActivityListState, ActivityListActions>()({\n  parts: [\"root\", \"list\", \"placeholder\"],\n});\n"
     }
   ],
+  "title": "ActivityList",
+  "description": "Recycled transaction rows with pinned date sections and foreign exchange amounts.",
+  "categories": [
+    "collections"
+  ],
   "meta": {
-    "license": "MIT"
+    "license": "MIT",
+    "implementation": "native"
   },
   "dependencies": [
     "nitroui-kit@0.1.0"
   ],
   "registryDependencies": [
-    "@kit/amount-field"
+    "https://nitroui.zietec.dev/r/amount-field.json"
   ]
 }

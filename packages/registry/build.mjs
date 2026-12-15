@@ -1,9 +1,17 @@
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { posix as path } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "@babel/parser";
 import Ajv from "ajv";
+import { catalog as kitCatalog } from "../nitroui-kit/src/catalog.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 process.chdir(root);
@@ -17,7 +25,8 @@ const components = path.join(src, "components");
 const output = "apps/site/public/r";
 const { packageName } = JSON.parse(readFileSync(new URL("./distribution.json", import.meta.url)));
 const source = JSON.parse(readFileSync("registry.json"));
-const namespace = source.name;
+const registryBaseUrl = new URL("/r", source.homepage).href.replace(/\/$/, "");
+const catalogBySlug = new Map(kitCatalog.map((entry) => [entry.slug, entry]));
 const schema = "https://ui.shadcn.com/schema/";
 const check = process.argv.includes("--check");
 const families = readdirSync(components, { withFileTypes: true })
@@ -136,12 +145,23 @@ function buildFamily(definition) {
     }
     return { ...file, content: header + content };
   });
+  const catalogEntry = catalogBySlug.get(name);
+  assert(catalogEntry, `Missing catalog entry for registry family: ${name}`);
   const item = {
     $schema: schema + "registry-item.json",
     ...definition,
-    meta: { ...definition.meta, license: manifest.license },
+    title: definition.title ?? catalogEntry.name,
+    description: definition.description ?? catalogEntry.summary,
+    categories: definition.categories ?? [catalogEntry.category],
+    meta: {
+      ...definition.meta,
+      license: manifest.license,
+      implementation: catalogEntry.implementation,
+    },
     dependencies: [`${packageName}@${manifest.version}`],
-    registryDependencies: [...dependencies].sort().map((dep) => namespace + "/" + dep),
+    registryDependencies: [...dependencies]
+      .sort()
+      .map((dep) => `${registryBaseUrl}/${dep}.json`),
     files,
   };
   validate("registry-item", item);
@@ -152,10 +172,15 @@ validate("registry", source);
 assert.deepEqual(source.items.map((item) => item.name).sort(), families, "Family coverage");
 const items = source.items.map(buildFamily);
 const byName = new Map(items.map((item) => [item.name, item]));
+const registryPrefix = registryBaseUrl + "/";
 function visit(item, ancestors = []) {
   assert(!ancestors.includes(item.name), `Registry dependency cycle: ${[...ancestors, item.name]}`);
   for (const url of item.registryDependencies) {
-    const dependency = byName.get(url.slice(namespace.length + 1));
+    assert(
+      url.startsWith(registryPrefix) && url.endsWith(".json"),
+      `Registry dependency must be a full public URL under ${registryPrefix}: ${url}`,
+    );
+    const dependency = byName.get(url.slice(registryPrefix.length, -".json".length));
     assert(dependency, `Unknown registry dependency: ${url}`);
     visit(dependency, [...ancestors, item.name]);
   }
@@ -170,13 +195,16 @@ const catalog = {
   })),
 };
 validate("registry", catalog);
-if (!check) mkdirSync(output, { recursive: true });
+const expectedOutput = new Set(["registry", ...families].map((name) => name + ".json"));
+if (!check) {
+  mkdirSync(output, { recursive: true });
+  for (const existing of readdirSync(output)) {
+    if (!expectedOutput.has(existing)) rmSync(path.join(output, existing), { force: true });
+  }
+}
 emit(path.join(output, "registry.json"), catalog);
 for (const item of items) emit(path.join(output, item.name + ".json"), item);
-assert.deepEqual(
-  readdirSync(output).sort(),
-  ["registry", ...families].map((name) => name + ".json").sort(),
-);
+assert.deepEqual(readdirSync(output).sort(), [...expectedOutput].sort());
 console.log(
   `${check ? "Verified" : "Built"} ${items.length} families, ${items.flatMap((item) => item.files).length} source files and their registry dependencies.`,
 );

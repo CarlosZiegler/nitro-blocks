@@ -22,8 +22,14 @@
       "content": "/*\nMIT License\n\nCopyright (c) 2026 Carlos Ziegler\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies\nof the Software, and to permit persons to whom the Software is furnished to do\nso, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n\nimport type { Confirmation } from \"nitroui-kit/runtime/agent/registry.js\";\nimport type { OverlayChangeReason } from \"nitroui-kit/runtime/native/presentation/overlay-backdrop.js\";\nimport { activate, definePrimitive, type ActionDetails, type ActionSource, type ActionStatus, type ChangeStatus } from \"nitroui-kit/core\";\n\nexport type ActionSheetRole = \"default\" | \"destructive\" | \"cancel\";\nexport type ActionSheetAction = {\n  id: string;\n  label: string;\n  role?: ActionSheetRole;\n  disabled?: boolean;\n  confirm?: Confirmation;\n  onPress(details: ActionDetails): void;\n};\nexport type ActionSheetState = { open: boolean; disabled: boolean };\nexport type ActionSheetActions = {\n  open(source?: ActionSource, reason?: OverlayChangeReason): ChangeStatus;\n  press(id: string, source?: ActionSource): ActionStatus;\n  cancel(source?: ActionSource, reason?: OverlayChangeReason): ChangeStatus;\n};\n\nexport const actionSheetPrimitive = definePrimitive<ActionSheetState, ActionSheetActions>()({\n  parts: [\"trigger\", \"content\"],\n});\n\nexport function cancelAction(actions: readonly ActionSheetAction[]) {\n  return actions.find(({ role }) => role === \"cancel\");\n}\n\nexport function pressActionSheetChoice(\n  state: ActionSheetState,\n  choice: ActionSheetAction | undefined,\n  source: ActionSource,\n) {\n  if (!state.open) return \"unavailable\";\n  return activate(state.disabled || !!choice?.disabled, source, choice?.onPress);\n}\n"
     }
   ],
+  "title": "ActionSheet",
+  "description": "A set of actions for the current context, with cancel.",
+  "categories": [
+    "overlays"
+  ],
   "meta": {
-    "license": "MIT"
+    "license": "MIT",
+    "implementation": "native"
   },
   "dependencies": [
     "nitroui-kit@0.1.0"

@@ -22,8 +22,14 @@
       "content": "/*\nMIT License\n\nCopyright (c) 2026 Carlos Ziegler\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies\nof the Software, and to permit persons to whom the Software is furnished to do\nso, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n\nimport { definePrimitive } from \"nitroui-kit/core\";\n\n/** `fill` covers the surface; `border` draws a metal ring around content on its own surface. */\nexport type LiquidMetalVariant = \"fill\" | \"border\";\n/** One size: the metal takes the root's layout. */\nexport type LiquidMetalSize = \"content\";\n\nexport type LiquidMetalState = {\n  readonly variant: LiquidMetalVariant;\n  readonly animated: boolean;\n  readonly reducedMotion: boolean;\n};\n\nexport interface LiquidMetalActions {\n  getState(): LiquidMetalState;\n}\n\nexport const liquidMetalPrimitive = definePrimitive<LiquidMetalState, LiquidMetalActions>()({\n  parts: [\"root\"],\n});\n\nexport function liquidMetalStage(variant: LiquidMetalVariant): number {\n  return variant === \"border\" ? 1 : 0;\n}\n\n/** No tint: the shader reads a transparent first color as plain metal. */\nexport const LIQUID_METAL_UNTINTED = \"#FFFFFF00\";\n"
     }
   ],
+  "title": "LiquidMetal",
+  "description": "A slow liquid metal fill or ring for buttons and surfaces.",
+  "categories": [
+    "effects"
+  ],
   "meta": {
-    "license": "MIT"
+    "license": "MIT",
+    "implementation": "native"
   },
   "dependencies": [
     "nitroui-kit@0.1.0"

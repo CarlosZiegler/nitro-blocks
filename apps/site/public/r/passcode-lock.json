@@ -28,13 +28,19 @@
       "content": "/*\nMIT License\n\nCopyright (c) 2026 Carlos Ziegler\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies\nof the Software, and to permit persons to whom the Software is furnished to do\nso, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n\nimport { definePrimitive, type ActionStatus } from \"nitroui-kit/core\";\nimport type { KeypadDigit } from \"../keypad/primitive\";\n\nexport type PasscodePhase = \"enter\" | \"create\" | \"confirm\" | \"locked\" | \"complete\";\nexport type PasscodeState = {\n  phase: PasscodePhase;\n  filled: number;\n  busy: boolean;\n  invalid: boolean;\n};\nexport type PasscodeActions = { clear(): ActionStatus };\nexport const passcodeLockPrimitive = definePrimitive<PasscodeState, PasscodeActions>()({\n  parts: [\"root\", \"title\", \"dots\", \"status\", \"keypad\"],\n});\n\nexport function passcodeLength(value: number | undefined) {\n  return typeof value === \"number\" && Number.isInteger(value)\n    ? Math.min(12, Math.max(4, value))\n    : 6;\n}\n\nexport function remainingLockSeconds(until: number, now: number): number {\n  return Math.max(0, Math.ceil((until - now) / 1000));\n}\n\nexport function createPasscodeEntry(length: number) {\n  let entry = new Uint8Array(length);\n  let candidate: Uint8Array | undefined;\n  let filled = 0;\n  function clear() {\n    entry.fill(0);\n    filled = 0;\n  }\n  return {\n    get filled() {\n      return filled;\n    },\n    digit(digit: KeypadDigit) {\n      if (filled >= length) return false;\n      entry[filled++] = digit;\n      return true;\n    },\n    delete() {\n      if (!filled) return false;\n      entry[--filled] = 0;\n      return true;\n    },\n    take() {\n      const completed = entry;\n      entry = new Uint8Array(length);\n      filled = 0;\n      return completed;\n    },\n    stage() {\n      candidate?.fill(0);\n      candidate = this.take();\n    },\n    matches() {\n      if (!candidate || filled !== length) return false;\n      let difference = 0;\n      for (let index = 0; index < length; index++) difference |= candidate[index] ^ entry[index];\n      return difference === 0;\n    },\n    clear,\n    reset() {\n      clear();\n      candidate?.fill(0);\n      candidate = undefined;\n    },\n  };\n}\n"
     }
   ],
+  "title": "PasscodeLock",
+  "description": "Masked passcode entry with confirmation, lockout and app-switcher privacy.",
+  "categories": [
+    "forms"
+  ],
   "meta": {
-    "license": "MIT"
+    "license": "MIT",
+    "implementation": "native"
   },
   "dependencies": [
     "nitroui-kit@0.1.0"
   ],
   "registryDependencies": [
-    "@kit/keypad"
+    "https://nitroui.zietec.dev/r/keypad.json"
   ]
 }
