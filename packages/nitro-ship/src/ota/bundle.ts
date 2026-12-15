@@ -17,12 +17,15 @@ export interface BytecodeBundle {
   referencedAssets: string[];
 }
 
+type PluginEntry = string | [string, unknown];
+
 export interface BundleRequest {
   root: string;
   entry: string;
   platform: Platform;
   workDir: string;
   reactCompiler: boolean;
+  plugins: PluginEntry[];
 }
 
 export interface BytecodeBundler {
@@ -45,24 +48,43 @@ export function defaultBundler(): BytecodeBundler {
 export async function readBundleSettings(
   root: string,
   entryOverride?: string,
-): Promise<{ entry: string; reactCompiler: boolean }> {
+): Promise<Pick<BundleRequest, "entry" | "reactCompiler" | "plugins">> {
   let entry = entryOverride ?? "src/index.tsx";
   let reactCompiler = true;
+  let plugins: PluginEntry[] = [];
   try {
     const parsed: unknown = JSON.parse(await readFile(join(root, "app.json"), "utf8"));
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
       throw new ShipError("OTA", "app.json must be a JSON object.");
     }
-    const config = parsed as { entry?: unknown; reactCompiler?: unknown };
+    const config = parsed as { entry?: unknown; reactCompiler?: unknown; bundler?: unknown };
     if (!entryOverride && typeof config.entry === "string" && config.entry.trim()) entry = config.entry;
     if (config.reactCompiler === false) reactCompiler = false;
+    if (config.bundler !== undefined) {
+      const { bundler } = config;
+      if (!bundler || typeof bundler !== "object" || Array.isArray(bundler)) {
+        throw new ShipError("OTA", "app.json bundler must be an object.");
+      }
+      if ("plugins" in bundler) {
+        const entries = bundler.plugins;
+        if (!Array.isArray(entries) || !entries.every(isPluginEntry)) {
+          throw new ShipError("OTA", "app.json bundler.plugins must list module names or [module, options] pairs.");
+        }
+        plugins = entries;
+      }
+    }
   } catch (error) {
     if (error instanceof ShipError) throw error;
     if (!hasErrorCode(error, "ENOENT")) {
       throw new ShipError("OTA", "Cannot read app.json. Check that it is valid JSON.", { cause: error });
     }
   }
-  return { entry, reactCompiler };
+  return { entry, reactCompiler, plugins };
+}
+
+function isPluginEntry(value: unknown): value is PluginEntry {
+  if (typeof value === "string") return value.length > 0;
+  return Array.isArray(value) && value.length === 2 && typeof value[0] === "string" && value[0].length > 0;
 }
 
 async function bundleAppBytecode(input: BundleRequest): Promise<BytecodeBundle> {

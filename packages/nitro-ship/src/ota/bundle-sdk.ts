@@ -20,6 +20,7 @@ const split = bundler.splitStaticFramework as
         mode: "production";
         platform: Platform;
         reactCompiler: boolean;
+        appPlugins: { root: string; entries: BundleRequest["plugins"] };
         assetCatalog?: string;
         androidAssetsDirectory?: string;
       },
@@ -47,6 +48,7 @@ const { app, frameworkId: splitId, appSourceMap: legacyMap, appMaps } = await sp
   mode: "production",
   platform: input.platform,
   reactCompiler: input.reactCompiler,
+  appPlugins: { root: input.root, entries: input.plugins },
   ...assets,
 }, true);
 // NitroUI 0.6 supplies the zero-based start of each chunk in the assembled script.

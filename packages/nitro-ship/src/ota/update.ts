@@ -103,10 +103,9 @@ async function publishPlatform(
   const settings = await readBundleSettings(ctx.root, args.entry ?? ctx.config.ota?.entry ?? target.entry);
   const bundled = await (runtime.bundle ?? defaultBundler()).bundle({
     root: ctx.root,
-    entry: settings.entry,
+    ...settings,
     platform,
     workDir: ctx.workDir,
-    reactCompiler: settings.reactCompiler,
   });
   const descriptor = await readRuntimeDescriptor(ctx.root, platform, target.artifactPath, args.descriptor);
   const nativeChanges = descriptor ? changedNativeFields(target, descriptor) : [];

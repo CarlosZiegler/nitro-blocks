@@ -123,7 +123,7 @@ test("no process nitro-ship spawns receives a secret variable", () =>
           await gitInfo(ctx.root);
           await prepareReleaseNotes(ctx.root, { changelogFromGit: true }, {});
           await defaultBundler()
-            .bundle({ root: ctx.root, entry: "index.ts", platform, workDir: ctx.workDir, reactCompiler: false })
+            .bundle({ root: ctx.root, entry: "index.ts", platform, workDir: ctx.workDir, reactCompiler: false, plugins: [] })
             .catch(() => undefined);
         } finally {
           process.env.PATH = savedPath;
