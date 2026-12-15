@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import semver from "semver";
-import pkg from "../packages/nitroui-kit/package.json" with { type: "json" };
+import pkg from "../package.json" with { type: "json" };
 
 export function checkReleaseVersion(version, run = spawnSync) {
   assert(

@@ -4,9 +4,8 @@
  *   bun scripts/check-skill-snippets.ts
  *
  * Examples that import `../src/screens/<Name>` get the skill's own screen example at that path.
- * The harness example resolves `nitro-ui-harness` from the example app in this repository.
  */
-import { mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { packageRoot } from "./skill-reference";
@@ -29,12 +28,11 @@ try {
       count += 1;
     });
   }
-  const harness = realpathSync(join(packageRoot, "../../apps/example/node_modules/nitro-ui-harness"));
   writeFileSync(
     join(work, "tsconfig.json"),
     JSON.stringify({
       extends: "../tsconfig.json",
-      compilerOptions: { types: ["bun"], paths: { "nitro-ui-harness": [harness] } },
+      compilerOptions: { types: ["bun"] },
       include: ["**/*.tsx"],
     }),
   );

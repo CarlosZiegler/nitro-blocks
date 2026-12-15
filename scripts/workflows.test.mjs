@@ -1,69 +1,156 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
-import { parse } from "yaml";
-import { checkReleaseVersion } from "./check-kit-version.mjs";
+import { parse, parseAllDocuments } from "yaml";
+import root from "../package.json" with { type: "json" };
+import { checkReleaseVersion } from "../packages/nitroui-kit/scripts/check-kit-version.mjs";
 
-function workflow(name) {
-  const source = readFileSync(new URL(`../.github/workflows/${name}.yml`, import.meta.url), "utf8");
-  const document = parse(source);
-  assert.doesNotMatch(source, /secrets|node_auth_token|npm_token|npm publish/i);
-  for (const job of Object.values(document.jobs)) {
-    assert.equal(job["runs-on"], "ubuntu-latest");
-    const actions = job.steps.filter((step) => step.uses);
-    for (const { uses } of actions) {
-      assert.match(uses, /^[\w.-]+\/[\w.-]+@[a-f0-9]{40}$/);
-      assert.match(
-        source.split("\n").find((line) => line.includes(uses)),
-        / # v\d+\.\d+\.\d+$/,
-      );
-    }
-    const checkout = actions.find(({ uses }) => uses.startsWith("actions/checkout@"));
-    assert.equal(checkout.with["persist-credentials"], false);
-    const node = actions.find(({ uses }) => uses.startsWith("actions/setup-node@"));
-    assert.equal(node.with["node-version"], "24");
-    const commands = job.steps.map((step) => step.run);
-    assert(commands.includes("pnpm install --frozen-lockfile --ignore-scripts"));
-    for (const command of ["build", "typecheck", "test"]) {
-      assert(commands.includes(`pnpm --filter nitroui-kit ${command}`));
+const read = (file) => readFileSync(new URL("../" + file, import.meta.url), "utf8");
+const workflow = (file) => parse(read(".github/workflows/" + file));
+const release = workflow("publish-kit.yml");
+const ci = workflow("ci.yml");
+const allowed = new Set([
+  "actions/checkout",
+  "actions/setup-node",
+  "actions/upload-artifact",
+  "actions/download-artifact",
+  "oven-sh/setup-bun",
+]);
+
+test("all workflow actions are allowlisted, SHA pinned and uncached", () => {
+  for (const file of readdirSync(new URL("../.github/workflows/", import.meta.url))) {
+    if (!/\.ya?ml$/.test(file)) continue;
+    const source = read(".github/workflows/" + file);
+    assert.doesNotMatch(source, /secrets|node_auth_token|npm_token|npm publish/i);
+    for (const job of Object.values(workflow(file).jobs)) {
+      assert.equal(job["runs-on"], "ubuntu-latest");
+      assert.equal(job.uses, undefined);
+      for (const { uses, run, with: inputs } of job.steps) {
+        if (run) assert(!run.includes("${{"), "Use environment variables for workflow inputs");
+        if (!uses) continue;
+        const [action] = uses.split("@");
+        assert(allowed.has(action), uses);
+        assert.match(uses, /^[\w.-]+\/[\w.-]+@[a-f0-9]{40}$/);
+        assert.match(
+          source.split("\n").find((line) => line.includes(uses)),
+          / # v\d+\.\d+\.\d+$/,
+        );
+        assert.equal(inputs?.cache, undefined);
+        if (action === "actions/checkout") assert.equal(inputs["persist-credentials"], false);
+        if (action === "actions/setup-node") {
+          assert.equal(inputs["node-version"], "24");
+          assert.equal(inputs["package-manager-cache"], false);
+        }
+        if (action === "oven-sh/setup-bun") assert.equal(inputs["no-cache"], true);
+      }
     }
   }
-  return document;
-}
+});
 
-test("only the protected tag job can stage a release", () => {
-  const { on, permissions, jobs } = workflow("publish-kit");
+test("toolchain digests match the pnpm lock and npm is verified before extraction", () => {
+  const { packages } = parseAllDocuments(read("pnpm-lock.yaml"))[0].toJS();
+  function digest(name) {
+    const integrity = packages[name].resolution.integrity;
+    assert.match(integrity, /^sha512-/);
+    return Buffer.from(integrity.slice(7), "base64").toString("hex");
+  }
+  assert.equal(root.packageManager, "pnpm@12.15.0+sha512." + digest("pnpm@12.15.0"));
+  const setup = read("scripts/setup-pnpm.sh");
+  assert(setup.includes("sha512=" + digest("@pnpm/exe.linux-x64@12.15.0")));
+  assert.match(setup, /sha512sum -c -[\s\S]+tar -xzf pnpm\.tgz/);
+  const npm = release.jobs.stage.steps[1].run;
+  assert.match(
+    npm,
+    /sha512=[0-9a-f]{128}\ncurl -fsS https:\/\/registry\.npmjs\.org\/npm\/-\/npm-11\.21\.3\.tgz/,
+  );
+  assert.match(npm, /sha512sum -c -[\s\S]+tar -xzf npm\.tgz[\s\S]+npm-cli\.js[\s\S]+--version/);
+  for (const job of [release.jobs.build, ci.jobs.check]) {
+    const commands = job.steps.map((step) => step.run);
+    assert(commands.includes(npm));
+    assert(commands.includes("bash scripts/setup-pnpm.sh"));
+    for (const task of ["build", "typecheck", "test"]) {
+      assert(commands.includes(`pnpm --filter nitroui-kit ${task}`));
+    }
+  }
+});
+
+test("only an annotated tag on main can build a checked archive without OIDC", () => {
+  const { on, permissions, jobs } = release;
   assert.deepEqual(on, { push: { tags: ["kit-v*.*.*"] } });
   assert.deepEqual(permissions, {});
-  assert.deepEqual(Object.keys(jobs), ["publish"]);
-  const { environment, permissions: grants, steps } = jobs.publish;
-  assert.equal(environment, "npm-publish");
-  assert.deepEqual(grants, { contents: "read", "id-token": "write" });
-  assert(steps.some(({ run }) => run?.includes('test "$GITHUB_REF" = "refs/tags/kit-v$version"')));
-  assert.equal(steps.filter(({ run }) => run?.includes("npm pack ")).length, 1);
-  assert.equal(steps.filter(({ run }) => run?.includes("npm stage publish")).length, 1);
-  assert.equal(steps.at(-2).run, "node scripts/check-kit-version.mjs");
-  const stage = steps.at(-1);
-  assert.equal(stage["working-directory"], "packages/nitroui-kit");
-  assert.equal(stage.env.NPM_CONFIG_IGNORE_SCRIPTS, "true");
-  assert.equal(stage.shell, "bash");
-  assert.deepEqual(stage.run.trim().split("\n"), [
-    'tarball="$RUNNER_TEMP/nitroui-kit-${GITHUB_REF_NAME#kit-v}.tgz"',
-    'report="$RUNNER_TEMP/pack.json"',
-    'npm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP" > "$report"',
-    'pnpm run pack:check "$tarball" "$report"',
-    'npm stage publish "$tarball" --provenance --access public',
+  assert.deepEqual(Object.keys(jobs), ["build", "stage"]);
+  const { steps, outputs } = jobs.build;
+  assert.equal(jobs.build.environment, undefined);
+  assert.deepEqual(jobs.build.permissions, { contents: "read" });
+  assert.match(steps[0].uses, /^actions\/checkout@/);
+  assert.equal(steps[0].with["fetch-depth"], 0);
+  const tag = steps[2].run;
+  for (const line of [
+    'test "$GITHUB_REF" = "refs/tags/kit-v$version"',
+    'test "$(git cat-file -t "$GITHUB_REF")" = tag',
+    'test "$(git rev-parse "$GITHUB_REF^{commit}")" = "$(git rev-parse HEAD)"',
+    'test "$(git rev-parse "$GITHUB_SHA^{commit}")" = "$(git rev-parse HEAD)"',
+    "git merge-base --is-ancestor HEAD refs/remotes/origin/main",
+  ])
+    assert(tag.includes(line));
+  const installs = steps.filter(({ run }) => run?.includes("pnpm install"));
+  assert.equal(installs.length, 1);
+  assert.match(
+    installs[0].run,
+    /mv package.json .*\npnpm install --frozen-lockfile --ignore-scripts --filter nitroui-kit\.\.\. --filter nitro-foldable\.\.\.\n$/,
+  );
+  assert.equal(steps.at(-3).run, "node packages/nitroui-kit/scripts/check-kit-version.mjs");
+  const pack = steps.at(-2);
+  assert.equal(pack.id, "pack");
+  assert.equal(pack["working-directory"], "packages/nitroui-kit");
+  assert.match(
+    pack.run,
+    /npm pack --ignore-scripts --json .*\npnpm run pack:check "\$tarball" "\$report"/,
+  );
+  assert(pack.run.includes('echo "integrity=$integrity" >> "$GITHUB_OUTPUT"'));
+  assert.equal(outputs.integrity, "${{ steps.pack.outputs.integrity }}");
+  const upload = steps.at(-1);
+  assert.match(upload.uses, /^actions\/upload-artifact@/);
+  assert.equal(upload.with.name, "kit");
+  assert.match(upload.with.path, /release\/\*\.tgz\n.*release\/kit\.sha512/);
+});
+
+test("only stage gets OIDC and checks the downloaded bytes against the build output", () => {
+  const { stage } = release.jobs;
+  assert.equal(stage.needs, "build");
+  assert.equal(stage.environment, "npm-publish");
+  assert.deepEqual(stage.permissions, { "id-token": "write" });
+  assert.equal(stage.steps.length, 4);
+  const [node, setup, download, publish] = stage.steps;
+  assert.match(node.uses, /^actions\/setup-node@/);
+  assert.doesNotMatch(setup.run, /install|pnpm|bun|checkout|workspace/i);
+  assert.match(download.uses, /^actions\/download-artifact@/);
+  assert.deepEqual(download.with, { name: "kit", path: "${{ runner.temp }}/release" });
+  assert.equal(publish.shell, "bash");
+  assert.equal(publish.env.EXPECTED, "${{ needs.build.outputs.integrity }}");
+  assert.equal(publish.env.NPM_CONFIG_IGNORE_SCRIPTS, "true");
+  assert.deepEqual(publish.run.trim().split("\n"), [
+    "set -euo pipefail",
+    'tarball="$RUNNER_TEMP/release/nitroui-kit-${GITHUB_REF_NAME#kit-v}.tgz"',
+    'test "$(cat "$RUNNER_TEMP/release/kit.sha512")" = "$EXPECTED"',
+    'actual=$(openssl dgst -sha512 -binary "$tarball" | openssl base64 -A)',
+    'test "sha512-$actual" = "$EXPECTED"',
+    'npm stage publish "$tarball" --provenance --access public --ignore-scripts',
   ]);
 });
 
-test("PR checks have read-only permissions and no release environment", () => {
-  const { on, permissions, jobs } = workflow("ci");
+test("read-only PR checks test committed registry output before any rebuild", () => {
+  const { on, permissions, jobs } = ci;
   assert.equal(on, "pull_request");
   assert.deepEqual(permissions, { contents: "read" });
   assert.deepEqual(Object.keys(jobs), ["check"]);
   assert.equal(jobs.check.permissions, undefined);
   assert.equal(jobs.check.environment, undefined);
-  assert.equal(jobs.check.steps.at(-1).run, "pnpm --filter nitroui-kit pack:check");
+  const commands = jobs.check.steps.map((step) => step.run);
+  assert(commands.includes("pnpm install --frozen-lockfile --ignore-scripts"));
+  assert(commands.includes("pnpm test:release"));
+  assert(commands.includes("pnpm --filter component-registry test"));
+  assert.equal(commands.at(-1), "pnpm --filter nitroui-kit pack:check");
 });
 
 function npmView(value, status = 0) {

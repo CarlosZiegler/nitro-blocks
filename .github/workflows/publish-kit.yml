@@ -7,45 +7,110 @@ on:
 permissions: {}
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
-    environment: npm-publish
     permissions:
       contents: read
-      id-token: write
+    outputs:
+      integrity: ${{ steps.pack.outputs.integrity }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: '24'
           package-manager-cache: false
-      - name: Check the release tag
+      - name: Verify the annotated release tag on main
+        shell: bash
         run: |
+          set -euo pipefail
           version=$(node -p "require('./packages/nitroui-kit/package.json').version")
           test "$GITHUB_REF" = "refs/tags/kit-v$version"
+          test "$(git cat-file -t "$GITHUB_REF")" = tag
+          test "$(git rev-parse "$GITHUB_REF^{commit}")" = "$(git rev-parse HEAD)"
+          test "$(git rev-parse "$GITHUB_SHA^{commit}")" = "$(git rev-parse HEAD)"
+          git merge-base --is-ancestor HEAD refs/remotes/origin/main
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: '1.4.5'
           no-cache: true
-      # Staging requires npm >= 11.15.0.
-      - run: npm install --global --ignore-scripts npm@11.21.3 pnpm@12.15.0
-      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - &npm
+        name: Use verified npm CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          sha512=e427fe8c4f9772d6e11ffce338ea970be8adcbb79e73f4e4938425dfcb5feb0fb586da76c183c7984e1cd51d44b370d8db6ec0735e3e48bae5609c2406271b4e
+          curl -fsS https://registry.npmjs.org/npm/-/npm-11.21.3.tgz -o npm.tgz
+          echo "$sha512  npm.tgz" | sha512sum -c -
+          mkdir npm-cli
+          tar -xzf npm.tgz --strip-components=1 -C npm-cli
+          mkdir npm-bin
+          ln -s "$RUNNER_TEMP/npm-cli/bin/npm-cli.js" npm-bin/npm
+          test "$(npm-bin/npm --version)" = 11.21.3
+          echo "$RUNNER_TEMP/npm-bin" >> "$GITHUB_PATH"
+      - run: bash scripts/setup-pnpm.sh
+      - name: Install only the kit and its local peer
+        shell: bash
+        run: |
+          # pnpm otherwise includes the root project's development tools even with filters.
+          mv package.json "$RUNNER_TEMP/root-package.json"
+          pnpm install --frozen-lockfile --ignore-scripts --filter nitroui-kit... --filter nitro-foldable...
       - run: pnpm --filter nitroui-kit build
       - run: pnpm --filter nitroui-kit typecheck
       - run: pnpm --filter nitroui-kit test
       - name: Require a stable version higher than the npm latest tag
-        run: node scripts/check-kit-version.mjs
-      - name: Pack, verify and stage the same tarball for owner review
+        run: node packages/nitroui-kit/scripts/check-kit-version.mjs
+      - name: Pack and verify one release archive
+        id: pack
         working-directory: packages/nitroui-kit
         shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/release"
+          mkdir "$dest"
+          report="$RUNNER_TEMP/pack.json"
+          tarball="$dest/nitroui-kit-${GITHUB_REF_NAME#kit-v}.tgz"
+          npm pack --ignore-scripts --json --pack-destination "$dest" > "$report"
+          pnpm run pack:check "$tarball" "$report"
+          integrity=$(node -p 'require(process.argv[1])[0].integrity' "$report")
+          echo "$integrity" > "$dest/kit.sha512"
+          echo "integrity=$integrity" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kit
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/release/*.tgz
+            ${{ runner.temp }}/release/kit.sha512
+
+  stage:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - *npm
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: kit
+          path: ${{ runner.temp }}/release
+      - name: Verify the build digest and stage the archive
+        shell: bash
         env:
-          # Reuse the checked bindings without running prepack again.
+          EXPECTED: ${{ needs.build.outputs.integrity }}
           NPM_CONFIG_IGNORE_SCRIPTS: 'true'
         run: |
-          tarball="$RUNNER_TEMP/nitroui-kit-${GITHUB_REF_NAME#kit-v}.tgz"
-          report="$RUNNER_TEMP/pack.json"
-          npm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP" > "$report"
-          pnpm run pack:check "$tarball" "$report"
-          npm stage publish "$tarball" --provenance --access public
+          set -euo pipefail
+          tarball="$RUNNER_TEMP/release/nitroui-kit-${GITHUB_REF_NAME#kit-v}.tgz"
+          test "$(cat "$RUNNER_TEMP/release/kit.sha512")" = "$EXPECTED"
+          actual=$(openssl dgst -sha512 -binary "$tarball" | openssl base64 -A)
+          test "sha512-$actual" = "$EXPECTED"
+          npm stage publish "$tarball" --provenance --access public --ignore-scripts

@@ -90,7 +90,7 @@ def check():
         for dep in (KIT / "node_modules").iterdir():
             if not dep.name.startswith("."):
                 (modules / dep.name).symlink_to(dep.resolve(),target_is_directory=True)
-        for name in ("nitro-observe", "nitro-ota-ui", "nitro-ui-harness", "nitro-ui-navigation"):
+        for name in ("nitro-observe", "nitro-ota-ui", "nitro-ui-navigation"):
             (modules / name).symlink_to(ROOT / "apps/example/node_modules" / name, target_is_directory=True)
         for path, index, lang, code in collect():
             code = code.strip()

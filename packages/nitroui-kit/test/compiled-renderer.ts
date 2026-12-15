@@ -63,8 +63,7 @@ export interface CompileForRenderTestOptions {
 export async function compileForRenderTest<Exports>(entry: string, options: CompileForRenderTestOptions = {}) {
   const { reactCompiler: reactCompilerEnabled = true, adjustStubs } = options;
   const require = createRequire(import.meta.url);
-  const fromExample = createRequire(new URL("../../../apps/example/package.json", import.meta.url));
-  const fromHarness = createRequire(fromExample.resolve("nitro-ui-harness/package.json"));
+  const fromHarness = createRequire(require.resolve("nitro-ui-harness/package.json"));
   const fromRenderer = createRequire(require.resolve("nitro-ui-renderer/package.json"));
   const { build } = await import(fromHarness.resolve("rolldown"));
   const { reactCompiler } = await import(fromHarness.resolve("nitro-ui-bundler/internal"));

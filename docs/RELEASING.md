@@ -57,9 +57,11 @@ Verify the account and the one-file listing before submitting. Record the stage 
    git push origin "refs/tags/kit-v$version"
    ```
 
-3. In GitHub Actions, open **Stage nitroui-kit**, verify the tag, commit and workflow, then **Review deployments → npm-publish → Approve and deploy**. The job runs on a GitHub-hosted runner with Node 24 and npm 11.21.3. It builds the kit and the types needed from the optional foldable peer. After tests and the version check, `npm pack` creates one `.tgz`. The `pack:check` step compares its size and both hashes with the npm pack report and inspects the archived manifest, scripts, exports, bindings, paths and contents.
+3. In GitHub Actions, open **Stage nitroui-kit**. Verify the annotated tag, commit, workflow and `build` logs. The tag must match the package version and point to a commit on `origin/main`. The read-only job builds and tests the kit with its local foldable peer. It packs one archive, checks the manifest, bindings and contents, and matches the size and both hashes against the npm pack report. It uploads the archive and SHA-512 digest and exposes the verified digest as a job output.
 
-   The job runs [`npm stage publish "$tarball" --provenance --access public`](https://docs.npmjs.com/cli/v11/commands/npm-stage/) via OIDC. **The verified file is the file published after approval.** No npm login or token configuration belongs in this job.
+   Both jobs run Node 24 and extract npm 11.21.3 only after checking the CLI tarball against the pinned SHA-512. The root `packageManager` pins the pnpm wrapper. CI and `build` use the Linux executable directly, with its own SHA-512 pin checked against the lockfile. The runner moves the root manifest aside before the filtered install to exclude root development tools.
+
+   Select **Review deployments → npm-publish → Approve and deploy**. Only `stage` can request an OIDC token. On a fresh runner without a checkout, it compares both the downloaded digest and the computed SHA-512 against the build output before running [`npm stage publish "$tarball" --provenance --access public --ignore-scripts`](https://docs.npmjs.com/cli/v11/commands/npm-stage/).
 4. Save the stage ID from the run and both full hashes from its `pack:check` log. **Before approving**, perform these checks.
 
    - In [**Staged Packages** on npmjs.com](https://docs.npmjs.com/staged-publishing/), match the stage ID, publisher, name, version and `latest` tag to the run.
