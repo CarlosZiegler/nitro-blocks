@@ -38,9 +38,21 @@ Pass a localized label from the app. A single app-level theme provider can serve
 
 ## Copy families you want to edit
 
-The registry copies controllers, parts, styles and component code to `src/ui/<family>/`. The app imports those files directly. The shared agent registry, tokens, theme context, semantics and native view registrations still come from the installed package.
+NitroUI uses a hybrid open-source distribution model:
 
-**Local package resolution before publication.** The shadcn CLI asks the app's package manager to add the exact core version, even when a tarball is already installed. In a pnpm workspace, extract the tarball as a local workspace member. From the app workspace root:
+- **Copied into `src/ui/<family>/`:** the TSX composition layer — controllers, primitives, parts, variants, styles, hooks and component code.
+- **Kept in `nitroui-kit`:** native Swift/Kotlin/C++ hosts and Nitrogen view registrations, the theme engine (`ThemeProvider`, tokens, color roles), accessibility semantics, icon and Liquid Glass material wrappers, and the shared agent registry. Every registry item declares `nitroui-kit@0.1.0` in `dependencies`.
+
+**Direct public URL (zero configuration).** Once `nitroui-kit` is published on npm, any app can copy a component directly without editing `components.json` or `package.json`:
+
+```sh
+npx shadcn@latest add https://nitroui.zietec.dev/r/button.json
+bun run nitro-ui prepare
+```
+
+Transitive family dependencies resolve automatically from their public URLs (for example, `close-button` also installs `icon-button`, `button` and `pressable-feedback`).
+
+**Local package resolution before publication.** The `nitroui-kit` npm package is coming soon. Until it is published, the shadcn CLI asks the app's package manager to add the exact core version (`nitroui-kit@0.1.0`), even when a tarball is already installed. In a pnpm workspace, extract the tarball as a local workspace member. From the app workspace root:
 
 ```sh
 mkdir -p vendor/kit
@@ -56,21 +68,14 @@ linkWorkspacePackages: true
 preferWorkspacePackages: true
 ```
 
-The example repository already contains the kit as a workspace member. For that layout use the same two workspace resolution settings. After a public package release, the exact version can resolve directly from npm.
+The example repository already contains the kit as a workspace member. For that layout use the same two workspace resolution settings. After a public package release, the exact version resolves directly from npm.
 
-**Start the registry.** From the kit repository root:
-
-```sh
-pnpm --filter component-registry build
-python3 -m http.server 4173 --bind 127.0.0.1 --directory apps/site/public
-```
-
-**Configure the consumer.** Merge this top-level field into the app's `package.json`. The CLI uses this URL for dependent families, including when the first item is supplied by URL.
+**Optional namespace alias.** To use short `@nitroui/<family>` names instead of full URLs, add a registry entry to `components.json` or `package.json`:
 
 ```json
 {
   "registries": {
-    "@kit": "http://localhost:4173/r/{name}.json"
+    "@nitroui": "https://nitroui.zietec.dev/r/{name}.json"
   }
 }
 ```
@@ -78,15 +83,14 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory apps/site/public
 From the app directory:
 
 ```sh
-npx shadcn@4.23.1 add http://localhost:4173/r/button.json
-npx shadcn@4.23.1 add @kit/close-button
+npx shadcn@latest add @nitroui/close-button
 bun run nitro-ui prepare
 pnpm run typecheck
 ```
 
-Use `import { Button } from "./ui/button"` in a file directly under `src/`. CloseButton also installs IconButton, Button and PressableFeedback. Keep the files for a family together when using its named parts or controller. The universal installer works with the NitroUI tsconfig, without Tailwind, CSS, path aliases or a web scaffold. To review upstream changes against your edits, run `npx shadcn@4.23.1 add @kit/button --diff`.
+Use `import { Button } from "./ui/button"` in a file directly under `src/`. Keep the files for a family together when using its named parts or controller. The universal installer works with the NitroUI tsconfig, without Tailwind, CSS, path aliases or a web scaffold. To review upstream changes against your edits, run `npx shadcn@latest add https://nitroui.zietec.dev/r/button.json --diff`.
 
-The catalog lives at `/r/registry.json`. Its namespaced dependencies work wherever the static files are served. For an offline verification with warmed tool caches, see the distribution research report in the monorepo.
+The public catalog lives at `https://nitroui.zietec.dev/r/registry.json` and is regenerated at site build time via `pnpm --filter component-registry build`.
 
 ## License
 

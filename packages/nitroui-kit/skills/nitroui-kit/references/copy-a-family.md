@@ -6,31 +6,34 @@ Copy a family only when the task needs to change its code. To change only how it
 
 ## Steps
 
-1. The package must be installed first (`INSTALL.md`). Before the kit is published to npm, shadcn asks the package manager for the exact kit version. Make the tarball a local workspace member as `INSTALL.md` describes ("Local package resolution before publication").
-2. Map the registry in the app's `package.json`. From the public site:
+1. The package must be installed first (`INSTALL.md`). Before `nitroui-kit` is published to npm, shadcn asks the package manager for the exact kit version (`nitroui-kit@0.1.0`). Make the tarball a local workspace member as `INSTALL.md` describes ("Local package resolution before publication").
+2. From the app directory, add any component directly from its public URL (no `registries` config required) and prepare native code:
+
+   ```sh
+   npx shadcn@latest add https://nitroui.zietec.dev/r/button.json
+   bun run nitro-ui prepare
+   ```
+
+   Optionally, map `@nitroui` in `components.json` or `package.json` for short names:
 
    ```json
    {
      "registries": {
-       "@kit": "https://nitroui.zietec.dev/r/{name}.json"
+       "@nitroui": "https://nitroui.zietec.dev/r/{name}.json"
      }
    }
    ```
 
-   `INSTALL.md` shows how to serve the registry locally from a checkout of the kit instead.
-3. From the app directory, add families by name and prepare native code:
-
    ```sh
-   npx shadcn@4.23.1 add @kit/button
-   bun run nitro-ui prepare
+   npx shadcn@latest add @nitroui/button
    ```
 
-4. Import the copy relative to the file, like `import { Button } from "./ui/button"` in a file directly under `src/`.
+3. Import the copy relative to the file, like `import { Button } from "./ui/button"` in a file directly under `src/`.
 
 ## What to know
 
-- A family pulls in the families it depends on. CloseButton also installs IconButton, Button and PressableFeedback (`INSTALL.md`).
+- A family pulls in the families it depends on automatically via public `registryDependencies` URLs. CloseButton also installs IconButton, Button and PressableFeedback (`INSTALL.md`).
 - Keep a family's files together: its named parts and controller import each other.
-- Review upstream changes against your edits with `npx shadcn@4.23.1 add @kit/button --diff`.
+- Review upstream changes against your edits with `npx shadcn@latest add https://nitroui.zietec.dev/r/button.json --diff`.
 - The registry index is `https://nitroui.zietec.dev/r/registry.json`. In the kit repository it is built from `registry.json` by `packages/registry/build.mjs`, which rewrites relative imports to the package's public subpaths and `nitroui-kit/runtime/*` paths. That is the only place `runtime/*` imports belong.
 - Copies carry the MIT license header.
