@@ -28,14 +28,20 @@
       "content": "/*\nMIT License\n\nCopyright (c) 2026 Carlos Ziegler\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies\nof the Software, and to permit persons to whom the Software is furnished to do\nso, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n\nimport type { PartStyles, StyleContext } from \"nitroui-kit/parts\";\nimport type { ThemeTokens } from \"nitroui-kit/runtime/theme/tokens.js\";\nimport { buttonPalette, type ActionPalette } from \"../button/styles\";\nimport type { SurfaceMaterial } from \"../pressable-feedback/press-surface\";\nimport type { IconButtonState } from \"./primitive\";\n\nexport type { IconButtonShape } from \"./primitive\";\n\nexport type IconButtonPart = \"root\" | \"icon\" | \"busyIndicator\";\nexport type IconButtonVariant = \"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"danger\" | \"glass\";\nexport type IconButtonSize = \"sm\" | \"md\" | \"lg\";\nexport type IconButtonStyles = PartStyles<\n  IconButtonPart,\n  IconButtonVariant,\n  IconButtonSize,\n  IconButtonState\n>;\nexport type IconButtonStyleContext = StyleContext<IconButtonVariant, IconButtonSize, IconButtonState>;\n\nexport function iconButtonPalette(colors: ThemeTokens[\"colors\"], variant: IconButtonVariant): ActionPalette {\n  return buttonPalette(colors, variant);\n}\n\nexport function iconButtonMaterial(\n  colors: ThemeTokens[\"colors\"],\n  variant: IconButtonVariant,\n): SurfaceMaterial | undefined {\n  return variant === \"glass\" ? { fallback: { background: colors.default } } : undefined;\n}\n\n/** Glyph sizes that read like SF Symbols in UIKit bar buttons. */\nexport const iconGlyphSize: Record<IconButtonSize, number> = { sm: 15, md: 19, lg: 22 };\n\nexport const iconButtonStyles: IconButtonStyles = {\n  root: ({ tokens, variant, size, state }) => {\n    const side = tokens.control[size];\n    const { fill, border } = iconButtonPalette(tokens.colors, variant);\n    return {\n      layout: {\n        width: side,\n        height: side,\n        alignItems: \"center\",\n        justifyContent: \"center\",\n        borderWidth: border ? 1 : 0,\n      },\n      style: {\n        background: fill,\n        borderColor: border,\n        cornerRadius: state.shape === \"circle\" ? side / 2 : Math.min(tokens.radius.control, side / 2),\n        cornerCurve: \"continuous\",\n        opacity: state.disabled ? tokens.opacity.disabled : 1,\n      },\n    };\n  },\n  icon: ({ tokens, variant, size, state }) => ({\n    layout: { alignItems: \"center\", justifyContent: \"center\" },\n    // The glyph steps aside for the spinner and keeps its place.\n    style: { opacity: state.busy ? 0 : 1 },\n    text: { color: iconButtonPalette(tokens.colors, variant).foreground, fontSize: iconGlyphSize[size] },\n  }),\n  busyIndicator: ({ tokens, variant, size }) => ({\n    layout: {\n      position: \"absolute\",\n      top: 0,\n      right: 0,\n      bottom: 0,\n      left: 0,\n      alignItems: \"center\",\n      justifyContent: \"center\",\n    },\n    text: { color: iconButtonPalette(tokens.colors, variant).foreground, fontSize: iconGlyphSize[size] },\n  }),\n};\n"
     }
   ],
+  "title": "IconButton",
+  "description": "A compact action with a required spoken name.",
+  "categories": [
+    "actions"
+  ],
   "meta": {
-    "license": "MIT"
+    "license": "MIT",
+    "implementation": "composed"
   },
   "dependencies": [
     "nitroui-kit@0.1.0"
   ],
   "registryDependencies": [
-    "@kit/button",
-    "@kit/pressable-feedback"
+    "https://nitroui.zietec.dev/r/button.json",
+    "https://nitroui.zietec.dev/r/pressable-feedback.json"
   ]
 }

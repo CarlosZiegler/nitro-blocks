@@ -128,12 +128,17 @@ export async function familyDocument(entry: CatalogEntry) {
   );
   const blocks = [
     "## Installation",
-    "The npm package is in [early access](/docs/installation/#early-access). Run this command after public release.",
+    "The `nitroui-kit` npm package is coming soon ([early access](/docs/installation/#early-access)). Install the package or copy this component into your app with shadcn.",
     `\`\`\`sh
 ${install}
 \`\`\``,
     `\`\`\`ts
 import { ${components.join(", ")} } from "nitroui-kit/${entry.slug}";
+\`\`\``,
+    "### Add with shadcn",
+    "Copies this component’s variants, slots and styles into `src/ui/`. The native core and theme engine stay in `nitroui-kit`. See [Add with shadcn](/docs/installation/#add-with-shadcn).",
+    `\`\`\`sh
+npx shadcn@latest add https://nitroui.zietec.dev/r/${entry.slug}.json
 \`\`\``,
     "## Usage",
     sections.get("Usage")!,

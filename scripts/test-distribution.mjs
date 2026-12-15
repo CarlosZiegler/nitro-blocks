@@ -17,10 +17,15 @@ const readJson = async (file) => JSON.parse(await readFile(file, "utf8"));
 const saveJson = (file, value) => writeFile(file, JSON.stringify(value, null, 2) + "\n");
 const pkg = await readJson(path.join(kit, "package.json"));
 const catalog = await readJson(path.join(registry, "registry.json"));
+const publicRegistryBase = new URL("/r/", catalog.homepage).href;
+let base = "";
 const server = http.createServer(async (req, res) => {
   if (!/^\/r\/[a-z0-9-]+\.json$/.test(req.url)) return res.writeHead(404).end();
   try {
-    const body = await readFile(path.join(registry, path.basename(req.url)));
+    const body = (await readFile(path.join(registry, path.basename(req.url)), "utf8")).replaceAll(
+      publicRegistryBase,
+      base + "/",
+    );
     res.writeHead(200, { "Content-Type": "application/json" }).end(body);
   } catch {
     res.writeHead(404).end();
@@ -143,7 +148,7 @@ try {
   await new Promise((resolve, reject) =>
     server.once("error", reject).listen(0, "127.0.0.1", resolve),
   );
-  const base = `http://localhost:${server.address().port}/r`;
+  base = `http://localhost:${server.address().port}/r`;
   consumer.registries = { [catalog.name]: base + "/{name}.json" };
   await saveJson(consumerFile, consumer);
   await run("pnpm", ["install", "--offline", "--no-frozen-lockfile", "--ignore-scripts"], scratch);
