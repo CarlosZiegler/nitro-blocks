@@ -1,0 +1,57 @@
+# Releasing nitroui-kit
+
+Only the owner releases the unscoped package `nitroui-kit`. Its first release is **0.1.0**. The 89 registry items request `nitroui-kit@^0.1.0`. Keep `npmPublished` false until that version is live and verified. A reserved name or a staged package does not count.
+
+## Reserve a never-published name
+
+[npm trust requires an existing package](https://docs.npmjs.com/cli/v11/commands/npm-trust/#prerequisites). The first real release can still use OIDC. [Staging a new package](https://docs.npmjs.com/staged-publishing/) creates a public `0.0.0-stage` placeholder while the submitted contents stay private.
+
+Check the name and ownership on npmjs.com. If another account owns the name, stop and resolve ownership with npm. If the owner already controls the package, skip reservation. Enable account 2FA before proceeding.
+
+**Authentication boundary.** npm documents no way to reserve a new name via OIDC before the package exists. A manual reservation requires an authenticated npm session, and [CLI login creates a credential](https://docs.npmjs.com/cli/v11/commands/npm-login/). Under a strict ban on even temporary local npm sessions, stop here and ask [npm Support](https://www.npmjs.com/support) about provisioning the name. Never create an automation token, put credentials in the repository or CI, or publish the kit manually.
+
+If the owner permits a one-time interactive session for name reservation, use a trusted disposable environment outside the checkout with Node 24 and npm 11.15.0 or newer. Sign in interactively as the 2FA-enabled owner. Use an empty directory containing only this minimal manifest. The distinct prerelease version keeps `0.1.0` free.
+
+```sh
+mkdir nitroui-kit-reservation
+cd nitroui-kit-reservation
+printf '%s\n' '{"name":"nitroui-kit","version":"0.0.0-reservation.0","license":"MIT"}' > package.json
+npm whoami
+npm pack --dry-run --json --ignore-scripts
+npm stage publish --access public --tag reservation --ignore-scripts
+```
+
+Verify the account and the one-file listing before submitting. Record the stage ID. **Never approve this reservation.** Confirm the placeholder and package settings are available. Sign out and discard the environment. Keep the reservation separate from the real release and reject it via npmjs.com with 2FA once `0.1.0` is live. This avoids depending on what happens to a placeholder if its only staged submission is rejected.
+
+## Configure both approval gates
+
+1. Merge the reviewed workflow into `CarlosZiegler/nitro-ui-sdk`. In GitHub **Settings → Environments**, create `npm-publish`. Add the owner as a required reviewer and restrict deployment to selected **tags** matching `kit-v*.*.*`. Ensure the reviewer can approve the run if they also create the tag. Restrict creation, modification and deletion of release tags to authorized maintainers with a tag ruleset. Add no environment secrets.
+2. When ready to release, open **npmjs.com → Packages → nitroui-kit → Settings → Trusted publishing**. Add GitHub Actions with the following exact values.
+
+   | Field | Value |
+   | --- | --- |
+   | Organization or user | `CarlosZiegler` |
+   | Repository | `nitro-ui-sdk` |
+   | Workflow filename | `publish-kit.yml` |
+   | Environment | `npm-publish` |
+   | Allowed actions | Only `npm stage publish`. Leave direct publishing and dist-tag management disabled. |
+
+3. Under **Publishing access**, choose **Require two-factor authentication and disallow tokens**, then save with **Update Package Settings**. Check for other publishers or maintainers that could bypass the intended review. The [npm Trusted Publishing guide](https://docs.npmjs.com/trusted-publishers/) gives a new configuration two days for its first successful publication. Complete both approvals within that window. Recreate an expired configuration.
+
+## Release a version
+
+1. For the first release, keep `packages/nitroui-kit/package.json` at `0.1.0`. For later releases, bump that manifest in a reviewed PR. Run `pnpm --filter component-registry build` and review the generated files. The registry derives its caret range from the manifest. Run `pnpm check:all` with the [repository prerequisites](../README.md#develop). It includes `pnpm pack:check`, which prints the file list, compressed size (maximum 2 MiB) and integrity. Review any change to the allowlist or budget.
+2. After merge, check out the reviewed commit in a clean tree. Verify the SHA and version, then create and push just its annotated tag. The first tag is `kit-v0.1.0`.
+
+   ```sh
+   git status --short
+   git rev-parse HEAD
+   version=$(node -p "require('./packages/nitroui-kit/package.json').version")
+   git tag -a "kit-v$version" -m "Release nitroui-kit $version"
+   git push origin "refs/tags/kit-v$version"
+   ```
+
+3. In GitHub Actions, open **Stage nitroui-kit**, verify the tag, commit and workflow, then **Review deployments → npm-publish → Approve and deploy**. The job runs on a GitHub-hosted runner with Node 24 and npm 11.21.3. It builds the kit, including the types needed from the optional foldable peer, then checks the exact file set before running `npm stage publish --provenance --access public` via OIDC. No npm login or token configuration belongs in this job.
+4. Save the stage ID from the run. In **npmjs.com → Staged Packages**, match the ID, name, version and `latest` tag to the CI run. Check the contents and integrity against the pack log. Reject unexpected submissions. Select the reviewed version alone, click **Approve**, and complete 2FA. The equivalent [npm CLI](https://docs.npmjs.com/cli/v11/commands/npm-stage/) commands for an authenticated owner are `npm stage list nitroui-kit`, `npm stage view <stage-id>`, `npm stage download <stage-id>` and `npm stage approve <stage-id>` or `npm stage reject <stage-id>`. Use the website to avoid local CLI credentials.
+5. Check `npm view "nitroui-kit@$version" dist.integrity dist.attestations` against the CI output and verify the source commit on npmjs.com. In a clean npm consumer with the version installed, run `npm audit signatures` as described in [SECURITY.md](../SECURITY.md#release-integrity).
+6. After verifying the first release, set only `npmPublished` to `true` in [distribution.json](../packages/registry/distribution.json). Run `pnpm test:release` and `pnpm --filter site build`, then deploy the updated docs through the normal site process. The installation guide and every family page now use npm without the archive or local Bun resolution.
