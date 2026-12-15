@@ -9,7 +9,7 @@ import {
 } from "node:fs";
 import { posix as path } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parse } from "@babel/parser";
+import { moduleSources, requiredPackages, resolveSource } from "./imports.mjs";
 import Ajv from "ajv";
 import { catalog as kitCatalog } from "../nitroui-kit/src/catalog.ts";
 
@@ -80,19 +80,6 @@ function isNativeBinding(file) {
   return file.endsWith(".nitro.ts") || path.basename(file).startsWith("native-");
 }
 
-function resolveSource(file, specifier) {
-  const target = path.join(path.dirname(file), specifier);
-  const candidates = [
-    target + ".ts",
-    target + ".tsx",
-    path.join(target, "index.ts"),
-    path.join(target, "index.tsx"),
-  ];
-  const resolved = candidates.find(existsSync);
-  assert(resolved, `Unresolved import ${specifier} in ${file}`);
-  return resolved;
-}
-
 const publicPaths = new Map(
   Object.entries(manifest.exports).map(([key, file]) => [path.join(kit, file), key.slice(2)]),
 );
@@ -123,11 +110,9 @@ function buildFamily(definition) {
     const sourcePath = file.path;
     assert.equal(file.target, "~/src/ui/" + path.relative(components, sourcePath));
     let content = readFileSync(sourcePath, "utf8");
-    const ast = parse(content, { sourceType: "module", plugins: ["typescript", "jsx"] });
     // Replace only module specifiers. All other bytes, including comments and JSX, stay intact.
-    for (const statement of ast.program.body.toReversed()) {
-      const literal = statement.source;
-      if (!literal?.value.startsWith(".")) continue;
+    for (const literal of moduleSources(content).toReversed()) {
+      if (!literal.value.startsWith(".")) continue;
       const resolved = resolveSource(sourcePath, literal.value);
       const relative = path.relative(components, resolved);
       const [family] = relative.split(path.sep);
@@ -158,7 +143,10 @@ function buildFamily(definition) {
       license: manifest.license,
       implementation: catalogEntry.implementation,
     },
-    dependencies: [`${packageName}@^${manifest.version}`],
+    dependencies: [
+      `${packageName}@^${manifest.version}`,
+      ...requiredPackages(files, kit, { ...manifest, name: packageName }),
+    ],
     registryDependencies: [...dependencies]
       .sort()
       .map((dep) => `${registryBaseUrl}/${dep}.json`),

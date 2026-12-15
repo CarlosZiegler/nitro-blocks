@@ -7,6 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import Ajv from "ajv";
+import { requiredPackages } from "./imports.mjs";
 
 const exec = promisify(execFile);
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -95,25 +96,19 @@ function validateAllGeneratedItems() {
         file.target?.startsWith(`~/src/ui/${item.name}/`),
         `${item.name}: unexpected target ${file.target}`,
       );
-      // Verify runtime/* imports map to real files in nitroui-kit.
-      for (const match of file.content.matchAll(/from\s+["']([^"']+)["']/g)) {
-        const spec = match[1];
-        if (spec.startsWith(`${kitPkg.name}/runtime/`)) {
-          const sub = spec.slice(`${kitPkg.name}/runtime/`.length);
-          const sourceFile = sub.endsWith(".jsx")
-            ? path.join(kitDir, "src", sub.replace(/\.jsx$/, ".tsx"))
-            : path.join(kitDir, "src", sub.replace(/\.js$/, ".ts"));
-          assert(
-            existsSync(sourceFile),
-            `${item.name}/${file.path}: unresolved runtime import ${spec}`,
-          );
-        }
-      }
       totalFiles++;
     }
+    for (const dep of requiredPackages(item.files, kitDir, kitPkg)) {
+      assert(item.dependencies.includes(dep), `${item.name}: missing dependency ${dep}`);
+    }
+    assert.deepEqual(summary.dependencies, item.dependencies, `${item.name}: index dependencies`);
     itemsByName.set(item.name, item);
   }
 
+  const linkButton = itemsByName.get("link-button");
+  for (const name of ["nitro-links", "nitro-ui-glass"]) {
+    assert(linkButton.dependencies.includes(`${name}@${kitPkg.peerDependencies[name]}`), name);
+  }
   console.log(
     `Validated registry.json and ${itemsByName.size} registry items (${totalFiles} files) against shadcn schemas.`,
   );
