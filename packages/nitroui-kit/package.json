@@ -112,11 +112,13 @@
     "#nitro/*": "./nitrogen/generated/shared/javascript/*.cjs"
   },
   "scripts": {
+    "build": "nitrogen ../nitro-foldable --out ../nitro-foldable/nitrogen/generated && nitrogen . --out nitrogen/generated",
     "typecheck": "tsc --noEmit",
     "test": "bun test test && bun scripts/check-docs.ts",
     "skill:reference": "bun scripts/skill-reference.ts",
     "skill:snippets": "bun scripts/check-skill-snippets.ts",
-    "prepack": "nitrogen . --out nitrogen/generated"
+    "prepack": "nitrogen . --out nitrogen/generated",
+    "pack:check": "node scripts/pack-check.mjs"
   },
   "devDependencies": {
     "@types/bun": "1.4.5",
@@ -133,17 +135,24 @@
     "nitro-ui-core": "0.6.1",
     "nitro-ui-glass": "0.6.1",
     "nitro-ui-renderer": "0.6.1",
-    "react": "19.3.0"
+    "react": "19.3.0",
+    "react-native": "*"
   },
   "peerDependenciesMeta": {
     "nitro-foldable": {
       "optional": true
+    },
+    "react-native": {
+      "optional": true
     }
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   },
   "files": [
+    "README.md",
+    "LICENSE",
     "src",
     "tsconfig.json",
     "Package.swift",
@@ -166,5 +175,10 @@
     "type": "git",
     "url": "git+https://github.com/CarlosZiegler/nitro-ui-sdk.git",
     "directory": "packages/nitroui-kit"
+  },
+  "private": false,
+  "homepage": "https://nitroui.zietec.dev/",
+  "bugs": {
+    "url": "https://github.com/CarlosZiegler/nitro-ui-sdk/issues"
   }
 }
