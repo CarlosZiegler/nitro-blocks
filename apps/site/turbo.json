@@ -4,7 +4,9 @@
     "build": {
       "inputs": [
         "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/packages/registry/distribution.json",
+        "$TURBO_ROOT$/registry.json",
+        "$TURBO_ROOT$/packages/registry/**",
+        "$TURBO_ROOT$/packages/nitroui-kit/package.json",
         "$TURBO_ROOT$/packages/nitroui-kit/src/**",
         "$TURBO_ROOT$/packages/nitroui-kit/test/*.test.ts",
         "$TURBO_ROOT$/packages/nitroui-kit/ios/**/*.swift",
@@ -16,7 +18,9 @@
     "typecheck": {
       "inputs": [
         "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/packages/registry/distribution.json",
+        "$TURBO_ROOT$/registry.json",
+        "$TURBO_ROOT$/packages/registry/**",
+        "$TURBO_ROOT$/packages/nitroui-kit/package.json",
         "$TURBO_ROOT$/packages/nitroui-kit/src/**",
         "$TURBO_ROOT$/packages/nitroui-kit/test/*.test.ts",
         "$TURBO_ROOT$/packages/nitroui-kit/ios/**/*.swift",
