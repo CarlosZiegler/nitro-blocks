@@ -111,7 +111,7 @@ for (const lang of languages) {
   write("public" + changelogFeed(lang), changelog.feed);
   for (const page of [
     ...pages,
-    { ...changelog, slug: "changelog", sourcePath: "apps/site/scripts/changelog.ts" },
+    { ...changelog, slug: "changelog", sourcePath: "apps/site/content/changelog/" },
   ]) {
     const { slug, sourcePath } = page;
     const url = pathFor(lang, "/docs/" + (slug ? slug + "/" : ""));

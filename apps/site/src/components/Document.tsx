@@ -39,6 +39,7 @@ export function Document({ info }: { info: PageInfo }) {
   const catalog = info.slug === "components" ? catalogView(lang, query ?? "") : null;
   const tree = catalog?.tree ?? pageTree(lang);
   const toc = catalog?.toc ?? (typeof page.toc === "function" ? page.toc({}) : page.toc);
+  const directory = info.sourcePath.endsWith("/");
   const markdown = "/markdown/" + info.key + ".md";
   return (
     <DocsLayout
@@ -114,8 +115,11 @@ export function Document({ info }: { info: PageInfo }) {
             />
           </CatalogContext>
         </DocsBody>
-        <a className="edit-page" href={`${kitRepositoryUrl}/edit/main/${info.sourcePath}`}>
-          <GitHubIcon /> {t("Edit this page on GitHub")}
+        <a
+          className="edit-page"
+          href={`${kitRepositoryUrl}/${directory ? "tree" : "edit"}/main/${info.sourcePath}`}
+        >
+          <GitHubIcon /> {t(directory ? "View source on GitHub" : "Edit this page on GitHub")}
         </a>
       </DocsPage>
     </DocsLayout>

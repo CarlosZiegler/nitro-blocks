@@ -105,6 +105,12 @@ def check(previous, public_urls):
             if page.alternates != alternates or page.canonical != SITE + path:
                 failures.add(f"{path}: incorrect canonical or language alternates")
             counts["canonical and hreflang sets"] += 1
+        if path.endswith("/docs/installation/"):
+            resolve(path, "#copy-a-family-into-your-app")
+        if path.endswith("/docs/changelog/") and not any(
+            href.endswith("/tree/main/apps/site/content/changelog/") for href in page.references
+        ):
+            failures.add(f"{path}: missing GitHub link to changelog entries")
         for href in page.references:
             resolve(path, href)
     for source in redirects:
