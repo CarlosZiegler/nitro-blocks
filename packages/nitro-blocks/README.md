@@ -6,9 +6,16 @@ An independent component kit for standalone NitroUI 0.6.1 apps. It pairs native 
 
 ### Install the package
 
-The [installation guide](INSTALL.md) covers npm releases and local builds for standalone apps. Make `nitro-ui-glass@0.6.1` and `nitro-links@0.6.1` direct app dependencies, then run `bun run nitro-ui prepare` from the app directory to discover and integrate the native modules. Rebuild the app when its native dependencies change. Import components from their family subpaths.
+Install [`nitro-blocks` from npm](https://www.npmjs.com/package/nitro-blocks) in your app directory. Add Glass and Links as direct dependencies so NitroUI discovers both native modules.
 
-In this monorepo, `apps/example` already depends on the package through the workspace.
+```sh
+bun add nitro-blocks nitro-ui-glass@0.6.1 nitro-links@0.6.1
+bun run nitro-ui prepare
+```
+
+Rebuild the app when its native dependencies change. See [Installation](INSTALL.md) for other package managers and [source builds](INSTALL.md#from-source). The example app uses the workspace package.
+
+Import components from their family subpaths.
 
 ```tsx
 import { useState } from "react";

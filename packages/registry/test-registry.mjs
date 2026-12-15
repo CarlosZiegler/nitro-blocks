@@ -198,16 +198,22 @@ async function runShadcnE2E({ itemsByName, kitPkg, publicBase }) {
     await run("bunx", [`create-nitro-ui@${sdk}`, appName], scratch);
     // The starter includes both modules. Require the registry to restore them.
     await run("bun", ["remove", "nitro-links", "nitro-ui-glass"]);
-    const vendor = path.join(appDir, "vendor");
-    await mkdir(vendor);
-    const { stdout: packed } = await run("npm", ["pack", "--pack-destination", vendor], kitDir);
-    const archive = "./vendor/" + packed.trim().split("\n").at(-1);
-    // Resolve the registry range against the packed release, even before publication.
-    await run("npm", ["pkg", "set", `resolutions.${kitPkg.name}=file:${archive}`]);
-    await run("bun", ["add", archive]);
+    const release = `${kitPkg.name}@${kitPkg.version}`;
+    let archive;
+    if (distribution.npmPublished) {
+      await run("bun", ["add", release]);
+    } else {
+      const vendor = path.join(appDir, "vendor");
+      await mkdir(vendor);
+      const { stdout: packed } = await run("npm", ["pack", "--pack-destination", vendor], kitDir);
+      archive = "./vendor/" + packed.trim().split("\n").at(-1);
+      // Keep shadcn's caret range pointed at the local build.
+      await run("npm", ["pkg", "set", `resolutions.${kitPkg.name}=file:${archive}`]);
+      await run("bun", ["add", archive]);
+    }
     const appManifest = () => JSON.parse(readFileSync(path.join(appDir, "package.json"), "utf8"));
     const before = appManifest();
-    assert(before.dependencies[kitPkg.name], "Install the local kit before running shadcn");
+    assert(before.dependencies[kitPkg.name], "Install the kit before running shadcn");
     assert(!before.dependencies["nitro-links"] && !before.dependencies["nitro-ui-glass"]);
 
     for (const component of targets) {
@@ -242,11 +248,14 @@ async function runShadcnE2E({ itemsByName, kitPkg, publicBase }) {
       }
     }
 
-    // The local install must survive shadcn without resolving the kit from npm.
+    // Check both the requested range and what Bun actually installed after shadcn.
     const updatedPkg = appManifest();
     assert.equal(updatedPkg.dependencies[kitPkg.name], `^${kitPkg.version}`);
-    assert.equal(updatedPkg.resolutions[kitPkg.name], `file:${archive}`);
+    assert.equal(updatedPkg.resolutions?.[kitPkg.name], archive ? `file:${archive}` : undefined);
     const linkedKit = await realpath(path.join(appDir, "node_modules", kitPkg.name));
+    const installedKit = JSON.parse(await readFile(path.join(linkedKit, "package.json")));
+    assert.equal(installedKit.name, kitPkg.name);
+    assert.equal(installedKit.version, kitPkg.version);
     for (const name of ["nitro-links", "nitro-ui-glass"]) {
       assert(name in updatedPkg.dependencies, `Missing direct app dependency: ${name}`);
       const installed = JSON.parse(await readFile(path.join(appDir, "node_modules", name, "package.json")));
@@ -280,7 +289,7 @@ export function App() {
     const controls = modules.find((module) => module.name === "KitControls");
     assert(controls, "prepare missed KitControls");
     assert.equal(await realpath(controls.directory), linkedKit);
-    console.log(`KitControls resolved from ${kitPkg.name}@${kitPkg.version} (${archive}).`);
+    console.log(`KitControls resolved from ${release} (${archive ?? "npm"}).`);
     for (const name of ["NitroGlass", "NitroLinks"]) {
       assert(modules.some((module) => module.name === name), `prepare missed ${name}`);
     }

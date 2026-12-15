@@ -22,7 +22,7 @@ import { clip, shots } from "./media";
 import { languages, origin, pathFor } from "../src/lib/languages";
 import { tokenTable } from "./tables";
 import { familyDocument } from "./family";
-import { installationGuide } from "./installation";
+import { install, installationGuide } from "./installation";
 import { localizeMarkdown } from "./markdown";
 import { iconGallery } from "./icons";
 import { localizeChangelog, readChangelog } from "./changelog";
@@ -193,7 +193,7 @@ cpSync("public/sitemap-index.xml", "public/sitemap.xml");
 write("public/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 write(
   "public/llms.txt",
-  "# Nitro Blocks\n\n" +
+  "# Nitro Blocks\n\n```sh\n" + install + "\n```\n\n" +
     pages
       .map(
         (page) =>

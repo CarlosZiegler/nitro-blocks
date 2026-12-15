@@ -106,6 +106,7 @@ def check(previous, public_urls):
                 failures.add(f"{path}: incorrect canonical or language alternates")
             counts["canonical and hreflang sets"] += 1
         if path.endswith("/docs/installation/"):
+            resolve(path, "#early-access")
             resolve(path, "#copy-a-family-into-your-app")
         if path.endswith("/docs/changelog/") and not any(
             href.endswith("/tree/main/apps/site/content/changelog/") for href in page.references

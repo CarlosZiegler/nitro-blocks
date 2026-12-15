@@ -6,12 +6,13 @@ import { installationFor } from "./installation";
 
 const source = readFileSync(new URL("../content/docs/installation.mdx", import.meta.url), "utf8");
 
-test("before publication the guide and family commands use the same local archive", () => {
+test("source builds use the same local archive in the guide and family commands", () => {
   const { install, prerequisite, installationGuide } = installationFor(false);
   const guide = installationGuide(source);
   assert(guide.includes(install) && guide.includes(prerequisite));
   assert(guide.includes("npm pack"));
-  assert(prerequisite.includes("not on npm yet"));
+  assert(prerequisite.includes("#from-source"));
+  assert(guide.includes("[#from-source]"));
   const file = `./vendor/nitro-blocks-${version}.tgz`;
   assert(install.includes(`npm pkg set "resolutions.nitro-blocks=file:${file}"`));
   assert(
@@ -20,7 +21,7 @@ test("before publication the guide and family commands use the same local archiv
     ),
   );
   assert(install.includes(`bun add ${file} `));
-  assert.doesNotMatch(guide, /LocalKit|__KIT_(INSTALL|PREREQUISITE)__/);
+  assert.doesNotMatch(guide, /LocalKit|__KIT_(INSTALL|INSTALL_INTRO|PREREQUISITE)__|npmjs\.com/);
 });
 
 test("published guides and family commands install from npm without local prerequisites", () => {
@@ -28,12 +29,13 @@ test("published guides and family commands install from npm without local prereq
   const guide = installationGuide(source);
   assert(guide.includes(install) && guide.includes(prerequisite));
   assert(prerequisite.includes("from npm"));
+  assert(guide.includes("https://www.npmjs.com/package/nitro-blocks"));
   assert.equal(
     install,
     "bun add nitro-blocks nitro-ui-glass@0.6.1 nitro-links@0.6.1\nbun run nitro-ui prepare",
   );
   assert.doesNotMatch(
     guide,
-    /LocalKit|__KIT_|git clone|npm pack|tarball|\.tgz|resolutions|vendor\/|not on npm/i,
+    /LocalKit|__KIT_|#early-access|#from-source|git clone|npm pack|tarball|\.tgz|resolutions|vendor\/|not on npm/i,
   );
 });

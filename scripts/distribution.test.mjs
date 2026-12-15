@@ -63,7 +63,19 @@ function checkDocs(text, file, checkPublished = true) {
   }
 }
 
-test("installation commands use local archives until publication and registry items pin the kit range", () => {
+test("installation docs cover the npm release and keep source builds for contributors", () => {
+  const command = `bun add ${kit.name} nitro-ui-glass@${kit.peerDependencies["nitro-ui-glass"]} nitro-links@${kit.peerDependencies["nitro-links"]}`;
+  for (const file of [
+    "README.md",
+    "packages/nitro-blocks/README.md",
+    "packages/nitro-blocks/INSTALL.md",
+    "packages/nitro-blocks/llms.txt",
+    "packages/nitro-blocks/skills/nitro-blocks/SKILL.md",
+  ]) {
+    const doc = read(file);
+    assert(doc.includes(command), file);
+    assert(doc.includes("bun run nitro-ui prepare"), file);
+  }
   for (const file of [
     "packages/nitro-blocks/INSTALL.md",
     "apps/site/content/docs/installation.mdx",
@@ -75,6 +87,9 @@ test("installation commands use local archives until publication and registry it
       file,
     );
   }
+});
+
+test("registry items pin the kit range", () => {
   const registry = "apps/site/public/r/";
   const kitRange = `${kit.name}@^${kit.version}`;
   for (const file of ["registry.json", ...readdirSync(registry).map((name) => registry + name)]) {

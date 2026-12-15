@@ -1,38 +1,19 @@
 # Releasing nitro-blocks
 
-Only the owner releases the unscoped package `nitro-blocks`. Its first release is **0.1.0**. The registry declares `nitro-blocks@^0.1.0` even during early access. The site directs users to a local archive. Keep `npmPublished` false until that version is live and verified. A reserved name or a staged package does not count.
+Only the owner releases the unscoped package `nitro-blocks`. [Version 0.1.0](https://www.npmjs.com/package/nitro-blocks/v/0.1.0) was published on December 15, 2026 with the `latest` tag through GitHub Actions Trusted Publishing. Its SLSA provenance identifies `CarlosZiegler/nitro-blocks`, `.github/workflows/publish-kit.yml` and `blocks-v0.1.0`. Verify the installed release with `npm audit signatures` and check its provenance on npmjs.com as described in [SECURITY.md](../SECURITY.md#release-integrity).
+
+The [distribution settings](../packages/registry/distribution.json) use `npmPublished: true` for the installation guide, family pages and registry E2E. The registry requests `nitro-blocks@^0.1.0`.
+
+**Pending owner action.** Reject the `0.0.0-reservation.0` submission in **Staged Packages** on npmjs.com with 2FA. Never approve it. The public `0.0.0-stage` placeholder is separate from the staged submission.
 
 ## Prerequisites
 
-Confirm that `CarlosZiegler/nitro-blocks` is public before configuring the first release. The repository must be public for [npm provenance](https://docs.npmjs.com/trusted-publishers/#automatic-provenance-generation), even with Trusted Publishing and a public package.
+Keep `CarlosZiegler/nitro-blocks` public for [npm provenance](https://docs.npmjs.com/trusted-publishers/#automatic-provenance-generation). The release workflow supports only stable `X.Y.Z` versions on `latest`. It rejects prereleases and requires a version strictly greater than `npm view nitro-blocks version` under SemVer. Only a missing package (npm `E404`) skips the comparison.
 
-The release workflow supports only stable `X.Y.Z` versions on `latest`. It rejects prereleases and requires a version strictly greater than `npm view nitro-blocks version` under SemVer. The reservation placeholder `0.0.0-stage` sorts below `0.1.0`. Only a missing package (npm `E404`) skips the comparison. If the name is new, reserve it below before configuring Trusted Publishing.
+## Check both approval gates
 
-## Reserve a never-published name
-
-[npm trust requires an existing package](https://docs.npmjs.com/cli/v11/commands/npm-trust/#prerequisites). The first real release can still use OIDC. [Staging a new package](https://docs.npmjs.com/staged-publishing/) creates a public `0.0.0-stage` placeholder while the submitted contents stay private.
-
-Check the name and ownership on npmjs.com. If another account owns the name, stop and resolve ownership with npm. If the owner already controls the package, skip reservation. Enable account 2FA before proceeding.
-
-**Authentication boundary.** npm documents no way to reserve a new name via OIDC before the package exists. A manual reservation requires an authenticated npm session, and [CLI login creates a credential](https://docs.npmjs.com/cli/v11/commands/npm-login/). Under a strict ban on even temporary local npm sessions, stop here and ask [npm Support](https://www.npmjs.com/support) about provisioning the name. Never create an automation token, put credentials in the repository or CI, or publish the kit manually.
-
-If the owner permits a one-time interactive session for name reservation, use a trusted disposable environment outside the checkout with Node 24 and npm 11.15.0 or newer. Sign in interactively as the 2FA-enabled owner. Use an empty directory containing only this minimal manifest. The distinct prerelease version keeps `0.1.0` free.
-
-```sh
-mkdir nitro-blocks-reservation
-cd nitro-blocks-reservation
-printf '%s\n' '{"name":"nitro-blocks","version":"0.0.0-reservation.0","license":"MIT"}' > package.json
-npm whoami
-npm pack --dry-run --json --ignore-scripts
-npm stage publish --access public --tag reservation --ignore-scripts
-```
-
-Verify the account and the one-file listing before submitting. Record the stage ID. **Never approve this reservation.** Confirm the placeholder and package settings are available. Sign out and discard the environment. Keep the reservation separate from the real release and reject it via npmjs.com with 2FA once `0.1.0` is live. This avoids depending on what happens to a placeholder if its only staged submission is rejected.
-
-## Configure both approval gates
-
-1. Merge the reviewed workflow into `CarlosZiegler/nitro-blocks`. In GitHub **Settings → Environments**, create `npm-publish`. Add the owner as a required reviewer and restrict deployment to selected **tags** matching `blocks-v*.*.*`. Ensure the reviewer can approve the run if they also create the tag. Restrict creation, modification and deletion of release tags to authorized maintainers with an active tag ruleset targeting `blocks-v*.*.*`. Add no environment secrets.
-2. When ready to release, open **npmjs.com → Packages → nitro-blocks → Settings → Trusted publishing**. Add GitHub Actions with the following exact values.
+1. In GitHub **Settings → Environments**, check that `npm-publish` requires owner review and restricts deployment to selected **tags** matching `blocks-v*.*.*`. Ensure the reviewer can approve the run if they also create the tag. Restrict creation, modification and deletion of release tags to authorized maintainers with an active tag ruleset targeting `blocks-v*.*.*`. Add no environment secrets.
+2. When ready to release, open **npmjs.com → Packages → nitro-blocks → Settings → Trusted publishing**. Check the GitHub Actions configuration against these values.
 
    | Field | Value |
    | --- | --- |
@@ -46,8 +27,8 @@ Verify the account and the one-file listing before submitting. Record the stage 
 
 ## Release a version
 
-1. For the first release, keep `packages/nitro-blocks/package.json` at `0.1.0`. For later releases, bump that manifest in a reviewed PR. Run `pnpm --filter component-registry build` and review the generated files. The registry derives its caret range from the manifest. Run `pnpm check:all` with the [repository prerequisites](../README.md#develop). It includes `pnpm pack:check`, which prints the file list, compressed size (maximum 2 MiB), SHA-1 shasum and full SHA-512 integrity. Review any change to the allowlist or budget.
-2. After merge, check out the reviewed commit in a clean tree. Verify the SHA and version, then create and push just its annotated tag. The first tag is `blocks-v0.1.0`.
+1. Bump the version in `packages/nitro-blocks/package.json` in a reviewed PR. Run `pnpm --filter component-registry build` and review the generated files. The registry derives its caret range from the manifest. Run `pnpm check:all` with the [repository prerequisites](../README.md#develop). It includes `pnpm pack:check`, which prints the file list, compressed size (maximum 2 MiB), SHA-1 shasum and full SHA-512 integrity. Review any change to the allowlist or budget.
+2. After merge, check out the reviewed commit in a clean tree. Verify the SHA and version, then create and push just its annotated tag.
 
    ```sh
    git status --short
@@ -80,5 +61,5 @@ Verify the account and the one-file listing before submitting. Record the stage 
    Match the first line to both the UI and CI. Match the entire second line, including `sha512-` and any trailing `=`, to `integrity (SHA-512)` in CI. The abbreviated npm summary is insufficient. Stop if either check is unavailable. Reject any mismatch.
 
    Once both match, select the reviewed version alone, click **Approve**, and complete 2FA. An authenticated owner can also use `npm stage list nitro-blocks`, `npm stage view <stage-id>`, `npm stage approve <stage-id>` or `npm stage reject <stage-id>`. Use the website to avoid local CLI credentials.
-5. Check `npm view "nitro-blocks@$version" dist.shasum dist.integrity dist.attestations` against the CI output and verify the source commit on npmjs.com. In a clean npm consumer with the version installed, run `npm audit signatures` as described in [SECURITY.md](../SECURITY.md#release-integrity).
-6. After verifying the first release, set only `npmPublished` to `true` in [distribution.json](../packages/registry/distribution.json). Run `pnpm --filter component-registry build`, review and commit the regenerated items, run `pnpm test:release` and `pnpm --filter site build`, then deploy the updated docs through the normal site process. The installation guide and every family page now use npm. The registry range stays the same.
+5. Check `npm view "nitro-blocks@$version" dist.shasum dist.integrity dist.attestations` against the CI output and confirm `npm view nitro-blocks dist-tags.latest` matches the release. In a clean npm project with the version installed and a lockfile, run `npm audit signatures`. Check the provenance on npmjs.com for `CarlosZiegler/nitro-blocks`, `.github/workflows/publish-kit.yml` and the commit tagged `blocks-vX.Y.Z`.
+6. Run `pnpm --filter component-registry test:e2e` against the published package. Run `pnpm test:release` and `pnpm --filter site build` before updating the docs through the normal site process.
