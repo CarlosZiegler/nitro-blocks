@@ -6,18 +6,18 @@ Start with a standalone NitroUI 0.6.1 app and its Bun-based native toolchain. Th
 
 **Install `nitro-blocks` before running shadcn.** Check the [installation guide](https://nitroblocks.dev/docs/installation/) for the current package source.
 
-For an unpublished version, use the [GitHub repository](https://github.com/CarlosZiegler/nitro-ui-sdk) and a local tarball. From the directory containing your app, run the following commands. Skip this step if you already have the archive.
+For an unpublished version, use the [GitHub repository](https://github.com/CarlosZiegler/nitro-blocks) and a local tarball. From the directory containing your app, run the following commands. Skip this step if you already have the archive.
 
 ```sh
-git clone https://github.com/CarlosZiegler/nitro-ui-sdk.git
-(cd nitro-ui-sdk && pnpm install --frozen-lockfile --ignore-scripts --filter nitro-blocks... --filter nitro-blocks-foldable... && cd packages/nitro-blocks && npm pack)
+git clone https://github.com/CarlosZiegler/nitro-blocks.git
+(cd nitro-blocks && pnpm install --frozen-lockfile --ignore-scripts --filter nitro-blocks... --filter nitro-blocks-foldable... && cd packages/nitro-blocks && npm pack)
 ```
 
 From the app directory, copy the archive into `vendor/` and install it.
 
 ```sh
 mkdir -p vendor
-cp ../nitro-ui-sdk/packages/nitro-blocks/nitro-blocks-0.1.0.tgz vendor/
+cp ../nitro-blocks/packages/nitro-blocks/nitro-blocks-0.1.0.tgz vendor/
 npm pkg set "resolutions.nitro-blocks=file:./vendor/nitro-blocks-0.1.0.tgz"
 bun add ./vendor/nitro-blocks-0.1.0.tgz nitro-ui-glass@0.6.1 nitro-links@0.6.1
 bun run nitro-ui prepare

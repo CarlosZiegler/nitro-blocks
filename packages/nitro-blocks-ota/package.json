@@ -6,7 +6,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/CarlosZiegler/nitro-ui-sdk.git",
+    "url": "git+https://github.com/CarlosZiegler/nitro-blocks.git",
     "directory": "packages/nitro-blocks-ota"
   },
   "exports": {

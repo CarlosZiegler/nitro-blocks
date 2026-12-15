@@ -4,7 +4,7 @@ Only the owner releases the unscoped package `nitro-blocks`. Its first release i
 
 ## Prerequisites
 
-Confirm that `CarlosZiegler/nitro-ui-sdk` is public before configuring the first release. The repository must be public for [npm provenance](https://docs.npmjs.com/trusted-publishers/#automatic-provenance-generation), even with Trusted Publishing and a public package.
+Confirm that `CarlosZiegler/nitro-blocks` is public before configuring the first release. The repository must be public for [npm provenance](https://docs.npmjs.com/trusted-publishers/#automatic-provenance-generation), even with Trusted Publishing and a public package.
 
 The release workflow supports only stable `X.Y.Z` versions on `latest`. It rejects prereleases and requires a version strictly greater than `npm view nitro-blocks version` under SemVer. The reservation placeholder `0.0.0-stage` sorts below `0.1.0`. Only a missing package (npm `E404`) skips the comparison. If the name is new, reserve it below before configuring Trusted Publishing.
 
@@ -31,13 +31,13 @@ Verify the account and the one-file listing before submitting. Record the stage 
 
 ## Configure both approval gates
 
-1. Merge the reviewed workflow into `CarlosZiegler/nitro-ui-sdk`. In GitHub **Settings → Environments**, create `npm-publish`. Add the owner as a required reviewer and restrict deployment to selected **tags** matching `blocks-v*.*.*`. Ensure the reviewer can approve the run if they also create the tag. Restrict creation, modification and deletion of release tags to authorized maintainers with an active tag ruleset targeting `blocks-v*.*.*`. Add no environment secrets.
+1. Merge the reviewed workflow into `CarlosZiegler/nitro-blocks`. In GitHub **Settings → Environments**, create `npm-publish`. Add the owner as a required reviewer and restrict deployment to selected **tags** matching `blocks-v*.*.*`. Ensure the reviewer can approve the run if they also create the tag. Restrict creation, modification and deletion of release tags to authorized maintainers with an active tag ruleset targeting `blocks-v*.*.*`. Add no environment secrets.
 2. When ready to release, open **npmjs.com → Packages → nitro-blocks → Settings → Trusted publishing**. Add GitHub Actions with the following exact values.
 
    | Field | Value |
    | --- | --- |
    | Organization or user | `CarlosZiegler` |
-   | Repository | `nitro-ui-sdk` |
+   | Repository | `nitro-blocks` |
    | Workflow filename | `publish-kit.yml` |
    | Environment | `npm-publish` |
    | Allowed actions | Only `npm stage publish`. Leave direct publishing and dist-tag management disabled. |

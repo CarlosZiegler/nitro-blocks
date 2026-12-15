@@ -5,8 +5,8 @@ Window size classes, fold posture, hinge status and reserved regions for [NitroU
 ## Install
 
 ```sh
-# Standalone app next to a checkout of nitro-ui-sdk
-pnpm add file:../nitro-ui-sdk/packages/nitro-blocks-foldable
+# Standalone app next to a checkout of nitro-blocks
+pnpm add file:../nitro-blocks/packages/nitro-blocks-foldable
 # Inside this workspace, use pnpm add 'nitro-blocks-foldable@workspace:*' instead
 ```
 

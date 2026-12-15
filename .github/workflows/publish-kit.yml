@@ -8,6 +8,7 @@ permissions: {}
 
 jobs:
   build:
+    if: github.repository == 'CarlosZiegler/nitro-blocks'
     runs-on: ubuntu-latest
     permissions:
       contents: read

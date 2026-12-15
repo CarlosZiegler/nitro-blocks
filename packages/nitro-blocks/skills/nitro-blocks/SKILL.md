@@ -64,4 +64,4 @@ No kit in `node_modules` yet? Follow `INSTALL.md` from this package. The kit nee
 
 ## If the kit itself misbehaves
 
-Suspect the kit when a family contradicts its README or a stack trace ends inside `nitro-blocks`. Don't let that block the task: work around it in app code and finish. Then isolate the problem in the smallest screen or test that uses only kit families, tell the user in one sentence what the kit does wrong, and ask whether they want it reported to https://github.com/CarlosZiegler/nitro-ui-sdk. Ask only once per problem. Draft the issue, show the user the full text, and submit it only after they say yes.
+Suspect the kit when a family contradicts its README or a stack trace ends inside `nitro-blocks`. Don't let that block the task: work around it in app code and finish. Then isolate the problem in the smallest screen or test that uses only kit families, tell the user in one sentence what the kit does wrong, and ask whether they want it reported to https://github.com/CarlosZiegler/nitro-blocks. Ask only once per problem. Draft the issue, show the user the full text, and submit it only after they say yes.

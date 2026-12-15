@@ -69,7 +69,7 @@ export function checkManifest(pkg) {
   });
   assert.deepEqual(pkg.repository, {
     type: "git",
-    url: "git+https://github.com/CarlosZiegler/nitro-ui-sdk.git",
+    url: "git+https://github.com/CarlosZiegler/nitro-blocks.git",
     directory: "packages/nitro-blocks",
   });
   assert.equal(pkg.scripts.prepack, "nitrogen . --out nitrogen/generated");
