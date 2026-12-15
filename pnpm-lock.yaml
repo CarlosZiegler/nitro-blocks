@@ -187,21 +187,24 @@ importers:
       app-examplesupport:
         specifier: workspace:*
         version: link:Modules/ExampleSupport
-      nitro-foldable:
+      nitro-blocks:
         specifier: workspace:*
-        version: link:../../packages/nitro-foldable
+        version: link:../../packages/nitro-blocks
+      nitro-blocks-foldable:
+        specifier: workspace:*
+        version: link:../../packages/nitro-blocks-foldable
+      nitro-blocks-observe:
+        specifier: workspace:*
+        version: link:../../packages/nitro-blocks-observe
+      nitro-blocks-ota:
+        specifier: workspace:*
+        version: link:../../packages/nitro-blocks-ota
+      nitro-blocks-ota-ui:
+        specifier: workspace:*
+        version: link:../../packages/nitro-blocks-ota-ui
       nitro-links:
         specifier: 0.6.1
         version: 0.6.1
-      nitro-observe:
-        specifier: workspace:*
-        version: link:../../packages/nitro-observe
-      nitro-ota:
-        specifier: workspace:*
-        version: link:../../packages/nitro-ota
-      nitro-ota-ui:
-        specifier: workspace:*
-        version: link:../../packages/nitro-ota-ui
       nitro-ui-cli:
         specifier: 0.6.1
         version: 0.6.1(@oxc-project/types@0.160.0)(@types/react@19.3.3)
@@ -217,9 +220,6 @@ importers:
       nitro-ui-renderer:
         specifier: 0.6.1
         version: 0.6.1(patch_hash=747edaa1b6e8b651fa4813493c641f56ad3e402f591ee6753c1028620284bbd0)(@types/react@19.3.3)
-      nitroui-kit:
-        specifier: workspace:*
-        version: link:../../packages/nitroui-kit
       react:
         specifier: 19.3.0
         version: 19.3.0
@@ -227,9 +227,9 @@ importers:
       '@types/react':
         specifier: 19.3.3
         version: 19.3.3
-      nitro-ship:
+      nitro-blocks-ship:
         specifier: workspace:*
-        version: link:../../packages/nitro-ship
+        version: link:../../packages/nitro-blocks-ship
       nitro-ui-harness:
         specifier: 0.6.1
         version: 0.6.1(@oxc-project/types@0.160.0)(@types/react@19.3.3)
@@ -281,9 +281,9 @@ importers:
       motion:
         specifier: 14.14.0
         version: 14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      nitro-cloud-contract:
+      nitro-blocks-cloud-contract:
         specifier: workspace:*
-        version: link:../../packages/nitro-cloud-contract
+        version: link:../../packages/nitro-blocks-cloud-contract
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -462,129 +462,7 @@ importers:
         specifier: 4.6.7
         version: 4.6.7
 
-  packages/nitro-cloud-contract:
-    dependencies:
-      zod:
-        specifier: 4.6.7
-        version: 4.6.7
-    devDependencies:
-      '@types/bun':
-        specifier: 1.4.5
-        version: 1.4.5
-      '@types/node':
-        specifier: 26.6.12
-        version: 26.6.12
-      typescript:
-        specifier: 7.0.2
-        version: 7.0.2
-
-  packages/nitro-foldable:
-    dependencies:
-      nitro-core:
-        specifier: 1.0.0-alpha.nightly.137.gd4793c40b8b8
-        version: 1.0.0-alpha.nightly.137.gd4793c40b8b8
-    devDependencies:
-      '@types/bun':
-        specifier: 1.4.5
-        version: 1.4.5
-      '@types/react':
-        specifier: 19.3.3
-        version: 19.3.3
-      react:
-        specifier: 19.3.0
-        version: 19.3.0
-      typescript:
-        specifier: 7.0.2
-        version: 7.0.2
-
-  packages/nitro-observe:
-    dependencies:
-      nitro-core:
-        specifier: 1.0.0-alpha.nightly.137.gd4793c40b8b8
-        version: 1.0.0-alpha.nightly.137.gd4793c40b8b8
-    devDependencies:
-      nitro-cloud-contract:
-        specifier: link:../nitro-cloud-contract
-        version: link:../nitro-cloud-contract
-
-  packages/nitro-ota:
-    dependencies:
-      nitro-core:
-        specifier: 1.0.0-alpha.nightly.137.gd4793c40b8b8
-        version: 1.0.0-alpha.nightly.137.gd4793c40b8b8
-
-  packages/nitro-ota-publish:
-    devDependencies:
-      '@types/bun':
-        specifier: 1.4.5
-        version: 1.4.5
-      '@types/node':
-        specifier: 26.6.12
-        version: 26.6.12
-      typescript:
-        specifier: 7.0.2
-        version: 7.0.2
-
-  packages/nitro-ota-server:
-    devDependencies:
-      '@types/bun':
-        specifier: 1.4.5
-        version: 1.4.5
-      nitro-ota-publish:
-        specifier: workspace:*
-        version: link:../nitro-ota-publish
-      typescript:
-        specifier: 7.0.2
-        version: 7.0.2
-      wrangler:
-        specifier: 4.173.1
-        version: 4.173.1(@types/node@26.6.12)
-
-  packages/nitro-ota-ui:
-    dependencies:
-      nitro-ui-renderer:
-        specifier: 0.6.1
-        version: 0.6.1(patch_hash=747edaa1b6e8b651fa4813493c641f56ad3e402f591ee6753c1028620284bbd0)(@types/react@19.3.3)
-      react:
-        specifier: 19.3.0
-        version: 19.3.0
-    devDependencies:
-      '@types/react':
-        specifier: 19.3.3
-        version: 19.3.3
-      nitro-ota:
-        specifier: link:../nitro-ota
-        version: link:../nitro-ota
-      nitroui-kit:
-        specifier: link:../nitroui-kit
-        version: link:../nitroui-kit
-      typescript:
-        specifier: 7.0.2
-        version: 7.0.2
-
-  packages/nitro-ship:
-    dependencies:
-      '@modelcontextprotocol/sdk':
-        specifier: ^1.32.2
-        version: 1.32.2(supports-color@10.2.2)(zod@4.6.7)
-      nitro-cloud-contract:
-        specifier: workspace:*
-        version: link:../nitro-cloud-contract
-      nitro-ota-publish:
-        specifier: workspace:*
-        version: link:../nitro-ota-publish
-    devDependencies:
-      '@types/bun':
-        specifier: 1.4.5
-        version: 1.4.5
-      '@types/node':
-        specifier: 26.6.12
-        version: 26.6.12
-      typescript:
-        specifier: 7.0.2
-        version: 7.0.2
-
-  packages/nitroui-kit:
+  packages/nitro-blocks:
     dependencies:
       nitro-core:
         specifier: 1.0.0-alpha.nightly.137.gd4793c40b8b8
@@ -614,9 +492,9 @@ importers:
       '@types/react':
         specifier: 19.3.3
         version: 19.3.3
-      nitro-foldable:
-        specifier: link:../nitro-foldable
-        version: link:../nitro-foldable
+      nitro-blocks-foldable:
+        specifier: link:../nitro-blocks-foldable
+        version: link:../nitro-blocks-foldable
       nitro-ui-harness:
         specifier: 0.6.1
         version: 0.6.1(@oxc-project/types@0.161.0)(@types/react@19.3.3)
@@ -632,6 +510,128 @@ importers:
       typescript:
         specifier: 7.0.2
         version: 7.0.2
+
+  packages/nitro-blocks-cloud-contract:
+    dependencies:
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@types/bun':
+        specifier: 1.4.5
+        version: 1.4.5
+      '@types/node':
+        specifier: 26.6.12
+        version: 26.6.12
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+
+  packages/nitro-blocks-foldable:
+    dependencies:
+      nitro-core:
+        specifier: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+        version: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+    devDependencies:
+      '@types/bun':
+        specifier: 1.4.5
+        version: 1.4.5
+      '@types/react':
+        specifier: 19.3.3
+        version: 19.3.3
+      react:
+        specifier: 19.3.0
+        version: 19.3.0
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+
+  packages/nitro-blocks-observe:
+    dependencies:
+      nitro-core:
+        specifier: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+        version: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+    devDependencies:
+      nitro-blocks-cloud-contract:
+        specifier: link:../nitro-blocks-cloud-contract
+        version: link:../nitro-blocks-cloud-contract
+
+  packages/nitro-blocks-ota:
+    dependencies:
+      nitro-core:
+        specifier: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+        version: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+
+  packages/nitro-blocks-ota-ui:
+    dependencies:
+      nitro-ui-renderer:
+        specifier: 0.6.1
+        version: 0.6.1(patch_hash=747edaa1b6e8b651fa4813493c641f56ad3e402f591ee6753c1028620284bbd0)(@types/react@19.3.3)
+      react:
+        specifier: 19.3.0
+        version: 19.3.0
+    devDependencies:
+      '@types/react':
+        specifier: 19.3.3
+        version: 19.3.3
+      nitro-blocks:
+        specifier: link:../nitro-blocks
+        version: link:../nitro-blocks
+      nitro-blocks-ota:
+        specifier: link:../nitro-blocks-ota
+        version: link:../nitro-blocks-ota
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+
+  packages/nitro-blocks-ship:
+    dependencies:
+      '@modelcontextprotocol/sdk':
+        specifier: ^1.32.2
+        version: 1.32.2(supports-color@10.2.2)(zod@4.6.7)
+      nitro-blocks-cloud-contract:
+        specifier: workspace:*
+        version: link:../nitro-blocks-cloud-contract
+      nitro-ota-publish:
+        specifier: workspace:*
+        version: link:../nitro-ota-publish
+    devDependencies:
+      '@types/bun':
+        specifier: 1.4.5
+        version: 1.4.5
+      '@types/node':
+        specifier: 26.6.12
+        version: 26.6.12
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+
+  packages/nitro-ota-publish:
+    devDependencies:
+      '@types/bun':
+        specifier: 1.4.5
+        version: 1.4.5
+      '@types/node':
+        specifier: 26.6.12
+        version: 26.6.12
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+
+  packages/nitro-ota-server:
+    devDependencies:
+      '@types/bun':
+        specifier: 1.4.5
+        version: 1.4.5
+      nitro-ota-publish:
+        specifier: workspace:*
+        version: link:../nitro-ota-publish
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+      wrangler:
+        specifier: 4.173.1
+        version: 4.173.1(@types/node@26.6.12)
 
   packages/registry:
     devDependencies:

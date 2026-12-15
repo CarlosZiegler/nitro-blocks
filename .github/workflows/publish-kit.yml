@@ -1,8 +1,8 @@
-name: Stage nitroui-kit
+name: Stage nitro-blocks
 
 on:
   push:
-    tags: ['kit-v*.*.*']
+    tags: ['blocks-v*.*.*']
 
 permissions: {}
 
@@ -26,8 +26,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          version=$(node -p "require('./packages/nitroui-kit/package.json').version")
-          test "$GITHUB_REF" = "refs/tags/kit-v$version"
+          version=$(node -p "require('./packages/nitro-blocks/package.json').version")
+          test "$GITHUB_REF" = "refs/tags/blocks-v$version"
           test "$(git cat-file -t "$GITHUB_REF")" = tag
           test "$(git rev-parse "$GITHUB_REF^{commit}")" = "$(git rev-parse HEAD)"
           test "$(git rev-parse "$GITHUB_SHA^{commit}")" = "$(git rev-parse HEAD)"
@@ -57,22 +57,22 @@ jobs:
         run: |
           # pnpm otherwise includes the root project's development tools even with filters.
           mv package.json "$RUNNER_TEMP/root-package.json"
-          pnpm install --frozen-lockfile --ignore-scripts --filter nitroui-kit... --filter nitro-foldable...
-      - run: pnpm --filter nitroui-kit build
-      - run: pnpm --filter nitroui-kit typecheck
-      - run: pnpm --filter nitroui-kit test
+          pnpm install --frozen-lockfile --ignore-scripts --filter nitro-blocks... --filter nitro-blocks-foldable...
+      - run: pnpm --filter nitro-blocks build
+      - run: pnpm --filter nitro-blocks typecheck
+      - run: pnpm --filter nitro-blocks test
       - name: Require a stable version higher than the npm latest tag
-        run: node packages/nitroui-kit/scripts/check-kit-version.mjs
+        run: node packages/nitro-blocks/scripts/check-kit-version.mjs
       - name: Pack and verify one release archive
         id: pack
-        working-directory: packages/nitroui-kit
+        working-directory: packages/nitro-blocks
         shell: bash
         run: |
           set -euo pipefail
           dest="$RUNNER_TEMP/release"
           mkdir "$dest"
           report="$RUNNER_TEMP/pack.json"
-          tarball="$dest/nitroui-kit-${GITHUB_REF_NAME#kit-v}.tgz"
+          tarball="$dest/nitro-blocks-${GITHUB_REF_NAME#blocks-v}.tgz"
           npm pack --ignore-scripts --json --pack-destination "$dest" > "$report"
           pnpm run pack:check "$tarball" "$report"
           integrity=$(node -p 'require(process.argv[1])[0].integrity' "$report")
@@ -110,7 +110,7 @@ jobs:
           NPM_CONFIG_IGNORE_SCRIPTS: 'true'
         run: |
           set -euo pipefail
-          tarball="$RUNNER_TEMP/release/nitroui-kit-${GITHUB_REF_NAME#kit-v}.tgz"
+          tarball="$RUNNER_TEMP/release/nitro-blocks-${GITHUB_REF_NAME#blocks-v}.tgz"
           test "$(cat "$RUNNER_TEMP/release/kit.sha512")" = "$EXPECTED"
           actual=$(openssl dgst -sha512 -binary "$tarball" | openssl base64 -A)
           test "sha512-$actual" = "$EXPECTED"

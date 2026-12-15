@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Text } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { EmptyState, emptyStatePrimitive, type EmptyStateSize } from "nitroui-kit/empty-state";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { EmptyState, emptyStatePrimitive, type EmptyStateSize } from "nitro-blocks/empty-state";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { usePressEcho } from "../shell/PressEcho";

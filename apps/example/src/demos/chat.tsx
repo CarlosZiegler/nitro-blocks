@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { View, useSafeAreaInsets } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { Chat, chatPrimitive, type ChatLabels, type ChatMessage, type ChatParticipant } from "nitroui-kit/chat";
-import { SegmentedControl } from "nitroui-kit/segmented-control";
-import { useTheme } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { Chat, chatPrimitive, type ChatLabels, type ChatMessage, type ChatParticipant } from "nitro-blocks/chat";
+import { SegmentedControl } from "nitro-blocks/segmented-control";
+import { useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { CONTROL_BAR_CLEARANCE } from "../shell/ControlBar";
 import { DemoIntro } from "../shell/DemoIntro";

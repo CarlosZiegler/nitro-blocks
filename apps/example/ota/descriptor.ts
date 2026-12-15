@@ -190,7 +190,7 @@ async function writeDescriptor(
       throw new Error("The OTA proof server port must be between 1 and 65535");
     }
     const testKey = await json(
-      join(workspaceRoot, "packages/nitro-ota/spec/test-vectors/test-key.json"),
+      join(workspaceRoot, "packages/nitro-blocks-ota/spec/test-vectors/test-key.json"),
     );
     config.publicKeys = { [testKey.keyId]: testKey.publicKeyBase64url };
     config.baseURL = `http://${simulator ? "127.0.0.1" : "10.0.2.2"}:${Number(testPort)}`;

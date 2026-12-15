@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { Text, View } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
+import { Button } from "nitro-blocks/button";
 import {
   GenerationLoader,
   generationLoaderPrimitive,
   type GenerationLoaderStatus,
-} from "nitroui-kit/generation-loader";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+} from "nitro-blocks/generation-loader";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { launch } from "../launch";
 import { Backdrop } from "../shell/Backdrop";

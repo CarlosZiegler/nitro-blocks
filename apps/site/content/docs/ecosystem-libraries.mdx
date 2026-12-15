@@ -55,7 +55,7 @@ Most pure-JavaScript libraries carry over when their dependency graph avoids `re
 | Location and sensors | [expo-location](https://docs.expo.dev/versions/v58.0.0/sdk/location/), [expo-sensors](https://docs.expo.dev/versions/v58.0.0/sdk/sensors/) | Community adapter: Sensors on iOS. ⚠️ Port Android sensors and location. | Separate foreground watches from background modes and test listener cleanup. |
 | Clipboard, sharing and printing | [expo-clipboard](https://docs.expo.dev/versions/v58.0.0/sdk/clipboard/), [expo-sharing](https://docs.expo.dev/versions/v58.0.0/sdk/sharing/), [expo-print](https://docs.expo.dev/versions/v58.0.0/sdk/print/) | Community adapter: iOS. ⚠️ Port Android and incoming shares. | The adapter lacks native clipboard views and incoming share extensions. |
 | Contacts and calendar | [expo-contacts](https://docs.expo.dev/versions/v58.0.0/sdk/contacts/), [expo-calendar](https://docs.expo.dev/versions/v58.0.0/sdk/calendar/) | ⚠️ Port needed | Start with system pickers or editors. Add direct access only for features that need it. |
-| JavaScript updates | [Expo Update](https://docs.expo.dev/eas-update/introduction/), [CodePush migration options](https://docs.expo.dev/eas-update/codepush/) | Kit project: [nitro-ota and nitro-ship update](/docs/ota-updates/) | Signed, self-hosted bytecode delivery. Check the runtime fingerprint and per-platform Release integration. |
+| JavaScript updates | [Expo Update](https://docs.expo.dev/eas-update/introduction/), [CodePush migration options](https://docs.expo.dev/eas-update/codepush/) | Kit project: [nitro-blocks-ota and nitro-ship update](/docs/ota-updates/) | Signed, self-hosted bytecode delivery. Check the runtime fingerprint and per-platform Release integration. |
 
 ## The community Expo adapter
 
@@ -68,4 +68,4 @@ Native views, SQLite, notifications, localization and Image Manipulator are unsu
 - NitroUI's [Static Hermes Release split](/docs/nitroui-vs-react-native/#what-changes) compiles framework code ahead of time and loads app bytecode separately.
 - [Liquid Glass](/docs/liquid-glass/) is available through `nitro-ui-glass`. [The Kit catalog](/docs/components/) includes typed native families such as reorderable lists and grids. See the [chart guide](/docs/charts/) for native chart families.
 - [nitro-ship](/docs/publish-your-app/) builds and submits locally.
-- [nitro-ota](/docs/ota-updates/) provides signed JavaScript updates, and [nitro-ota-ui](/docs/ota-updates/#show-updates-in-your-app) adds optional in-app update controls. Both are in early access.
+- [nitro-blocks-ota](/docs/ota-updates/) provides signed JavaScript updates, and [nitro-blocks-ota-ui](/docs/ota-updates/#show-updates-in-your-app) adds optional in-app update controls. Both are in early access.

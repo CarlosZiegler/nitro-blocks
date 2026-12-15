@@ -1,7 +1,7 @@
-import { createRegistry } from "../../../packages/nitroui-kit/src/agent/registry";
+import { createRegistry } from "../../../packages/nitro-blocks/src/agent/registry";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { Dialog, dialogPrimitive } from "nitroui-kit/dialog";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { Dialog, dialogPrimitive } from "nitro-blocks/dialog";
 
 it("mounts the dialog presenter and expires modal refs on close", async () => {
   const registry = createAgentRegistry();

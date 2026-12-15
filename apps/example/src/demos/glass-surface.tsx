@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Text } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { GlassSurface, Toolbar, toolbarActionPrimitive, type ToolbarSize } from "nitroui-kit/glass-surface";
-import { SegmentedControl } from "nitroui-kit/segmented-control";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { GlassSurface, Toolbar, toolbarActionPrimitive, type ToolbarSize } from "nitro-blocks/glass-surface";
+import { SegmentedControl } from "nitro-blocks/segmented-control";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { Backdrop } from "../shell/Backdrop";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoSection } from "../shell/DemoSection";

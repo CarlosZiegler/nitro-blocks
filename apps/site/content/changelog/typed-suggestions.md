@@ -7,7 +7,7 @@ summary: "Autocomplete filters local items or loads results as you type. It supp
 ---
 
 ```tsx
-import { Autocomplete } from "nitroui-kit/autocomplete";
+import { Autocomplete } from "nitro-blocks/autocomplete";
 
 <Autocomplete.Root
   label="City"

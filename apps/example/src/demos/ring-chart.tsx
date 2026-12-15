@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { Text } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { RingChart, ringChartPrimitive, type RingSlice } from "nitroui-kit/ring-chart";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { RingChart, ringChartPrimitive, type RingSlice } from "nitro-blocks/ring-chart";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { launch } from "../launch";
 import { DemoPage } from "../shell/DemoPage";

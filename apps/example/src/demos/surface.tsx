@@ -1,6 +1,6 @@
 import { Text } from "nitro-ui-renderer";
-import { Surface, type SurfaceVariant } from "nitroui-kit/surface";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Surface, type SurfaceVariant } from "nitro-blocks/surface";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoSection } from "../shell/DemoSection";
 import { defineStrings, useStrings } from "../i18n";

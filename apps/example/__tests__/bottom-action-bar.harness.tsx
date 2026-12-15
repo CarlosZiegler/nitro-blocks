@@ -2,12 +2,12 @@ import { ExampleSupport } from "app-examplesupport";
 import { Platform } from "nitro-ui-core";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { ScrollView, ScrollViewContent, View } from "nitro-ui-renderer";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import type { ActionSource } from "nitroui-kit/core";
-import { BottomActionBar, bottomActionBarPrimitive } from "nitroui-kit/bottom-action-bar";
-import { Semantics } from "nitroui-kit/semantics";
-import { createTestDriver } from "nitroui-kit/testing";
-import { DockHost } from "../../../packages/nitroui-kit/src/native/layout/dock-bar-host";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import type { ActionSource } from "nitro-blocks/core";
+import { BottomActionBar, bottomActionBarPrimitive } from "nitro-blocks/bottom-action-bar";
+import { Semantics } from "nitro-blocks/semantics";
+import { createTestDriver } from "nitro-blocks/testing";
+import { DockHost } from "../../../packages/nitro-blocks/src/native/layout/dock-bar-host";
 import BottomActionBarDemo from "../src/demos/bottom-action-bar";
 
 it("presses BottomActionBar only when it is ready", async () => {

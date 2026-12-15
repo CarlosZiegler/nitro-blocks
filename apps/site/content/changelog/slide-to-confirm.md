@@ -7,7 +7,7 @@ summary: "A native swipe to commit with threshold feedback and accessible activa
 ---
 
 ```tsx
-import { SlideToConfirm } from "nitroui-kit/slide-to-confirm";
+import { SlideToConfirm } from "nitro-blocks/slide-to-confirm";
 
 <SlideToConfirm.Root label="Slide to send" hint="Double-tap to send"
   pendingLabel="Sending" successLabel="Sent" errorLabel="Try again" onConfirm={() => true} />

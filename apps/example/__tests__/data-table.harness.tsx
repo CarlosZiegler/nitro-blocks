@@ -1,18 +1,18 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { useState } from "react";
 import { View, type ViewRef } from "nitro-ui-renderer";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import type { ActionSource } from "nitroui-kit/core";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import type { ActionSource } from "nitro-blocks/core";
 import {
   DataTable,
   dataTablePrimitive,
   type DataTableColumn,
   type DataTableLabels,
   type DataTableSort,
-} from "nitroui-kit/data-table";
-import { createTestDriver } from "nitroui-kit/testing";
-import { createTheme, ThemeProvider } from "nitroui-kit/theme";
-import { useDataTable } from "../../../packages/nitroui-kit/src/components/data-table/use-data-table";
+} from "nitro-blocks/data-table";
+import { createTestDriver } from "nitro-blocks/testing";
+import { createTheme, ThemeProvider } from "nitro-blocks/theme";
+import { useDataTable } from "../../../packages/nitro-blocks/src/components/data-table/use-data-table";
 
 type Row = { id: string; name: string; amount: number };
 

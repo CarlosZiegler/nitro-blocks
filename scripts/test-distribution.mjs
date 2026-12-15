@@ -1,4 +1,3 @@
-import distribution from "../packages/registry/distribution.json" with { type: "json" };
 import { parse } from "yaml";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
@@ -10,7 +9,7 @@ import { promisify } from "node:util";
 
 const exec = promisify(execFile);
 const root = fileURLToPath(new URL("../", import.meta.url));
-const kit = path.join(root, "packages/nitroui-kit");
+const kit = path.join(root, "packages/nitro-blocks");
 const registry = path.join(root, "apps/site/public/r");
 const scratch = await mkdtemp(path.join(root, ".distribution-test-"));
 const app = path.join(scratch, "app");
@@ -106,11 +105,11 @@ try {
   }
   const consumer = await readJson(path.join(example, "package.json"));
   const consumerFile = path.join(app, "package.json");
-  delete consumer.devDependencies["nitro-ship"];
+  delete consumer.devDependencies["nitro-blocks-ship"];
   delete consumer.dependencies[path.basename(kit)];
   consumer.dependencies[pkg.name] = "file:../" + archive;
   const archives = new Map();
-  // The example's other workspace packages (nitro-ota, nitro-foldable, ...) install from their own
+  // The example's other workspace packages (nitro-blocks-ota, nitro-blocks-foldable, ...) install from their own
   // npm tarballs, as an app outside this repository would get them. Modules/* stay workspace links.
   for (const [name, spec] of Object.entries(consumer.dependencies)) {
     if (!spec.startsWith("workspace:")) continue;
@@ -138,9 +137,8 @@ try {
     ["-xzf", path.join(scratch, archive), "--strip-components=1", "-C", vendor],
     scratch,
   );
-  if (distribution.npmPublished) delete consumer.dependencies[pkg.name];
-  else consumer.dependencies[pkg.name] = "workspace:*";
-  // The kit's own peers (nitro-foldable) sit next to it, where its `link:` dev dependency points,
+  delete consumer.dependencies[pkg.name];
+  // The kit's own peers (nitro-blocks-foldable) sit next to it, where its `link:` dev dependency points,
   // and the app uses that same copy.
   for (const name of Object.keys(pkg.peerDependencies ?? {})) {
     if (!archives.has(name)) continue;
@@ -156,9 +154,7 @@ try {
   consumer.registries = { [catalog.name]: base + "/{name}.json" };
   await saveJson(consumerFile, consumer);
   await run("pnpm", ["install", "--offline", "--no-frozen-lockfile", "--ignore-scripts"], scratch);
-  if (distribution.npmPublished) {
-    await assert.rejects(realpath(path.join(app, "node_modules", pkg.name)), { code: "ENOENT" });
-  }
+  await assert.rejects(realpath(path.join(app, "node_modules", pkg.name)), { code: "ENOENT" });
   async function add(addresses) {
     const result = await run("npx", ["--offline", "shadcn@4.23.1", "add", ...addresses, "--yes"]);
     console.log(result.match(/Created \d+ files/)?.[0] ?? result.trim());

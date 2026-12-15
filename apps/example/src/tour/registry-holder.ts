@@ -1,4 +1,4 @@
-import type { AgentRegistry } from "nitroui-kit/agent";
+import type { AgentRegistry } from "nitro-blocks/agent";
 
 let active: AgentRegistry | null = null;
 

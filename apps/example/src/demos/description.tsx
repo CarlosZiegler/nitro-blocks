@@ -1,6 +1,6 @@
-import { Description } from "nitroui-kit/description";
-import { Input } from "nitroui-kit/input";
-import { Label } from "nitroui-kit/label";
+import { Description } from "nitro-blocks/description";
+import { Input } from "nitro-blocks/input";
+import { Label } from "nitro-blocks/label";
 import { defineStrings, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoSection } from "../shell/DemoSection";

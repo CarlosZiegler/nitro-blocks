@@ -7,7 +7,7 @@ summary: "A localized numeric keypad with repeat deletion and a biometric key."
 ---
 
 ```tsx
-import { Keypad } from "nitroui-kit/keypad";
+import { Keypad } from "nitro-blocks/keypad";
 
 <Keypad.Root label="Amount keypad" decimal onKeyPress={() => {}} />
 ```

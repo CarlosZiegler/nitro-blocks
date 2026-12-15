@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { catalog } from "nitroui-kit/catalog";
+import { catalog } from "nitro-blocks/catalog";
 import { isDemoVisible, visibleCatalog } from "../src/demos/registry.ts";
 
 test("the example catalog filters hidden demos and preserves the remaining kit entries", () => {

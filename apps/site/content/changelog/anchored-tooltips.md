@@ -7,8 +7,8 @@ summary: "Tooltip adds a short hint beside a control on long press, hover, or ke
 ---
 
 ```tsx
-import { IconButton } from "nitroui-kit/icon-button";
-import { Tooltip } from "nitroui-kit/tooltip";
+import { IconButton } from "nitro-blocks/icon-button";
+import { Tooltip } from "nitro-blocks/tooltip";
 
 <Tooltip.Root content="Archive conversation">
   <IconButton.Root label="Archive" icon="archivebox" onPress={() => {}} />

@@ -9,7 +9,7 @@ summary: "Placeholders breathe with an opacity pulse. The highlight sweep remain
 Skeleton now pulses by default. Pass `animation="shimmer"` for the previous highlight sweep. `AutoSkeleton` covers real content with bones that follow its text, images, and short controls.
 
 ```tsx
-import { AutoSkeleton } from "nitroui-kit/skeleton";
+import { AutoSkeleton } from "nitro-blocks/skeleton";
 
 function ProfileCard() {
   return <></>;

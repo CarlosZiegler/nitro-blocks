@@ -1,10 +1,10 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { isLiquidGlassSupported } from "nitro-ui-glass";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { Button, buttonPrimitive, type ButtonVariant } from "nitroui-kit/button";
-import type { ActionSource } from "nitroui-kit/core";
-import { createTestDriver } from "nitroui-kit/testing";
-import { defaultTokens, ThemeProvider } from "nitroui-kit/theme";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { Button, buttonPrimitive, type ButtonVariant } from "nitro-blocks/button";
+import type { ActionSource } from "nitro-blocks/core";
+import { createTestDriver } from "nitro-blocks/testing";
+import { defaultTokens, ThemeProvider } from "nitro-blocks/theme";
 import { capturePressables, feedbackSettles } from "./pressable-hosts";
 
 it("attaches, presses once via the shared controller and refuses disabled presses", async () => {

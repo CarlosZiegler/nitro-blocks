@@ -71,7 +71,7 @@ const pages: Page[] = readdirSync("content/docs")
     };
   });
 pages.push({
-  sourcePath: "packages/nitroui-kit/src/catalog.ts",
+  sourcePath: "packages/nitro-blocks/src/catalog.ts",
   slug: "components",
   title: "Components",
   description: "Browse all component families by category.",

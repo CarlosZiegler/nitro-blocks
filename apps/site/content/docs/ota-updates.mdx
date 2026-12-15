@@ -7,11 +7,17 @@ An over-the-air (OTA) update replaces the JavaScript bytecode that an installed 
 
 The OTA and Nitro Ship packages come with the NitroUI workspace tooling and are not yet published on npm.
 
+```sh
+pnpm add 'nitro-blocks-ota@workspace:*'
+pnpm add -D 'nitro-blocks-ship@workspace:*'
+bun run nitro-ui prepare
+```
+
 ## Architecture
 
 <InfraDiagram name="ota" />
 
-On your Mac, `nitro-ship` builds Hermes bytecode (HBC) and publishes it through the Worker’s admin API. The Worker stores the bytecode by SHA-256, signed envelopes, and channel history in one R2 bucket. On the device, `nitro-ota` checks the HTTPS endpoint using the app ID, platform, channel, runtime fingerprint, and stable install ID.
+On your Mac, `nitro-ship` builds Hermes bytecode (HBC) and publishes it through the Worker’s admin API. The Worker stores the bytecode by SHA-256, signed envelopes, and channel history in one R2 bucket. On the device, `nitro-blocks-ota` checks the HTTPS endpoint using the app ID, platform, channel, runtime fingerprint, and stable install ID.
 
 ## Ship your first update [#publish]
 
@@ -90,13 +96,17 @@ The native loader applies a staged bundle on the next process start. Call `markR
 
 ## Show updates in your app
 
+```sh
+pnpm add 'nitro-blocks-ota-ui@workspace:*' 'nitro-blocks@workspace:*'
+```
+
 Mount `OtaUpdateProvider` under the kit theme and supply the labels for your locale.
 
 ```tsx
 import type { ReactNode } from "react";
 import { View } from "nitro-ui-renderer";
-import { OtaUpdateBanner, OtaUpdateProvider, type OtaUpdateProviderProps } from "nitro-ota-ui";
-import { otaUpdateLabelExamples } from "nitro-ota-ui/labels";
+import { OtaUpdateBanner, OtaUpdateProvider, type OtaUpdateProviderProps } from "nitro-blocks-ota-ui";
+import { otaUpdateLabelExamples } from "nitro-blocks-ota-ui/labels";
 
 export function AppUpdates({
   children,

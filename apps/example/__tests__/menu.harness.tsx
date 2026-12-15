@@ -1,7 +1,7 @@
-import { createRegistry } from "../../../packages/nitroui-kit/src/agent/registry";
+import { createRegistry } from "../../../packages/nitro-blocks/src/agent/registry";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { Menu, menuPrimitive } from "nitroui-kit/menu";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { Menu, menuPrimitive } from "nitro-blocks/menu";
 
 it("opens a native action list and invalidates item refs after dispatch", async () => {
   const api = menuPrimitive.createApi();

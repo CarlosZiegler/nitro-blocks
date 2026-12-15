@@ -7,7 +7,7 @@ summary: "The live dot is now drawn exactly where the line ends, in every frame.
 ---
 
 ```tsx
-import { LiveLine, useLiveStream } from "nitroui-kit/live-line";
+import { LiveLine, useLiveStream } from "nitro-blocks/live-line";
 
 export function Price() {
   const stream = useLiveStream(1200);

@@ -7,7 +7,7 @@ summary: "Keep a map or canvas usable behind a sheet that rests at peek, half or
 ---
 
 ```tsx
-import { PersistentSheet } from "nitroui-kit/persistent-sheet";
+import { PersistentSheet } from "nitro-blocks/persistent-sheet";
 
 <PersistentSheet.Root
   label="Places"

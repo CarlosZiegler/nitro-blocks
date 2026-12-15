@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { FieldError } from "nitroui-kit/field-error";
-import { SearchField, searchFieldPrimitive } from "nitroui-kit/search-field";
+import { FieldError } from "nitro-blocks/field-error";
+import { SearchField, searchFieldPrimitive } from "nitro-blocks/search-field";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoRow, DemoSection } from "../shell/DemoSection";

@@ -1,4 +1,4 @@
-import { SummaryList } from "nitroui-kit/summary-list";
+import { SummaryList } from "nitro-blocks/summary-list";
 import { defineStrings, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoSection } from "../shell/DemoSection";

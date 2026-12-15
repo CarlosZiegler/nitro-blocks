@@ -71,7 +71,7 @@ fi
 port="${NITRO_OTA_PROOF_PORT:-28765}"
 origin="http://127.0.0.1:$port"
 shots="${NITRO_OTA_PROOF_SHOTS:-}"
-key_fixture="$workspace/packages/nitro-ota/spec/test-vectors/test-key.json"
+key_fixture="$workspace/packages/nitro-blocks-ota/spec/test-vectors/test-key.json"
 public_keys="$(jq -c '{(.keyId): .publicKeyBase64url}' "$key_fixture")"
 if lsof -nP -iTCP:"$port" -sTCP:LISTEN >/dev/null; then
   echo "Proof port $port is already in use" >&2
@@ -102,8 +102,8 @@ registered=1
 version="$(plutil -extract CFBundleShortVersionString raw "$product/Info.plist")"
 build="$(plutil -extract CFBundleVersion raw "$product/Info.plist")"
 node --input-type=module - "$app" "$proof/App.ipa" "$version" "$build" <<'JS'
-import { loadConfig, resolveProfile } from "./packages/nitro-ship/src/core/config.ts";
-import { recordStoreBuild } from "./packages/nitro-ship/src/ota/registry.ts";
+import { loadConfig, resolveProfile } from "./packages/nitro-blocks-ship/src/core/config.ts";
+import { recordStoreBuild } from "./packages/nitro-blocks-ship/src/ota/registry.ts";
 const [root, artifactPath, version, buildNumber] = process.argv.slice(2);
 const config = await loadConfig(root);
 const profileName = "development";

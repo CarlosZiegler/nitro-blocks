@@ -39,7 +39,7 @@ final class AppDelegate: NitroUIAppDelegate {
     NitroOtaRuntime.setRuntimeReloader { [weak self] in
       MainActor.assumeIsolated { self?.reloadRuntime() }
     }
-    // Native chrome (tab bar, back buttons, system controls) uses the Slate accent from nitroui-kit/theme.
+    // Native chrome (tab bar, back buttons, system controls) uses the Slate accent from nitro-blocks/theme.
     UIView.appearance().tintColor = UIColor { traits in
       traits.userInterfaceStyle == .dark
         ? UIColor(red: 118 / 255, green: 173 / 255, blue: 1, alpha: 1)

@@ -1,14 +1,14 @@
 import { Platform } from "nitro-ui-core";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { processColor, registerView } from "nitro-ui-renderer";
-import { Card } from "nitroui-kit/card";
-import { MaterialView } from "nitroui-kit/material";
-import { textFieldPrimitive } from "nitroui-kit/text-field";
-import { ThemeProvider, type Scheme } from "nitroui-kit/theme";
-import { NativeChartView } from "../../../packages/nitroui-kit/src/native/chart/NativeChartView.nitro";
-import { EditorProbe } from "../../../packages/nitroui-kit/src/native/editing/EditorProbe.nitro";
-import { NativeTextEditor } from "../../../packages/nitroui-kit/src/native/editing/NativeTextEditor.nitro";
-import { NativePressScale } from "../../../packages/nitroui-kit/src/native/layout/NativePressScale.nitro";
+import { Card } from "nitro-blocks/card";
+import { MaterialView } from "nitro-blocks/material";
+import { textFieldPrimitive } from "nitro-blocks/text-field";
+import { ThemeProvider, type Scheme } from "nitro-blocks/theme";
+import { NativeChartView } from "../../../packages/nitro-blocks/src/native/chart/NativeChartView.nitro";
+import { EditorProbe } from "../../../packages/nitro-blocks/src/native/editing/EditorProbe.nitro";
+import { NativeTextEditor } from "../../../packages/nitro-blocks/src/native/editing/NativeTextEditor.nitro";
+import { NativePressScale } from "../../../packages/nitro-blocks/src/native/layout/NativePressScale.nitro";
 import { ThemePreview } from "../src/screens/ThemeScreen";
 import { themePresets, type ThemePreset } from "../src/theme-presets";
 

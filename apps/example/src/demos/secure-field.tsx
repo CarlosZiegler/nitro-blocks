@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { SecureField, secureFieldPrimitive } from "nitroui-kit/secure-field";
+import { SecureField, secureFieldPrimitive } from "nitro-blocks/secure-field";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoRow, DemoSection } from "../shell/DemoSection";

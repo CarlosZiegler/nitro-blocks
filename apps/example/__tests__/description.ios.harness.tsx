@@ -1,6 +1,6 @@
 import { expect, it, render } from "nitro-ui-harness";
-import { Description } from "nitroui-kit/description";
-import { EditorProbe } from "../../../packages/nitroui-kit/src/native/editing/EditorProbe.nitro";
+import { Description } from "nitro-blocks/description";
+import { EditorProbe } from "../../../packages/nitro-blocks/src/native/editing/EditorProbe.nitro";
 
 it("carries the native disabled trait on a standalone description", async () => {
   const probe = new EditorProbe();

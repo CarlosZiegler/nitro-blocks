@@ -7,8 +7,8 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
 const componentsDir = [
-  join(process.cwd(), "../../packages/nitroui-kit/src/components"),
-  join(process.cwd(), "packages/nitroui-kit/src/components"),
+  join(process.cwd(), "../../packages/nitro-blocks/src/components"),
+  join(process.cwd(), "packages/nitro-blocks/src/components"),
 ].find((dir) => existsSync(dir));
 
 export type FamilyExports = {

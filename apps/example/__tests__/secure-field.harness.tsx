@@ -1,8 +1,8 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { AgentProvider, REDACTED, createAgentRegistry } from "nitroui-kit/agent";
-import { SecureField, secureFieldPrimitive } from "nitroui-kit/secure-field";
-import { createTestDriver } from "nitroui-kit/testing";
-import { EditorProbe } from "../../../packages/nitroui-kit/src/native/editing/EditorProbe.nitro";
+import { AgentProvider, REDACTED, createAgentRegistry } from "nitro-blocks/agent";
+import { SecureField, secureFieldPrimitive } from "nitro-blocks/secure-field";
+import { createTestDriver } from "nitro-blocks/testing";
+import { EditorProbe } from "../../../packages/nitro-blocks/src/native/editing/EditorProbe.nitro";
 
 it("mounts a native secure editor and exposes only redacted focus to the agent", async () => {
   const registry = createAgentRegistry();

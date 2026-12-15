@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Text, View } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
+import { Button } from "nitro-blocks/button";
 import {
   FloatingActionButton,
   floatingActionButtonPrimitive,
   type FloatingActionButtonSize,
   type FloatingActionButtonVariant,
-} from "nitroui-kit/floating-action-button";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+} from "nitro-blocks/floating-action-button";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { usePressEcho } from "../shell/PressEcho";

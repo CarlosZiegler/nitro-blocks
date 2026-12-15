@@ -1,8 +1,8 @@
 import { Platform } from "nitro-ui-core";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { Text } from "nitro-ui-renderer";
-import { ThemeProvider } from "nitroui-kit/theme";
-import { VoiceGlow } from "nitroui-kit/voice-glow";
+import { ThemeProvider } from "nitro-blocks/theme";
+import { VoiceGlow } from "nitro-blocks/voice-glow";
 import { reportGpu, sampleEffect, waitForFrames } from "./effects-support";
 
 function glow(level: number, reducedMotion = false) {

@@ -1,7 +1,7 @@
 #!/bin/sh
-# Release proof on the iOS simulator: example app → nitro-observe → local Nitro Cloud → dashboard.
+# Release proof on the iOS simulator: example app → nitro-blocks-observe → local Nitro Cloud → dashboard.
 #
-# Builds Release A with nitro-observe pointed at a throwaway local Nitro Cloud, reports the build
+# Builds Release A with nitro-blocks-observe pointed at a throwaway local Nitro Cloud, reports the build
 # through nitro-ship's Cloud reporter, publishes B and a failing C with `nitro-ship update`, and
 # checks that the Cloud records the sessions, the OTA funnel (offered → staged → executed →
 # confirmed) and C's launch failure and rollback, attributed to C after the app returns to B.
@@ -130,7 +130,7 @@ umask 077
 printf 'INSTALL_HASH_SALT=%s\nDEV_LOGIN=1\nOTA_ADMIN_TOKEN=%s\n' "$(openssl rand -hex 24)" "$admin_token" > "$dev_vars"
 umask 022
 
-key_fixture="$workspace/packages/nitro-ota/spec/test-vectors/test-key.json"
+key_fixture="$workspace/packages/nitro-blocks-ota/spec/test-vectors/test-key.json"
 install -m 600 "$key_fixture" "$proof/test-key.json"
 public_keys="$(jq -c '{(.keyId): .publicKeyBase64url}' "$key_fixture")"
 (

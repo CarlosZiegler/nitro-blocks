@@ -1,8 +1,8 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { ScrollView, ScrollViewContent, View } from "nitro-ui-renderer";
-import { TextField, textFieldPrimitive } from "nitroui-kit/text-field";
-import { ThemeProvider } from "nitroui-kit/theme";
-import { EditorProbe } from "../../../packages/nitroui-kit/src/native/editing/EditorProbe.nitro";
+import { TextField, textFieldPrimitive } from "nitro-blocks/text-field";
+import { ThemeProvider } from "nitro-blocks/theme";
+import { EditorProbe } from "../../../packages/nitro-blocks/src/native/editing/EditorProbe.nitro";
 import { keyboardCover } from "../src/shell/keyboard";
 
 const keyboardHeight = 320;

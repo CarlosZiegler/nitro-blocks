@@ -1,5 +1,5 @@
-import { createAgentRegistry } from "nitroui-kit/agent";
-import { createTestDriver } from "nitroui-kit/testing";
+import { createAgentRegistry } from "nitro-blocks/agent";
+import { createTestDriver } from "nitro-blocks/testing";
 
 export function mountFormsRegistry() {
   const registry = createAgentRegistry();

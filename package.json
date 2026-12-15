@@ -10,7 +10,7 @@
     "test": "turbo run test",
     "check": "turbo run typecheck test",
     "test:merge-i18n": "node --test scripts/merge-i18n.test.mjs",
-    "check:all": "pnpm test:release && pnpm pack:check && pnpm test:merge-i18n && pnpm test:smoke-external-app && pnpm check --continue=always && pnpm --filter nitroui-kit run skill:snippets && pnpm --filter site build && pnpm --filter site exec node scripts/check-all.mjs",
+    "check:all": "pnpm test:release && pnpm pack:check && pnpm test:merge-i18n && pnpm test:smoke-external-app && pnpm check --continue=always && pnpm --filter nitro-blocks run skill:snippets && pnpm --filter site build && pnpm --filter site exec node scripts/check-all.mjs",
     "docs:dev": "pnpm --filter site dev",
     "example:ios": "pnpm --filter example ios",
     "smoke:external-app": "node scripts/smoke-external-app.mjs",
@@ -18,8 +18,8 @@
     "test:smoke-external-app": "node --test scripts/smoke-external-app.test.mjs",
     "format": "prettier --write \"**/*.{ts,tsx,json,css}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,json,css}\"",
-    "test:release": "node --test scripts/distribution.test.mjs scripts/workflows.test.mjs packages/nitroui-kit/scripts/pack-check.test.mjs && bun test ./apps/site/scripts/installation.test.ts ./apps/site/scripts/overlay.test.ts",
-    "pack:check": "pnpm --filter nitroui-kit build && pnpm --filter nitroui-kit pack:check"
+    "test:release": "node --test scripts/distribution.test.mjs scripts/workflows.test.mjs packages/nitro-blocks/scripts/pack-check.test.mjs && bun test ./apps/site/scripts/installation.test.ts ./apps/site/scripts/overlay.test.ts",
+    "pack:check": "pnpm --filter nitro-blocks build && pnpm --filter nitro-blocks pack:check"
   },
   "devDependencies": {
     "prettier": "3.10.2",

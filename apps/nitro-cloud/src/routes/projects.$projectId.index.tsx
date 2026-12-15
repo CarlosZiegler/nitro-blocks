@@ -76,7 +76,7 @@ const copy = {
     description: "Installs whose newest launch was in the last 7 days, by the version it ran",
     label: "Active devices by app version",
     emptyTitle: "No device yet",
-    empty: "Release builds with nitro-observe report each launch here.",
+    empty: "Release builds with nitro-blocks-observe report each launch here.",
     total: (count: number) => `${integer.format(count)} active devices`,
     link: "Launch health",
   },
@@ -122,7 +122,7 @@ const copy = {
     emptyTitle: "All clear",
     empty: "No failed launch, fallback or rollback in the last 24 hours.",
     noDataTitle: "No launch reported",
-    noData: "Failures appear here once release builds with nitro-observe report launches.",
+    noData: "Failures appear here once release builds with nitro-blocks-observe report launches.",
     bundle: (key: string) => `${key} bundle`,
   },
 } as const;

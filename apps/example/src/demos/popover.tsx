@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { Text } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { Popover, popoverPrimitive, type PopoverAction } from "nitroui-kit/popover";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { Popover, popoverPrimitive, type PopoverAction } from "nitro-blocks/popover";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoRow, DemoSection } from "../shell/DemoSection";

@@ -1,11 +1,11 @@
 import { startTransition, Suspense, use, useLayoutEffect, useState } from "react";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { registerView } from "nitro-ui-renderer";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { Alert, alertPrimitive, type AlertActions } from "nitroui-kit/alert";
-import type { ActionSource, Controller } from "nitroui-kit/core";
-import { createTestDriver } from "nitroui-kit/testing";
-import { NativeSemanticsView } from "../../../packages/nitroui-kit/src/native/semantics/NativeSemanticsView.nitro";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { Alert, alertPrimitive, type AlertActions } from "nitro-blocks/alert";
+import type { ActionSource, Controller } from "nitro-blocks/core";
+import { createTestDriver } from "nitro-blocks/testing";
+import { NativeSemanticsView } from "../../../packages/nitro-blocks/src/native/semantics/NativeSemanticsView.nitro";
 
 it("keeps alerts without an onClose handler read-only for agents", async () => {
   const registry = createAgentRegistry();

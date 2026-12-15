@@ -1,6 +1,6 @@
 import { useLayoutEffect, useSyncExternalStore } from "react";
 import { Appearance, useColorScheme } from "nitro-ui-renderer";
-import type { Scheme } from "nitroui-kit/theme";
+import type { Scheme } from "nitro-blocks/theme";
 import { launch } from "./launch";
 import { isThemePreset, type ThemePreset } from "./theme-presets";
 

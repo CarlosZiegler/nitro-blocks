@@ -1,10 +1,10 @@
 import { Platform } from "nitro-ui-core";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { View } from "nitro-ui-renderer";
-import { GenerationLoader, type GenerationLoaderStatus } from "nitroui-kit/generation-loader";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { createTestDriver } from "nitroui-kit/testing";
-import { ThemeProvider } from "nitroui-kit/theme";
+import { GenerationLoader, type GenerationLoaderStatus } from "nitro-blocks/generation-loader";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { createTestDriver } from "nitro-blocks/testing";
+import { ThemeProvider } from "nitro-blocks/theme";
 import { reportGpu, sampleEffect, waitForFrames } from "./effects-support";
 
 function loader(status: GenerationLoaderStatus) {

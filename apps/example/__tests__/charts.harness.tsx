@@ -1,11 +1,11 @@
 import { createRef } from "react";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { ChartBenchmark, ChartSamplesStore, type NativeChartView } from "nitroui-kit/chart-benchmark";
-import { LineChart, type ChartSelectionDetails } from "nitroui-kit/line-chart";
-import { LiveLine, createLiveStream } from "nitroui-kit/live-line";
-import { createTestDriver } from "nitroui-kit/testing";
-import { ThemeProvider } from "nitroui-kit/theme";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { ChartBenchmark, ChartSamplesStore, type NativeChartView } from "nitro-blocks/chart-benchmark";
+import { LineChart, type ChartSelectionDetails } from "nitro-blocks/line-chart";
+import { LiveLine, createLiveStream } from "nitro-blocks/live-line";
+import { createTestDriver } from "nitro-blocks/testing";
+import { ThemeProvider } from "nitro-blocks/theme";
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 

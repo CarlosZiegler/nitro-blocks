@@ -1,6 +1,6 @@
 import { ExampleSupport } from "app-examplesupport";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { Keypad, type KeypadKey } from "nitroui-kit/keypad";
+import { Keypad, type KeypadKey } from "nitro-blocks/keypad";
 
 it("activates a localized native keypad key through its accessibility element", async () => {
   const events: [KeypadKey, string, boolean][] = [];

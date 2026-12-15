@@ -1,9 +1,9 @@
 import { Platform } from "nitro-ui-core";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { createTestDriver } from "nitroui-kit/testing";
-import { ThemeProvider } from "nitroui-kit/theme";
-import { VoiceRing, type VoiceRingStatus } from "nitroui-kit/voice-ring";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { createTestDriver } from "nitro-blocks/testing";
+import { ThemeProvider } from "nitro-blocks/theme";
+import { VoiceRing, type VoiceRingStatus } from "nitro-blocks/voice-ring";
 import { reportGpu, sampleEffect, waitForFrames } from "./effects-support";
 
 function ring(status: VoiceRingStatus, level = 0) {

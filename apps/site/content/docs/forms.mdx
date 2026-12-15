@@ -18,11 +18,11 @@ This form validates the name and email in one pass. Each field clears its messag
 ```tsx
 import { useState } from "react";
 import { View } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { FieldError } from "nitroui-kit/field-error";
-import { Input } from "nitroui-kit/input";
-import { Label } from "nitroui-kit/label";
-import { TextField } from "nitroui-kit/text-field";
+import { Button } from "nitro-blocks/button";
+import { FieldError } from "nitro-blocks/field-error";
+import { Input } from "nitro-blocks/input";
+import { Label } from "nitro-blocks/label";
+import { TextField } from "nitro-blocks/text-field";
 import { z } from "zod";
 
 const profile = z.object({

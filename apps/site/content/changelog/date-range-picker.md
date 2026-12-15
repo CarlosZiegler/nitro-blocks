@@ -7,7 +7,7 @@ summary: "Pick a date range in place or in a native bottom sheet. Add presets an
 ---
 
 ```tsx
-import { DateRangePicker } from "nitroui-kit/date-range-picker";
+import { DateRangePicker } from "nitro-blocks/date-range-picker";
 
 <DateRangePicker.Root label="Trip dates" placeholder="Choose dates" startLabel="Departure"
   endLabel="Return" confirmLabel="Save" cancelLabel="Close" minNights={2} />;

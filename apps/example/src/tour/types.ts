@@ -1,4 +1,4 @@
-import type { AgentQuery } from "nitroui-kit/agent";
+import type { AgentQuery } from "nitro-blocks/agent";
 
 /**
  * One step of a scripted recording. Durations are in seconds. `caption` and `chapter` are not shown

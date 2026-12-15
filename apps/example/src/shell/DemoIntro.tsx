@@ -1,7 +1,7 @@
 import { createContext, useContext, type ReactNode } from "react";
 import { Text, View } from "nitro-ui-renderer";
-import { catalog } from "nitroui-kit/catalog";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { catalog } from "nitro-blocks/catalog";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { deviceLocale } from "../device-locale";
 import { updatesIntroTranslations, useStrings } from "../i18n";
 import { extraIntros, whenToUse } from "../demos/intros";

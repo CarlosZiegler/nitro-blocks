@@ -1,5 +1,5 @@
-import type { BuildRow, SubmissionRow, UpdateRow, Funnel, FailureRow, SessionRow } from "nitro-cloud-contract";
-import { retention, type CloudApp, type CloudProject } from "nitro-cloud-contract";
+import type { BuildRow, SubmissionRow, UpdateRow, Funnel, FailureRow, SessionRow } from "nitro-blocks-cloud-contract";
+import { retention, type CloudApp, type CloudProject } from "nitro-blocks-cloud-contract";
 import { windowStart } from "../lib/days.ts";
 
 /** Read models for the dashboard. Every query is scoped by project. */

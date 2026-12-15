@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Text } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { Chip } from "nitroui-kit/chip";
-import { IconButton } from "nitroui-kit/icon-button";
-import { textStyle, useTheme } from "nitroui-kit/theme";
-import { Tooltip, tooltipPrimitive } from "nitroui-kit/tooltip";
+import { Button } from "nitro-blocks/button";
+import { Chip } from "nitro-blocks/chip";
+import { IconButton } from "nitro-blocks/icon-button";
+import { textStyle, useTheme } from "nitro-blocks/theme";
+import { Tooltip, tooltipPrimitive } from "nitro-blocks/tooltip";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoRow, DemoSection } from "../shell/DemoSection";

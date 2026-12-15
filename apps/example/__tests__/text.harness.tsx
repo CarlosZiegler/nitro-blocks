@@ -1,9 +1,9 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { View, type ViewRef } from "nitro-ui-renderer";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { createTestDriver } from "nitroui-kit/testing";
-import { Text } from "nitroui-kit/text";
-import { ThemeProvider } from "nitroui-kit/theme";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { createTestDriver } from "nitro-blocks/testing";
+import { Text } from "nitro-blocks/text";
+import { ThemeProvider } from "nitro-blocks/theme";
 
 const long =
   "Deliveries for the north district are grouped by street, then by time window, so the driver can plan the whole route before leaving the depot.";

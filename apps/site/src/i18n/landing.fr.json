@@ -61,7 +61,7 @@
       },
       {
         "label": "OTA",
-        "tag": "nitro-ota",
+        "tag": "nitro-blocks-ota",
         "headline": "Mises à jour signées avec « Redémarrer »",
         "summary": "Préparez un bundle Hermes signé Ed25519 en arrière-plan, puis basculez le runtime actif en un seul geste.",
         "link": "Lire le guide OTA",
@@ -188,7 +188,7 @@
       },
       {
         "label": "Santé au lancement",
-        "caption": "Sessions sans échec au lancement, échecs au démarrage, retours arrière et rejets collectés par nitro-observe dans l’hôte natif.",
+        "caption": "Sessions sans échec au lancement, échecs au démarrage, retours arrière et rejets collectés par nitro-blocks-observe dans l’hôte natif.",
         "alt": "Écran Santé au lancement de Nitro Cloud présentant les sessions sans échec au lancement, les retours arrière, les échecs au démarrage dans le temps et les échecs par cause."
       },
       {

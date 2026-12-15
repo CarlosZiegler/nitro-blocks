@@ -7,7 +7,7 @@ summary: "Choose one date, several dates, or a range in a paged month, scrolling
 ---
 
 ```tsx
-import { Calendar } from "nitroui-kit/calendar";
+import { Calendar } from "nitro-blocks/calendar";
 
 <Calendar.Root label="Departure date" />;
 ```

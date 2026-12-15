@@ -2,17 +2,17 @@ import { useMemo, useState } from "react";
 import { ExampleSupport } from "app-examplesupport";
 import { useNavigation, type StackNavigationProp } from "nitro-ui-navigation";
 import { Text, View, useSafeAreaInsets } from "nitro-ui-renderer";
-import { ActivityList } from "nitroui-kit/activity-list";
-import { AmountField, formatMoney } from "nitroui-kit/amount-field";
-import { Button } from "nitroui-kit/button";
+import { ActivityList } from "nitro-blocks/activity-list";
+import { AmountField, formatMoney } from "nitro-blocks/amount-field";
+import { Button } from "nitro-blocks/button";
 import {
   PasscodeLock,
   type PasscodeAttemptFailure,
   type VerifyPasscode,
-} from "nitroui-kit/passcode-lock";
-import { SlideToConfirm } from "nitroui-kit/slide-to-confirm";
-import { SummaryList } from "nitroui-kit/summary-list";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+} from "nitro-blocks/passcode-lock";
+import { SlideToConfirm } from "nitro-blocks/slide-to-confirm";
+import { SummaryList } from "nitro-blocks/summary-list";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import type { CatalogRoutes } from "../App";
 import { defineStrings, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";

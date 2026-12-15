@@ -1,15 +1,15 @@
 import { useState } from "react";
 import { useNavigation, type StackNavigationProp } from "nitro-ui-navigation";
 import { Text } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
+import { Button } from "nitro-blocks/button";
 import {
   ListGroup,
   listRowPrimitive,
   type ListRowIconTint,
   type ListRowSize,
   type ListSectionVariant,
-} from "nitroui-kit/list-row";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+} from "nitro-blocks/list-row";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import type { CatalogRoutes } from "../App";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoSection } from "../shell/DemoSection";

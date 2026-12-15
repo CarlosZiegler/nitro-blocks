@@ -7,7 +7,7 @@ summary: "Sortable, selectable tables with recycled native rows, pagination and 
 ---
 
 ```tsx
-import { DataTable, type DataTableProps } from "nitroui-kit/data-table";
+import { DataTable, type DataTableProps } from "nitro-blocks/data-table";
 
 type Order = { id: string };
 

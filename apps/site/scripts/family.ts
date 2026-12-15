@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fromMarkdown } from "mdast-util-from-markdown";
-import { catalog, type CatalogEntry } from "../src/data/catalog";
+import { packageName } from "../../../packages/registry/distribution.json";
+import { catalog, importPath, type CatalogEntry } from "../src/data/catalog";
 import { familyExports } from "./exports";
 import { rewriteHref } from "./readme";
 import { clip, shots } from "./media";
@@ -87,7 +88,7 @@ function propSections(body: string, familyName: string) {
 }
 
 export async function familyDocument(entry: CatalogEntry) {
-  const directory = "packages/nitroui-kit/src/components/" + entry.slug;
+  const directory = "packages/nitro-blocks/src/components/" + entry.slug;
   const sourcePath = directory + "/README.md";
   const text = readFileSync("../../" + sourcePath, "utf8")
     .replace(/^# [^\n]*\n/, "")
@@ -133,10 +134,10 @@ export async function familyDocument(entry: CatalogEntry) {
 ${install}
 \`\`\``,
     `\`\`\`ts
-import { ${components.join(", ")} } from "nitroui-kit/${entry.slug}";
+import { ${components.join(", ")} } from "${importPath(entry.slug)}";
 \`\`\``,
     "### Add with shadcn",
-    "Complete the [package installation](/docs/installation/#install-the-package) above before running shadcn. It copies this family to `src/ui/`. The native hosts and theme stay in `nitroui-kit`.",
+    `Complete the [package installation](/docs/installation/#install-the-package) above before running shadcn. It copies this family to \`src/ui/\`. The native hosts and theme stay in \`${packageName}\`.`,
     `\`\`\`sh
 npx shadcn@4.24.1 add https://nitroui.zietec.dev/r/${entry.slug}.json
 bun run nitro-ui prepare

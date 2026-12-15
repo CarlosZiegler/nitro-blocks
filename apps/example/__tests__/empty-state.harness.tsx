@@ -2,13 +2,13 @@ import { expect, it, render } from "nitro-ui-harness";
 import { Platform } from "nitro-ui-core";
 import { View, registerView } from "nitro-ui-renderer";
 import { isValidElement } from "react";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { Avatar } from "nitroui-kit/avatar";
-import { Button } from "nitroui-kit/button";
-import { EmptyState, emptyStatePrimitive } from "nitroui-kit/empty-state";
-import { createTestDriver } from "nitroui-kit/testing";
-import { ThemeProvider } from "nitroui-kit/theme";
-import { NativeSemanticsView } from "../../../packages/nitroui-kit/src/native/semantics/NativeSemanticsView.nitro";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { Avatar } from "nitro-blocks/avatar";
+import { Button } from "nitro-blocks/button";
+import { EmptyState, emptyStatePrimitive } from "nitro-blocks/empty-state";
+import { createTestDriver } from "nitro-blocks/testing";
+import { ThemeProvider } from "nitro-blocks/theme";
+import { NativeSemanticsView } from "../../../packages/nitro-blocks/src/native/semantics/NativeSemanticsView.nitro";
 
 it("exposes an empty state by its title and keeps both action buttons reachable", async () => {
   const registry = createAgentRegistry();

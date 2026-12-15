@@ -11,11 +11,12 @@ import { posix as path } from "node:path";
 import { fileURLToPath } from "node:url";
 import { moduleSources, registryPath, requiredPackages, resolveSource } from "./imports.mjs";
 import Ajv from "ajv";
-import { catalog as kitCatalog } from "../nitroui-kit/src/catalog.ts";
+import { catalog as kitCatalog } from "../nitro-blocks/src/catalog.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 process.chdir(root);
-const kit = "packages/nitroui-kit";
+const { packageName } = JSON.parse(readFileSync(new URL("./distribution.json", import.meta.url)));
+const kit = path.join("packages", packageName);
 const manifest = JSON.parse(readFileSync(path.join(kit, "package.json")));
 const license = readFileSync(path.join(kit, "LICENSE"), "utf8").trimEnd();
 assert.equal(license, readFileSync("LICENSE", "utf8").trimEnd(), "Kit and repository license");
@@ -23,7 +24,6 @@ const licenseHeader = "/*\n" + license + "\n*/\n\n";
 const src = path.join(kit, "src");
 const components = path.join(src, "components");
 const output = "apps/site/public/r";
-const { packageName, npmPublished } = JSON.parse(readFileSync(new URL("./distribution.json", import.meta.url)));
 const source = JSON.parse(readFileSync("registry.json"));
 assert.equal(source.homepage, "https://nitroui.zietec.dev", "Unexpected registry homepage");
 const registryBaseUrl = source.homepage + "/r";
@@ -58,7 +58,7 @@ function emit(file, value) {
   else writeFileSync(file, contents);
 }
 
-// npm reads literal manifest fields. Keep the existing app import alias on a public rename.
+// npm and pnpm require literal names in the manifests.
 function syncManifest(file, update) {
   const before = readFileSync(file, "utf8");
   const document = JSON.parse(before);
@@ -72,10 +72,8 @@ function syncManifest(file, update) {
 syncManifest(path.join(kit, "package.json"), (pkg) => {
   pkg.name = packageName;
 });
-const workspaceAlias = path.basename(kit);
 syncManifest("apps/example/package.json", (app) => {
-  app.dependencies[workspaceAlias] =
-    packageName === workspaceAlias ? "workspace:*" : `workspace:${packageName}@*`;
+  app.dependencies[packageName] = "workspace:*";
 });
 
 // View registrations and decorated classes must be evaluated in the native package exactly once.
@@ -152,7 +150,7 @@ function buildFamily(definition) {
       implementation: catalogEntry.implementation,
     },
     dependencies: [
-      ...(npmPublished ? [`${packageName}@^${manifest.version}`] : []),
+      `${packageName}@^${manifest.version}`,
       ...requiredPackages(files, kit, { ...manifest, name: packageName }),
     ],
     registryDependencies: [...dependencies]

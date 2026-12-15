@@ -1,11 +1,11 @@
 import { useLayoutEffect, useState } from "react";
 import { registerView } from "nitro-ui-renderer";
-import { NativeSlider } from "../../../packages/nitroui-kit/src/native/selection/NativeSlider.nitro";
+import { NativeSlider } from "../../../packages/nitro-blocks/src/native/selection/NativeSlider.nitro";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import type { ActionSource } from "nitroui-kit/core";
-import { Slider, sliderPrimitive } from "nitroui-kit/slider";
-import { createTestDriver } from "nitroui-kit/testing";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import type { ActionSource } from "nitro-blocks/core";
+import { Slider, sliderPrimitive } from "nitro-blocks/slider";
+import { createTestDriver } from "nitro-blocks/testing";
 
 it("mounts a native Slider and commits only the owner's accepted adjustment", async () => {
   const registry = createAgentRegistry();

@@ -25,9 +25,9 @@ List rows have no built-in swipe actions. Put secondary actions in a [Menu](/doc
 ```tsx
 import { useLayoutEffect, useRef, useState } from "react";
 import { List, ListDataSource, type ListItem } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { ListRow } from "nitroui-kit/list-row";
-import { announce } from "nitroui-kit/semantics";
+import { Button } from "nitro-blocks/button";
+import { ListRow } from "nitro-blocks/list-row";
+import { announce } from "nitro-blocks/semantics";
 
 type Transfer = { key: string; title: string };
 type Rows = { intro: null; transfer: Transfer };

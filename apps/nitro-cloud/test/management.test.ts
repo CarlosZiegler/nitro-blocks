@@ -1,7 +1,7 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import { prefixed, sha256Hex } from "nitro-cloud-contract";
+import { prefixed, sha256Hex } from "nitro-blocks-cloud-contract";
 import { createApiToken } from "../src/api/auth.ts";
 import { seedProject, setupTimeout, startCloud, type TestCloud } from "./support.ts";
 

@@ -9,10 +9,10 @@ import {
   type DataTablePresentation,
   type DataTableRowAction,
   type DataTableSort,
-} from "nitroui-kit/data-table";
-import { SegmentedControl } from "nitroui-kit/segmented-control";
-import { Switch } from "nitroui-kit/switch";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+} from "nitro-blocks/data-table";
+import { SegmentedControl } from "nitro-blocks/segmented-control";
+import { Switch } from "nitro-blocks/switch";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { launch } from "../launch";
 import { CONTROL_BAR_CLEARANCE } from "../shell/ControlBar";
 import { DemoIntro } from "../shell/DemoIntro";

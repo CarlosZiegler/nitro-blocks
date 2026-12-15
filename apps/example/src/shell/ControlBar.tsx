@@ -1,9 +1,9 @@
 import { Text, View, useSafeAreaInsets } from "nitro-ui-renderer";
-import { useStableCallback } from "nitroui-kit/core";
-import { Icon } from "nitroui-kit/icon";
-import { MaterialGroup, MaterialView } from "nitroui-kit/material";
-import { Semantics } from "nitroui-kit/semantics";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { useStableCallback } from "nitro-blocks/core";
+import { Icon } from "nitro-blocks/icon";
+import { MaterialGroup, MaterialView } from "nitro-blocks/material";
+import { Semantics } from "nitro-blocks/semantics";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, useStrings } from "../i18n";
 import { settings } from "../settings";
 import { useKeyboardCover } from "./keyboard";

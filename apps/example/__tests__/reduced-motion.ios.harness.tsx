@@ -1,8 +1,8 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { Text } from "nitro-ui-renderer";
-import { isReduceMotionEnabled } from "nitroui-kit/semantics";
-import { ThemeProvider, useTheme } from "nitroui-kit/theme";
-import { reduceMotion } from "../../../packages/nitroui-kit/src/native/semantics/service";
+import { isReduceMotionEnabled } from "nitro-blocks/semantics";
+import { ThemeProvider, useTheme } from "nitro-blocks/theme";
+import { reduceMotion } from "../../../packages/nitro-blocks/src/native/semantics/service";
 
 it("reads and observes the system Reduce Motion preference through the kit's service", async () => {
   const system = isReduceMotionEnabled();

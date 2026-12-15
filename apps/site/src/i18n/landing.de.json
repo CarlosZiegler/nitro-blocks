@@ -61,7 +61,7 @@
       },
       {
         "label": "OTA",
-        "tag": "nitro-ota",
+        "tag": "nitro-blocks-ota",
         "headline": "Signierte Updates mit „Jetzt neu starten“",
         "summary": "Lädt ein Ed25519-signiertes Hermes-Bundle im Hintergrund und wechselt die Laufzeit mit einem Tippen.",
         "link": "OTA-Updates lesen",
@@ -188,7 +188,7 @@
       },
       {
         "label": "Start-Stabilität",
-        "caption": "Startfehlerfreie Sitzungen, Startfehler, Rollbacks und Ablehnungen, erfasst von nitro-observe direkt im nativen Host.",
+        "caption": "Startfehlerfreie Sitzungen, Startfehler, Rollbacks und Ablehnungen, erfasst von nitro-blocks-observe direkt im nativen Host.",
         "alt": "Nitro-Cloud-Ansicht zur Start-Stabilität mit startfehlerfreien Sitzungen, Rollbacks, Verlauf der Startfehler und Fehlern nach Grund."
       },
       {

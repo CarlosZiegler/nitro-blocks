@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Text, View } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import {
   VoiceGlow,
   voiceGlowPrimitive,
   type VoiceGlowStatus,
-} from "nitroui-kit/voice-glow";
+} from "nitro-blocks/voice-glow";
 import { defineStrings, format, useStrings } from "../i18n";
 import { launch } from "../launch";
 import { DemoPage } from "../shell/DemoPage";

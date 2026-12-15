@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Text, View } from "nitro-ui-renderer";
-import { Button, buttonPrimitive, type ButtonSize, type ButtonVariant } from "nitroui-kit/button";
-import type { ActionSource } from "nitroui-kit/core";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Button, buttonPrimitive, type ButtonSize, type ButtonVariant } from "nitro-blocks/button";
+import type { ActionSource } from "nitro-blocks/core";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, formatPlural, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { usePressEcho } from "../shell/PressEcho";

@@ -1,9 +1,9 @@
 import { Platform } from "nitro-ui-core";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { createTestDriver } from "nitroui-kit/testing";
-import { ThemeProvider } from "nitroui-kit/theme";
-import { ThinkingOrb, thinkingOrbPrimitive, type ThinkingOrbStatus } from "nitroui-kit/thinking-orb";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { createTestDriver } from "nitro-blocks/testing";
+import { ThemeProvider } from "nitro-blocks/theme";
+import { ThinkingOrb, thinkingOrbPrimitive, type ThinkingOrbStatus } from "nitro-blocks/thinking-orb";
 import { reportGpu, sampleEffect, waitForFrames } from "./effects-support";
 
 function orb(status: ThinkingOrbStatus, level = 0, reducedMotion = false) {

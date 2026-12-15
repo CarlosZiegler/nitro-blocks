@@ -1,10 +1,10 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { Text, View } from "nitro-ui-renderer";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { NavigationDrawer, navigationDrawerPrimitive } from "nitroui-kit/navigation-drawer";
-import { ThemeProvider } from "nitroui-kit/theme";
-import type { NativeDrawer } from "../../../packages/nitroui-kit/src/components/navigation-drawer/NativeDrawer.nitro";
-import { DrawerHost, DrawerPanelHost } from "../../../packages/nitroui-kit/src/components/navigation-drawer/native-drawer";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { NavigationDrawer, navigationDrawerPrimitive } from "nitro-blocks/navigation-drawer";
+import { ThemeProvider } from "nitro-blocks/theme";
+import type { NativeDrawer } from "../../../packages/nitro-blocks/src/components/navigation-drawer/NativeDrawer.nitro";
+import { DrawerHost, DrawerPanelHost } from "../../../packages/nitro-blocks/src/components/navigation-drawer/native-drawer";
 
 type Snapshot = { progress: number; target: boolean; edge: string; mode: string; modal: boolean; scrim: number };
 const read = (drawer: NativeDrawer | null): Snapshot | undefined => (drawer ? JSON.parse(drawer.snapshot()) as Snapshot : undefined);

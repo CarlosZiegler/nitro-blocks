@@ -6,9 +6,9 @@ import {
   type AccordionSize,
   type AccordionValue,
   type AccordionVariant,
-} from "nitroui-kit/accordion";
-import { Button } from "nitroui-kit/button";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+} from "nitro-blocks/accordion";
+import { Button } from "nitro-blocks/button";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoRow, DemoSection } from "../shell/DemoSection";
 import { defineStrings, format, useStrings } from "../i18n";

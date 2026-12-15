@@ -150,7 +150,7 @@ try {
       await page.waitForFunction(
         async () =>
           (await navigator.clipboard.readText()).trim() ===
-          'import { Button } from "nitroui-kit/button";',
+          'import { Button } from "nitro-blocks/button";',
         undefined,
         { polling: 200 },
       );

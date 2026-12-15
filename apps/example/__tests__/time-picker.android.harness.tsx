@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ExampleSupport } from "app-examplesupport";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { TimePicker, timePickerPrimitive, type CivilTime } from "nitroui-kit/time-picker";
+import { TimePicker, timePickerPrimitive, type CivilTime } from "nitro-blocks/time-picker";
 
 it("keeps the Material time dialog open until the controlled value is accepted", async () => {
   const support = new ExampleSupport();

@@ -1,8 +1,8 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { isLiquidGlassSupported } from "nitro-ui-glass";
-import { SearchField, searchFieldPrimitive } from "nitroui-kit/search-field";
-import { ThemeProvider } from "nitroui-kit/theme";
-import { EditorProbe } from "../../../packages/nitroui-kit/src/native/editing/EditorProbe.nitro";
+import { SearchField, searchFieldPrimitive } from "nitro-blocks/search-field";
+import { ThemeProvider } from "nitro-blocks/theme";
+import { EditorProbe } from "../../../packages/nitro-blocks/src/native/editing/EditorProbe.nitro";
 
 it("turns off native glass feedback and hit testing when search is disabled", async () => {
   if (!isLiquidGlassSupported) return;

@@ -1,4 +1,4 @@
-import { catalog } from "nitroui-kit/catalog";
+import { catalog } from "nitro-blocks/catalog";
 
 type DemoOptions = { hidden?: boolean };
 

@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Button } from "nitroui-kit/button";
-import { FieldError } from "nitroui-kit/field-error";
-import { Input } from "nitroui-kit/input";
-import { Label } from "nitroui-kit/label";
+import { Button } from "nitro-blocks/button";
+import { FieldError } from "nitro-blocks/field-error";
+import { Input } from "nitro-blocks/input";
+import { Label } from "nitro-blocks/label";
 import { defineStrings, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoSection } from "../shell/DemoSection";

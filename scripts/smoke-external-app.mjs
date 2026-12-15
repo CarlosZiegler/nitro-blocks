@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import distribution from "../packages/registry/distribution.json" with { type: "json" };
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { randomUUID } from "node:crypto";
@@ -11,7 +12,7 @@ import { parseArgs, promisify } from "node:util";
 
 const exec = promisify(execFile);
 const root = fileURLToPath(new URL("../", import.meta.url));
-const kit = path.join(root, "packages/nitroui-kit");
+const kit = path.join(root, "packages", distribution.packageName);
 const appName = "KitSmoke";
 const bundleId = "com.example.kitsmoke";
 
@@ -54,11 +55,11 @@ async function run(command, args, cwd, encoding = "utf8") {
 
 // A second launch covers several native hosts and the kit's package subpaths.
 const componentScreen = `import { useColorScheme, View } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { LineChart } from "nitroui-kit/line-chart";
-import { ListGroup } from "nitroui-kit/list-row";
-import { TextField } from "nitroui-kit/text-field";
-import { ThemeProvider } from "nitroui-kit/theme";
+import { Button } from "${distribution.packageName}/button";
+import { LineChart } from "${distribution.packageName}/line-chart";
+import { ListGroup } from "${distribution.packageName}/list-row";
+import { TextField } from "${distribution.packageName}/text-field";
+import { ThemeProvider } from "${distribution.packageName}/theme";
 
 export function App() {
   const scheme = useColorScheme() === "dark" ? "dark" : "light";

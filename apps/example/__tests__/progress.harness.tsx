@@ -1,7 +1,7 @@
 import { expect, it, render } from "nitro-ui-harness";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { Progress, progressPrimitive } from "nitroui-kit/progress";
-import { createTestDriver } from "nitroui-kit/testing";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { Progress, progressPrimitive } from "nitro-blocks/progress";
+import { createTestDriver } from "nitro-blocks/testing";
 
 it("mounts native bar and spinner hosts as read-only progress controls", async () => {
   const registry = createAgentRegistry();

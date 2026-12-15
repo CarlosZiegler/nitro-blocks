@@ -10,7 +10,7 @@ import {
   type SourceMapLookup,
   type IngestEnvelope,
   type IngestResponse,
-} from "nitro-cloud-contract";
+} from "nitro-blocks-cloud-contract";
 import { HttpError, json, nowIso, readJson, type Env } from "./http.ts";
 import { crashGroupId, culprit, maxMapLoadsPerBatch, sourceMapLookup, symbolicateFrames } from "./symbolicate.ts";
 

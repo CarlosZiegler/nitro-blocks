@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { TextField, textFieldPrimitive } from "nitroui-kit/text-field";
+import { TextField, textFieldPrimitive } from "nitro-blocks/text-field";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoRow, DemoSection } from "../shell/DemoSection";

@@ -1,11 +1,11 @@
 import { useMemo, useState } from "react";
 import { Text } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { Dialog, dialogPrimitive, type DialogAction, type OverlayBackdrop, type OverlayChangeDetails } from "nitroui-kit/dialog";
-import { SegmentedControl } from "nitroui-kit/segmented-control";
-import { Switch } from "nitroui-kit/switch";
-import { TextField } from "nitroui-kit/text-field";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { Dialog, dialogPrimitive, type DialogAction, type OverlayBackdrop, type OverlayChangeDetails } from "nitro-blocks/dialog";
+import { SegmentedControl } from "nitro-blocks/segmented-control";
+import { Switch } from "nitro-blocks/switch";
+import { TextField } from "nitro-blocks/text-field";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoSection } from "../shell/DemoSection";

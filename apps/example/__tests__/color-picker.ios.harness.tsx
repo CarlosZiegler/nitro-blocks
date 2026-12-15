@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { registerView } from "nitro-ui-renderer";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { ColorPicker, colorPickerPrimitive } from "nitroui-kit/color-picker";
-import type { ActionSource } from "nitroui-kit/core";
-import { createTestDriver } from "nitroui-kit/testing";
-import { NativeColorWell } from "../../../packages/nitroui-kit/src/native/selection/NativeColorWell.nitro";
-import { NativeSemanticsView } from "../../../packages/nitroui-kit/src/native/semantics/NativeSemanticsView.nitro";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { ColorPicker, colorPickerPrimitive } from "nitro-blocks/color-picker";
+import type { ActionSource } from "nitro-blocks/core";
+import { createTestDriver } from "nitro-blocks/testing";
+import { NativeColorWell } from "../../../packages/nitro-blocks/src/native/selection/NativeColorWell.nitro";
+import { NativeSemanticsView } from "../../../packages/nitro-blocks/src/native/semantics/NativeSemanticsView.nitro";
 
 const swatches = [
   { value: "#0054C6", label: "Ocean" },

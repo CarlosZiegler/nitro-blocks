@@ -2,10 +2,10 @@ import { ExampleSupport } from "app-examplesupport";
 import { Platform } from "nitro-ui-core";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { View, type ViewRef } from "nitro-ui-renderer";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { Calendar, addDays, calendarPrimitive, civilDate, type CivilDate, type DateRange } from "nitroui-kit/calendar";
-import { DateRangePicker, dateRangePickerPrimitive } from "nitroui-kit/date-range-picker";
-import { TimePicker, civilTime, timePickerPrimitive } from "nitroui-kit/time-picker";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { Calendar, addDays, calendarPrimitive, civilDate, type CivilDate, type DateRange } from "nitro-blocks/calendar";
+import { DateRangePicker, dateRangePickerPrimitive } from "nitro-blocks/date-range-picker";
+import { TimePicker, civilTime, timePickerPrimitive } from "nitro-blocks/time-picker";
 
 function registryFor() {
   const registry = createAgentRegistry();

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Text, View } from "nitro-ui-renderer";
-import { Semantics } from "nitroui-kit/semantics";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Semantics } from "nitro-blocks/semantics";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { launch } from "../launch";
 import { Backdrop } from "./Backdrop";
 

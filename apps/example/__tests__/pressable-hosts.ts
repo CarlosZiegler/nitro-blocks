@@ -1,7 +1,7 @@
 import { expect, waitFor } from "nitro-ui-harness";
 import { registerView } from "nitro-ui-renderer";
-import "nitroui-kit/pressable-feedback";
-import { NativePressable } from "../../../packages/nitroui-kit/src/native/actions/NativePressable.nitro";
+import "nitro-blocks/pressable-feedback";
+import { NativePressable } from "../../../packages/nitro-blocks/src/native/actions/NativePressable.nitro";
 
 /**
  * Records every native pressable the kit mounts, so a test can read its props and call the

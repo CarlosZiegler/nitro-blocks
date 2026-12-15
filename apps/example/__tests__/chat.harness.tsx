@@ -1,11 +1,11 @@
 import { ExampleSupport } from "app-examplesupport";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { View, type ViewRef } from "nitro-ui-renderer";
-import { AgentProvider } from "nitroui-kit/agent";
-import { Chat, chatPrimitive, type ChatLabels, type ChatMessage } from "nitroui-kit/chat";
-import type { ActionSource } from "nitroui-kit/core";
-import { createTestDriver, createTestRegistry } from "nitroui-kit/testing";
-import { createTheme, ThemeProvider } from "nitroui-kit/theme";
+import { AgentProvider } from "nitro-blocks/agent";
+import { Chat, chatPrimitive, type ChatLabels, type ChatMessage } from "nitro-blocks/chat";
+import type { ActionSource } from "nitro-blocks/core";
+import { createTestDriver, createTestRegistry } from "nitro-blocks/testing";
+import { createTheme, ThemeProvider } from "nitro-blocks/theme";
 
 const labels: ChatLabels = {
   composer: "Message",

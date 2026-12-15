@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useRouter } from "@tanstack/react-router";
-import type { CloudToken } from "nitro-cloud-contract";
+import type { CloudToken } from "nitro-blocks-cloud-contract";
 import { createAccountToken, revokeAccountToken } from "../server/fns.ts";
 import { Button } from "./reui/button.tsx";
 import { Checkbox } from "./reui/checkbox.tsx";

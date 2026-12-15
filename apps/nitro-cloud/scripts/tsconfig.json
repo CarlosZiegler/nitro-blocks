@@ -1,5 +1,5 @@
 {
-  // The local simulation imports nitro-ship from source, so it is checked without the Worker's
+  // The local simulation imports nitro-blocks-ship from source, so it is checked without the Worker's
   // generated environment types.
   "extends": "../tsconfig.json",
   "compilerOptions": { "types": ["node", "bun"] },

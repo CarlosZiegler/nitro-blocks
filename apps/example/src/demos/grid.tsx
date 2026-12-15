@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { Text, View, useSafeAreaInsets } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { Grid, gridPrimitive, type GridVisibleRange } from "nitroui-kit/grid";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { Grid, gridPrimitive, type GridVisibleRange } from "nitro-blocks/grid";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { CONTROL_BAR_CLEARANCE } from "../shell/ControlBar";
 import { DemoIntro } from "../shell/DemoIntro";
 import { DemoRow, DemoSection } from "../shell/DemoSection";

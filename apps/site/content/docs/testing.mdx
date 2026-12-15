@@ -15,8 +15,8 @@ Save this as `__tests__/notifications.harness.tsx` in your app.
 
 ```tsx
 import { expect, it, render } from "nitro-ui-harness";
-import { ThemeProvider } from "nitroui-kit/theme";
-import { Switch, switchPrimitive } from "nitroui-kit/switch";
+import { ThemeProvider } from "nitro-blocks/theme";
+import { Switch, switchPrimitive } from "nitro-blocks/switch";
 
 it("reports a change when notifications are enabled", async () => {
   const api = switchPrimitive.createApi();
@@ -40,7 +40,7 @@ bun run nitro-ui test --platform ios --device "$SIMULATOR_UDID" notifications
 
 ## Test an agent action
 
-Use `createTestRegistry` and `createTestDriver` from `nitroui-kit/testing` to inspect and act on registered controls. Pass a test confirmation handler to simulate approval or cancellation. See [Agent API](/docs/agent-api/#destructive-actions-need-a-person) for the confirmation contract.
+Use `createTestRegistry` and `createTestDriver` from `nitro-blocks/testing` to inspect and act on registered controls. Pass a test confirmation handler to simulate approval or cancellation. See [Agent API](/docs/agent-api/#destructive-actions-need-a-person) for the confirmation contract.
 
 ## Check on a device
 

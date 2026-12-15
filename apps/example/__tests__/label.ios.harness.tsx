@@ -1,7 +1,7 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { AgentProvider } from "nitroui-kit/agent";
-import { Label } from "nitroui-kit/label";
-import { EditorProbe } from "../../../packages/nitroui-kit/src/native/editing/EditorProbe.nitro";
+import { AgentProvider } from "nitro-blocks/agent";
+import { Label } from "nitro-blocks/label";
+import { EditorProbe } from "../../../packages/nitro-blocks/src/native/editing/EditorProbe.nitro";
 import { mountFormsRegistry } from "./forms-support";
 
 it("publishes the compound name to VoiceOver and the agent and omits the empty label", async () => {

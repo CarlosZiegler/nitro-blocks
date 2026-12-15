@@ -6,7 +6,7 @@ A self-hostable dashboard for NitroUI apps, in the spirit of the Expo dashboard:
 - **Submissions**: each App Store Connect or Google Play upload with the status the store confirmed (`uploaded`, `processing`, `available_to_testers`, `failed`, `unknown`).
 - **Channels and updates**: signed OTA publications indexed from `nitro-ship update` and from the OTA Worker's channel state (rollout, sequence, rollback target, history, last sync).
 - **Adoption funnel** per update: offered → staged → executed → confirmed, with rejections, rollbacks and launch failures, counted as distinct pseudonymous installs; bootstrap success rate; installs whose last launch ran the update.
-- **Launch health**: failed launches, fallbacks and rollbacks recorded by `nitro-observe` in the native host before JavaScript starts, and recent sessions with the code each launch ran.
+- **Launch health**: failed launches, fallbacks and rollbacks recorded by `nitro-blocks-observe` in the native host before JavaScript starts, and recent sessions with the code each launch ran.
 - **Crashes**: crash-free sessions and users per app version and per OTA update, top crash groups, affected device models and OS versions, and a page per group with the symbolicated stack of its latest crash, occurrences per day and the releases it appeared in.
 
 The app keeps talking to the OTA Worker directly. If Nitro Cloud, GitHub sign-in or the network is down, launches, offline starts and update checks work as before.
@@ -21,10 +21,10 @@ The app keeps talking to the OTA Worker directly. If Nitro Cloud, GitHub sign-in
 | `POST /v1/builds/{buildId}/artifacts`, `PUT /v1/artifacts/{id}/content` | API token, `builds:write` | Reserve, then stream a file into private R2; R2 verifies the SHA-256, the Worker the size. |
 | `GET /artifacts/{id}/download` | dashboard session or a signed 24-hour link | Download a verified artifact. |
 | `PUT /v1/projects/{projectId}/sourcemaps/{bundleSha256}` | API token, `builds:write` or `updates:write` | Store the source map of one Hermes bytecode bundle (idempotent, up to 32 MiB). |
-| `POST /v1/ingest/events` | public ingest key (`x-nitro-ingest-key`) | Device event batches from `nitro-observe`. |
+| `POST /v1/ingest/events` | public ingest key (`x-nitro-ingest-key`) | Device event batches from `nitro-blocks-observe`. |
 | `GET /auth/github/login`, `/auth/github/callback`, `POST /auth/logout` | | GitHub OAuth with browser-bound, single-use `state` and PKCE. |
 
-Request bodies follow [`nitro-cloud-contract`](../../packages/nitro-cloud-contract). IDs born on the producer are UUIDv7, so retries update the same row.
+Request bodies follow [`nitro-blocks-cloud-contract`](../../packages/nitro-blocks-cloud-contract). IDs born on the producer are UUIDv7, so retries update the same row.
 
 Ingestion accepts at most 100 events or 64 KiB per batch, of which at most 10 crashes with 64 frames each, and drops events older than eight days or more than an hour in the future. Before reading the body, the Worker applies edge limits of 120 batches per source IP, 300 per ingest key and 1,200 total per minute. D1 also reserves up to 300 batches per project and 1,200 total per UTC minute across Cloudflare locations. Accepted traffic remains subject to 30 batches per install per minute at the edge. A rejected request receives HTTP 429 with `Retry-After`.
 
@@ -43,7 +43,7 @@ The schema is in [`migrations/`](migrations/): organizations, users, memberships
 
 The retention cron removes expired artifact records with the D1 cleanup and queues their R2 keys for deletion. The queue survives R2 outages and retries on later runs. Worker logs report failures, pending object count and the age of the oldest pending deletion.
 
-A persistent pseudonymous identifier can still be personal data under the GDPR and LGPD. Document the purpose and legal basis in your privacy policy, declare diagnostics in the stores, and use `requireConsent` in `nitro-observe` where your market or purpose needs consent.
+A persistent pseudonymous identifier can still be personal data under the GDPR and LGPD. Document the purpose and legal basis in your privacy policy, declare diagnostics in the stores, and use `requireConsent` in `nitro-blocks-observe` where your market or purpose needs consent.
 
 ## Run locally
 
@@ -54,7 +54,7 @@ pnpm --filter nitro-cloud db:migrate:local
 pnpm --filter nitro-cloud dev                                      # http://127.0.0.1:8790
 ```
 
-With `DEV_LOGIN=1`, the sign-in page offers a local developer sign-in on `127.0.0.1` and `localhost` only. Create a project, then an API token under Settings, and add a `cloud` block to `nitro-ship.json` ([Nitro Ship](../../packages/nitro-ship/README.md#report-to-nitro-cloud)).
+With `DEV_LOGIN=1`, the sign-in page offers a local developer sign-in on `127.0.0.1` and `localhost` only. Create a project, then an API token under Settings, and add a `cloud` block to `nitro-ship.json` ([Nitro Ship](../../packages/nitro-blocks-ship/README.md#report-to-nitro-cloud)).
 
 To look at the dashboard with demo data, seed the local D1 after the migrations (local demo only; never point it at a deployed database):
 
@@ -74,10 +74,10 @@ Every number comes from data the producers sent; a chart without data shows an e
 | Build time p50 / p95 per platform | build reports | start to finish of successful builds |
 | Artifact size and jumps | build reports | size of each successful build's artifact; a change of 10 % or more against the previous build of the same platform, profile and kind is flagged |
 | Commit to testers | build reports (`git.committedAt`) and submissions | commit time to the first `available_to_testers` confirmation (TestFlight, a Play testing track) |
-| OTA adoption per update | nitro-observe `ota_ready` and sessions | installs that confirmed the update / eligible installs (same app, channel and runtime fingerprint, launched in 14 days), cumulative per day |
-| Rollback rate, failed-apply rate | nitro-observe | installs that rolled the update back / installs that ran it; installs that rejected it / installs offered it. The Health rollback count is distinct installs over every reason |
-| Launch-failure-free sessions and users per app version | nitro-observe `session_started`, `launch_failed` | sessions (installs) without a failed launch. The project total counts an install once even if it ran several versions in the window; the per-version rows count it under each version it ran. Crashes after the first screen are in the crash-free rates below |
-| Crash-free sessions and users per app version and per OTA update | nitro-observe `session_started`, `crash` | sessions without a fatal crash (`native_crash`, `js_fatal`, `anr`) / sessions started in the window; installs without one / installs. A crash counts toward the session, version and update (or embedded bundle) that crashed, even when it was reported by a later launch after a rollback. The SQL is in `src/data/crashes.ts`, covered by `test/crashes.test.ts` |
+| OTA adoption per update | nitro-blocks-observe `ota_ready` and sessions | installs that confirmed the update / eligible installs (same app, channel and runtime fingerprint, launched in 14 days), cumulative per day |
+| Rollback rate, failed-apply rate | nitro-blocks-observe | installs that rolled the update back / installs that ran it; installs that rejected it / installs offered it. The Health rollback count is distinct installs over every reason |
+| Launch-failure-free sessions and users per app version | nitro-blocks-observe `session_started`, `launch_failed` | sessions (installs) without a failed launch. The project total counts an install once even if it ran several versions in the window; the per-version rows count it under each version it ran. Crashes after the first screen are in the crash-free rates below |
+| Crash-free sessions and users per app version and per OTA update | nitro-blocks-observe `session_started`, `crash` | sessions without a fatal crash (`native_crash`, `js_fatal`, `anr`) / sessions started in the window; installs without one / installs. A crash counts toward the session, version and update (or embedded bundle) that crashed, even when it was reported by a later launch after a rollback. The SQL is in `src/data/crashes.ts`, covered by `test/crashes.test.ts` |
 | Top crash groups | `crash` events | crashes and distinct installs per group in the window. A group is the first 16 hex digits of the SHA-256 of the kind class, the exception type and the top three in-app frames after symbolication (function and source file for JavaScript, without line numbers) |
 | Affected models and OS versions | `crash` events | distinct installs and crashes per device model and OS version, for the project and for each group |
 | Active devices by app version, runtime and OS | sessions | installs whose newest launch is in the window, by that launch's version, fingerprint and OS |
@@ -85,7 +85,7 @@ Every number comes from data the producers sent; a chart without data shows an e
 
 ### End-to-end proof on your machine
 
-`scripts/simulate-local.ts` drives the real producers against a local Cloud and a local `nitro-ota-server` (it refuses any non-loopback URL): build and submission history through nitro-ship's Cloud reporter, nitro-observe device batches, `nitro-ship update` with the committed test key, and devices that check the OTA server, verify and download what it serves and report the outcome. It writes everything it sent to `--out` for reconciliation. Use an empty state directory (`NITRO_CLOUD_STATE`) and no seed. See the header of the script for the steps.
+`scripts/simulate-local.ts` drives the real producers against a local Cloud and a local `nitro-ota-server` (it refuses any non-loopback URL): build and submission history through nitro-ship's Cloud reporter, nitro-blocks-observe device batches, `nitro-ship update` with the committed test key, and devices that check the OTA server, verify and download what it serves and report the outcome. It writes everything it sent to `--out` for reconciliation. Use an empty state directory (`NITRO_CLOUD_STATE`) and no seed. See the header of the script for the steps.
 
 ## Charts
 

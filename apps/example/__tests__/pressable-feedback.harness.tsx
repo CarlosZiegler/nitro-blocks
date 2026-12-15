@@ -1,14 +1,14 @@
 import { expect, it, render } from "nitro-ui-harness";
 import { Text } from "nitro-ui-renderer";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import type { ActionSource } from "nitroui-kit/core";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import type { ActionSource } from "nitro-blocks/core";
 import {
   PressableFeedback,
   pressableFeedbackPrimitive,
   type PressFeedback,
-} from "nitroui-kit/pressable-feedback";
-import { createTestDriver } from "nitroui-kit/testing";
-import { defaultTokens, ThemeProvider } from "nitroui-kit/theme";
+} from "nitro-blocks/pressable-feedback";
+import { createTestDriver } from "nitro-blocks/testing";
+import { defaultTokens, ThemeProvider } from "nitro-blocks/theme";
 import { capturePressables, feedbackSettles } from "./pressable-hosts";
 
 it("speaks for its content as one button and presses once per touch, agent and API", async () => {

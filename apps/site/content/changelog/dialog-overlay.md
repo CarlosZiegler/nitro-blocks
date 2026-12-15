@@ -7,7 +7,7 @@ summary: "The custom Dialog's overlay no longer slides with the panel: it fades 
 ---
 
 ```tsx
-import { Dialog } from "nitroui-kit/dialog";
+import { Dialog } from "nitro-blocks/dialog";
 
 <Dialog.Root label="Review draft" title="Ready to save?" cancelLabel="Close" variant="custom"
   overlay="blur" dismissOnOverlayPress />;

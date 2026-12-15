@@ -3,8 +3,8 @@ import { FiltersSheetScope } from "../src/demos/range-slider";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { Platform } from "nitro-ui-core";
 import { createStackNavigator, NavigationContainer } from "nitro-ui-navigation";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { Sheet, sheetPrimitive, sheetRouteOptions } from "nitroui-kit/sheet";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { Sheet, sheetPrimitive, sheetRouteOptions } from "nitro-blocks/sheet";
 
 const Stack = createStackNavigator<{ Home: undefined; Sheet: undefined }>();
 const options = sheetRouteOptions({ variant: "half" });

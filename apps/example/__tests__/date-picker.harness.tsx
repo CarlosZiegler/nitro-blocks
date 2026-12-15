@@ -1,9 +1,9 @@
 import { ExampleSupport } from "app-examplesupport";
 import { Platform } from "nitro-ui-core";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { ThemeProvider } from "nitroui-kit/theme";
-import { DatePicker, civilDate, datePickerPrimitive, type CivilDate } from "nitroui-kit/date-picker";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { ThemeProvider } from "nitro-blocks/theme";
+import { DatePicker, civilDate, datePickerPrimitive, type CivilDate } from "nitro-blocks/date-picker";
 
 it("renders and confirms one bounded civil date through the native picker controller", async () => {
   const registry = createAgentRegistry();

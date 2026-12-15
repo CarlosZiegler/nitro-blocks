@@ -1,15 +1,15 @@
 import { useCallback, useMemo, useState } from "react";
 import { Text, View } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { ListRow, ListSection } from "nitroui-kit/list-row";
+import { Button } from "nitro-blocks/button";
+import { ListRow, ListSection } from "nitro-blocks/list-row";
 import {
   SwipeActions,
   swipeActionsGroupPrimitive,
   swipeActionsPrimitive,
   type SwipeAction,
   type SwipeEdge,
-} from "nitroui-kit/swipe-actions";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+} from "nitro-blocks/swipe-actions";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoRow, DemoSection } from "../shell/DemoSection";

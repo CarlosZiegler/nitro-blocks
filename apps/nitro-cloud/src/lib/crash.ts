@@ -1,4 +1,4 @@
-import { frameFunctionName, type SymbolicatedFrame } from "nitro-cloud-contract";
+import { frameFunctionName, type SymbolicatedFrame } from "nitro-blocks-cloud-contract";
 
 /** Crash group route ids join the app and the fingerprint: `app_…-0123456789abcdef`. */
 export function crashGroupParam(appId: string, groupId: string): string {

@@ -1,7 +1,7 @@
 import { expect, it, render } from "nitro-ui-harness";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { Badge, badgePrimitive } from "nitroui-kit/badge";
-import { createTestDriver } from "nitroui-kit/testing";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { Badge, badgePrimitive } from "nitro-blocks/badge";
+import { createTestDriver } from "nitro-blocks/testing";
 
 it("exposes full badge count and status as read-only context and hides decorative badges", async () => {
   const registry = createAgentRegistry();

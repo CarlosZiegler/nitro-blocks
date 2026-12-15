@@ -7,7 +7,7 @@ import {
   updateReport,
   uuidV7Pattern,
   type BuildReport,
-} from "nitro-cloud-contract";
+} from "nitro-blocks-cloud-contract";
 import { authenticateToken, type TokenPrincipal } from "./auth.ts";
 import { HttpError, json, nowIso, readJson, type Env } from "./http.ts";
 

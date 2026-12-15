@@ -2,16 +2,16 @@ import { ExampleSupport } from "app-examplesupport";
 import { Platform } from "nitro-ui-core";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { View, type ViewRef } from "nitro-ui-renderer";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
 import {
   Carousel,
   carouselPrimitive,
   PageIndicator,
   pageIndicatorPrimitive,
   type CarouselChangeReason,
-} from "nitroui-kit/carousel";
-import { Button } from "nitroui-kit/button";
-import { ThemeProvider } from "nitroui-kit/theme";
+} from "nitro-blocks/carousel";
+import { Button } from "nitro-blocks/button";
+import { ThemeProvider } from "nitro-blocks/theme";
 
 type Row = { id: string };
 const rows = (count: number): Row[] => Array.from({ length: count }, (_, index) => ({ id: `row-${index}` }));

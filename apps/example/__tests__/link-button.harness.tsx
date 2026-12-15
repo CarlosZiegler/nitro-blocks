@@ -1,9 +1,9 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import type { ActionSource } from "nitroui-kit/core";
-import { LinkButton, linkButtonPrimitive } from "nitroui-kit/link-button";
-import { createTestDriver } from "nitroui-kit/testing";
-import { defaultTokens, ThemeProvider } from "nitroui-kit/theme";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import type { ActionSource } from "nitro-blocks/core";
+import { LinkButton, linkButtonPrimitive } from "nitro-blocks/link-button";
+import { createTestDriver } from "nitro-blocks/testing";
+import { defaultTokens, ThemeProvider } from "nitro-blocks/theme";
 import { capturePressables } from "./pressable-hosts";
 
 it("is a link with a destination and a button with only an action", async () => {

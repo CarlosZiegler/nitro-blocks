@@ -1,7 +1,7 @@
 import { ExampleSupport } from "app-examplesupport";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import type { ActionSource } from "nitroui-kit/core";
-import { Slider } from "nitroui-kit/slider";
+import type { ActionSource } from "nitro-blocks/core";
+import { Slider } from "nitro-blocks/slider";
 
 it("commits once when a Material Slider tap generates two tracking starts", async () => {
   const changes: [number, ActionSource][] = [];

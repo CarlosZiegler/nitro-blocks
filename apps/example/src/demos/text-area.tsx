@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { TextArea, textAreaPrimitive } from "nitroui-kit/text-area";
+import { TextArea, textAreaPrimitive } from "nitro-blocks/text-area";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoRow, DemoSection } from "../shell/DemoSection";

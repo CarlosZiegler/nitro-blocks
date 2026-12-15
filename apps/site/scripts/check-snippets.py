@@ -12,7 +12,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[3]
-KIT = ROOT / "packages/nitroui-kit"
+KIT_NAME = json.loads((ROOT / "packages/registry/distribution.json").read_text())["packageName"]
+KIT = ROOT / "packages" / KIT_NAME
 DIST = ROOT / "apps/site/dist/client"
 FENCE = re.compile(r"^```([^\n]*)\n(.*?)^```", re.MULTILINE | re.DOTALL)
 
@@ -86,11 +87,11 @@ def check():
         modules = scratch / "node_modules"
         modules.mkdir()
         (scratch / "kit-src").symlink_to(KIT / "src", target_is_directory=True)
-        (modules / "nitroui-kit").symlink_to(KIT, target_is_directory=True)
+        (modules / KIT_NAME).symlink_to(KIT, target_is_directory=True)
         for dep in (KIT / "node_modules").iterdir():
             if not dep.name.startswith("."):
                 (modules / dep.name).symlink_to(dep.resolve(),target_is_directory=True)
-        for name in ("nitro-observe", "nitro-ota-ui", "nitro-ui-navigation"):
+        for name in ("nitro-blocks-observe", "nitro-blocks-ota-ui", "nitro-ui-navigation"):
             (modules / name).symlink_to(ROOT / "apps/example/node_modules" / name, target_is_directory=True)
         for path, index, lang, code in collect():
             code = code.strip()

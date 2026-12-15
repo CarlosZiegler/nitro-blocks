@@ -1,5 +1,5 @@
 import { auditWrite, type AuditActor } from "../data/audit.ts";
-import { channelPattern, prefixed, sha256Pattern, uuidV7Pattern, type SyncResult } from "nitro-cloud-contract";
+import { channelPattern, prefixed, sha256Pattern, uuidV7Pattern, type SyncResult } from "nitro-blocks-cloud-contract";
 import { nowIso, type Env } from "./http.ts";
 
 interface ChannelRelease {

@@ -21,7 +21,7 @@ Every component demo in `apps/example/src/demos/` has the same shape, so a reade
 
 `DemoPage` renders `DemoIntro` before the first section. The navigation bar already shows the component's name, so the intro is two lines:
 
-1. **What it is**: the component's `summary` in `nitroui-kit/catalog`, the same sentence the docs site shows.
+1. **What it is**: the component's `summary` in `nitro-blocks/catalog`, the same sentence the docs site shows.
 2. **When to use it**: one sentence that starts with "Use it", by slug in `demos/intros/<category>.ts`.
 
 A new demo adds its "when to use it" line to the file for its catalog category. The `demo conventions` test in `apps/example/scripts/` fails when a demo has no intro.

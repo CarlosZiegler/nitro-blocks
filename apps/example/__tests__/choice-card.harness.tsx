@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { expect, it, render } from "nitro-ui-harness";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import type { ActionSource } from "nitroui-kit/core";
-import { ChoiceCard, choiceCardPrimitive } from "nitroui-kit/choice-card";
-import { createTestDriver } from "nitroui-kit/testing";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import type { ActionSource } from "nitro-blocks/core";
+import { ChoiceCard, choiceCardPrimitive } from "nitro-blocks/choice-card";
+import { createTestDriver } from "nitro-blocks/testing";
 
 const items = [
   { value: "monthly", title: "Monthly", price: "$12" },

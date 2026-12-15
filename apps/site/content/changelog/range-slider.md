@@ -7,7 +7,7 @@ summary: "RangeSlider pairs two non-crossing thumbs with an optional live-colour
 ---
 
 ```tsx
-import { RangeSlider } from "nitroui-kit/range-slider";
+import { RangeSlider } from "nitro-blocks/range-slider";
 
 <RangeSlider.Root
   label="Price range"

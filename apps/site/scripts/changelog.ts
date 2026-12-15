@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { fromMarkdown } from "mdast-util-from-markdown";
 import { toString } from "mdast-util-to-string";
 import { parse } from "yaml";
-import { parseCliArgs } from "../../../packages/nitro-ship/src/core/args";
+import { parseCliArgs } from "../../../packages/nitro-blocks-ship/src/core/args";
 import { changelogMetaMarkup } from "../src/components/ChangelogMeta";
 import { findFamily } from "../src/data/catalog";
 import {

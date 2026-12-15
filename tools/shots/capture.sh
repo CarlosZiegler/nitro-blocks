@@ -14,7 +14,7 @@ trap 'rm -rf "$WORK"' EXIT
 mkdir -p "$OUT"
 # slug and glass flag per family, from the catalog
 bun -e '
-  import { catalog } from "'"$ROOT"'/packages/nitroui-kit/src/catalog.ts";
+  import { catalog } from "'"$ROOT"'/packages/nitro-blocks/src/catalog.ts";
   const only = process.argv.slice(1);
   for (const entry of catalog) if (!only.length || only.includes(entry.slug)) console.log(entry.slug, entry.glass ? 1 : 0);
 ' -- "$@" > "$WORK/families.txt"

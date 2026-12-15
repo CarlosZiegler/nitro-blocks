@@ -1,6 +1,6 @@
 import { View } from "nitro-ui-renderer";
-import { Text, type TextColor } from "nitroui-kit/text";
-import { useTheme, type TextVariant } from "nitroui-kit/theme";
+import { Text, type TextColor } from "nitro-blocks/text";
+import { useTheme, type TextVariant } from "nitro-blocks/theme";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoSection } from "../shell/DemoSection";
 import { defineStrings, useStrings } from "../i18n";

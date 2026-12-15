@@ -14,7 +14,7 @@ origin="http://127.0.0.1:$port"
 bundle_id="${NITROUI_APP_ID:-com.example.nitroui}"
 component="$bundle_id/.MainActivity"
 worker="$workspace/packages/nitro-ota-server"
-key_fixture="$workspace/packages/nitro-ota/spec/test-vectors/test-key.json"
+key_fixture="$workspace/packages/nitro-blocks-ota/spec/test-vectors/test-key.json"
 source="$app/src/screens/CatalogScreen.tsx"
 entry="$app/src/index.tsx"
 gradle="$app/android/app/build.gradle.kts"
@@ -170,8 +170,8 @@ registered=1
 version="$(jq -er '.elements[0].versionName' "$metadata")"
 build="$(cat "$proof/version-A")"
 node --input-type=module - "$app" "$proof/A.apk" "$version" "$build" <<'JS'
-import { loadConfig, resolveProfile } from "./packages/nitro-ship/src/core/config.ts";
-import { recordStoreBuild } from "./packages/nitro-ship/src/ota/registry.ts";
+import { loadConfig, resolveProfile } from "./packages/nitro-blocks-ship/src/core/config.ts";
+import { recordStoreBuild } from "./packages/nitro-blocks-ship/src/ota/registry.ts";
 const [root, artifactPath, version, buildNumber] = process.argv.slice(2);
 const config = await loadConfig(root);
 const profileName = "development";

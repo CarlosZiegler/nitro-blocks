@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Text } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { Gooey, gooeyPrimitive } from "nitroui-kit/gooey";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { Gooey, gooeyPrimitive } from "nitro-blocks/gooey";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { launch } from "../launch";
 import { DemoPage } from "../shell/DemoPage";

@@ -1,4 +1,4 @@
-import { NitroOta } from "nitro-ota";
+import { NitroOta } from "nitro-blocks-ota";
 import { describe, expect, fn, it } from "nitro-ui-harness";
 
 describe("NitroOTA in the Debug runtime", () => {

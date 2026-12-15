@@ -1,9 +1,9 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { ActionSheet, actionSheetPrimitive, type ActionSheetAction } from "nitroui-kit/action-sheet";
-import { AgentProvider } from "nitroui-kit/agent";
-import { createTestRegistry } from "nitroui-kit/testing";
-import type { NativeDialog } from "../../../packages/nitroui-kit/src/components/dialog/NativeDialog.nitro";
-import { DialogHost } from "../../../packages/nitroui-kit/src/components/dialog/native-dialog";
+import { ActionSheet, actionSheetPrimitive, type ActionSheetAction } from "nitro-blocks/action-sheet";
+import { AgentProvider } from "nitro-blocks/agent";
+import { createTestRegistry } from "nitro-blocks/testing";
+import type { NativeDialog } from "../../../packages/nitro-blocks/src/components/dialog/NativeDialog.nitro";
+import { DialogHost } from "../../../packages/nitro-blocks/src/components/dialog/native-dialog";
 
 it("scopes native action-sheet choices and dispatches a destructive action once after approval", async () => {
   const calls: string[] = [];

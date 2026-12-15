@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Image, Text, View } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { AutoSkeleton, Skeleton, skeletonPrimitive } from "nitroui-kit/skeleton";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { AutoSkeleton, Skeleton, skeletonPrimitive } from "nitro-blocks/skeleton";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import meadow from "../assets/photos/meadow.jpg";
 import { defineStrings, useStrings } from "../i18n";
 import { launch } from "../launch";

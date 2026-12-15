@@ -7,7 +7,7 @@ summary: "Shared motion tokens give custom controls consistent timing. Press fee
 ---
 
 ```ts
-import { motionDuration, useTheme } from "nitroui-kit/theme";
+import { motionDuration, useTheme } from "nitro-blocks/theme";
 
 export function useExitDuration() {
   return motionDuration(useTheme(), "exit");

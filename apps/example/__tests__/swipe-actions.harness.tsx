@@ -1,13 +1,13 @@
 import { Platform } from "nitro-ui-core";
 import { ExampleSupport } from "app-examplesupport";
-import { RangeSlider } from "nitroui-kit/range-slider";
+import { RangeSlider } from "nitro-blocks/range-slider";
 import { useState } from "react";
 import { registerView, View } from "nitro-ui-renderer";
-import { createTheme, ThemeProvider } from "nitroui-kit/theme";
-import { NativeSwipeActions } from "../../../packages/nitroui-kit/src/native/collections/NativeSwipeActions.nitro";
+import { createTheme, ThemeProvider } from "nitro-blocks/theme";
+import { NativeSwipeActions } from "../../../packages/nitro-blocks/src/native/collections/NativeSwipeActions.nitro";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { ListRow } from "nitroui-kit/list-row";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { ListRow } from "nitro-blocks/list-row";
 import {
   SwipeActions,
   swipeActionsGroupPrimitive,
@@ -15,8 +15,8 @@ import {
   type SwipeAction,
   type SwipeActionTrigger,
   type SwipeEdge,
-} from "nitroui-kit/swipe-actions";
-import { createTestDriver } from "nitroui-kit/testing";
+} from "nitro-blocks/swipe-actions";
+import { createTestDriver } from "nitro-blocks/testing";
 
 const leading: SwipeAction[] = [
   { id: "unread", label: "Unread", icon: "envelope.badge", tone: "accent" },

@@ -7,7 +7,7 @@ summary: Set both palettes, fonts, density, motion, chart colors and component d
 ---
 
 ```ts
-import { createTheme, themes } from "nitroui-kit/theme";
+import { createTheme, themes } from "nitro-blocks/theme";
 
 export const theme = createTheme({
   base: themes.fintech,

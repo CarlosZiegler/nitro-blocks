@@ -61,7 +61,7 @@
       },
       {
         "label": "OTA",
-        "tag": "nitro-ota",
+        "tag": "nitro-blocks-ota",
         "headline": "Atualizações assinadas com “Reiniciar agora”",
         "summary": "Baixe um bundle Hermes assinado com Ed25519 em segundo plano e troque o runtime em execução com um toque.",
         "link": "Ler sobre atualizações OTA",
@@ -188,7 +188,7 @@
       },
       {
         "label": "Saúde na abertura",
-        "caption": "Sessões sem falha de inicialização, falhas de abertura, rollbacks e rejeições registrados pelo nitro-observe no host nativo.",
+        "caption": "Sessões sem falha de inicialização, falhas de abertura, rollbacks e rejeições registrados pelo nitro-blocks-observe no host nativo.",
         "alt": "Tela Saúde na abertura do Nitro Cloud mostrando sessões sem falha de inicialização, rollbacks, falhas de abertura ao longo do tempo e falhas por motivo."
       },
       {

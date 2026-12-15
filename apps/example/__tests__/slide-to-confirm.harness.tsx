@@ -1,10 +1,10 @@
 import { ExampleSupport } from "app-examplesupport";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { registerView } from "nitro-ui-renderer";
-import { AgentProvider } from "nitroui-kit/agent";
-import { SlideToConfirm, slideToConfirmPrimitive } from "nitroui-kit/slide-to-confirm";
-import { createTestDriver, createTestRegistry } from "nitroui-kit/testing";
-import { NativeSlideConfirm } from "../../../packages/nitroui-kit/src/native/fintech/NativeSlideConfirm.nitro";
+import { AgentProvider } from "nitro-blocks/agent";
+import { SlideToConfirm, slideToConfirmPrimitive } from "nitro-blocks/slide-to-confirm";
+import { createTestDriver, createTestRegistry } from "nitro-blocks/testing";
+import { NativeSlideConfirm } from "../../../packages/nitro-blocks/src/native/fintech/NativeSlideConfirm.nitro";
 
 it("uses the same confirmation state for accessible native activation and an approved agent action", async () => {
   let native: NativeSlideConfirm | undefined;

@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createStackNavigator, useNavigation, useRoute } from "nitro-ui-navigation";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { Sheet, sheetPrimitive, sheetRouteOptions } from "nitroui-kit/sheet";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { Sheet, sheetPrimitive, sheetRouteOptions } from "nitro-blocks/sheet";
 import { launch } from "../launch";
 import { activeRegistry } from "../tour/registry-holder";
 import { useCopy } from "./copy";

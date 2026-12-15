@@ -1,6 +1,6 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { AgentProvider } from "nitroui-kit/agent";
-import { FieldError } from "nitroui-kit/field-error";
+import { AgentProvider } from "nitro-blocks/agent";
+import { FieldError } from "nitro-blocks/field-error";
 import { mountFormsRegistry } from "./forms-support";
 
 it("exposes the alert while a message is present and removes its agent reference when cleared", async () => {

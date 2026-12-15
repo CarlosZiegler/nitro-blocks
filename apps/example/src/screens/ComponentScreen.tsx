@@ -1,10 +1,10 @@
 import { useLayoutEffect, useState } from "react";
 import { View } from "nitro-ui-renderer";
 import { useNavigation, useRoute, type StackNavigationProp } from "nitro-ui-navigation";
-import { AgentProvider, AgentScope, createAgentRegistry } from "nitroui-kit/agent";
-import { Button } from "nitroui-kit/button";
-import { EmptyState } from "nitroui-kit/empty-state";
-import { useTheme } from "nitroui-kit/theme";
+import { AgentProvider, AgentScope, createAgentRegistry } from "nitro-blocks/agent";
+import { Button } from "nitro-blocks/button";
+import { EmptyState } from "nitro-blocks/empty-state";
+import { useTheme } from "nitro-blocks/theme";
 import type { CatalogRoutes } from "../App";
 import { demos, immersiveDemos } from "../demos";
 import { isDemoVisible } from "../demos/registry";

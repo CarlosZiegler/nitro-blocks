@@ -8,12 +8,12 @@ Docs and catalog: **https://nitroui.zietec.dev**
 
 | Path | What it is |
 | --- | --- |
-| [`packages/nitroui-kit`](packages/nitroui-kit) | The kit: `src/{core,parts,theme,agent,testing,native,components}`, Swift in `ios/`, Kotlin in `android/`, Nitro specs in `src/**/*.nitro.ts`. |
+| [`packages/nitro-blocks`](packages/nitro-blocks) | The kit: `src/{core,parts,theme,agent,testing,native,components}`, Swift in `ios/`, Kotlin in `android/`, Nitro specs in `src/**/*.nitro.ts`. |
 | [`apps/example`](apps/example) | The NitroUI example app: every component on its own screen, light/dark and glass on/off. |
 | [`apps/site`](apps/site) | The documentation site and landing page (TanStack Start and Fumadocs, served by Cloudflare Workers). |
 | [`apps/nitro-cloud`](apps/nitro-cloud) | Nitro Cloud: a self-hostable dashboard for builds, submissions, OTA updates and launch health (TanStack Start, D1 and R2 on Workers). |
-| [`packages/nitro-observe`](packages/nitro-observe) | Native launch and OTA health events for Nitro Cloud, recorded before JavaScript starts. |
-| [`packages/nitro-cloud-contract`](packages/nitro-cloud-contract) | The versioned report and event schemas shared by Nitro Cloud, `nitro-ship` and `nitro-observe`. |
+| [`packages/nitro-blocks-observe`](packages/nitro-blocks-observe) | Native launch and OTA health events for Nitro Cloud, recorded before JavaScript starts. |
+| [`packages/nitro-blocks-cloud-contract`](packages/nitro-blocks-cloud-contract) | The versioned report and event schemas shared by Nitro Cloud, `nitro-blocks-ship` and `nitro-blocks-observe`. |
 
 ## Develop
 
@@ -25,7 +25,7 @@ Set `SIMULATOR_UDID` to an installed simulator’s identifier from `xcrun simctl
 ./scripts/setup-git.sh           # register the translation JSON merge driver once per clone
 pnpm install                     # also runs `nitro-ui prepare` for the example app
 pnpm check:all                  # run the full non-native suite before opening a PR
-pnpm --filter nitroui-kit test  # unit tests (Bun)
+pnpm --filter nitro-blocks test  # unit tests (Bun)
 pnpm typecheck                   # every workspace
 pnpm --filter example ios --device "$SIMULATOR_UDID"       # build and run the example app
 pnpm --filter example test:ios --device "$SIMULATOR_UDID"  # iOS harness tests
@@ -73,4 +73,4 @@ NitroUI Kit is inspired by the approach of [UI SDK](https://ui-sdk.dev), a Verce
 
 ## License
 
-NitroUI Kit and the source copied through its registry are available under the [MIT License](LICENSE), copyright © 2026 Carlos Ziegler. The native package layout follows NitroUI’s glass module and retains [Margelo’s separate MIT notice](packages/nitroui-kit/LICENSE.nitro-ui-glass). Third-party notices are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), and the provenance of images, media and fonts in [ASSETS.md](ASSETS.md).
+NitroUI Kit and the source copied through its registry are available under the [MIT License](LICENSE), copyright © 2026 Carlos Ziegler. The native package layout follows NitroUI’s glass module and retains [Margelo’s separate MIT notice](packages/nitro-blocks/LICENSE.nitro-ui-glass). Third-party notices are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), and the provenance of images, media and fonts in [ASSETS.md](ASSETS.md).

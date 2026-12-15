@@ -1,8 +1,8 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { Popover, popoverPrimitive } from "nitroui-kit/popover";
-import type { NativeDialog } from "../../../packages/nitroui-kit/src/components/dialog/NativeDialog.nitro";
-import { DialogHost } from "../../../packages/nitroui-kit/src/components/dialog/native-dialog";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { Popover, popoverPrimitive } from "nitro-blocks/popover";
+import type { NativeDialog } from "../../../packages/nitro-blocks/src/components/dialog/NativeDialog.nitro";
+import { DialogHost } from "../../../packages/nitro-blocks/src/components/dialog/native-dialog";
 
 it("settles controlled popover visibility and expires its presentation after close", async () => {
   const api = popoverPrimitive.createApi();

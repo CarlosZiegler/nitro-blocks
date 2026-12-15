@@ -1,11 +1,11 @@
 import { memo, useCallback } from "react";
 import type { StackNavigationProp } from "nitro-ui-navigation";
 import { ScrollView, ScrollViewContent, Text, View, useSafeAreaInsets } from "nitro-ui-renderer";
-import { categories, type CatalogCategory, type CatalogEntry } from "nitroui-kit/catalog";
-import { ListRow, ListSection, type ListRowIconTint } from "nitroui-kit/list-row";
-import { Icon } from "nitroui-kit/icon";
-import { Semantics } from "nitroui-kit/semantics";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { categories, type CatalogCategory, type CatalogEntry } from "nitro-blocks/catalog";
+import { ListRow, ListSection, type ListRowIconTint } from "nitro-blocks/list-row";
+import { Icon } from "nitro-blocks/icon";
+import { Semantics } from "nitro-blocks/semantics";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import type { CatalogRoutes } from "../App";
 import { updatesDemoEntry } from "../demos/updates";
 import { foldablesDemoEntry } from "../demos/foldables";

@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import { parse, parseAllDocuments } from "yaml";
 import root from "../package.json" with { type: "json" };
-import { checkReleaseVersion } from "../packages/nitroui-kit/scripts/check-kit-version.mjs";
+import { checkReleaseVersion } from "../packages/nitro-blocks/scripts/check-kit-version.mjs";
 
 const read = (file) => readFileSync(new URL("../" + file, import.meta.url), "utf8");
 const workflow = (file) => parse(read(".github/workflows/" + file));
@@ -24,7 +24,7 @@ test("release workflows, scripts and registry sources have a code owner", () => 
     .filter((line) => line && !line.startsWith("#"));
   assert.deepEqual(rules.sort(), [
     "/.github/workflows/** @CarlosZiegler",
-    "/packages/nitroui-kit/scripts/** @CarlosZiegler",
+    "/packages/nitro-blocks/scripts/** @CarlosZiegler",
     "/packages/registry/** @CarlosZiegler",
     "/registry.json @CarlosZiegler",
     "/scripts/** @CarlosZiegler",
@@ -83,14 +83,14 @@ test("toolchain digests match the pnpm lock and npm is verified before extractio
     assert(commands.includes(npm));
     assert(commands.includes("bash scripts/setup-pnpm.sh"));
     for (const task of ["build", "typecheck", "test"]) {
-      assert(commands.includes(`pnpm --filter nitroui-kit ${task}`));
+      assert(commands.includes(`pnpm --filter nitro-blocks ${task}`));
     }
   }
 });
 
 test("only an annotated tag on main can build a checked archive without OIDC", () => {
   const { on, permissions, jobs } = release;
-  assert.deepEqual(on, { push: { tags: ["kit-v*.*.*"] } });
+  assert.deepEqual(on, { push: { tags: ["blocks-v*.*.*"] } });
   assert.deepEqual(permissions, {});
   assert.deepEqual(Object.keys(jobs), ["build", "stage"]);
   const { steps, outputs } = jobs.build;
@@ -100,7 +100,7 @@ test("only an annotated tag on main can build a checked archive without OIDC", (
   assert.equal(steps[0].with["fetch-depth"], 0);
   const tag = steps[2].run;
   for (const line of [
-    'test "$GITHUB_REF" = "refs/tags/kit-v$version"',
+    'test "$GITHUB_REF" = "refs/tags/blocks-v$version"',
     'test "$(git cat-file -t "$GITHUB_REF")" = tag',
     'test "$(git rev-parse "$GITHUB_REF^{commit}")" = "$(git rev-parse HEAD)"',
     'test "$(git rev-parse "$GITHUB_SHA^{commit}")" = "$(git rev-parse HEAD)"',
@@ -111,12 +111,13 @@ test("only an annotated tag on main can build a checked archive without OIDC", (
   assert.equal(installs.length, 1);
   assert.match(
     installs[0].run,
-    /mv package.json .*\npnpm install --frozen-lockfile --ignore-scripts --filter nitroui-kit\.\.\. --filter nitro-foldable\.\.\.\n$/,
+    /mv package.json .*\npnpm install --frozen-lockfile --ignore-scripts --filter nitro-blocks\.\.\. --filter nitro-blocks-foldable\.\.\.\n$/,
   );
-  assert.equal(steps.at(-3).run, "node packages/nitroui-kit/scripts/check-kit-version.mjs");
+  assert.equal(steps.at(-3).run, "node packages/nitro-blocks/scripts/check-kit-version.mjs");
   const pack = steps.at(-2);
   assert.equal(pack.id, "pack");
-  assert.equal(pack["working-directory"], "packages/nitroui-kit");
+  assert(pack.run.includes('tarball="$dest/nitro-blocks-${GITHUB_REF_NAME#blocks-v}.tgz"'));
+  assert.equal(pack["working-directory"], "packages/nitro-blocks");
   assert.match(
     pack.run,
     /npm pack --ignore-scripts --json .*\npnpm run pack:check "\$tarball" "\$report"/,
@@ -146,7 +147,7 @@ test("only stage gets OIDC and checks the downloaded bytes against the build out
   assert.equal(publish.env.NPM_CONFIG_IGNORE_SCRIPTS, "true");
   assert.deepEqual(publish.run.trim().split("\n"), [
     "set -euo pipefail",
-    'tarball="$RUNNER_TEMP/release/nitroui-kit-${GITHUB_REF_NAME#kit-v}.tgz"',
+    'tarball="$RUNNER_TEMP/release/nitro-blocks-${GITHUB_REF_NAME#blocks-v}.tgz"',
     'test "$(cat "$RUNNER_TEMP/release/kit.sha512")" = "$EXPECTED"',
     'actual=$(openssl dgst -sha512 -binary "$tarball" | openssl base64 -A)',
     'test "sha512-$actual" = "$EXPECTED"',
@@ -165,13 +166,13 @@ test("read-only PR checks test committed registry output before any rebuild", ()
   assert(commands.includes("pnpm install --frozen-lockfile --ignore-scripts"));
   assert(commands.includes("pnpm test:release"));
   assert(commands.includes("pnpm --filter component-registry test"));
-  assert.equal(commands.at(-1), "pnpm --filter nitroui-kit pack:check");
+  assert.equal(commands.at(-1), "pnpm --filter nitro-blocks pack:check");
 });
 
 function npmView(value, status = 0) {
   return (command, args) => {
     assert.equal(command, "npm");
-    assert.deepEqual(args, ["view", "nitroui-kit", "version", "--json"]);
+    assert.deepEqual(args, ["view", "nitro-blocks", "version", "--json"]);
     return { status, stdout: JSON.stringify(value) };
   };
 }

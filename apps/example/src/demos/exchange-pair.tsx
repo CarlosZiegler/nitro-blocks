@@ -1,4 +1,4 @@
-import { ExchangePair } from "nitroui-kit/exchange-pair";
+import { ExchangePair } from "nitro-blocks/exchange-pair";
 import { defineStrings, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoSection } from "../shell/DemoSection";

@@ -4,7 +4,7 @@ import {
   type ManagementInput,
   type ManagementOperation,
   type ManagementResult,
-} from "nitro-cloud-contract";
+} from "nitro-blocks-cloud-contract";
 import { readCrash, readCrashes, readHealth, readUpdate } from "../data/diagnostics.ts";
 import {
   createProject,

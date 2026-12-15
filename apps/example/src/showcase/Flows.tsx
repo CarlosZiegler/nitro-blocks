@@ -1,16 +1,16 @@
 import { useState } from "react";
 import { Text, View, ScrollView, ScrollViewContent, useSafeAreaInsets } from "nitro-ui-renderer";
 import { useNavigation, useRoute } from "nitro-ui-navigation";
-import { Button } from "nitroui-kit/button";
-import { Checkbox } from "nitroui-kit/checkbox";
-import { EmptyState } from "nitroui-kit/empty-state";
-import { IconButton } from "nitroui-kit/icon-button";
-import { ListRow, ListSection } from "nitroui-kit/list-row";
-import { SearchField } from "nitroui-kit/search-field";
-import { Select } from "nitroui-kit/select";
-import { Sheet } from "nitroui-kit/sheet";
-import { Switch } from "nitroui-kit/switch";
-import { useTheme } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { Checkbox } from "nitro-blocks/checkbox";
+import { EmptyState } from "nitro-blocks/empty-state";
+import { IconButton } from "nitro-blocks/icon-button";
+import { ListRow, ListSection } from "nitro-blocks/list-row";
+import { SearchField } from "nitro-blocks/search-field";
+import { Select } from "nitro-blocks/select";
+import { Sheet } from "nitro-blocks/sheet";
+import { Switch } from "nitro-blocks/switch";
+import { useTheme } from "nitro-blocks/theme";
 import { format } from "../i18n";
 import { useCopy } from "./copy";
 import {

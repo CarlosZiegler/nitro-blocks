@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import type { ShipConfig } from "nitro-ship";
+import type { ShipConfig } from "nitro-blocks-ship";
 
 type CloudConfig = NonNullable<ShipConfig["cloud"]>;
 

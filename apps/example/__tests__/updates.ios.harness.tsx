@@ -1,13 +1,13 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { View, type ViewRef } from "nitro-ui-renderer";
 import { NavigationContainer } from "nitro-ui-navigation";
-import type { OtaEvent, OtaUpdate } from "nitro-ota";
-import { OtaUpdateBanner, OtaUpdateProvider, type OtaClient } from "nitro-ota-ui";
-import { otaUpdateLabelExamples } from "nitro-ota-ui/labels";
-import { AgentProvider } from "nitroui-kit/agent";
-import { Button } from "nitroui-kit/button";
-import { createTestRegistry } from "nitroui-kit/testing";
-import { ThemeProvider } from "nitroui-kit/theme";
+import type { OtaEvent, OtaUpdate } from "nitro-blocks-ota";
+import { OtaUpdateBanner, OtaUpdateProvider, type OtaClient } from "nitro-blocks-ota-ui";
+import { otaUpdateLabelExamples } from "nitro-blocks-ota-ui/labels";
+import { AgentProvider } from "nitro-blocks/agent";
+import { Button } from "nitro-blocks/button";
+import { createTestRegistry } from "nitro-blocks/testing";
+import { ThemeProvider } from "nitro-blocks/theme";
 import UpdatesDemo from "../src/demos/updates";
 import { capturePressables } from "./pressable-hosts";
 

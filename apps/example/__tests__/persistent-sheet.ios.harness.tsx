@@ -1,11 +1,11 @@
 import { useLayoutEffect, useState } from "react";
 import { ListDataSource, List, Text, View, type ListRenderers } from "nitro-ui-renderer";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { PersistentSheet, persistentSheetPrimitive, type PersistentSheetChangeDetails } from "nitroui-kit/persistent-sheet";
-import { createTestDriver } from "nitroui-kit/testing";
-import { ThemeProvider } from "nitroui-kit/theme";
-import { PersistentSheetProbe } from "../../../packages/nitroui-kit/src/native/persistent-sheet/PersistentSheetProbe.nitro";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { PersistentSheet, persistentSheetPrimitive, type PersistentSheetChangeDetails } from "nitro-blocks/persistent-sheet";
+import { createTestDriver } from "nitro-blocks/testing";
+import { ThemeProvider } from "nitro-blocks/theme";
+import { PersistentSheetProbe } from "../../../packages/nitro-blocks/src/native/persistent-sheet/PersistentSheetProbe.nitro";
 
 const HEIGHT = 700;
 const PEEK = 120;

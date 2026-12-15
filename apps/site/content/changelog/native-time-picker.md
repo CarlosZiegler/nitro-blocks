@@ -7,7 +7,7 @@ summary: "Choose a time in a field, a compact control, wheels, or inline. Set an
 ---
 
 ```tsx
-import { TimePicker, civilTime } from "nitroui-kit/time-picker";
+import { TimePicker, civilTime } from "nitro-blocks/time-picker";
 
 <TimePicker.Root label="Opening time" placeholder="Choose a time" confirmLabel="Done"
   cancelLabel="Cancel" minuteInterval={15} minimum={civilTime("08:07")} />;

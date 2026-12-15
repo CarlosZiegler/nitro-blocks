@@ -1,6 +1,6 @@
 import { expect, it, render } from "nitro-ui-harness";
-import { TextField, textFieldPrimitive } from "nitroui-kit/text-field";
-import { EditorProbe } from "../../../packages/nitroui-kit/src/native/editing/EditorProbe.nitro";
+import { TextField, textFieldPrimitive } from "nitro-blocks/text-field";
+import { EditorProbe } from "../../../packages/nitro-blocks/src/native/editing/EditorProbe.nitro";
 
 it("submits once per hardware Enter and once for the keyboard's Done action", async () => {
   const probe = new EditorProbe();

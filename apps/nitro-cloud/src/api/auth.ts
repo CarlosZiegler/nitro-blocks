@@ -1,5 +1,5 @@
 import { auditWrite, type AuditActor } from "../data/audit.ts";
-import { idPrefix, prefixed, randomBytes, sha256Hex, toHex, tokenPattern, tokenScopes, type Scope } from "nitro-cloud-contract";
+import { idPrefix, prefixed, randomBytes, sha256Hex, toHex, tokenPattern, tokenScopes, type Scope } from "nitro-blocks-cloud-contract";
 import { accessDenied } from "./access-denied.ts";
 import { errorResponse, HttpError, isLoopback, nowIso, type Env } from "./http.ts";
 

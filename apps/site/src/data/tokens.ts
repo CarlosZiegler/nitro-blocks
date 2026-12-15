@@ -5,4 +5,4 @@ export {
   lightColors,
   type ColorTokens,
   type ThemeTokens,
-} from "../../../../packages/nitroui-kit/src/theme/tokens";
+} from "../../../../packages/nitro-blocks/src/theme/tokens";

@@ -61,7 +61,7 @@
       },
       {
         "label": "OTA",
-        "tag": "nitro-ota",
+        "tag": "nitro-blocks-ota",
         "headline": "Signed updates with “Restart now”",
         "summary": "Stage an Ed25519-signed Hermes bundle in the background, then swap the running runtime in place with one tap.",
         "link": "Read OTA updates",
@@ -188,7 +188,7 @@
       },
       {
         "label": "Launch health",
-        "caption": "Launch-failure-free sessions, launch failures, rollbacks and rejections recorded by nitro-observe in the native host.",
+        "caption": "Launch-failure-free sessions, launch failures, rollbacks and rejections recorded by nitro-blocks-observe in the native host.",
         "alt": "Nitro Cloud Launch health screen showing launch-failure-free sessions, rollbacks, failed launch rate over time and failures by reason."
       },
       {

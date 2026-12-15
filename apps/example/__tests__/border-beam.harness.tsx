@@ -2,11 +2,11 @@ import { ExampleSupport } from "app-examplesupport";
 import { Platform } from "nitro-ui-core";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { Text, View } from "nitro-ui-renderer";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { BorderBeam, borderBeamPrimitive } from "nitroui-kit/border-beam";
-import { ScrollShadow } from "nitroui-kit/scroll-shadow";
-import { createTestDriver } from "nitroui-kit/testing";
-import { ThemeProvider } from "nitroui-kit/theme";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { BorderBeam, borderBeamPrimitive } from "nitro-blocks/border-beam";
+import { ScrollShadow } from "nitro-blocks/scroll-shadow";
+import { createTestDriver } from "nitro-blocks/testing";
+import { ThemeProvider } from "nitro-blocks/theme";
 import { reportGpu, sampleEffect, waitForFrames, waitForIdle } from "./effects-support";
 
 it("draws the beam on the GPU, fades it out through the controller and stops the clock", async () => {

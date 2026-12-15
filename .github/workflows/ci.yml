@@ -1,4 +1,4 @@
-name: Check nitroui-kit
+name: Check nitro-blocks
 
 on: pull_request
 
@@ -38,7 +38,7 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm test:release
       - run: pnpm --filter component-registry test
-      - run: pnpm --filter nitroui-kit build
-      - run: pnpm --filter nitroui-kit typecheck
-      - run: pnpm --filter nitroui-kit test
-      - run: pnpm --filter nitroui-kit pack:check
+      - run: pnpm --filter nitro-blocks build
+      - run: pnpm --filter nitro-blocks typecheck
+      - run: pnpm --filter nitro-blocks test
+      - run: pnpm --filter nitro-blocks pack:check

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Text } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import {
   Timeline,
   timelineLabel,
@@ -9,7 +9,7 @@ import {
   timelinePrimitive,
   type TimelineItem,
   type TimelineLocale,
-} from "nitroui-kit/timeline";
+} from "nitro-blocks/timeline";
 import { defineStrings, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoSection } from "../shell/DemoSection";

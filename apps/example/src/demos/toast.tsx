@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Text, View, useSafeAreaInsets } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { Toast, createToaster, toastPrimitive, type Toaster, type ToastIntent, type ToastPlacement } from "nitroui-kit/toast";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { Toast, createToaster, toastPrimitive, type Toaster, type ToastIntent, type ToastPlacement } from "nitro-blocks/toast";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoRow, DemoSection } from "../shell/DemoSection";

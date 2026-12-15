@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { Text, View } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { RadioGroup, radioGroupPrimitive } from "nitroui-kit/radio-group";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { RadioGroup, radioGroupPrimitive } from "nitro-blocks/radio-group";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoRow, DemoSection } from "../shell/DemoSection";

@@ -7,7 +7,7 @@ summary: "An assistant avatar that rests while idle, swirls while thinking, and 
 ---
 
 ```tsx
-import { ThinkingOrb } from "nitroui-kit/thinking-orb";
+import { ThinkingOrb } from "nitro-blocks/thinking-orb";
 
 <ThinkingOrb.Root label="Assistant" status="thinking" />;
 ```

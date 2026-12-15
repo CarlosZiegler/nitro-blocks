@@ -1,7 +1,7 @@
 import { Text, View } from "nitro-ui-renderer";
-import { Separator } from "nitroui-kit/separator";
-import { Surface } from "nitroui-kit/surface";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Separator } from "nitro-blocks/separator";
+import { Surface } from "nitro-blocks/surface";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoSection } from "../shell/DemoSection";
 import { defineStrings, useStrings } from "../i18n";

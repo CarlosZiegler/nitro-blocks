@@ -12,7 +12,7 @@ For a source install, clone the [GitHub repository](__KIT_REPOSITORY_URL__) alon
 
 ```sh
 git clone __KIT_REPOSITORY_URL__.git
-(cd nitro-ui-sdk && pnpm install --frozen-lockfile --ignore-scripts --filter nitroui-kit... --filter nitro-foldable... && cd packages/nitroui-kit && npm pack)
+(cd nitro-ui-sdk && pnpm install --frozen-lockfile --ignore-scripts --filter nitro-blocks... --filter nitro-blocks-foldable... && cd packages/nitro-blocks && npm pack)
 ```
 </LocalKit>
 
@@ -28,7 +28,7 @@ cd MyApp
 ## Install the package
 
 <LocalKit>
-For a local install, copy the archive into `vendor/` in your app. See the [package instructions](__KIT_REPOSITORY_URL__/blob/main/packages/nitroui-kit/INSTALL.md#install-the-package).
+For a local install, copy the archive into `vendor/` in your app. See the [package instructions](__KIT_REPOSITORY_URL__/blob/main/packages/nitro-blocks/INSTALL.md#install-the-package).
 </LocalKit>
 
 Run the following commands in your app.
@@ -45,8 +45,8 @@ Replace `src/App.tsx` with this screen. The scaffold’s `src/index.tsx` already
 
 ```tsx
 import { View, useColorScheme } from "nitro-ui-renderer";
-import { ThemeProvider, useTokens } from "nitroui-kit/theme";
-import { Switch } from "nitroui-kit/switch";
+import { ThemeProvider, useTokens } from "nitro-blocks/theme";
+import { Switch } from "nitro-blocks/switch";
 
 function Preferences() {
   const tokens = useTokens();
@@ -89,7 +89,7 @@ If the screen is blank, check the dev server for bundling errors and the Xcode c
 
 __KIT_PREREQUISITE__
 
-The registry copies the component’s TypeScript and TSX files into `src/ui/<component>/`. You can edit the variants, slots, styles and controllers there. Native hosts, view registrations, `ThemeProvider` and the agent registry stay in `nitroui-kit`.
+The registry copies the component’s TypeScript and TSX files into `src/ui/<component>/`. You can edit the variants, slots, styles and controllers there. Native hosts, view registrations, `ThemeProvider` and the agent registry stay in `nitro-blocks`.
 
 ```sh
 npx shadcn@4.24.1 add https://nitroui.zietec.dev/r/button.json
@@ -112,6 +112,6 @@ If you prefer short `@nitroui/<component>` names, add an optional registry mappi
 npx shadcn@4.24.1 add @nitroui/button
 ```
 
-The full registry index is published at `https://nitroui.zietec.dev/r/registry.json`. Import copied components from `./ui/button` in files under `src/`, and keep importing `ThemeProvider` from `nitroui-kit/theme`.
+The full registry index is published at `https://nitroui.zietec.dev/r/registry.json`. Import copied components from `./ui/button` in files under `src/`, and keep importing `ThemeProvider` from `nitro-blocks/theme`.
 
 [Browse components](/docs/components/) · [Customize your theme](/docs/theming/)

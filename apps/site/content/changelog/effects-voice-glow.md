@@ -7,7 +7,7 @@ summary: "A colored glow rises from the bottom edge with the audio level your ap
 ---
 
 ```tsx
-import { VoiceGlow } from "nitroui-kit/voice-glow";
+import { VoiceGlow } from "nitro-blocks/voice-glow";
 
 <VoiceGlow.Root level={0.6} />;
 ```

@@ -1,8 +1,8 @@
 import { useLayoutEffect } from "react";
 import { expect, it, render } from "nitro-ui-harness";
 import { ScrollView, ScrollViewContent, Text, View } from "nitro-ui-renderer";
-import { Accordion } from "nitroui-kit/accordion";
-import { ThemeProvider } from "nitroui-kit/theme";
+import { Accordion } from "nitro-blocks/accordion";
+import { ThemeProvider } from "nitro-blocks/theme";
 
 /**
  * Measures what an accordion toggle costs on a long page. iOS solves the whole screen's layout

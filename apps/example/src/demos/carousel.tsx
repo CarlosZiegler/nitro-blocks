@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Image, Text, View } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { Carousel, carouselPrimitive, PageIndicator, type CarouselChangeReason } from "nitroui-kit/carousel";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { Carousel, carouselPrimitive, PageIndicator, type CarouselChangeReason } from "nitro-blocks/carousel";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import canyon from "../assets/photos/canyon.jpg";
 import dunes from "../assets/photos/dunes.jpg";
 import fjord from "../assets/photos/fjord.jpg";

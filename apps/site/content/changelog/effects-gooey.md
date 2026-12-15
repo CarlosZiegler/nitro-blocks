@@ -7,7 +7,7 @@ summary: "A step indicator whose selection stretches and merges into the next do
 ---
 
 ```tsx
-import { Gooey } from "nitroui-kit/gooey";
+import { Gooey } from "nitro-blocks/gooey";
 
 <Gooey.Root label="Step" count={5} index={2} />;
 ```

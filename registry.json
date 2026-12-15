@@ -8,42 +8,42 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/accordion/accordion.tsx",
+          "path": "packages/nitro-blocks/src/components/accordion/accordion.tsx",
           "type": "registry:file",
           "target": "~/src/ui/accordion/accordion.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/accordion/context.ts",
+          "path": "packages/nitro-blocks/src/components/accordion/context.ts",
           "type": "registry:file",
           "target": "~/src/ui/accordion/context.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/accordion/index.ts",
+          "path": "packages/nitro-blocks/src/components/accordion/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/accordion/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/accordion/parts.tsx",
+          "path": "packages/nitro-blocks/src/components/accordion/parts.tsx",
           "type": "registry:file",
           "target": "~/src/ui/accordion/parts.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/accordion/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/accordion/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/accordion/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/accordion/styles.ts",
+          "path": "packages/nitro-blocks/src/components/accordion/styles.ts",
           "type": "registry:file",
           "target": "~/src/ui/accordion/styles.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/accordion/use-accordion-item.ts",
+          "path": "packages/nitro-blocks/src/components/accordion/use-accordion-item.ts",
           "type": "registry:file",
           "target": "~/src/ui/accordion/use-accordion-item.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/accordion/use-accordion.ts",
+          "path": "packages/nitro-blocks/src/components/accordion/use-accordion.ts",
           "type": "registry:file",
           "target": "~/src/ui/accordion/use-accordion.ts"
         }
@@ -54,17 +54,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/action-sheet/action-sheet.tsx",
+          "path": "packages/nitro-blocks/src/components/action-sheet/action-sheet.tsx",
           "type": "registry:file",
           "target": "~/src/ui/action-sheet/action-sheet.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/action-sheet/index.ts",
+          "path": "packages/nitro-blocks/src/components/action-sheet/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/action-sheet/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/action-sheet/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/action-sheet/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/action-sheet/primitive.ts"
         }
@@ -75,27 +75,27 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/activity-list/activity-list.tsx",
+          "path": "packages/nitro-blocks/src/components/activity-list/activity-list.tsx",
           "type": "registry:file",
           "target": "~/src/ui/activity-list/activity-list.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/activity-list/data.ts",
+          "path": "packages/nitro-blocks/src/components/activity-list/data.ts",
           "type": "registry:file",
           "target": "~/src/ui/activity-list/data.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/activity-list/index.ts",
+          "path": "packages/nitro-blocks/src/components/activity-list/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/activity-list/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/activity-list/labels.ts",
+          "path": "packages/nitro-blocks/src/components/activity-list/labels.ts",
           "type": "registry:file",
           "target": "~/src/ui/activity-list/labels.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/activity-list/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/activity-list/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/activity-list/primitive.ts"
         }
@@ -106,22 +106,22 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/alert/alert.tsx",
+          "path": "packages/nitro-blocks/src/components/alert/alert.tsx",
           "type": "registry:file",
           "target": "~/src/ui/alert/alert.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/alert/index.ts",
+          "path": "packages/nitro-blocks/src/components/alert/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/alert/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/alert/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/alert/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/alert/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/alert/use-alert.ts",
+          "path": "packages/nitro-blocks/src/components/alert/use-alert.ts",
           "type": "registry:file",
           "target": "~/src/ui/alert/use-alert.ts"
         }
@@ -132,27 +132,27 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/amount-field/amount-field.tsx",
+          "path": "packages/nitro-blocks/src/components/amount-field/amount-field.tsx",
           "type": "registry:file",
           "target": "~/src/ui/amount-field/amount-field.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/amount-field/index.ts",
+          "path": "packages/nitro-blocks/src/components/amount-field/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/amount-field/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/amount-field/labels.ts",
+          "path": "packages/nitro-blocks/src/components/amount-field/labels.ts",
           "type": "registry:file",
           "target": "~/src/ui/amount-field/labels.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/amount-field/money.ts",
+          "path": "packages/nitro-blocks/src/components/amount-field/money.ts",
           "type": "registry:file",
           "target": "~/src/ui/amount-field/money.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/amount-field/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/amount-field/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/amount-field/primitive.ts"
         }
@@ -163,22 +163,22 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/autocomplete/autocomplete.tsx",
+          "path": "packages/nitro-blocks/src/components/autocomplete/autocomplete.tsx",
           "type": "registry:file",
           "target": "~/src/ui/autocomplete/autocomplete.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/autocomplete/index.ts",
+          "path": "packages/nitro-blocks/src/components/autocomplete/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/autocomplete/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/autocomplete/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/autocomplete/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/autocomplete/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/autocomplete/use-autocomplete.ts",
+          "path": "packages/nitro-blocks/src/components/autocomplete/use-autocomplete.ts",
           "type": "registry:file",
           "target": "~/src/ui/autocomplete/use-autocomplete.ts"
         }
@@ -189,22 +189,22 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/avatar/avatar-group.tsx",
+          "path": "packages/nitro-blocks/src/components/avatar/avatar-group.tsx",
           "type": "registry:file",
           "target": "~/src/ui/avatar/avatar-group.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/avatar/avatar.tsx",
+          "path": "packages/nitro-blocks/src/components/avatar/avatar.tsx",
           "type": "registry:file",
           "target": "~/src/ui/avatar/avatar.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/avatar/index.ts",
+          "path": "packages/nitro-blocks/src/components/avatar/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/avatar/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/avatar/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/avatar/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/avatar/primitive.ts"
         }
@@ -215,17 +215,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/badge/badge.tsx",
+          "path": "packages/nitro-blocks/src/components/badge/badge.tsx",
           "type": "registry:file",
           "target": "~/src/ui/badge/badge.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/badge/index.ts",
+          "path": "packages/nitro-blocks/src/components/badge/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/badge/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/badge/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/badge/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/badge/primitive.ts"
         }
@@ -236,17 +236,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/bar-chart/bar-chart.tsx",
+          "path": "packages/nitro-blocks/src/components/bar-chart/bar-chart.tsx",
           "type": "registry:file",
           "target": "~/src/ui/bar-chart/bar-chart.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/bar-chart/index.ts",
+          "path": "packages/nitro-blocks/src/components/bar-chart/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/bar-chart/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/bar-chart/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/bar-chart/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/bar-chart/primitive.ts"
         }
@@ -257,17 +257,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/border-beam/border-beam.tsx",
+          "path": "packages/nitro-blocks/src/components/border-beam/border-beam.tsx",
           "type": "registry:file",
           "target": "~/src/ui/border-beam/border-beam.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/border-beam/index.ts",
+          "path": "packages/nitro-blocks/src/components/border-beam/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/border-beam/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/border-beam/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/border-beam/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/border-beam/primitive.ts"
         }
@@ -278,17 +278,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/bottom-action-bar/bottom-action-bar.tsx",
+          "path": "packages/nitro-blocks/src/components/bottom-action-bar/bottom-action-bar.tsx",
           "type": "registry:file",
           "target": "~/src/ui/bottom-action-bar/bottom-action-bar.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/bottom-action-bar/index.ts",
+          "path": "packages/nitro-blocks/src/components/bottom-action-bar/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/bottom-action-bar/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/bottom-action-bar/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/bottom-action-bar/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/bottom-action-bar/primitive.ts"
         }
@@ -299,27 +299,27 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/button/button.tsx",
+          "path": "packages/nitro-blocks/src/components/button/button.tsx",
           "type": "registry:file",
           "target": "~/src/ui/button/button.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/button/index.ts",
+          "path": "packages/nitro-blocks/src/components/button/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/button/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/button/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/button/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/button/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/button/styles.ts",
+          "path": "packages/nitro-blocks/src/components/button/styles.ts",
           "type": "registry:file",
           "target": "~/src/ui/button/styles.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/button/use-button.ts",
+          "path": "packages/nitro-blocks/src/components/button/use-button.ts",
           "type": "registry:file",
           "target": "~/src/ui/button/use-button.ts"
         }
@@ -330,32 +330,32 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/card/card.tsx",
+          "path": "packages/nitro-blocks/src/components/card/card.tsx",
           "type": "registry:file",
           "target": "~/src/ui/card/card.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/card/index.ts",
+          "path": "packages/nitro-blocks/src/components/card/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/card/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/card/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/card/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/card/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/card/styles.ts",
+          "path": "packages/nitro-blocks/src/components/card/styles.ts",
           "type": "registry:file",
           "target": "~/src/ui/card/styles.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/card/types.ts",
+          "path": "packages/nitro-blocks/src/components/card/types.ts",
           "type": "registry:file",
           "target": "~/src/ui/card/types.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/card/use-card.ts",
+          "path": "packages/nitro-blocks/src/components/card/use-card.ts",
           "type": "registry:file",
           "target": "~/src/ui/card/use-card.ts"
         }
@@ -366,37 +366,37 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/carousel/carousel.tsx",
+          "path": "packages/nitro-blocks/src/components/carousel/carousel.tsx",
           "type": "registry:file",
           "target": "~/src/ui/carousel/carousel.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/carousel/index.ts",
+          "path": "packages/nitro-blocks/src/components/carousel/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/carousel/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/carousel/page-indicator-model.ts",
+          "path": "packages/nitro-blocks/src/components/carousel/page-indicator-model.ts",
           "type": "registry:file",
           "target": "~/src/ui/carousel/page-indicator-model.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/carousel/page-indicator.tsx",
+          "path": "packages/nitro-blocks/src/components/carousel/page-indicator.tsx",
           "type": "registry:file",
           "target": "~/src/ui/carousel/page-indicator.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/carousel/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/carousel/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/carousel/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/carousel/styles.ts",
+          "path": "packages/nitro-blocks/src/components/carousel/styles.ts",
           "type": "registry:file",
           "target": "~/src/ui/carousel/styles.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/carousel/use-carousel.ts",
+          "path": "packages/nitro-blocks/src/components/carousel/use-carousel.ts",
           "type": "registry:file",
           "target": "~/src/ui/carousel/use-carousel.ts"
         }
@@ -407,32 +407,32 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/chat/chat.tsx",
+          "path": "packages/nitro-blocks/src/components/chat/chat.tsx",
           "type": "registry:file",
           "target": "~/src/ui/chat/chat.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/chat/index.ts",
+          "path": "packages/nitro-blocks/src/components/chat/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/chat/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/chat/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/chat/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/chat/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/chat/styles.ts",
+          "path": "packages/nitro-blocks/src/components/chat/styles.ts",
           "type": "registry:file",
           "target": "~/src/ui/chat/styles.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/chat/typing-motion.ts",
+          "path": "packages/nitro-blocks/src/components/chat/typing-motion.ts",
           "type": "registry:file",
           "target": "~/src/ui/chat/typing-motion.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/chat/use-chat.ts",
+          "path": "packages/nitro-blocks/src/components/chat/use-chat.ts",
           "type": "registry:file",
           "target": "~/src/ui/chat/use-chat.ts"
         }
@@ -443,17 +443,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/checkbox/checkbox.tsx",
+          "path": "packages/nitro-blocks/src/components/checkbox/checkbox.tsx",
           "type": "registry:file",
           "target": "~/src/ui/checkbox/checkbox.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/checkbox/index.ts",
+          "path": "packages/nitro-blocks/src/components/checkbox/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/checkbox/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/checkbox/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/checkbox/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/checkbox/primitive.ts"
         }
@@ -464,22 +464,22 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/chip/chip-styles.ts",
+          "path": "packages/nitro-blocks/src/components/chip/chip-styles.ts",
           "type": "registry:file",
           "target": "~/src/ui/chip/chip-styles.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/chip/chip.tsx",
+          "path": "packages/nitro-blocks/src/components/chip/chip.tsx",
           "type": "registry:file",
           "target": "~/src/ui/chip/chip.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/chip/index.ts",
+          "path": "packages/nitro-blocks/src/components/chip/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/chip/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/chip/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/chip/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/chip/primitive.ts"
         }
@@ -490,22 +490,22 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/choice-card/choice-card.tsx",
+          "path": "packages/nitro-blocks/src/components/choice-card/choice-card.tsx",
           "type": "registry:file",
           "target": "~/src/ui/choice-card/choice-card.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/choice-card/index.ts",
+          "path": "packages/nitro-blocks/src/components/choice-card/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/choice-card/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/choice-card/labels.ts",
+          "path": "packages/nitro-blocks/src/components/choice-card/labels.ts",
           "type": "registry:file",
           "target": "~/src/ui/choice-card/labels.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/choice-card/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/choice-card/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/choice-card/primitive.ts"
         }
@@ -516,22 +516,22 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/close-button/close-button.tsx",
+          "path": "packages/nitro-blocks/src/components/close-button/close-button.tsx",
           "type": "registry:file",
           "target": "~/src/ui/close-button/close-button.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/close-button/index.ts",
+          "path": "packages/nitro-blocks/src/components/close-button/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/close-button/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/close-button/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/close-button/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/close-button/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/close-button/styles.ts",
+          "path": "packages/nitro-blocks/src/components/close-button/styles.ts",
           "type": "registry:file",
           "target": "~/src/ui/close-button/styles.ts"
         }
@@ -542,17 +542,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/color-picker/color-picker.tsx",
+          "path": "packages/nitro-blocks/src/components/color-picker/color-picker.tsx",
           "type": "registry:file",
           "target": "~/src/ui/color-picker/color-picker.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/color-picker/index.ts",
+          "path": "packages/nitro-blocks/src/components/color-picker/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/color-picker/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/color-picker/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/color-picker/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/color-picker/primitive.ts"
         }
@@ -563,17 +563,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/control-field/control-field.tsx",
+          "path": "packages/nitro-blocks/src/components/control-field/control-field.tsx",
           "type": "registry:file",
           "target": "~/src/ui/control-field/control-field.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/control-field/index.ts",
+          "path": "packages/nitro-blocks/src/components/control-field/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/control-field/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/control-field/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/control-field/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/control-field/primitive.ts"
         }
@@ -584,27 +584,27 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/data-table/data-table.tsx",
+          "path": "packages/nitro-blocks/src/components/data-table/data-table.tsx",
           "type": "registry:file",
           "target": "~/src/ui/data-table/data-table.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/data-table/index.ts",
+          "path": "packages/nitro-blocks/src/components/data-table/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/data-table/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/data-table/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/data-table/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/data-table/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/data-table/styles.ts",
+          "path": "packages/nitro-blocks/src/components/data-table/styles.ts",
           "type": "registry:file",
           "target": "~/src/ui/data-table/styles.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/data-table/use-data-table.ts",
+          "path": "packages/nitro-blocks/src/components/data-table/use-data-table.ts",
           "type": "registry:file",
           "target": "~/src/ui/data-table/use-data-table.ts"
         }
@@ -615,22 +615,22 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/date-picker/date-picker.tsx",
+          "path": "packages/nitro-blocks/src/components/date-picker/date-picker.tsx",
           "type": "registry:file",
           "target": "~/src/ui/date-picker/date-picker.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/date-picker/index.ts",
+          "path": "packages/nitro-blocks/src/components/date-picker/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/date-picker/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/date-picker/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/date-picker/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/date-picker/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/date-picker/use-date-picker.ts",
+          "path": "packages/nitro-blocks/src/components/date-picker/use-date-picker.ts",
           "type": "registry:file",
           "target": "~/src/ui/date-picker/use-date-picker.ts"
         }
@@ -641,17 +641,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/time-picker/index.ts",
+          "path": "packages/nitro-blocks/src/components/time-picker/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/time-picker/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/time-picker/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/time-picker/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/time-picker/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/time-picker/time-picker.tsx",
+          "path": "packages/nitro-blocks/src/components/time-picker/time-picker.tsx",
           "type": "registry:file",
           "target": "~/src/ui/time-picker/time-picker.tsx"
         }
@@ -662,17 +662,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/date-range-picker/date-range-picker.tsx",
+          "path": "packages/nitro-blocks/src/components/date-range-picker/date-range-picker.tsx",
           "type": "registry:file",
           "target": "~/src/ui/date-range-picker/date-range-picker.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/date-range-picker/index.ts",
+          "path": "packages/nitro-blocks/src/components/date-range-picker/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/date-range-picker/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/date-range-picker/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/date-range-picker/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/date-range-picker/primitive.ts"
         }
@@ -683,47 +683,47 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/calendar/calendar-sheet.tsx",
+          "path": "packages/nitro-blocks/src/components/calendar/calendar-sheet.tsx",
           "type": "registry:file",
           "target": "~/src/ui/calendar/calendar-sheet.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/calendar/calendar.tsx",
+          "path": "packages/nitro-blocks/src/components/calendar/calendar.tsx",
           "type": "registry:file",
           "target": "~/src/ui/calendar/calendar.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/calendar/civil.ts",
+          "path": "packages/nitro-blocks/src/components/calendar/civil.ts",
           "type": "registry:file",
           "target": "~/src/ui/calendar/civil.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/calendar/engine.ts",
+          "path": "packages/nitro-blocks/src/components/calendar/engine.ts",
           "type": "registry:file",
           "target": "~/src/ui/calendar/engine.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/calendar/index.ts",
+          "path": "packages/nitro-blocks/src/components/calendar/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/calendar/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/calendar/locale.ts",
+          "path": "packages/nitro-blocks/src/components/calendar/locale.ts",
           "type": "registry:file",
           "target": "~/src/ui/calendar/locale.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/calendar/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/calendar/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/calendar/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/calendar/types.ts",
+          "path": "packages/nitro-blocks/src/components/calendar/types.ts",
           "type": "registry:file",
           "target": "~/src/ui/calendar/types.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/calendar/use-calendar.ts",
+          "path": "packages/nitro-blocks/src/components/calendar/use-calendar.ts",
           "type": "registry:file",
           "target": "~/src/ui/calendar/use-calendar.ts"
         }
@@ -734,17 +734,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/description/description.tsx",
+          "path": "packages/nitro-blocks/src/components/description/description.tsx",
           "type": "registry:file",
           "target": "~/src/ui/description/description.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/description/index.ts",
+          "path": "packages/nitro-blocks/src/components/description/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/description/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/description/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/description/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/description/primitive.ts"
         }
@@ -755,27 +755,27 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/dialog/dialog-agent.tsx",
+          "path": "packages/nitro-blocks/src/components/dialog/dialog-agent.tsx",
           "type": "registry:file",
           "target": "~/src/ui/dialog/dialog-agent.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/dialog/dialog-context.ts",
+          "path": "packages/nitro-blocks/src/components/dialog/dialog-context.ts",
           "type": "registry:file",
           "target": "~/src/ui/dialog/dialog-context.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/dialog/dialog.tsx",
+          "path": "packages/nitro-blocks/src/components/dialog/dialog.tsx",
           "type": "registry:file",
           "target": "~/src/ui/dialog/dialog.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/dialog/index.ts",
+          "path": "packages/nitro-blocks/src/components/dialog/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/dialog/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/dialog/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/dialog/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/dialog/primitive.ts"
         }
@@ -786,17 +786,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/empty-state/empty-state.tsx",
+          "path": "packages/nitro-blocks/src/components/empty-state/empty-state.tsx",
           "type": "registry:file",
           "target": "~/src/ui/empty-state/empty-state.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/empty-state/index.ts",
+          "path": "packages/nitro-blocks/src/components/empty-state/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/empty-state/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/empty-state/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/empty-state/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/empty-state/primitive.ts"
         }
@@ -807,17 +807,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/exchange-pair/exchange-pair.tsx",
+          "path": "packages/nitro-blocks/src/components/exchange-pair/exchange-pair.tsx",
           "type": "registry:file",
           "target": "~/src/ui/exchange-pair/exchange-pair.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/exchange-pair/index.ts",
+          "path": "packages/nitro-blocks/src/components/exchange-pair/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/exchange-pair/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/exchange-pair/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/exchange-pair/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/exchange-pair/primitive.ts"
         }
@@ -828,17 +828,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/field-error/field-error.tsx",
+          "path": "packages/nitro-blocks/src/components/field-error/field-error.tsx",
           "type": "registry:file",
           "target": "~/src/ui/field-error/field-error.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/field-error/index.ts",
+          "path": "packages/nitro-blocks/src/components/field-error/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/field-error/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/field-error/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/field-error/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/field-error/primitive.ts"
         }
@@ -849,22 +849,22 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/floating-action-button/floating-action-button.tsx",
+          "path": "packages/nitro-blocks/src/components/floating-action-button/floating-action-button.tsx",
           "type": "registry:file",
           "target": "~/src/ui/floating-action-button/floating-action-button.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/floating-action-button/index.ts",
+          "path": "packages/nitro-blocks/src/components/floating-action-button/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/floating-action-button/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/floating-action-button/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/floating-action-button/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/floating-action-button/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/floating-action-button/styles.ts",
+          "path": "packages/nitro-blocks/src/components/floating-action-button/styles.ts",
           "type": "registry:file",
           "target": "~/src/ui/floating-action-button/styles.ts"
         }
@@ -875,17 +875,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/gauge/gauge.tsx",
+          "path": "packages/nitro-blocks/src/components/gauge/gauge.tsx",
           "type": "registry:file",
           "target": "~/src/ui/gauge/gauge.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/gauge/index.ts",
+          "path": "packages/nitro-blocks/src/components/gauge/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/gauge/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/gauge/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/gauge/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/gauge/primitive.ts"
         }
@@ -896,17 +896,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/generation-loader/generation-loader.tsx",
+          "path": "packages/nitro-blocks/src/components/generation-loader/generation-loader.tsx",
           "type": "registry:file",
           "target": "~/src/ui/generation-loader/generation-loader.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/generation-loader/index.ts",
+          "path": "packages/nitro-blocks/src/components/generation-loader/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/generation-loader/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/generation-loader/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/generation-loader/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/generation-loader/primitive.ts"
         }
@@ -917,37 +917,37 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/glass-surface/capsule.tsx",
+          "path": "packages/nitro-blocks/src/components/glass-surface/capsule.tsx",
           "type": "registry:file",
           "target": "~/src/ui/glass-surface/capsule.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/glass-surface/glass-surface.tsx",
+          "path": "packages/nitro-blocks/src/components/glass-surface/glass-surface.tsx",
           "type": "registry:file",
           "target": "~/src/ui/glass-surface/glass-surface.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/glass-surface/index.ts",
+          "path": "packages/nitro-blocks/src/components/glass-surface/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/glass-surface/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/glass-surface/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/glass-surface/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/glass-surface/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/glass-surface/styles.ts",
+          "path": "packages/nitro-blocks/src/components/glass-surface/styles.ts",
           "type": "registry:file",
           "target": "~/src/ui/glass-surface/styles.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/glass-surface/toolbar.tsx",
+          "path": "packages/nitro-blocks/src/components/glass-surface/toolbar.tsx",
           "type": "registry:file",
           "target": "~/src/ui/glass-surface/toolbar.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/glass-surface/use-toolbar-action.ts",
+          "path": "packages/nitro-blocks/src/components/glass-surface/use-toolbar-action.ts",
           "type": "registry:file",
           "target": "~/src/ui/glass-surface/use-toolbar-action.ts"
         }
@@ -958,17 +958,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/gooey/gooey.tsx",
+          "path": "packages/nitro-blocks/src/components/gooey/gooey.tsx",
           "type": "registry:file",
           "target": "~/src/ui/gooey/gooey.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/gooey/index.ts",
+          "path": "packages/nitro-blocks/src/components/gooey/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/gooey/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/gooey/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/gooey/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/gooey/primitive.ts"
         }
@@ -979,32 +979,32 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/grid/grid.tsx",
+          "path": "packages/nitro-blocks/src/components/grid/grid.tsx",
           "type": "registry:file",
           "target": "~/src/ui/grid/grid.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/grid/index.ts",
+          "path": "packages/nitro-blocks/src/components/grid/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/grid/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/grid/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/grid/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/grid/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/grid/rows.tsx",
+          "path": "packages/nitro-blocks/src/components/grid/rows.tsx",
           "type": "registry:file",
           "target": "~/src/ui/grid/rows.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/grid/styles.ts",
+          "path": "packages/nitro-blocks/src/components/grid/styles.ts",
           "type": "registry:file",
           "target": "~/src/ui/grid/styles.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/grid/use-grid.ts",
+          "path": "packages/nitro-blocks/src/components/grid/use-grid.ts",
           "type": "registry:file",
           "target": "~/src/ui/grid/use-grid.ts"
         }
@@ -1015,22 +1015,22 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/icon-button/icon-button.tsx",
+          "path": "packages/nitro-blocks/src/components/icon-button/icon-button.tsx",
           "type": "registry:file",
           "target": "~/src/ui/icon-button/icon-button.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/icon-button/index.ts",
+          "path": "packages/nitro-blocks/src/components/icon-button/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/icon-button/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/icon-button/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/icon-button/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/icon-button/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/icon-button/styles.ts",
+          "path": "packages/nitro-blocks/src/components/icon-button/styles.ts",
           "type": "registry:file",
           "target": "~/src/ui/icon-button/styles.ts"
         }
@@ -1041,27 +1041,27 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/image-viewer/image-viewer.tsx",
+          "path": "packages/nitro-blocks/src/components/image-viewer/image-viewer.tsx",
           "type": "registry:file",
           "target": "~/src/ui/image-viewer/image-viewer.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/image-viewer/index.ts",
+          "path": "packages/nitro-blocks/src/components/image-viewer/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/image-viewer/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/image-viewer/model.ts",
+          "path": "packages/nitro-blocks/src/components/image-viewer/model.ts",
           "type": "registry:file",
           "target": "~/src/ui/image-viewer/model.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/image-viewer/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/image-viewer/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/image-viewer/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/image-viewer/styles.ts",
+          "path": "packages/nitro-blocks/src/components/image-viewer/styles.ts",
           "type": "registry:file",
           "target": "~/src/ui/image-viewer/styles.ts"
         }
@@ -1072,17 +1072,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/input/index.ts",
+          "path": "packages/nitro-blocks/src/components/input/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/input/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/input/input.tsx",
+          "path": "packages/nitro-blocks/src/components/input/input.tsx",
           "type": "registry:file",
           "target": "~/src/ui/input/input.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/input/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/input/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/input/primitive.ts"
         }
@@ -1093,17 +1093,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/input-group/index.ts",
+          "path": "packages/nitro-blocks/src/components/input-group/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/input-group/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/input-group/input-group.tsx",
+          "path": "packages/nitro-blocks/src/components/input-group/input-group.tsx",
           "type": "registry:file",
           "target": "~/src/ui/input-group/input-group.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/input-group/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/input-group/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/input-group/primitive.ts"
         }
@@ -1114,22 +1114,22 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/input-otp/index.ts",
+          "path": "packages/nitro-blocks/src/components/input-otp/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/input-otp/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/input-otp/input-otp.tsx",
+          "path": "packages/nitro-blocks/src/components/input-otp/input-otp.tsx",
           "type": "registry:file",
           "target": "~/src/ui/input-otp/input-otp.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/input-otp/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/input-otp/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/input-otp/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/input-otp/use-input-otp.ts",
+          "path": "packages/nitro-blocks/src/components/input-otp/use-input-otp.ts",
           "type": "registry:file",
           "target": "~/src/ui/input-otp/use-input-otp.ts"
         }
@@ -1140,22 +1140,22 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/keypad/index.ts",
+          "path": "packages/nitro-blocks/src/components/keypad/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/keypad/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/keypad/keypad.tsx",
+          "path": "packages/nitro-blocks/src/components/keypad/keypad.tsx",
           "type": "registry:file",
           "target": "~/src/ui/keypad/keypad.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/keypad/labels.ts",
+          "path": "packages/nitro-blocks/src/components/keypad/labels.ts",
           "type": "registry:file",
           "target": "~/src/ui/keypad/labels.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/keypad/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/keypad/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/keypad/primitive.ts"
         }
@@ -1166,17 +1166,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/label/index.ts",
+          "path": "packages/nitro-blocks/src/components/label/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/label/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/label/label.tsx",
+          "path": "packages/nitro-blocks/src/components/label/label.tsx",
           "type": "registry:file",
           "target": "~/src/ui/label/label.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/label/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/label/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/label/primitive.ts"
         }
@@ -1187,17 +1187,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/line-chart/index.ts",
+          "path": "packages/nitro-blocks/src/components/line-chart/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/line-chart/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/line-chart/line-chart.tsx",
+          "path": "packages/nitro-blocks/src/components/line-chart/line-chart.tsx",
           "type": "registry:file",
           "target": "~/src/ui/line-chart/line-chart.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/line-chart/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/line-chart/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/line-chart/primitive.ts"
         }
@@ -1208,27 +1208,27 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/link-button/index.ts",
+          "path": "packages/nitro-blocks/src/components/link-button/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/link-button/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/link-button/link-button.tsx",
+          "path": "packages/nitro-blocks/src/components/link-button/link-button.tsx",
           "type": "registry:file",
           "target": "~/src/ui/link-button/link-button.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/link-button/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/link-button/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/link-button/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/link-button/styles.ts",
+          "path": "packages/nitro-blocks/src/components/link-button/styles.ts",
           "type": "registry:file",
           "target": "~/src/ui/link-button/styles.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/link-button/use-link-button.ts",
+          "path": "packages/nitro-blocks/src/components/link-button/use-link-button.ts",
           "type": "registry:file",
           "target": "~/src/ui/link-button/use-link-button.ts"
         }
@@ -1239,17 +1239,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/liquid-metal/index.ts",
+          "path": "packages/nitro-blocks/src/components/liquid-metal/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/liquid-metal/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/liquid-metal/liquid-metal.tsx",
+          "path": "packages/nitro-blocks/src/components/liquid-metal/liquid-metal.tsx",
           "type": "registry:file",
           "target": "~/src/ui/liquid-metal/liquid-metal.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/liquid-metal/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/liquid-metal/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/liquid-metal/primitive.ts"
         }
@@ -1260,42 +1260,42 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/list-row/context.ts",
+          "path": "packages/nitro-blocks/src/components/list-row/context.ts",
           "type": "registry:file",
           "target": "~/src/ui/list-row/context.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/list-row/index.ts",
+          "path": "packages/nitro-blocks/src/components/list-row/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/list-row/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/list-row/parts.tsx",
+          "path": "packages/nitro-blocks/src/components/list-row/parts.tsx",
           "type": "registry:file",
           "target": "~/src/ui/list-row/parts.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/list-row/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/list-row/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/list-row/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/list-row/row.tsx",
+          "path": "packages/nitro-blocks/src/components/list-row/row.tsx",
           "type": "registry:file",
           "target": "~/src/ui/list-row/row.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/list-row/section.tsx",
+          "path": "packages/nitro-blocks/src/components/list-row/section.tsx",
           "type": "registry:file",
           "target": "~/src/ui/list-row/section.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/list-row/styles.ts",
+          "path": "packages/nitro-blocks/src/components/list-row/styles.ts",
           "type": "registry:file",
           "target": "~/src/ui/list-row/styles.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/list-row/use-list-row.ts",
+          "path": "packages/nitro-blocks/src/components/list-row/use-list-row.ts",
           "type": "registry:file",
           "target": "~/src/ui/list-row/use-list-row.ts"
         }
@@ -1306,22 +1306,22 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/live-line/index.ts",
+          "path": "packages/nitro-blocks/src/components/live-line/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/live-line/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/live-line/live-line.tsx",
+          "path": "packages/nitro-blocks/src/components/live-line/live-line.tsx",
           "type": "registry:file",
           "target": "~/src/ui/live-line/live-line.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/live-line/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/live-line/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/live-line/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/live-line/stream.ts",
+          "path": "packages/nitro-blocks/src/components/live-line/stream.ts",
           "type": "registry:file",
           "target": "~/src/ui/live-line/stream.ts"
         }
@@ -1332,27 +1332,27 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/menu/index.ts",
+          "path": "packages/nitro-blocks/src/components/menu/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/menu/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/menu/menu-nodes.ts",
+          "path": "packages/nitro-blocks/src/components/menu/menu-nodes.ts",
           "type": "registry:file",
           "target": "~/src/ui/menu/menu-nodes.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/menu/menu.tsx",
+          "path": "packages/nitro-blocks/src/components/menu/menu.tsx",
           "type": "registry:file",
           "target": "~/src/ui/menu/menu.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/menu/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/menu/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/menu/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/menu/use-menu.ts",
+          "path": "packages/nitro-blocks/src/components/menu/use-menu.ts",
           "type": "registry:file",
           "target": "~/src/ui/menu/use-menu.ts"
         }
@@ -1363,17 +1363,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/navigation-drawer/index.ts",
+          "path": "packages/nitro-blocks/src/components/navigation-drawer/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/navigation-drawer/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/navigation-drawer/navigation-drawer.tsx",
+          "path": "packages/nitro-blocks/src/components/navigation-drawer/navigation-drawer.tsx",
           "type": "registry:file",
           "target": "~/src/ui/navigation-drawer/navigation-drawer.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/navigation-drawer/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/navigation-drawer/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/navigation-drawer/primitive.ts"
         }
@@ -1384,22 +1384,22 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/passcode-lock/index.ts",
+          "path": "packages/nitro-blocks/src/components/passcode-lock/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/passcode-lock/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/passcode-lock/labels.ts",
+          "path": "packages/nitro-blocks/src/components/passcode-lock/labels.ts",
           "type": "registry:file",
           "target": "~/src/ui/passcode-lock/labels.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/passcode-lock/passcode-lock.tsx",
+          "path": "packages/nitro-blocks/src/components/passcode-lock/passcode-lock.tsx",
           "type": "registry:file",
           "target": "~/src/ui/passcode-lock/passcode-lock.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/passcode-lock/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/passcode-lock/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/passcode-lock/primitive.ts"
         }
@@ -1410,17 +1410,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/persistent-sheet/index.ts",
+          "path": "packages/nitro-blocks/src/components/persistent-sheet/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/persistent-sheet/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/persistent-sheet/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/persistent-sheet/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/persistent-sheet/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/persistent-sheet/persistent-sheet.tsx",
+          "path": "packages/nitro-blocks/src/components/persistent-sheet/persistent-sheet.tsx",
           "type": "registry:file",
           "target": "~/src/ui/persistent-sheet/persistent-sheet.tsx"
         }
@@ -1431,17 +1431,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/popover/index.ts",
+          "path": "packages/nitro-blocks/src/components/popover/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/popover/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/popover/popover.tsx",
+          "path": "packages/nitro-blocks/src/components/popover/popover.tsx",
           "type": "registry:file",
           "target": "~/src/ui/popover/popover.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/popover/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/popover/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/popover/primitive.ts"
         }
@@ -1452,37 +1452,37 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/pressable-feedback/index.ts",
+          "path": "packages/nitro-blocks/src/components/pressable-feedback/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/pressable-feedback/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/pressable-feedback/press-surface.tsx",
+          "path": "packages/nitro-blocks/src/components/pressable-feedback/press-surface.tsx",
           "type": "registry:file",
           "target": "~/src/ui/pressable-feedback/press-surface.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/pressable-feedback/pressable-feedback.tsx",
+          "path": "packages/nitro-blocks/src/components/pressable-feedback/pressable-feedback.tsx",
           "type": "registry:file",
           "target": "~/src/ui/pressable-feedback/pressable-feedback.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/pressable-feedback/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/pressable-feedback/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/pressable-feedback/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/pressable-feedback/styles.ts",
+          "path": "packages/nitro-blocks/src/components/pressable-feedback/styles.ts",
           "type": "registry:file",
           "target": "~/src/ui/pressable-feedback/styles.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/pressable-feedback/use-press-feedback.ts",
+          "path": "packages/nitro-blocks/src/components/pressable-feedback/use-press-feedback.ts",
           "type": "registry:file",
           "target": "~/src/ui/pressable-feedback/use-press-feedback.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/pressable-feedback/use-pressable.ts",
+          "path": "packages/nitro-blocks/src/components/pressable-feedback/use-pressable.ts",
           "type": "registry:file",
           "target": "~/src/ui/pressable-feedback/use-pressable.ts"
         }
@@ -1493,17 +1493,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/progress/index.ts",
+          "path": "packages/nitro-blocks/src/components/progress/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/progress/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/progress/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/progress/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/progress/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/progress/progress.tsx",
+          "path": "packages/nitro-blocks/src/components/progress/progress.tsx",
           "type": "registry:file",
           "target": "~/src/ui/progress/progress.tsx"
         }
@@ -1514,17 +1514,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/radio-group/index.ts",
+          "path": "packages/nitro-blocks/src/components/radio-group/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/radio-group/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/radio-group/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/radio-group/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/radio-group/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/radio-group/radio-group.tsx",
+          "path": "packages/nitro-blocks/src/components/radio-group/radio-group.tsx",
           "type": "registry:file",
           "target": "~/src/ui/radio-group/radio-group.tsx"
         }
@@ -1535,17 +1535,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/range-slider/index.ts",
+          "path": "packages/nitro-blocks/src/components/range-slider/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/range-slider/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/range-slider/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/range-slider/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/range-slider/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/range-slider/range-slider.tsx",
+          "path": "packages/nitro-blocks/src/components/range-slider/range-slider.tsx",
           "type": "registry:file",
           "target": "~/src/ui/range-slider/range-slider.tsx"
         }
@@ -1556,17 +1556,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/reorderable-grid/index.ts",
+          "path": "packages/nitro-blocks/src/components/reorderable-grid/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/reorderable-grid/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/reorderable-grid/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/reorderable-grid/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/reorderable-grid/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/reorderable-grid/reorderable-grid.tsx",
+          "path": "packages/nitro-blocks/src/components/reorderable-grid/reorderable-grid.tsx",
           "type": "registry:file",
           "target": "~/src/ui/reorderable-grid/reorderable-grid.tsx"
         }
@@ -1577,47 +1577,47 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/reorderable-list/context.ts",
+          "path": "packages/nitro-blocks/src/components/reorderable-list/context.ts",
           "type": "registry:file",
           "target": "~/src/ui/reorderable-list/context.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/reorderable-list/geometry.ts",
+          "path": "packages/nitro-blocks/src/components/reorderable-list/geometry.ts",
           "type": "registry:file",
           "target": "~/src/ui/reorderable-list/geometry.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/reorderable-list/index.ts",
+          "path": "packages/nitro-blocks/src/components/reorderable-list/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/reorderable-list/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/reorderable-list/parts.tsx",
+          "path": "packages/nitro-blocks/src/components/reorderable-list/parts.tsx",
           "type": "registry:file",
           "target": "~/src/ui/reorderable-list/parts.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/reorderable-list/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/reorderable-list/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/reorderable-list/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/reorderable-list/reorderable-list.tsx",
+          "path": "packages/nitro-blocks/src/components/reorderable-list/reorderable-list.tsx",
           "type": "registry:file",
           "target": "~/src/ui/reorderable-list/reorderable-list.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/reorderable-list/styles.ts",
+          "path": "packages/nitro-blocks/src/components/reorderable-list/styles.ts",
           "type": "registry:file",
           "target": "~/src/ui/reorderable-list/styles.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/reorderable-list/surface.tsx",
+          "path": "packages/nitro-blocks/src/components/reorderable-list/surface.tsx",
           "type": "registry:file",
           "target": "~/src/ui/reorderable-list/surface.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/reorderable-list/use-reorderable-list.ts",
+          "path": "packages/nitro-blocks/src/components/reorderable-list/use-reorderable-list.ts",
           "type": "registry:file",
           "target": "~/src/ui/reorderable-list/use-reorderable-list.ts"
         }
@@ -1628,17 +1628,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/ring-chart/index.ts",
+          "path": "packages/nitro-blocks/src/components/ring-chart/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/ring-chart/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/ring-chart/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/ring-chart/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/ring-chart/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/ring-chart/ring-chart.tsx",
+          "path": "packages/nitro-blocks/src/components/ring-chart/ring-chart.tsx",
           "type": "registry:file",
           "target": "~/src/ui/ring-chart/ring-chart.tsx"
         }
@@ -1649,17 +1649,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/scroll-shadow/index.ts",
+          "path": "packages/nitro-blocks/src/components/scroll-shadow/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/scroll-shadow/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/scroll-shadow/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/scroll-shadow/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/scroll-shadow/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/scroll-shadow/scroll-shadow.tsx",
+          "path": "packages/nitro-blocks/src/components/scroll-shadow/scroll-shadow.tsx",
           "type": "registry:file",
           "target": "~/src/ui/scroll-shadow/scroll-shadow.tsx"
         }
@@ -1670,22 +1670,22 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/search-field/index.ts",
+          "path": "packages/nitro-blocks/src/components/search-field/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/search-field/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/search-field/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/search-field/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/search-field/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/search-field/search-field.tsx",
+          "path": "packages/nitro-blocks/src/components/search-field/search-field.tsx",
           "type": "registry:file",
           "target": "~/src/ui/search-field/search-field.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/search-field/use-search-field.ts",
+          "path": "packages/nitro-blocks/src/components/search-field/use-search-field.ts",
           "type": "registry:file",
           "target": "~/src/ui/search-field/use-search-field.ts"
         }
@@ -1696,17 +1696,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/secure-field/index.ts",
+          "path": "packages/nitro-blocks/src/components/secure-field/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/secure-field/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/secure-field/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/secure-field/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/secure-field/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/secure-field/secure-field.tsx",
+          "path": "packages/nitro-blocks/src/components/secure-field/secure-field.tsx",
           "type": "registry:file",
           "target": "~/src/ui/secure-field/secure-field.tsx"
         }
@@ -1717,17 +1717,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/segmented-control/index.ts",
+          "path": "packages/nitro-blocks/src/components/segmented-control/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/segmented-control/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/segmented-control/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/segmented-control/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/segmented-control/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/segmented-control/segmented-control.tsx",
+          "path": "packages/nitro-blocks/src/components/segmented-control/segmented-control.tsx",
           "type": "registry:file",
           "target": "~/src/ui/segmented-control/segmented-control.tsx"
         }
@@ -1738,22 +1738,22 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/select/index.ts",
+          "path": "packages/nitro-blocks/src/components/select/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/select/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/select/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/select/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/select/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/select/select.tsx",
+          "path": "packages/nitro-blocks/src/components/select/select.tsx",
           "type": "registry:file",
           "target": "~/src/ui/select/select.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/select/use-select.ts",
+          "path": "packages/nitro-blocks/src/components/select/use-select.ts",
           "type": "registry:file",
           "target": "~/src/ui/select/use-select.ts"
         }
@@ -1764,17 +1764,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/separator/index.ts",
+          "path": "packages/nitro-blocks/src/components/separator/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/separator/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/separator/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/separator/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/separator/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/separator/separator.tsx",
+          "path": "packages/nitro-blocks/src/components/separator/separator.tsx",
           "type": "registry:file",
           "target": "~/src/ui/separator/separator.tsx"
         }
@@ -1785,22 +1785,22 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/sheet/controller.ts",
+          "path": "packages/nitro-blocks/src/components/sheet/controller.ts",
           "type": "registry:file",
           "target": "~/src/ui/sheet/controller.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/sheet/index.ts",
+          "path": "packages/nitro-blocks/src/components/sheet/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/sheet/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/sheet/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/sheet/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/sheet/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/sheet/sheet.tsx",
+          "path": "packages/nitro-blocks/src/components/sheet/sheet.tsx",
           "type": "registry:file",
           "target": "~/src/ui/sheet/sheet.tsx"
         }
@@ -1811,27 +1811,27 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/skeleton/auto-skeleton.tsx",
+          "path": "packages/nitro-blocks/src/components/skeleton/auto-skeleton.tsx",
           "type": "registry:file",
           "target": "~/src/ui/skeleton/auto-skeleton.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/skeleton/bones.ts",
+          "path": "packages/nitro-blocks/src/components/skeleton/bones.ts",
           "type": "registry:file",
           "target": "~/src/ui/skeleton/bones.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/skeleton/index.ts",
+          "path": "packages/nitro-blocks/src/components/skeleton/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/skeleton/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/skeleton/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/skeleton/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/skeleton/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/skeleton/skeleton.tsx",
+          "path": "packages/nitro-blocks/src/components/skeleton/skeleton.tsx",
           "type": "registry:file",
           "target": "~/src/ui/skeleton/skeleton.tsx"
         }
@@ -1842,17 +1842,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/slide-to-confirm/index.ts",
+          "path": "packages/nitro-blocks/src/components/slide-to-confirm/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/slide-to-confirm/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/slide-to-confirm/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/slide-to-confirm/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/slide-to-confirm/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/slide-to-confirm/slide-to-confirm.tsx",
+          "path": "packages/nitro-blocks/src/components/slide-to-confirm/slide-to-confirm.tsx",
           "type": "registry:file",
           "target": "~/src/ui/slide-to-confirm/slide-to-confirm.tsx"
         }
@@ -1863,17 +1863,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/slider/index.ts",
+          "path": "packages/nitro-blocks/src/components/slider/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/slider/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/slider/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/slider/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/slider/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/slider/slider.tsx",
+          "path": "packages/nitro-blocks/src/components/slider/slider.tsx",
           "type": "registry:file",
           "target": "~/src/ui/slider/slider.tsx"
         }
@@ -1884,17 +1884,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/sparkline/index.ts",
+          "path": "packages/nitro-blocks/src/components/sparkline/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/sparkline/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/sparkline/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/sparkline/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/sparkline/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/sparkline/sparkline.tsx",
+          "path": "packages/nitro-blocks/src/components/sparkline/sparkline.tsx",
           "type": "registry:file",
           "target": "~/src/ui/sparkline/sparkline.tsx"
         }
@@ -1905,17 +1905,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/stepper/index.ts",
+          "path": "packages/nitro-blocks/src/components/stepper/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/stepper/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/stepper/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/stepper/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/stepper/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/stepper/stepper.tsx",
+          "path": "packages/nitro-blocks/src/components/stepper/stepper.tsx",
           "type": "registry:file",
           "target": "~/src/ui/stepper/stepper.tsx"
         }
@@ -1926,22 +1926,22 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/summary-list/index.ts",
+          "path": "packages/nitro-blocks/src/components/summary-list/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/summary-list/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/summary-list/labels.ts",
+          "path": "packages/nitro-blocks/src/components/summary-list/labels.ts",
           "type": "registry:file",
           "target": "~/src/ui/summary-list/labels.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/summary-list/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/summary-list/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/summary-list/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/summary-list/summary-list.tsx",
+          "path": "packages/nitro-blocks/src/components/summary-list/summary-list.tsx",
           "type": "registry:file",
           "target": "~/src/ui/summary-list/summary-list.tsx"
         }
@@ -1952,17 +1952,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/surface/index.ts",
+          "path": "packages/nitro-blocks/src/components/surface/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/surface/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/surface/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/surface/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/surface/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/surface/surface.tsx",
+          "path": "packages/nitro-blocks/src/components/surface/surface.tsx",
           "type": "registry:file",
           "target": "~/src/ui/surface/surface.tsx"
         }
@@ -1973,17 +1973,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/swipe-actions/index.ts",
+          "path": "packages/nitro-blocks/src/components/swipe-actions/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/swipe-actions/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/swipe-actions/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/swipe-actions/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/swipe-actions/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/swipe-actions/swipe-actions.tsx",
+          "path": "packages/nitro-blocks/src/components/swipe-actions/swipe-actions.tsx",
           "type": "registry:file",
           "target": "~/src/ui/swipe-actions/swipe-actions.tsx"
         }
@@ -1994,17 +1994,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/switch/index.ts",
+          "path": "packages/nitro-blocks/src/components/switch/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/switch/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/switch/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/switch/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/switch/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/switch/switch.tsx",
+          "path": "packages/nitro-blocks/src/components/switch/switch.tsx",
           "type": "registry:file",
           "target": "~/src/ui/switch/switch.tsx"
         }
@@ -2015,42 +2015,42 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/tabs/context.ts",
+          "path": "packages/nitro-blocks/src/components/tabs/context.ts",
           "type": "registry:file",
           "target": "~/src/ui/tabs/context.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/tabs/index.ts",
+          "path": "packages/nitro-blocks/src/components/tabs/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/tabs/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/tabs/indicator.tsx",
+          "path": "packages/nitro-blocks/src/components/tabs/indicator.tsx",
           "type": "registry:file",
           "target": "~/src/ui/tabs/indicator.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/tabs/panel.tsx",
+          "path": "packages/nitro-blocks/src/components/tabs/panel.tsx",
           "type": "registry:file",
           "target": "~/src/ui/tabs/panel.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/tabs/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/tabs/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/tabs/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/tabs/styles.ts",
+          "path": "packages/nitro-blocks/src/components/tabs/styles.ts",
           "type": "registry:file",
           "target": "~/src/ui/tabs/styles.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/tabs/tabs.tsx",
+          "path": "packages/nitro-blocks/src/components/tabs/tabs.tsx",
           "type": "registry:file",
           "target": "~/src/ui/tabs/tabs.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/tabs/use-tabs.ts",
+          "path": "packages/nitro-blocks/src/components/tabs/use-tabs.ts",
           "type": "registry:file",
           "target": "~/src/ui/tabs/use-tabs.ts"
         }
@@ -2061,17 +2061,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/tag-group/index.ts",
+          "path": "packages/nitro-blocks/src/components/tag-group/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/tag-group/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/tag-group/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/tag-group/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/tag-group/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/tag-group/tag-group.tsx",
+          "path": "packages/nitro-blocks/src/components/tag-group/tag-group.tsx",
           "type": "registry:file",
           "target": "~/src/ui/tag-group/tag-group.tsx"
         }
@@ -2082,17 +2082,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/text/index.ts",
+          "path": "packages/nitro-blocks/src/components/text/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/text/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/text/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/text/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/text/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/text/text.tsx",
+          "path": "packages/nitro-blocks/src/components/text/text.tsx",
           "type": "registry:file",
           "target": "~/src/ui/text/text.tsx"
         }
@@ -2103,22 +2103,22 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/text-area/index.ts",
+          "path": "packages/nitro-blocks/src/components/text-area/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/text-area/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/text-area/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/text-area/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/text-area/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/text-area/styles.ts",
+          "path": "packages/nitro-blocks/src/components/text-area/styles.ts",
           "type": "registry:file",
           "target": "~/src/ui/text-area/styles.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/text-area/text-area.tsx",
+          "path": "packages/nitro-blocks/src/components/text-area/text-area.tsx",
           "type": "registry:file",
           "target": "~/src/ui/text-area/text-area.tsx"
         }
@@ -2129,17 +2129,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/text-field/index.ts",
+          "path": "packages/nitro-blocks/src/components/text-field/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/text-field/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/text-field/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/text-field/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/text-field/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/text-field/text-field.tsx",
+          "path": "packages/nitro-blocks/src/components/text-field/text-field.tsx",
           "type": "registry:file",
           "target": "~/src/ui/text-field/text-field.tsx"
         }
@@ -2150,17 +2150,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/thinking-orb/index.ts",
+          "path": "packages/nitro-blocks/src/components/thinking-orb/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/thinking-orb/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/thinking-orb/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/thinking-orb/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/thinking-orb/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/thinking-orb/thinking-orb.tsx",
+          "path": "packages/nitro-blocks/src/components/thinking-orb/thinking-orb.tsx",
           "type": "registry:file",
           "target": "~/src/ui/thinking-orb/thinking-orb.tsx"
         }
@@ -2171,22 +2171,22 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/timeline/index.ts",
+          "path": "packages/nitro-blocks/src/components/timeline/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/timeline/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/timeline/labels.ts",
+          "path": "packages/nitro-blocks/src/components/timeline/labels.ts",
           "type": "registry:file",
           "target": "~/src/ui/timeline/labels.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/timeline/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/timeline/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/timeline/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/timeline/timeline.tsx",
+          "path": "packages/nitro-blocks/src/components/timeline/timeline.tsx",
           "type": "registry:file",
           "target": "~/src/ui/timeline/timeline.tsx"
         }
@@ -2197,32 +2197,32 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/toast/index.ts",
+          "path": "packages/nitro-blocks/src/components/toast/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/toast/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/toast/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/toast/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/toast/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/toast/toast-agent.ts",
+          "path": "packages/nitro-blocks/src/components/toast/toast-agent.ts",
           "type": "registry:file",
           "target": "~/src/ui/toast/toast-agent.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/toast/toast-context.ts",
+          "path": "packages/nitro-blocks/src/components/toast/toast-context.ts",
           "type": "registry:file",
           "target": "~/src/ui/toast/toast-context.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/toast/toast-item.tsx",
+          "path": "packages/nitro-blocks/src/components/toast/toast-item.tsx",
           "type": "registry:file",
           "target": "~/src/ui/toast/toast-item.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/toast/toast.tsx",
+          "path": "packages/nitro-blocks/src/components/toast/toast.tsx",
           "type": "registry:file",
           "target": "~/src/ui/toast/toast.tsx"
         }
@@ -2233,32 +2233,32 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/toggle-button/index.ts",
+          "path": "packages/nitro-blocks/src/components/toggle-button/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/toggle-button/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/toggle-button/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/toggle-button/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/toggle-button/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/toggle-button/styles.ts",
+          "path": "packages/nitro-blocks/src/components/toggle-button/styles.ts",
           "type": "registry:file",
           "target": "~/src/ui/toggle-button/styles.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/toggle-button/toggle-button.tsx",
+          "path": "packages/nitro-blocks/src/components/toggle-button/toggle-button.tsx",
           "type": "registry:file",
           "target": "~/src/ui/toggle-button/toggle-button.tsx"
         },
         {
-          "path": "packages/nitroui-kit/src/components/toggle-button/use-toggle-button.ts",
+          "path": "packages/nitro-blocks/src/components/toggle-button/use-toggle-button.ts",
           "type": "registry:file",
           "target": "~/src/ui/toggle-button/use-toggle-button.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/toggle-button/use-toggle-group.ts",
+          "path": "packages/nitro-blocks/src/components/toggle-button/use-toggle-group.ts",
           "type": "registry:file",
           "target": "~/src/ui/toggle-button/use-toggle-group.ts"
         }
@@ -2269,17 +2269,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/tooltip/index.ts",
+          "path": "packages/nitro-blocks/src/components/tooltip/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/tooltip/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/tooltip/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/tooltip/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/tooltip/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/tooltip/tooltip.tsx",
+          "path": "packages/nitro-blocks/src/components/tooltip/tooltip.tsx",
           "type": "registry:file",
           "target": "~/src/ui/tooltip/tooltip.tsx"
         }
@@ -2290,17 +2290,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/voice-glow/index.ts",
+          "path": "packages/nitro-blocks/src/components/voice-glow/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/voice-glow/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/voice-glow/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/voice-glow/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/voice-glow/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/voice-glow/voice-glow.tsx",
+          "path": "packages/nitro-blocks/src/components/voice-glow/voice-glow.tsx",
           "type": "registry:file",
           "target": "~/src/ui/voice-glow/voice-glow.tsx"
         }
@@ -2311,17 +2311,17 @@
       "type": "registry:item",
       "files": [
         {
-          "path": "packages/nitroui-kit/src/components/voice-ring/index.ts",
+          "path": "packages/nitro-blocks/src/components/voice-ring/index.ts",
           "type": "registry:file",
           "target": "~/src/ui/voice-ring/index.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/voice-ring/primitive.ts",
+          "path": "packages/nitro-blocks/src/components/voice-ring/primitive.ts",
           "type": "registry:file",
           "target": "~/src/ui/voice-ring/primitive.ts"
         },
         {
-          "path": "packages/nitroui-kit/src/components/voice-ring/voice-ring.tsx",
+          "path": "packages/nitro-blocks/src/components/voice-ring/voice-ring.tsx",
           "type": "registry:file",
           "target": "~/src/ui/voice-ring/voice-ring.tsx"
         }

@@ -1,4 +1,0 @@
-{
-  "extends": "../nitroui-kit/tsconfig.json",
-  "include": ["src"]
-}

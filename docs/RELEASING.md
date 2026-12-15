@@ -1,12 +1,12 @@
-# Releasing nitroui-kit
+# Releasing nitro-blocks
 
-Only the owner releases the unscoped package `nitroui-kit`. Its first release is **0.1.0**. The registry omits the kit dependency while the site directs users to a local archive. Keep `npmPublished` false until that version is live and verified. A reserved name or a staged package does not count.
+Only the owner releases the unscoped package `nitro-blocks`. Its first release is **0.1.0**. The registry declares `nitro-blocks@^0.1.0` even during early access. The site directs users to a local archive. Keep `npmPublished` false until that version is live and verified. A reserved name or a staged package does not count.
 
 ## Prerequisites
 
 Confirm that `CarlosZiegler/nitro-ui-sdk` is public before configuring the first release. The repository must be public for [npm provenance](https://docs.npmjs.com/trusted-publishers/#automatic-provenance-generation), even with Trusted Publishing and a public package.
 
-The release workflow supports only stable `X.Y.Z` versions on `latest`. It rejects prereleases and requires a version strictly greater than `npm view nitroui-kit version` under SemVer. The reservation placeholder `0.0.0-stage` sorts below `0.1.0`. Only a missing package (npm `E404`) skips the comparison. If the name is new, reserve it below before configuring Trusted Publishing.
+The release workflow supports only stable `X.Y.Z` versions on `latest`. It rejects prereleases and requires a version strictly greater than `npm view nitro-blocks version` under SemVer. The reservation placeholder `0.0.0-stage` sorts below `0.1.0`. Only a missing package (npm `E404`) skips the comparison. If the name is new, reserve it below before configuring Trusted Publishing.
 
 ## Reserve a never-published name
 
@@ -19,9 +19,9 @@ Check the name and ownership on npmjs.com. If another account owns the name, sto
 If the owner permits a one-time interactive session for name reservation, use a trusted disposable environment outside the checkout with Node 24 and npm 11.15.0 or newer. Sign in interactively as the 2FA-enabled owner. Use an empty directory containing only this minimal manifest. The distinct prerelease version keeps `0.1.0` free.
 
 ```sh
-mkdir nitroui-kit-reservation
-cd nitroui-kit-reservation
-printf '%s\n' '{"name":"nitroui-kit","version":"0.0.0-reservation.0","license":"MIT"}' > package.json
+mkdir nitro-blocks-reservation
+cd nitro-blocks-reservation
+printf '%s\n' '{"name":"nitro-blocks","version":"0.0.0-reservation.0","license":"MIT"}' > package.json
 npm whoami
 npm pack --dry-run --json --ignore-scripts
 npm stage publish --access public --tag reservation --ignore-scripts
@@ -31,8 +31,8 @@ Verify the account and the one-file listing before submitting. Record the stage 
 
 ## Configure both approval gates
 
-1. Merge the reviewed workflow into `CarlosZiegler/nitro-ui-sdk`. In GitHub **Settings → Environments**, create `npm-publish`. Add the owner as a required reviewer and restrict deployment to selected **tags** matching `kit-v*.*.*`. Ensure the reviewer can approve the run if they also create the tag. Restrict creation, modification and deletion of release tags to authorized maintainers with a tag ruleset. Add no environment secrets.
-2. When ready to release, open **npmjs.com → Packages → nitroui-kit → Settings → Trusted publishing**. Add GitHub Actions with the following exact values.
+1. Merge the reviewed workflow into `CarlosZiegler/nitro-ui-sdk`. In GitHub **Settings → Environments**, create `npm-publish`. Add the owner as a required reviewer and restrict deployment to selected **tags** matching `blocks-v*.*.*`. Ensure the reviewer can approve the run if they also create the tag. Restrict creation, modification and deletion of release tags to authorized maintainers with an active tag ruleset targeting `blocks-v*.*.*`. Add no environment secrets.
+2. When ready to release, open **npmjs.com → Packages → nitro-blocks → Settings → Trusted publishing**. Add GitHub Actions with the following exact values.
 
    | Field | Value |
    | --- | --- |
@@ -46,18 +46,18 @@ Verify the account and the one-file listing before submitting. Record the stage 
 
 ## Release a version
 
-1. For the first release, keep `packages/nitroui-kit/package.json` at `0.1.0`. For later releases, bump that manifest in a reviewed PR. Run `pnpm --filter component-registry build` and review the generated files. Once published, the registry derives its caret range from the manifest. Run `pnpm check:all` with the [repository prerequisites](../README.md#develop). It includes `pnpm pack:check`, which prints the file list, compressed size (maximum 2 MiB), SHA-1 shasum and full SHA-512 integrity. Review any change to the allowlist or budget.
-2. After merge, check out the reviewed commit in a clean tree. Verify the SHA and version, then create and push just its annotated tag. The first tag is `kit-v0.1.0`.
+1. For the first release, keep `packages/nitro-blocks/package.json` at `0.1.0`. For later releases, bump that manifest in a reviewed PR. Run `pnpm --filter component-registry build` and review the generated files. The registry derives its caret range from the manifest. Run `pnpm check:all` with the [repository prerequisites](../README.md#develop). It includes `pnpm pack:check`, which prints the file list, compressed size (maximum 2 MiB), SHA-1 shasum and full SHA-512 integrity. Review any change to the allowlist or budget.
+2. After merge, check out the reviewed commit in a clean tree. Verify the SHA and version, then create and push just its annotated tag. The first tag is `blocks-v0.1.0`.
 
    ```sh
    git status --short
    git rev-parse HEAD
-   version=$(node -p "require('./packages/nitroui-kit/package.json').version")
-   git tag -a "kit-v$version" -m "Release nitroui-kit $version"
-   git push origin "refs/tags/kit-v$version"
+   version=$(node -p "require('./packages/nitro-blocks/package.json').version")
+   git tag -a "blocks-v$version" -m "Release nitro-blocks $version"
+   git push origin "refs/tags/blocks-v$version"
    ```
 
-3. In GitHub Actions, open **Stage nitroui-kit**. Verify the annotated tag, commit, workflow and `build` logs. The tag must match the package version and point to a commit on `origin/main`. The read-only job builds and tests the kit with its local foldable peer. It packs one archive, checks the manifest, bindings and contents, and matches the size and both hashes against the npm pack report. It uploads the archive and SHA-512 digest and exposes the verified digest as a job output.
+3. In GitHub Actions, open **Stage nitro-blocks**. Verify the annotated tag, commit, workflow and `build` logs. The tag must match the package version and point to a commit on `origin/main`. The read-only job builds and tests the kit with its local foldable peer. It packs one archive, checks the manifest, bindings and contents, and matches the size and both hashes against the npm pack report. It uploads the archive and SHA-512 digest and exposes the verified digest as a job output.
 
    Both jobs run Node 24 and extract npm 11.21.3 only after checking the CLI tarball against the pinned SHA-512. The root `packageManager` pins the pnpm wrapper. CI and `build` use the Linux executable directly, with its own SHA-512 pin checked against the lockfile. The runner moves the root manifest aside before the filtered install to exclude root development tools.
 
@@ -79,6 +79,6 @@ Verify the account and the one-file listing before submitting. Record the stage 
 
    Match the first line to both the UI and CI. Match the entire second line, including `sha512-` and any trailing `=`, to `integrity (SHA-512)` in CI. The abbreviated npm summary is insufficient. Stop if either check is unavailable. Reject any mismatch.
 
-   Once both match, select the reviewed version alone, click **Approve**, and complete 2FA. An authenticated owner can also use `npm stage list nitroui-kit`, `npm stage view <stage-id>`, `npm stage approve <stage-id>` or `npm stage reject <stage-id>`. Use the website to avoid local CLI credentials.
-5. Check `npm view "nitroui-kit@$version" dist.shasum dist.integrity dist.attestations` against the CI output and verify the source commit on npmjs.com. In a clean npm consumer with the version installed, run `npm audit signatures` as described in [SECURITY.md](../SECURITY.md#release-integrity).
-6. After verifying the first release, set only `npmPublished` to `true` in [distribution.json](../packages/registry/distribution.json). Run `pnpm --filter component-registry build`, review and commit the regenerated items, run `pnpm test:release` and `pnpm --filter site build`, then deploy the updated docs through the normal site process. The installation guide and every family page now use npm and the registry declares the kit dependency.
+   Once both match, select the reviewed version alone, click **Approve**, and complete 2FA. An authenticated owner can also use `npm stage list nitro-blocks`, `npm stage view <stage-id>`, `npm stage approve <stage-id>` or `npm stage reject <stage-id>`. Use the website to avoid local CLI credentials.
+5. Check `npm view "nitro-blocks@$version" dist.shasum dist.integrity dist.attestations` against the CI output and verify the source commit on npmjs.com. In a clean npm consumer with the version installed, run `npm audit signatures` as described in [SECURITY.md](../SECURITY.md#release-integrity).
+6. After verifying the first release, set only `npmPublished` to `true` in [distribution.json](../packages/registry/distribution.json). Run `pnpm --filter component-registry build`, review and commit the regenerated items, run `pnpm test:release` and `pnpm --filter site build`, then deploy the updated docs through the normal site process. The installation guide and every family page now use npm. The registry range stays the same.

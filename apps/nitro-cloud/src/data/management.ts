@@ -13,7 +13,7 @@ import {
   type OtaSettings,
   type Platform,
   type Scope,
-} from "nitro-cloud-contract";
+} from "nitro-blocks-cloud-contract";
 import { createApiToken, parseScopes } from "../api/auth.ts";
 import { HttpError, isLoopback, nowIso, type Env } from "../api/http.ts";
 import { sourceMapRetentionDays } from "../api/retention.ts";

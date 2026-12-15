@@ -7,7 +7,7 @@ summary: "Concentric rings bend with the audio level while listening and spin wh
 ---
 
 ```tsx
-import { VoiceRing } from "nitroui-kit/voice-ring";
+import { VoiceRing } from "nitro-blocks/voice-ring";
 
 <VoiceRing.Root label="Voice" status="listening" level={0.4} />;
 ```

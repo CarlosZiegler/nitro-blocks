@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Text, View } from "nitro-ui-renderer";
-import { Chip } from "nitroui-kit/chip";
-import { LiveLine, useLiveLine, useLiveStream, type LiveLineScrubPoint, type LiveStream } from "nitroui-kit/live-line";
-import { Switch } from "nitroui-kit/switch";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Chip } from "nitro-blocks/chip";
+import { LiveLine, useLiveLine, useLiveStream, type LiveLineScrubPoint, type LiveStream } from "nitro-blocks/live-line";
+import { Switch } from "nitro-blocks/switch";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { launch } from "../launch";
 import { DemoPage } from "../shell/DemoPage";

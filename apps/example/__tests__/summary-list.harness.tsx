@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { expect, it, render } from "nitro-ui-harness";
-import { AgentProvider } from "nitroui-kit/agent";
+import { AgentProvider } from "nitro-blocks/agent";
 import { registerView } from "nitro-ui-renderer";
-import { SummaryList, type SummaryListCopyDetails } from "nitroui-kit/summary-list";
-import { createTestDriver, createTestRegistry } from "nitroui-kit/testing";
-import { NativeSemanticsView } from "../../../packages/nitroui-kit/src/native/semantics/NativeSemanticsView.nitro";
+import { SummaryList, type SummaryListCopyDetails } from "nitro-blocks/summary-list";
+import { createTestDriver, createTestRegistry } from "nitro-blocks/testing";
+import { NativeSemanticsView } from "../../../packages/nitro-blocks/src/native/semantics/NativeSemanticsView.nitro";
 
 it("lets an owner refuse or accept a receipt group disclosure through the agent registry", async () => {
   const registry = createTestRegistry();

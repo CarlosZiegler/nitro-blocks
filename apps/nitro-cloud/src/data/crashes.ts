@@ -1,5 +1,5 @@
-import type { CrashFreeCounts, CrashFreeVersion, CrashFreeUpdate, CrashFree, CrashGroupRow, CrashBreakdownRow, CrashBreakdowns, CrashRow, CrashReleaseRow } from "nitro-cloud-contract";
-import { retention, type CrashKind, type SymbolicatedFrame } from "nitro-cloud-contract";
+import type { CrashFreeCounts, CrashFreeVersion, CrashFreeUpdate, CrashFree, CrashGroupRow, CrashBreakdownRow, CrashBreakdowns, CrashRow, CrashReleaseRow } from "nitro-blocks-cloud-contract";
+import { retention, type CrashKind, type SymbolicatedFrame } from "nitro-blocks-cloud-contract";
 import { dayRange, windowStart } from "../lib/days.ts";
 
 /**

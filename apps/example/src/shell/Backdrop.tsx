@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { View } from "nitro-ui-renderer";
-import { useTheme } from "nitroui-kit/theme";
+import { useTheme } from "nitro-blocks/theme";
 
 const gradients = {
   light: ["#B7DEFF", "#87C3EF", "#A9B6F7", "#B6E9EB"],

@@ -1,4 +1,4 @@
-import { PasscodeLock } from "nitroui-kit/passcode-lock";
+import { PasscodeLock } from "nitro-blocks/passcode-lock";
 import { defineStrings, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoSection } from "../shell/DemoSection";

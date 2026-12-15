@@ -1,9 +1,9 @@
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useNavigation, useRoute, type StackNavigationProp } from "nitro-ui-navigation";
 import { ScrollView, ScrollViewContent, Text, View, useSafeAreaInsets } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { Sheet, sheetPrimitive, sheetRouteOptions, type SheetPresentation } from "nitroui-kit/sheet";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { Sheet, sheetPrimitive, sheetRouteOptions, type SheetPresentation } from "nitro-blocks/sheet";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import type { CatalogRoutes } from "../App";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";

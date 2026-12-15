@@ -1,8 +1,8 @@
-import type { LaunchDay, AdoptionCurve, FailureReason, RollbackTotals, HealthCounts, VersionHealth, LaunchHealth, DeviceBreakdown } from "nitro-cloud-contract";
-import { retention } from "nitro-cloud-contract";
+import type { LaunchDay, AdoptionCurve, FailureReason, RollbackTotals, HealthCounts, VersionHealth, LaunchHealth, DeviceBreakdown } from "nitro-blocks-cloud-contract";
+import { retention } from "nitro-blocks-cloud-contract";
 import { dayRange, windowStart } from "../lib/days.ts";
 import type { BuildRun, LeadTime } from "../lib/stats.ts";
-import type { UpdateRow } from "nitro-cloud-contract";
+import type { UpdateRow } from "nitro-blocks-cloud-contract";
 
 /**
  * Time series and breakdowns for the dashboard. Every query is scoped by project, takes its

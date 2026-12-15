@@ -6,7 +6,7 @@ import {
   type CallToolResult,
 } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
-import { management, managementOperations, type ManagementOperation } from "nitro-cloud-contract";
+import { management, managementOperations, type ManagementOperation } from "nitro-blocks-cloud-contract";
 import { hasScope, tokenFromRequest } from "./auth.ts";
 import { HttpError, json, readJson, type Env } from "./http.ts";
 import { runManagement } from "./management.ts";

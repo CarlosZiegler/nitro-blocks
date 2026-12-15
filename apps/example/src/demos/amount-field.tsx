@@ -1,4 +1,4 @@
-import { AmountField } from "nitroui-kit/amount-field";
+import { AmountField } from "nitro-blocks/amount-field";
 import { defineStrings, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoSection } from "../shell/DemoSection";

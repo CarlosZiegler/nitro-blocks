@@ -1,4 +1,4 @@
-import { NitroOta, type OtaStatus } from "nitro-ota";
+import { NitroOta, type OtaStatus } from "nitro-blocks-ota";
 import { useEffect, useState } from "react";
 
 /** The process's OTA client, shared by the startup hook, the About section and the update prompt. */

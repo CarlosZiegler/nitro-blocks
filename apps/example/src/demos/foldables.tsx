@@ -2,11 +2,11 @@ import { useMemo, useState } from "react";
 import { Platform } from "nitro-ui-core";
 import { ScrollView, ScrollViewContent, Text, View, useSafeAreaInsets } from "nitro-ui-renderer";
 import { createSplitNavigator, useNavigation, useRoute, type SplitNavigationProp } from "nitro-ui-navigation";
-import { useHingeAngle, useWindowLayout, type LayoutRect } from "nitro-foldable";
-import { Alert } from "nitroui-kit/alert";
-import { Button } from "nitroui-kit/button";
-import { Dialog } from "nitroui-kit/dialog";
-import { Input } from "nitroui-kit/input";
+import { useHingeAngle, useWindowLayout, type LayoutRect } from "nitro-blocks-foldable";
+import { Alert } from "nitro-blocks/alert";
+import { Button } from "nitro-blocks/button";
+import { Dialog } from "nitro-blocks/dialog";
+import { Input } from "nitro-blocks/input";
 import {
   FoldAwareSplit,
   FoldSafeContainer,
@@ -16,15 +16,15 @@ import {
   useFoldSplit,
   useFoldSidebarWidth,
   useTabletopFolded,
-} from "nitroui-kit/foldable";
-import { LineChart, type ChartSeries } from "nitroui-kit/line-chart";
-import { ListRow, ListSection } from "nitroui-kit/list-row";
-import { Popover } from "nitroui-kit/popover";
-import { SegmentedControl } from "nitroui-kit/segmented-control";
-import { Slider } from "nitroui-kit/slider";
-import { Switch } from "nitroui-kit/switch";
-import { Toast, createToaster } from "nitroui-kit/toast";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+} from "nitro-blocks/foldable";
+import { LineChart, type ChartSeries } from "nitro-blocks/line-chart";
+import { ListRow, ListSection } from "nitro-blocks/list-row";
+import { Popover } from "nitro-blocks/popover";
+import { SegmentedControl } from "nitro-blocks/segmented-control";
+import { Slider } from "nitro-blocks/slider";
+import { Switch } from "nitro-blocks/switch";
+import { Toast, createToaster } from "nitro-blocks/toast";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { launch } from "../launch";
 import { CONTROL_BAR_CLEARANCE } from "../shell/ControlBar";

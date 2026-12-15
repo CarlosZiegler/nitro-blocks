@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { Text, View } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { SegmentedControl, segmentedControlPrimitive } from "nitroui-kit/segmented-control";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { SegmentedControl, segmentedControlPrimitive } from "nitro-blocks/segmented-control";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoRow, DemoSection } from "../shell/DemoSection";

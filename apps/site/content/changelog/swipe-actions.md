@@ -7,8 +7,8 @@ summary: "SwipeActions wraps ListRow or any custom row with native leading and t
 ---
 
 ```tsx
-import { ListRow } from "nitroui-kit/list-row";
-import { SwipeActions } from "nitroui-kit/swipe-actions";
+import { ListRow } from "nitro-blocks/list-row";
+import { SwipeActions } from "nitro-blocks/swipe-actions";
 
 <SwipeActions.Group>
   <SwipeActions.Root

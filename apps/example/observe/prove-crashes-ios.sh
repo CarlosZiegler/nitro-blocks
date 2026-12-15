@@ -1,7 +1,7 @@
 #!/bin/sh
-# Crash proof on the iOS simulator: example app → nitro-observe → local Nitro Cloud → dashboard.
+# Crash proof on the iOS simulator: example app → nitro-blocks-observe → local Nitro Cloud → dashboard.
 #
-# Builds Release A with source maps and nitro-observe pointed at a throwaway local Nitro Cloud,
+# Builds Release A with source maps and nitro-blocks-observe pointed at a throwaway local Nitro Cloud,
 # uploads A's map, and forces crashes through the example's crash lab (`-exampleCrash`):
 # a React render failure (js_fatal) and a timer error (js_error) on the embedded bundle, then the
 # same render failure and a launch failure on OTA update B (published with its map by
@@ -134,7 +134,7 @@ umask 077
 printf 'INSTALL_HASH_SALT=%s\nDEV_LOGIN=1\nOTA_ADMIN_TOKEN=%s\n' "$(openssl rand -hex 24)" "$admin_token" > "$dev_vars"
 umask 022
 
-key_fixture="$workspace/packages/nitro-ota/spec/test-vectors/test-key.json"
+key_fixture="$workspace/packages/nitro-blocks-ota/spec/test-vectors/test-key.json"
 install -m 600 "$key_fixture" "$proof/test-key.json"
 public_keys="$(jq -c '{(.keyId): .publicKeyBase64url}' "$key_fixture")"
 (

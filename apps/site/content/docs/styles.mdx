@@ -10,7 +10,7 @@ Every family takes a `styles` prop: a map from part name to a resolver. A resolv
 Your resolver runs after the family's defaults and any [component defaults](/docs/theming/#components) for the same part. The results merge one level deep: your `layout` keys replace the default's `layout` keys, and the same for `style` and `text`. Anything you do not return keeps its default.
 
 ```tsx
-import { Button, type ButtonProps } from "nitroui-kit/button";
+import { Button, type ButtonProps } from "nitro-blocks/button";
 
 const pill: ButtonProps["styles"] = {
   root: ({ tokens, state }) => ({
@@ -36,7 +36,7 @@ Define `styles` outside the component or memoize it. Families that resolve parts
 Export a wrapper and import it wherever you need the same defaults. Use [Theming](/docs/theming/) to change tokens across families.
 
 ```tsx
-import { Button, type ButtonProps } from "nitroui-kit/button";
+import { Button, type ButtonProps } from "nitro-blocks/button";
 
 const appButtonStyles: ButtonProps["styles"] = {
   root: ({ tokens }) => ({ style: { cornerRadius: tokens.radius.control } }),
@@ -68,8 +68,8 @@ Compound parts are ordinary components, so you can replace one with your own. To
 
 ```tsx
 import { Text } from "nitro-ui-renderer";
-import type { PartProps } from "nitroui-kit/parts";
-import { Button, useButtonPart, type ButtonPart } from "nitroui-kit/button";
+import type { PartProps } from "nitro-blocks/parts";
+import { Button, useButtonPart, type ButtonPart } from "nitro-blocks/button";
 
 function Price({ amount, ...props }: PartProps<ButtonPart> & { amount: string }) {
   const { text, ...view } = useButtonPart(props, "trailing");

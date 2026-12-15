@@ -5,8 +5,8 @@ import {
   createStackNavigator,
   NavigationContainer,
 } from "nitro-ui-navigation";
-import { findEntry } from "nitroui-kit/catalog";
-import { ThemeProvider, useTheme } from "nitroui-kit/theme";
+import { findEntry } from "nitro-blocks/catalog";
+import { ThemeProvider, useTheme } from "nitro-blocks/theme";
 import {
   SheetDemoScope,
   SheetRouteContent,
