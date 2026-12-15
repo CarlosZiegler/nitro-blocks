@@ -17,6 +17,20 @@ const allowed = new Set([
   "oven-sh/setup-bun",
 ]);
 
+test("release workflows, scripts and registry sources have a code owner", () => {
+  const rules = read(".github/CODEOWNERS")
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith("#"));
+  assert.deepEqual(rules.sort(), [
+    "/.github/workflows/** @CarlosZiegler",
+    "/packages/nitroui-kit/scripts/** @CarlosZiegler",
+    "/packages/registry/** @CarlosZiegler",
+    "/registry.json @CarlosZiegler",
+    "/scripts/** @CarlosZiegler",
+  ]);
+});
+
 test("all workflow actions are allowlisted, SHA pinned and uncached", () => {
   for (const file of readdirSync(new URL("../.github/workflows/", import.meta.url))) {
     if (!/\.ya?ml$/.test(file)) continue;
@@ -112,6 +126,7 @@ test("only an annotated tag on main can build a checked archive without OIDC", (
   const upload = steps.at(-1);
   assert.match(upload.uses, /^actions\/upload-artifact@/);
   assert.equal(upload.with.name, "kit");
+  assert.equal(upload.with["retention-days"], 7);
   assert.match(upload.with.path, /release\/\*\.tgz\n.*release\/kit\.sha512/);
 });
 
