@@ -15,6 +15,17 @@ Docs and catalog: **https://nitroblocks.dev**
 | [`packages/nitro-blocks-observe`](packages/nitro-blocks-observe) | Native launch and OTA health events for Nitro Cloud, recorded before JavaScript starts. |
 | [`packages/nitro-blocks-cloud-contract`](packages/nitro-blocks-cloud-contract) | The versioned report and event schemas shared by Nitro Cloud, `nitro-blocks-ship` and `nitro-blocks-observe`. |
 
+## Install
+
+In a NitroUI 0.6.1 app, install [Nitro Blocks from npm](https://www.npmjs.com/package/nitro-blocks) and prepare the native modules.
+
+```sh
+bun add nitro-blocks nitro-ui-glass@0.6.1 nitro-links@0.6.1
+bun run nitro-ui prepare
+```
+
+Rebuild the native app. See the [installation guide](https://nitroblocks.dev/docs/installation/) for a first screen or [build from source](packages/nitro-blocks/INSTALL.md#from-source) to test local changes.
+
 ## Develop
 
 Requirements: Node.js 26.15.0 or later, pnpm 12, and Bun 1.4. To run the example on iOS, use Xcode 27 with an iOS 26 simulator.

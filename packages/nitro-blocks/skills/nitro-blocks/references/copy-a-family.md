@@ -6,7 +6,7 @@ Copy a family only when the task needs to change its code. To change only how it
 
 ## Steps
 
-1. [Install the package](../../../INSTALL.md#install-the-package) first. Use the local archive for unpublished versions.
+1. [Install `nitro-blocks` from npm](../../../INSTALL.md#install-the-package) first.
 2. From the app directory, add any component directly from its public URL (no `registries` config required) and prepare native code:
 
    ```sh

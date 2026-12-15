@@ -4,24 +4,14 @@ Start with a standalone NitroUI 0.6.1 app and its Bun-based native toolchain. Th
 
 ## Install the package
 
-**Install `nitro-blocks` before running shadcn.** Check the [installation guide](https://nitroblocks.dev/docs/installation/) for the current package source.
-
-For an unpublished version, use the [GitHub repository](https://github.com/CarlosZiegler/nitro-blocks) and a local tarball. From the directory containing your app, run the following commands. Skip this step if you already have the archive.
+Install [`nitro-blocks` from npm](https://www.npmjs.com/package/nitro-blocks) before running shadcn. In a Bun app, run these commands from the app directory.
 
 ```sh
-git clone https://github.com/CarlosZiegler/nitro-blocks.git
-(cd nitro-blocks && pnpm install --frozen-lockfile --ignore-scripts --filter nitro-blocks... --filter nitro-blocks-foldable... && cd packages/nitro-blocks && npm pack)
-```
-
-From the app directory, copy the archive into `vendor/` and install it.
-
-```sh
-mkdir -p vendor
-cp ../nitro-blocks/packages/nitro-blocks/nitro-blocks-0.1.0.tgz vendor/
-npm pkg set "resolutions.nitro-blocks=file:./vendor/nitro-blocks-0.1.0.tgz"
-bun add ./vendor/nitro-blocks-0.1.0.tgz nitro-ui-glass@0.6.1 nitro-links@0.6.1
+bun add nitro-blocks nitro-ui-glass@0.6.1 nitro-links@0.6.1
 bun run nitro-ui prepare
 ```
+
+If you manage dependencies with npm or pnpm, use `npm i nitro-blocks nitro-ui-glass@0.6.1 nitro-links@0.6.1` or `pnpm add nitro-blocks nitro-ui-glass@0.6.1 nitro-links@0.6.1` for the install step. Then run `bun run nitro-ui prepare`.
 
 ### Prepare the app
 
@@ -51,7 +41,7 @@ npx shadcn@4.24.1 add https://nitroblocks.dev/r/button.json
 bun run nitro-ui prepare
 ```
 
-You can edit the TSX files, controllers, primitives, variants and styles in `src/ui/<family>/`. Keep importing the native hosts, theme, semantics and shared agent registry from `nitro-blocks`. The registry requests `nitro-blocks@^0.1.0`. Bun uses the local archive through `resolutions` even when shadcn updates the dependency range. Remove that override with `npm pkg delete resolutions.nitro-blocks` when switching to the published package. Related families resolve through their public URLs. For example, `close-button` also installs `icon-button`, `button` and `pressable-feedback`.
+You can edit the TSX files, controllers, primitives, variants and styles in `src/ui/<family>/`. Keep importing the native hosts, theme, semantics and shared agent registry from `nitro-blocks`. The registry requests `nitro-blocks@^0.1.0`. Related families resolve through their public URLs. For example, `close-button` also installs `icon-button`, `button` and `pressable-feedback`.
 
 **Optional namespace alias.** To use short `@nitroui/<family>` names instead of full URLs, add a registry entry to `components.json` or `package.json`:
 
@@ -74,6 +64,27 @@ bun run typecheck
 Use `import { Button } from "./ui/button"` in a file directly under `src/`. Keep the files for a family together when using its named parts or controller. The universal installer works with the NitroUI tsconfig, without Tailwind, CSS, path aliases or a web scaffold. To review upstream changes against your edits, run `npx shadcn@4.24.1 add https://nitroblocks.dev/r/button.json --diff`.
 
 The public catalog lives at `https://nitroblocks.dev/r/registry.json` and is regenerated at site build time via `pnpm --filter component-registry build`.
+
+## From source
+
+To test local changes in a standalone app, build a tarball from the [GitHub repository](https://github.com/CarlosZiegler/nitro-blocks). Start in the directory containing your app. Skip the clone if you already have a checkout.
+
+```sh
+git clone https://github.com/CarlosZiegler/nitro-blocks.git
+(cd nitro-blocks && pnpm install --frozen-lockfile --ignore-scripts --filter nitro-blocks... --filter nitro-blocks-foldable... && cd packages/nitro-blocks && npm pack)
+```
+
+From the app directory, copy the archive into `vendor/` and install it. Match the filename to the version you packed.
+
+```sh
+mkdir -p vendor
+cp ../nitro-blocks/packages/nitro-blocks/nitro-blocks-0.1.0.tgz vendor/
+npm pkg set "resolutions.nitro-blocks=file:./vendor/nitro-blocks-0.1.0.tgz"
+bun add ./vendor/nitro-blocks-0.1.0.tgz nitro-ui-glass@0.6.1 nitro-links@0.6.1
+bun run nitro-ui prepare
+```
+
+Bun uses the local archive through `resolutions` even when shadcn updates the dependency range. To switch back to npm, run `npm pkg delete resolutions.nitro-blocks`, repeat the [package installation](#install-the-package) and rebuild the app.
 
 ## License
 

@@ -20,7 +20,7 @@ Use the copy installed in the project, because it matches the version the app bu
 
 The website mirrors these docs at https://nitroblocks.dev/docs/.
 
-No kit in `node_modules` yet? Follow `INSTALL.md` from this package. The kit needs NitroUI 0.6.1, React 19.3.0 and direct dependencies on `nitro-ui-glass@0.6.1` and `nitro-links@0.6.1`. After installing, run `bun run nitro-ui prepare` and rebuild the native app.
+If the app uses NitroUI 0.6.1 and React 19.3.0 and the kit is missing, [install it from npm](../../INSTALL.md#install-the-package) with `bun add nitro-blocks nitro-ui-glass@0.6.1 nitro-links@0.6.1`. Run `bun run nitro-ui prepare` and rebuild the native app.
 
 ## What are you doing?
 

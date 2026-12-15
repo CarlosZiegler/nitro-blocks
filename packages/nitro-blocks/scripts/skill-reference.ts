@@ -232,7 +232,7 @@ export function renderLlms(all: readonly FamilyFacts[]): string {
     `- [Agent skill](${skillDir}/SKILL.md): how an agent builds a NitroUI screen with the kit, makes it agent-ready and tests it.`,
     `- [Component families](${generatedFiles.families}): every family's import, parts, controller and agent actions, generated from the source.`,
     "- [README](README.md): the component model in one page.",
-    "- [Installation](INSTALL.md): install the package, or copy a family's source through the registry.",
+    "- [Install from npm](INSTALL.md) with `bun add nitro-blocks nitro-ui-glass@0.6.1 nitro-links@0.6.1`, then run `bun run nitro-ui prepare`. Use shadcn to copy a family for editing.",
     "- [Contributing](CONTRIBUTING.md): the contract every family follows, for writing a new one.",
     "",
     "## Foundations",
