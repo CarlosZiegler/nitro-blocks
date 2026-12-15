@@ -15,17 +15,36 @@ test("the public manifest has no install hooks", () => {
     "postprepare",
     "dependencies",
     "prepublishOnly",
+    "preuninstall",
+    "uninstall",
+    "postuninstall",
+    "prepublish",
+    "postpack",
+    "publish",
+    "postpublish",
+    "custom",
   ]) {
     assert.throws(
       () => checkManifest({ ...pkg, scripts: { ...pkg.scripts, [hook]: "" } }),
       /lifecycle/,
     );
   }
-  assert.deepEqual(pkg.repository, {
-    type: "git",
-    url: "git+https://github.com/CarlosZiegler/nitro-ui-sdk.git",
-    directory: "packages/nitroui-kit",
-  });
+  assert.throws(() => checkManifest({ ...pkg, scripts: { ...pkg.scripts, build: "other" } }));
+});
+
+test("reject executables, runtime dependencies and changes to peers or provenance", () => {
+  for (const key of [
+    "bin",
+    "dependencies",
+    "optionalDependencies",
+    "bundledDependencies",
+    "bundleDependencies",
+  ]) {
+    assert.throws(() => checkManifest({ ...pkg, [key]: {} }), /Forbidden manifest field/);
+  }
+  for (const key of ["peerDependencies", "peerDependenciesMeta", "repository"]) {
+    assert.throws(() => checkManifest({ ...pkg, [key]: { ...pkg[key], extra: "unexpected" } }));
+  }
 });
 
 test("only distribution paths pass, including the public testing entry point", () => {
@@ -90,6 +109,10 @@ test("inspect the packed manifest and contents independently of the checkout", (
   assert.throws(() => checkPack(archive(pkg, file("src/demo.test.ts"))), /Forbidden filename/);
   assert.throws(() => checkPack(archive(pkg, file("scripts/x.ts"))), /Outside allowlist/);
   assert.throws(() => checkPack(archive(pkg, file("package.json"))), /Duplicate path/);
+  assert.throws(
+    () => checkPack(archive(pkg, file("src/Example.ts"), file("src/example.ts"))),
+    /Duplicate path/,
+  );
   const link = new WriteEntry({
     path: "package/src/index.ts",
     type: "SymbolicLink",

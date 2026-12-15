@@ -37,22 +37,40 @@ export function checkManifest(pkg) {
   assert.equal(pkg.private, false);
   assert.deepEqual(pkg.publishConfig, { access: "public", provenance: true });
   assert(pkg.files?.length, "Missing files allowlist");
-  for (const hook of [
-    "preinstall",
-    "install",
-    "postinstall",
-    "preprepare",
-    "prepare",
-    "postprepare",
+  const scripts = [
+    "build",
+    "typecheck",
+    "test",
+    "skill:reference",
+    "skill:snippets",
+    "prepack",
+    "pack:check",
+  ];
+  assert.deepEqual(
+    Object.keys(pkg.scripts ?? {}).sort(),
+    scripts.sort(),
+    "Unexpected lifecycle or script name",
+  );
+  assert.deepEqual(pkg.scripts, expected.scripts, "Unexpected script command");
+  for (const key of [
+    "bin",
     "dependencies",
-    "prepublish",
-    "prepublishOnly",
-    "postpack",
-    "publish",
-    "postpublish",
+    "optionalDependencies",
+    "bundledDependencies",
+    "bundleDependencies",
   ]) {
-    assert(!Object.hasOwn(pkg.scripts ?? {}, hook), `Forbidden lifecycle script: ${hook}`);
+    assert(!Object.hasOwn(pkg, key), `Forbidden manifest field: ${key}`);
   }
+  assert.deepEqual(pkg.peerDependencies, expected.peerDependencies, "Unexpected peerDependencies");
+  assert.deepEqual(pkg.peerDependenciesMeta, {
+    "nitro-foldable": { optional: true },
+    "react-native": { optional: true },
+  });
+  assert.deepEqual(pkg.repository, {
+    type: "git",
+    url: "git+https://github.com/CarlosZiegler/nitro-ui-sdk.git",
+    directory: "packages/nitroui-kit",
+  });
   assert.equal(pkg.scripts.prepack, "nitrogen . --out nitrogen/generated");
 }
 
@@ -79,13 +97,15 @@ export function checkPack(tarball, report) {
   }
 
   const files = new Map();
+  const lowerPaths = new Set();
   let unpackedSize = 0;
   let pkg;
   for (const entry of entriesSync(tarball, { strict: true })) {
     assert.equal(entry.type, "File", `Unexpected entry type: ${entry.path}`);
     assert(entry.path.startsWith("package/"), `Unexpected archive path: ${entry.path}`);
     const path = entry.path.slice("package/".length);
-    assert(!files.has(path), `Duplicate path: ${path}`);
+    assert(!lowerPaths.has(path.toLowerCase()), `Duplicate path: ${path}`);
+    lowerPaths.add(path.toLowerCase());
     const contents = entry.text();
     checkFile(path, contents);
     if (path === "package.json") {
