@@ -176,12 +176,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/CarlosZiegler/nitro-ui-sdk.git",
+    "url": "git+https://github.com/CarlosZiegler/nitro-blocks.git",
     "directory": "packages/nitro-blocks"
   },
   "private": false,
   "homepage": "https://nitroblocks.dev/",
   "bugs": {
-    "url": "https://github.com/CarlosZiegler/nitro-ui-sdk/issues"
+    "url": "https://github.com/CarlosZiegler/nitro-blocks/issues"
   }
 }

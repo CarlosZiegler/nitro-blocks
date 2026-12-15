@@ -88,6 +88,19 @@ test("toolchain digests match the pnpm lock and npm is verified before extractio
   }
 });
 
+test("the release workflow and npm Trusted Publishing instructions agree", () => {
+  assert.equal(release.jobs.build.if, "github.repository == 'CarlosZiegler/nitro-blocks'");
+  const guide = read("docs/RELEASING.md");
+  for (const row of [
+    "| Organization or user | `CarlosZiegler` |",
+    "| Repository | `nitro-blocks` |",
+    "| Workflow filename | `publish-kit.yml` |",
+    "| Environment | `npm-publish` |",
+  ]) {
+    assert(guide.includes(row), row);
+  }
+});
+
 test("only an annotated tag on main can build a checked archive without OIDC", () => {
   const { on, permissions, jobs } = release;
   assert.deepEqual(on, { push: { tags: ["blocks-v*.*.*"] } });

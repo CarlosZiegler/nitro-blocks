@@ -26,7 +26,7 @@ export function InfrastructureSection() {
                 <CloudScreenshot screen={screen} />
                 <details>
                   <summary>{infrastructure.agent}</summary>
-                  <pre><code>{`git clone ${kitRepositoryUrl}.git\nnpx skills add ./nitro-ui-sdk --skill ${skill}`}</code></pre>
+                  <pre><code>{`git clone ${kitRepositoryUrl}.git\nnpx skills add ./nitro-blocks --skill ${skill}`}</code></pre>
                   <blockquote>{guide.prompt}</blockquote>
                   <a className="text-link" href={href}>{infrastructure.guide}</a>
                 </details>

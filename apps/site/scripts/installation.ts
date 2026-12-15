@@ -8,7 +8,7 @@ export function installationFor(published: boolean) {
       ? []
       : [
           "mkdir -p vendor",
-          `cp ../nitro-ui-sdk/packages/${packageName}/${packageName}-${version}.tgz vendor/`,
+          `cp ../nitro-blocks/packages/${packageName}/${packageName}-${version}.tgz vendor/`,
           `npm pkg set "resolutions.${packageName}=file:${archive}"`,
         ]),
     `bun add ${published ? packageName : archive} nitro-ui-glass@0.6.1 nitro-links@0.6.1`,
