@@ -1,6 +1,6 @@
 # Install NitroUI Kit
 
-Start with a standalone NitroUI 0.3.0 app and its Bun-based native toolchain. The package exports TypeScript for the NitroUI bundler. Use the same React 19.3.0, NitroUI core, renderer and glass 0.3.0, and `nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8` that this release declares as peers. Make glass a direct app dependency so NitroUI discovers its native module. [Framework](https://nitro-ui.com) · [Framework source](https://github.com/margelo/nitro-ui)
+Start with a standalone NitroUI 0.6.1 app and its Bun-based native toolchain. The package exports TypeScript for the NitroUI bundler. Use the same React 19.3.0, NitroUI core, renderer, glass and links 0.6.1, and `nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8` that this release declares as peers. Add `nitro-ui-glass` and `nitro-links` directly to the app so NitroUI discovers both native modules. [Framework](https://nitro-ui.com) · [Framework source](https://github.com/margelo/nitro-ui)
 
 ## Install the package
 
@@ -15,7 +15,7 @@ npm pack --pack-destination /path/to/artifacts
 From your app, install the archive and prepare the native modules:
 
 ```sh
-pnpm add /path/to/artifacts/nitroui-kit-0.1.0.tgz nitro-ui-glass@0.3.0
+pnpm add /path/to/artifacts/nitroui-kit-0.1.0.tgz nitro-ui-glass@0.6.1 nitro-links@0.6.1
 bun run nitro-ui prepare
 ```
 

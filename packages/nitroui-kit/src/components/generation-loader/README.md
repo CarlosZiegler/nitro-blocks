@@ -9,7 +9,7 @@ The mosaic is a native shader (Metal on iOS, AGSL on Android 13+); the blur is a
 The npm package is in [early access](https://nitroui.zietec.dev/docs/installation/#early-access). Run this command after public release.
 
 ```sh
-bun add nitroui-kit nitro-ui-glass@0.3.0
+bun add nitroui-kit nitro-ui-glass@0.6.1 nitro-links@0.6.1
 bun run nitro-ui prepare
 ```
 

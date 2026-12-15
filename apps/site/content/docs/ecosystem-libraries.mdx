@@ -7,14 +7,14 @@ Use this matrix to identify which dependencies you can bring to a NitroUI app.
 
 **Built-in** means the SDK exposes the named capability. **Nitro package** means a separate package has a documented NitroUI path. **Portable JavaScript** means the named entry point can generally carry over if its imports and runtime APIs are available. **Community adapter** reports upstream `nitro-expo` coverage. **⚠️** marks a capability or platform that still needs a port, a replacement or validation of a prerelease integration.
 
-Most pure-JavaScript libraries carry over when their dependency graph avoids `react-native`, Expo native bindings and DOM APIs. Inspect the resolved entry point and any platform-specific imports. Use [nitro-networking](https://github.com/margelo/nitro-ui/blob/v0.3.0/packages/nitro-networking/README.md) for the documented networking surface and [nitro-hermes](https://github.com/margelo/nitro-ui/blob/v0.3.0/packages/nitro-hermes/README.md) for the JavaScript runtime. Test persistence, foreground and online signals, streaming, and any globals the library expects.
+Most pure-JavaScript libraries carry over when their dependency graph avoids `react-native`, Expo native bindings and DOM APIs. Inspect the resolved entry point and any platform-specific imports. Use [nitro-networking](https://github.com/margelo/nitro-ui/blob/v0.6.1/packages/nitro-networking/README.md) for the documented networking surface and [nitro-hermes](https://github.com/margelo/nitro-ui/blob/v0.6.1/packages/nitro-hermes/README.md) for the JavaScript runtime. Test persistence, foreground and online signals, streaming, and any globals the library expects.
 
 ## Navigation, data and storage
 
 | Purpose | Expo / React Native options | NitroUI today | Notes |
 | --- | --- | --- | --- |
-| Navigation | [Expo Router](https://docs.expo.dev/router/introduction/), [React Navigation](https://reactnavigation.org/) | Nitro package: [nitro-ui-navigation](https://github.com/margelo/nitro-ui/blob/v0.3.0/packages/nitro-ui-navigation/README.md) | Native stacks and tabs. Rebuild routes and test back gestures and restoration. |
-| Links | [expo-linking](https://docs.expo.dev/versions/v58.0.0/sdk/linking/) | Built-in: `Linking.openURL`. ⚠️ Port incoming links. | Wire initial URLs, URL events and OS association files. |
+| Navigation | [Expo Router](https://docs.expo.dev/router/introduction/), [React Navigation](https://reactnavigation.org/) | Nitro package: [nitro-ui-navigation](https://github.com/margelo/nitro-ui/blob/v0.6.1/packages/nitro-ui-navigation/README.md) | Native stacks and tabs. Rebuild routes and test back gestures and restoration. |
+| Links | [expo-linking](https://docs.expo.dev/versions/v58.0.0/sdk/linking/) | `Linking.openURL` from `nitro-links`. ⚠️ Port incoming links. | Wire initial URLs, URL events and OS association files. |
 | Server state | [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/react-native) | Portable JavaScript | Supply app-focus, connectivity and persistence adapters where needed. |
 | App state | [Zustand](https://zustand.docs.pmnd.rs/), [Jotai](https://jotai.org/), [Legend State](https://legendapp.com/open-source/state/) | Portable JavaScript for core state | Use the portable entry points and replace React Native persistence integrations. |
 | Forms and schemas | [React Hook Form](https://react-hook-form.com/), [Zod](https://zod.dev/) | Portable JavaScript | Connect fields through controlled values and events. Check focus handling on the renderer's input component. |
@@ -28,7 +28,7 @@ Most pure-JavaScript libraries carry over when their dependency graph avoids `re
 
 | Purpose | Expo / React Native options | NitroUI today | Notes |
 | --- | --- | --- | --- |
-| Motion and gestures | [Reanimated](https://docs.swmansion.com/react-native-reanimated/), [Gesture Handler](https://docs.swmansion.com/react-native-gesture-handler/), [Moti](https://moti.fyi/) | Built-in: `View.animate`, tap, pan and long press. ⚠️ Port worklet-dependent interactions. | Translate each interaction to [renderer APIs](https://github.com/margelo/nitro-ui/blob/v0.3.0/packages/nitro-ui-renderer/README.md) and test cancellation and scroll arbitration. |
+| Motion and gestures | [Reanimated](https://docs.swmansion.com/react-native-reanimated/), [Gesture Handler](https://docs.swmansion.com/react-native-gesture-handler/), [Moti](https://moti.fyi/) | Built-in: `View.animate`, tap, pan and long press. ⚠️ Port worklet-dependent interactions. | Translate each interaction to [renderer APIs](https://github.com/margelo/nitro-ui/blob/v0.6.1/packages/nitro-ui-renderer/README.md) and test cancellation and scroll arbitration. |
 | Recycled lists | [FlashList](https://shopify.github.io/flash-list/), [Legend List](https://legendapp.com/open-source/list/) | Built-in: `List` with refresh | Verify reuse, row measurement and scrolling on both hosts. [Kit lists and grids](/docs/lists-and-grids/) |
 | Images | [expo-image](https://docs.expo.dev/versions/v58.0.0/sdk/image/) | Built-in: `Image` and `ImageLoader`. ⚠️ Check cache, format and transition needs. | Use assets or load remote bytes and request images at their display size. |
 | Camera | [VisionCamera 5](https://visioncamera.margelo.com/), [expo-camera](https://docs.expo.dev/versions/v58.0.0/sdk/camera/) | ⚠️ Port needed | VisionCamera's Nitro bindings target the React Native host. Port capture separately from the native preview and frame processing. |
@@ -39,7 +39,7 @@ Most pure-JavaScript libraries carry over when their dependency graph avoids `re
 | Maps | [react-native-maps](https://github.com/react-native-maps/react-native-maps), [expo-maps](https://docs.expo.dev/versions/v58.0.0/sdk/maps/) | ⚠️ Port needed | Wrap MapKit or the Android map SDK. Connect host lifecycle, annotations and permissions. |
 | Keyboard | [Keyboard Controller](https://kirillzyusko.github.io/react-native-keyboard-controller/) | Built-in: `useKeyboardInset` and `Keyboard.dismiss()`. ⚠️ Port advanced choreography. | Test scroll-to-focus, interactive dismissal, modals and floating keyboards. |
 | Haptics | [expo-haptics](https://docs.expo.dev/versions/v58.0.0/sdk/haptics/) | Community adapter: iOS and Android. Kit controls have internal haptics. | Use a separate public app API for app-owned feedback. |
-| Backdrop effects | [expo-blur](https://docs.expo.dev/versions/v58.0.0/sdk/blur-view/) | Nitro package: [nitro-ui-glass](https://github.com/margelo/nitro-ui/blob/v0.3.0/packages/nitro-ui-glass/README.md). ⚠️ Port general blur. | Liquid Glass uses iOS 26+ with a plain fallback on older iOS and Android. |
+| Backdrop effects | [expo-blur](https://docs.expo.dev/versions/v58.0.0/sdk/blur-view/) | Nitro package: [nitro-ui-glass](https://github.com/margelo/nitro-ui/blob/v0.6.1/packages/nitro-ui-glass/README.md). ⚠️ Port general blur. | Liquid Glass uses iOS 26+ with a plain fallback on older iOS and Android. |
 
 ## Accounts, device services and delivery
 
@@ -61,7 +61,7 @@ Most pure-JavaScript libraries carry over when their dependency graph avoids `re
 
 [`nitro-expo` 0.2.0](https://github.com/huextrat/nitro-expo/tree/nitro-expo%400.2.0#compatibility), released December 3, 2026, runs supported SDK 58 module code unchanged on NitroUI 0.2 and 0.3. Its maintainer lists two modules on iOS and Android (Application and Haptics) and 24 more on iOS. Many Android npm releases still require the older React Native-based Expo Modules runtime. Coverage here reflects the maintainer's tests.
 
-Native views, SQLite, notifications, localization and Image Manipulator are unsupported by the adapter. Pin the adapter and module versions. Review its CLI and bundler patches, dependency stand-ins, install hooks, entry-point import and iOS 16.4 minimum before trying it in an app. [NitroUI native modules](https://github.com/margelo/nitro-ui/blob/v0.3.0/packages/nitro-ui-cli/README.md#native-modules)
+Native views, SQLite, notifications, localization and Image Manipulator are unsupported by the adapter. Pin the adapter and module versions. Review its CLI and bundler patches, dependency stand-ins, install hooks, entry-point import and iOS 16.4 minimum before trying it in an app. [NitroUI native modules](https://github.com/margelo/nitro-ui/blob/v0.6.1/packages/nitro-ui-cli/README.md#native-modules)
 
 ## What NitroUI and the Kit provide
 

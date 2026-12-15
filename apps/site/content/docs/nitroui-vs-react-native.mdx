@@ -12,7 +12,7 @@ React components, JSX, hooks, contexts, and state and data logic carry over when
 
 ## What changes
 
-NitroUI's renderer mounts UIKit and Android views directly through `nitro-core`. In a Release build, Static Hermes compiles React, its reconciler and the NitroUI renderer ahead of time to native code. Your application code loads separately as Hermes bytecode. React Native's New Architecture uses Fabric and TurboModules over JSI. NitroUI has its own view and module contracts and does without the React Native bridge, Fabric and TurboModules. A dependency on a React Native host view or module changes the porting scope. Measure startup and frame times on a representative Release build. [NitroUI CLI architecture](https://github.com/margelo/nitro-ui/blob/v0.3.0/packages/nitro-ui-cli/README.md#builds) · [React Native architecture](https://reactnative.dev/architecture/landing-page)
+NitroUI's renderer mounts UIKit and Android views directly through `nitro-core`. In a Release build, Static Hermes compiles React, its reconciler and the NitroUI renderer ahead of time to native code. Your application code loads separately as Hermes bytecode. React Native's New Architecture uses Fabric and TurboModules over JSI. NitroUI has its own view and module contracts and does without the React Native bridge, Fabric and TurboModules. A dependency on a React Native host view or module changes the porting scope. Measure startup and frame times on a representative Release build. [NitroUI CLI architecture](https://github.com/margelo/nitro-ui/blob/v0.6.1/packages/nitro-ui-cli/README.md#builds) · [React Native architecture](https://reactnative.dev/architecture/landing-page)
 
 
 | Area | NitroUI | React Native / Expo |
@@ -25,7 +25,7 @@ NitroUI's renderer mounts UIKit and Android views directly through `nitro-core`.
 | Library ecosystem | Reuse portable JavaScript and compatible Nitro packages. Check native integrations individually. | The [React Native Directory](https://reactnative.directory/) and [Expo SDK reference](https://docs.expo.dev/versions/v58.0.0/) catalog native integrations. |
 | Maturity | An early framework. Check SDK pins, host support and device coverage before committing to a port. | An established ecosystem with a published [release policy](https://reactnative.dev/docs/releases/versioning-policy) and a wider range of maintained integrations. |
 
-Expo Go, EAS and config plugins have no direct counterparts in NitroUI. Use the CLI for local development, own Xcode capabilities and Gradle configuration in the permanent projects, and opt into build submission and OTA tooling separately. [Expo development builds](https://docs.expo.dev/develop/development-builds/introduction/) · [Expo Continuous Native Generation](https://docs.expo.dev/workflow/continuous-native-generation/) · [NitroUI native modules](https://github.com/margelo/nitro-ui/blob/v0.3.0/packages/nitro-ui-cli/README.md#native-modules)
+Expo Go, EAS and config plugins have no direct counterparts in NitroUI. Use the CLI for local development, own Xcode capabilities and Gradle configuration in the permanent projects, and opt into build submission and OTA tooling separately. [Expo development builds](https://docs.expo.dev/develop/development-builds/introduction/) · [Expo Continuous Native Generation](https://docs.expo.dev/workflow/continuous-native-generation/) · [NitroUI native modules](https://github.com/margelo/nitro-ui/blob/v0.6.1/packages/nitro-ui-cli/README.md#native-modules)
 
 ## Which to choose
 
@@ -33,4 +33,4 @@ Choose NitroUI when you want its native view model and Static Hermes Release spl
 
 Choose React Native with Expo when Expo Go or development builds, SDK modules, config plugins or EAS cover the workflow you want. React Native without Expo is also an option when the React Native library ecosystem and direct ownership of Xcode and Gradle are your main requirements.
 
-[Check your dependencies](/docs/ecosystem-libraries/) · [NitroUI native modules](https://github.com/margelo/nitro-ui/blob/v0.3.0/packages/nitro-ui-cli/README.md#native-modules)
+[Check your dependencies](/docs/ecosystem-libraries/) · [NitroUI native modules](https://github.com/margelo/nitro-ui/blob/v0.6.1/packages/nitro-ui-cli/README.md#native-modules)

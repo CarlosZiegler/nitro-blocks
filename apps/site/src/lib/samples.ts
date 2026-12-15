@@ -19,7 +19,7 @@ export function Notifications() {
   );
 }`;
 
-export const install = `bun add ${packageName} nitro-ui-glass@0.3.0
+export const install = `bun add ${packageName} nitro-ui-glass@0.6.1 nitro-links@0.6.1
 bun run nitro-ui prepare`;
 
 export const shipSamples = {
