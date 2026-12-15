@@ -25,7 +25,7 @@
     "react": "19.3.0"
   },
   "devDependencies": {
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.3",
     "nitro-ota": "link:../nitro-ota",
     "nitroui-kit": "link:../nitroui-kit",
     "typescript": "7.0.2"
