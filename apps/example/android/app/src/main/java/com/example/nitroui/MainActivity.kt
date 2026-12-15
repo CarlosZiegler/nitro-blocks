@@ -12,8 +12,8 @@ import java.io.File
 class MainActivity : NitroActivity() {
   private var nightMode = Configuration.UI_MODE_NIGHT_UNDEFINED
 
-  override fun resolveReleaseBundleFile(): File {
-    val file = NitroOtaRuntime.selectReleaseBundle() ?: super.resolveReleaseBundleFile()
+  override fun resolveReleaseBundleFile(): File? {
+    val file = NitroOtaRuntime.selectReleaseBundle()
     NitroObserveRuntime.bundleSelected(NitroOtaRuntime.launchUpdateId, NitroOtaRuntime.launchBundleSha256)
     return file
   }

@@ -17,8 +17,8 @@ The pinned bundler patch records the exact Static Hermes split ID on the last
 line of the generated C file and returns that ID from
 `bundleStaticApplication`, which uses the same split and compiles only HBC.
 The bundler, runtime and renderer patches live in the root `patches/` folder,
-are registered in `pnpm-workspace.yaml` and target NitroUI 0.3.0. Upstream
-0.3.0 still has no Release bundle selection hook, so the runtime patch remains
+are registered in `pnpm-workspace.yaml` and target NitroUI 0.6.1. Upstream
+0.6.1 still has no Release bundle selection hook, so the runtime patch remains
 the source of `releaseBundleURL(embeddedURL:)`, `resolveReleaseBundleFile()`
 and `releaseBundleDidFail()`.
 Run this function with the example app root as the working directory. Both
@@ -29,7 +29,7 @@ working-directory-relative inputs in its Static Hermes split.
 over the canonical JSON map of relative input paths to their digests.
 The entries cover the SDK package manifests and Nitro version, discovered
 modules, app native sources and project settings, and workspace patches.
-The prepared module list includes ExampleSupport, NitroGlass and KitControls.
+The prepared module list includes ExampleSupport, NitroLinks, NitroGlass and KitControls.
 App build and marketing numbers, ordinary TypeScript sources and checkout
 paths are outside the fingerprint.
 

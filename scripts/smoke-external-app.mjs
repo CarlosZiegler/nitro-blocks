@@ -298,6 +298,7 @@ async function main() {
   const pkg = JSON.parse(await readFile(path.join(kit, "package.json"), "utf8"));
   const nitroUIVersion = pkg.peerDependencies["nitro-ui-renderer"];
   const glassVersion = pkg.peerDependencies["nitro-ui-glass"];
+  const linksVersion = pkg.peerDependencies["nitro-links"];
   if (options.platform === "ios") await run("agent-device", ["--version"], root);
   const installationGuide = await readFile(
     path.join(root, "apps/site/content/docs/installation.mdx"),
@@ -323,7 +324,7 @@ async function main() {
     const archive = (await readdir(scratch)).find((file) => file.endsWith(".tgz"));
     assert(archive, "npm pack did not produce an archive");
     await run("bunx", [`create-nitro-ui@${nitroUIVersion}`, appName], scratch);
-    await run("bun", ["add", path.join(scratch, archive), `nitro-ui-glass@${glassVersion}`], app);
+    await run("bun", ["add", path.join(scratch, archive), `nitro-ui-glass@${glassVersion}`, `nitro-links@${linksVersion}`], app);
     const nitro = (...args) => run("bun", ["run", "nitro-ui", ...args], app);
     await nitro("prepare");
     assert.match(await readFile(path.join(app, ".nitro/app/Package.swift"), "utf8"), /KitControls/);

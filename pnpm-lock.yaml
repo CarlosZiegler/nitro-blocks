@@ -162,15 +162,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  nitro-core: 1.0.0-alpha.nightly.138.g43e09c161101
-  nitrogen: 1.0.0-alpha.nightly.138.g43e09c161101
-
 patchedDependencies:
-  nitro-ui-bundler@0.3.0: ac22606519a6856ae22151a188bc79f2355ffe4c48b3aa751c62ba9f80a347cb
-  nitro-ui-glass@0.3.0: c4b0f7e94f042227da0114b8680611f8eab0191ee322b6148ce337d71044e34e
-  nitro-ui-renderer@0.3.0: 704593087141722f81abd7f1d0d0e447183920f6af4fc8bab5a37abcadfdc891
-  nitro-ui-runtime@0.3.0: be8681e9d7a03b2960ee8841920f6606cee4204ef735cc3a519312247828dc04
+  nitro-ui-bundler@0.6.1: 55f42be528af1867c897747bca8b5fd0b049656b304ef303b72a8a8e301f39b5
+  nitro-ui-glass@0.6.1: 8933f5445a3fb655354c0473bbf529c9672ea948f28fe8cb10908c5abbaeea48
+  nitro-ui-renderer@0.6.1: 747edaa1b6e8b651fa4813493c641f56ad3e402f591ee6753c1028620284bbd0
+  nitro-ui-runtime@0.6.1: 63b5560fb0f05e7dc15c34a53389878cac9af697477144986ec69cc5662f12ca
 
 importers:
 
@@ -191,6 +187,9 @@ importers:
       nitro-foldable:
         specifier: workspace:*
         version: link:../../packages/nitro-foldable
+      nitro-links:
+        specifier: 0.6.1
+        version: 0.6.1
       nitro-observe:
         specifier: workspace:*
         version: link:../../packages/nitro-observe
@@ -201,20 +200,20 @@ importers:
         specifier: workspace:*
         version: link:../../packages/nitro-ota-ui
       nitro-ui-cli:
-        specifier: 0.3.0
-        version: 0.3.0(@oxc-project/types@0.160.0)(@types/node@26.6.12)(@types/react@19.3.3)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+        specifier: 0.6.1
+        version: 0.6.1(@oxc-project/types@0.160.0)(@types/react@19.3.3)
       nitro-ui-core:
-        specifier: 0.3.0
-        version: 0.3.0
+        specifier: 0.6.1
+        version: 0.6.1
       nitro-ui-glass:
-        specifier: 0.3.0
-        version: 0.3.0(patch_hash=c4b0f7e94f042227da0114b8680611f8eab0191ee322b6148ce337d71044e34e)(@types/react@19.3.3)
+        specifier: 0.6.1
+        version: 0.6.1(patch_hash=8933f5445a3fb655354c0473bbf529c9672ea948f28fe8cb10908c5abbaeea48)(@types/react@19.3.3)
       nitro-ui-navigation:
-        specifier: 0.3.0
-        version: 0.3.0(@types/react@19.3.3)
+        specifier: 0.6.1
+        version: 0.6.1(@types/react@19.3.3)
       nitro-ui-renderer:
-        specifier: 0.3.0
-        version: 0.3.0(patch_hash=704593087141722f81abd7f1d0d0e447183920f6af4fc8bab5a37abcadfdc891)(@types/react@19.3.3)
+        specifier: 0.6.1
+        version: 0.6.1(patch_hash=747edaa1b6e8b651fa4813493c641f56ad3e402f591ee6753c1028620284bbd0)(@types/react@19.3.3)
       nitroui-kit:
         specifier: workspace:*
         version: link:../../packages/nitroui-kit
@@ -229,8 +228,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/nitro-ship
       nitro-ui-harness:
-        specifier: 0.3.0
-        version: 0.3.0(@oxc-project/types@0.160.0)(@types/node@26.6.12)(@types/react@19.3.3)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+        specifier: 0.6.1
+        version: 0.6.1(@oxc-project/types@0.160.0)(@types/react@19.3.3)
       typescript:
         specifier: 7.0.2
         version: 7.0.2
@@ -238,8 +237,8 @@ importers:
   apps/example/Modules/ExampleSupport:
     dependencies:
       nitro-core:
-        specifier: 1.0.0-alpha.nightly.138.g43e09c161101
-        version: 1.0.0-alpha.nightly.138.g43e09c161101
+        specifier: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+        version: 1.0.0-alpha.nightly.137.gd4793c40b8b8
 
   apps/nitro-cloud:
     dependencies:
@@ -479,8 +478,8 @@ importers:
   packages/nitro-foldable:
     dependencies:
       nitro-core:
-        specifier: 1.0.0-alpha.nightly.138.g43e09c161101
-        version: 1.0.0-alpha.nightly.138.g43e09c161101
+        specifier: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+        version: 1.0.0-alpha.nightly.137.gd4793c40b8b8
     devDependencies:
       '@types/bun':
         specifier: 1.4.5
@@ -498,8 +497,8 @@ importers:
   packages/nitro-observe:
     dependencies:
       nitro-core:
-        specifier: 1.0.0-alpha.nightly.138.g43e09c161101
-        version: 1.0.0-alpha.nightly.138.g43e09c161101
+        specifier: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+        version: 1.0.0-alpha.nightly.137.gd4793c40b8b8
     devDependencies:
       nitro-cloud-contract:
         specifier: link:../nitro-cloud-contract
@@ -508,8 +507,8 @@ importers:
   packages/nitro-ota:
     dependencies:
       nitro-core:
-        specifier: 1.0.0-alpha.nightly.138.g43e09c161101
-        version: 1.0.0-alpha.nightly.138.g43e09c161101
+        specifier: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+        version: 1.0.0-alpha.nightly.137.gd4793c40b8b8
 
   packages/nitro-ota-publish:
     devDependencies:
@@ -541,8 +540,8 @@ importers:
   packages/nitro-ota-ui:
     dependencies:
       nitro-ui-renderer:
-        specifier: 0.3.0
-        version: 0.3.0(patch_hash=704593087141722f81abd7f1d0d0e447183920f6af4fc8bab5a37abcadfdc891)(@types/react@19.3.3)
+        specifier: 0.6.1
+        version: 0.6.1(patch_hash=747edaa1b6e8b651fa4813493c641f56ad3e402f591ee6753c1028620284bbd0)(@types/react@19.3.3)
       react:
         specifier: 19.3.0
         version: 19.3.0
@@ -585,17 +584,20 @@ importers:
   packages/nitroui-kit:
     dependencies:
       nitro-core:
-        specifier: 1.0.0-alpha.nightly.138.g43e09c161101
-        version: 1.0.0-alpha.nightly.138.g43e09c161101
+        specifier: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+        version: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+      nitro-links:
+        specifier: 0.6.1
+        version: 0.6.1
       nitro-ui-core:
-        specifier: 0.3.0
-        version: 0.3.0
+        specifier: 0.6.1
+        version: 0.6.1
       nitro-ui-glass:
-        specifier: 0.3.0
-        version: 0.3.0(patch_hash=c4b0f7e94f042227da0114b8680611f8eab0191ee322b6148ce337d71044e34e)(@types/react@19.3.3)
+        specifier: 0.6.1
+        version: 0.6.1(patch_hash=8933f5445a3fb655354c0473bbf529c9672ea948f28fe8cb10908c5abbaeea48)(@types/react@19.3.3)
       nitro-ui-renderer:
-        specifier: 0.3.0
-        version: 0.3.0(patch_hash=704593087141722f81abd7f1d0d0e447183920f6af4fc8bab5a37abcadfdc891)(@types/react@19.3.3)
+        specifier: 0.6.1
+        version: 0.6.1(patch_hash=747edaa1b6e8b651fa4813493c641f56ad3e402f591ee6753c1028620284bbd0)(@types/react@19.3.3)
       react:
         specifier: 19.3.0
         version: 19.3.0
@@ -610,8 +612,8 @@ importers:
         specifier: link:../nitro-foldable
         version: link:../nitro-foldable
       nitrogen:
-        specifier: 1.0.0-alpha.nightly.138.g43e09c161101
-        version: 1.0.0-alpha.nightly.138.g43e09c161101
+        specifier: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+        version: 1.0.0-alpha.nightly.137.gd4793c40b8b8
       typescript:
         specifier: 7.0.2
         version: 7.0.2
@@ -2543,22 +2545,6 @@ packages:
   '@ungap/structured-clone@1.4.0':
     resolution: {integrity: sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==}
 
-  '@vitejs/plugin-react@6.3.0':
-    resolution: {integrity: sha512-H9E955aVvD2F4zNHCw4eIZbIfF6xKldlh7MNu+hSU7xwQzh65lI/N+CJWqmfhi0PEjDXIt/H7T7J/4wU63KJiw==}
-    engines: {node: ^20.19.0 || >=22.12.0}
-    peerDependencies:
-      '@rolldown/plugin-babel': ^0.1.7 || ^0.2.0 || ^0.3.0
-      babel-plugin-react-compiler: ^1.0.0
-      oxc-transform-react: '>=0.152.0 <0.157.0'
-      vite: ^8.0.0
-    peerDependenciesMeta:
-      '@rolldown/plugin-babel':
-        optional: true
-      babel-plugin-react-compiler:
-        optional: true
-      oxc-transform-react:
-        optional: true
-
   '@vitejs/plugin-react@6.3.1':
     resolution: {integrity: sha512-kYc/mQZ8hnpFXNJXdrbm6kUbLya+V+Q5o3V2j06tR+4lVSyY9Pgx0eBw+eYTVseNUiMY2hr/3PM/EHVOYNKuHw==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -3774,68 +3760,76 @@ packages:
       react: ^16.8 || ^17 || ^18 || ^19 || ^19.0.0-rc
       react-dom: ^16.8 || ^17 || ^18 || ^19 || ^19.0.0-rc
 
-  nitro-core@1.0.0-alpha.nightly.138.g43e09c161101:
-    resolution: {integrity: sha512-PTOpc4jUIzfsyWUWJgXT+3of9xqbOBCenS6dkhrEmYPvHsZ+VKMK61RO+ph38UKVZLAd/zLij3uh2ZU0g1AtYQ==}
+  nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8:
+    resolution: {integrity: sha512-9qahcBuzPx+yhhtL4whV798AQ3XtaI5aFUPGE59dNHIT6UDHxGb2jq1BhVNPIGP8wFKd724nIL8KW5fAmWb/jA==}
 
-  nitro-hermes-darwin-arm64@0.0.0-g26fbb82fad39d9d06901adb1d6d630dacc84c877.b3bb940fc2ef06cd7:
-    resolution: {integrity: sha512-WmGA+RpcyhmuXWI0xVj3UNZ64lMTrcaqj78XslMubaOLiVbOlTnO19iF9+VeNUP4D63Ma//SdxUyEWWz+a9PSA==}
+  nitro-hermes-darwin-arm64@0.0.0-g563b73fc868409b3b59ca77278b9fad963e507aa.bd8fa4c217e528a82:
+    resolution: {integrity: sha512-WCnFFyafRFNrZIBbtflKf0GyxVvmvZK5mAju3JC7NdWys0Ncy/0yuPHdo6Rj7zJulKD7XnzjfmOX0LrbBInrtw==}
     cpu: [arm64]
     os: [darwin]
 
-  nitro-hermes-linux-x64@0.0.0-g26fbb82fad39d9d06901adb1d6d630dacc84c877.b3bb940fc2ef06cd7:
-    resolution: {integrity: sha512-e/b8Cg4tb66oOKm3JEseHkF8ELI1MLBvX0enTHyTNFO1Hd879hhHmlLgV5UBd958ZwlNfFQ1Wr0kUJ78p4Vd0Q==}
+  nitro-hermes-darwin-x64@0.0.0-g563b73fc868409b3b59ca77278b9fad963e507aa.bd8fa4c217e528a82:
+    resolution: {integrity: sha512-AJ4khhmC+6J0ZM54ZZIqnAj5koGEnf/fUJvRATe6BNYGPUFsByCOqSC+hj40zc63JoSnlAGpkn4JRVonEA0vtQ==}
+    cpu: [x64]
+    os: [darwin]
+
+  nitro-hermes-linux-x64@0.0.0-g563b73fc868409b3b59ca77278b9fad963e507aa.bd8fa4c217e528a82:
+    resolution: {integrity: sha512-9Bm20wH++UBmLyfw+KfcZ7D/91dc2WB7m8d33m3njo9VV+7rkBihR3q2baZqOT6LcyYrj1+DFRz3MHoIvs58AA==}
     cpu: [x64]
     os: [linux]
 
-  nitro-hermes-windows64@0.0.0-g26fbb82fad39d9d06901adb1d6d630dacc84c877.b3bb940fc2ef06cd7:
-    resolution: {integrity: sha512-cUx2bJ+AeRmqxtcVounaWB2mx6WTte0+s9DaoNQtUb4soJJtZfhG1XWv2j9Ke/eh4uN7ad+cSe4WO9hRa7RtsA==}
+  nitro-hermes-windows64@0.0.0-g563b73fc868409b3b59ca77278b9fad963e507aa.bd8fa4c217e528a82:
+    resolution: {integrity: sha512-1xSK00svkf73g9PaBay+kTJ7GJv5ai04yZSYfawnTV/H6sy1lyyHH5UmQrrntzeIDiQi4qynFHmIo3WP7oeL7Q==}
     cpu: [x64]
     os: [win32]
 
-  nitro-hermes@0.3.0:
-    resolution: {integrity: sha512-FGUQ/kkgs+b/pc6DYxNXJEfGKDogyn7c1SL3Yf1fGZpupg3E1yQIhr+HO2hvta+9znlyO9MF6gBlXSiWVHaSyA==}
+  nitro-hermes@0.6.1:
+    resolution: {integrity: sha512-N+F12LyoWkDe2F3bD6jHNoN1jEEp+YS8R4Gcix5p+su2OrFIzrKlSnMFnF7QbS7PZVxET36/yc1VrRAW4RzN8A==}
     cpu: [arm64, x64]
     os: [darwin, linux, win32]
 
-  nitro-networking@0.3.0:
-    resolution: {integrity: sha512-sdSaHV0ey6v80WbwilxNxSdt5YtLErzzInOTjvyA0c5SXU2JJ7aG5oqTiYkz1xoDNZhxYpfYwW1RoH1jSxmVyQ==}
+  nitro-links@0.6.1:
+    resolution: {integrity: sha512-Nld07qYyklIlZSZSb4x/y2TkhgQi2RKn0mGrr54EGWAhh1gXQSTVwunIvLBUiIdd5JcecnkA8gOEBzOovkJPhg==}
 
-  nitro-ui-bundler@0.3.0:
-    resolution: {integrity: sha512-8gi7sUu2tE4OlgR5IkCETgT30840wEKJ1qnNQV6w+POc3TDrKtGQQADhUNShnObu4gqtxOsISceTQoKVdBCo5w==}
+  nitro-networking@0.6.1:
+    resolution: {integrity: sha512-dKLbFgsE8gcjRfUBe56OtB1mgkpS9yYYTpNgJZ+AhZystWXrZR1tteXq1uRsO1tBlwYVzXh5vt5cI/KGtS9Mig==}
 
-  nitro-ui-cli@0.3.0:
-    resolution: {integrity: sha512-+k0xwMh8qyzdil1/6YlywDNrjIKKNKsnYCehuIhQ2P4kRqqhhGLhbTQ88boDmBvLzFHX6pSRT/bl+LErkaFC8g==}
+  nitro-ui-bundler@0.6.1:
+    resolution: {integrity: sha512-1smjC6xykl30m18nYyJBn0qCUjomf2aYxkiocHvC+0/VfGTCvsjD+jpZlLmqzzmcuziStfMkZSD21kIowThdrQ==}
+
+  nitro-ui-cli@0.6.1:
+    resolution: {integrity: sha512-ZMq1wweIs/tkzr6DJtJWqUz5Ufap0uv/giAVZ1QuXeAIRHTza+X+EGzBvyOhf1wFrkmGWa8iJFQPaAvqAcw46g==}
     hasBin: true
 
-  nitro-ui-core@0.3.0:
-    resolution: {integrity: sha512-YYS5Y/zgC9geXHI299I6QhCCleMZvNg/L2DJT7kSeSSLfIuWttqwqnVLFyz81HRgGdUKuEcMoJ13ES+oghDwbw==}
+  nitro-ui-core@0.6.1:
+    resolution: {integrity: sha512-HXGvw6Or6r49YpyDOv7uyKMo03yvzOnwYQgDk/4iDxAo6jj1cyjMYT0uRxqDGMnPLa9b/UGYWGv9CgEHTvRL9A==}
 
-  nitro-ui-dev@0.3.0:
-    resolution: {integrity: sha512-3v9IN/LWSaH8tEHW6t8ZCEQ0s60fK4UJ8AAOral8qlKy5QQGOtgKg8ttpiCwZgCokkJe8HHoZij8mYvTzmYfVw==}
+  nitro-ui-dev@0.6.1:
+    resolution: {integrity: sha512-zO1BpdO2Ypz6jIHeIxKX6ZQu99ucbEjvxmyaLE/5Llcxd2rIDpLldQaEiziQd0zLVHrMwwGEYSY6v6VghjCjyg==}
 
-  nitro-ui-glass@0.3.0:
-    resolution: {integrity: sha512-Ij62lR6GtXrqHVT3txuNzCSTqG3gkQf/yvtVBofotXgVV0F9TPx07O0AfNWxdnDGGcbaLxz99O+htgS9bIlaAQ==}
+  nitro-ui-glass@0.6.1:
+    resolution: {integrity: sha512-jq2Yb9yNQj/vklCKl5e/n/5A7l8EYTv1uSa1yVnJ6Pg7Hx6zP8KdaobU5aicP7XIQV1/WxlZ2SLj4VjEa0kT5Q==}
 
-  nitro-ui-harness@0.3.0:
-    resolution: {integrity: sha512-+WS9DAqtsZhyh3p+SYyp21icM98AjmI5/tLPqBsJeA1GoryVQ+R+ZwwRH3re1EiN1xXrNyPc4amgMX1iIIgPbg==}
+  nitro-ui-harness@0.6.1:
+    resolution: {integrity: sha512-GonbSvF8X3dSuJQp6+GmMHp07CveGOuRC8/QV7Gm+34qLzi0O5wejSY1qDJr3RYIapdwJ5LXRmXXkOOqcRvvsQ==}
 
-  nitro-ui-layout-starlight@0.3.0:
-    resolution: {integrity: sha512-qaKmzONiln+KyhSaHGR41+yVT/ooaTZCRMPAnV5dHfHm8DxMhzDAGm0XnaqtKejJZt7AngNQaWBTo0pFfjWSVQ==}
+  nitro-ui-layout-starlight@0.6.1:
+    resolution: {integrity: sha512-NU6X0pK4EVjqwr3yVEEQciC8dFcIlZt4GD5Yv7oBOSkxzuDv1HJ8p/eQK/8oa5zpPFajDdSqsRixbGsy8+zwQQ==}
 
-  nitro-ui-layout@0.3.0:
-    resolution: {integrity: sha512-zKSXK8Svb97YZS8yFdueKotVzE4cUe0thzGr31/ZS5jdu39bf41QzwV56M+z8YRZPphbNiFxvC+zvOsnSe4Kfw==}
+  nitro-ui-layout@0.6.1:
+    resolution: {integrity: sha512-ZuVb+3DVM31lovR8Cr2Yd3vrsL7X0zba8hMUh1ZybLZ1p6Ml/984qhL3jLbR9RR6Ey7TbmNxJTNOBmf2YxtWYw==}
 
-  nitro-ui-navigation@0.3.0:
-    resolution: {integrity: sha512-wjkcXmkAecBx1LOyeLH82gJZmYc0T5W7mdLNk+veW+cHmPaTtlX9xBCAF32vvopdc+Wb+spiWR3s3gfibe+HYg==}
+  nitro-ui-navigation@0.6.1:
+    resolution: {integrity: sha512-NuNjPHZn4H5X3pb96dRbbqCKb4jGLI0UqiCL9a2mCXjLIumetBv4faEr5rsHdK/MRWu2Oa+70dvJISb8dIW/JA==}
 
-  nitro-ui-renderer@0.3.0:
-    resolution: {integrity: sha512-12FmDUAehxJqRpDS/GedThOEi7bPbEHWjJ6Lt/BpFXnBPid69xrjPyf04W1c1FohUvnYdCoKHaNsvdF3Comvjg==}
+  nitro-ui-renderer@0.6.1:
+    resolution: {integrity: sha512-ues6RPe7cGpzV914Rn90s089WmI2gF4zdle1beruZHhfIGOpUQFGPApkDRFMSpR9sBsnZ2Z3p6ZH2RIRQNalUg==}
 
-  nitro-ui-runtime@0.3.0:
-    resolution: {integrity: sha512-+Sz0dsM21m+blTlVXQ9ccrFWt8S67CLLhcgXs6DXPlsLR+I+eFSukKx4UpmCXRKUctrfMdDXbRsOhwkaFROPvA==}
+  nitro-ui-runtime@0.6.1:
+    resolution: {integrity: sha512-hM+RYhwbZXyuGpeG6anRzpthFWKUx6wdSGY0+B+Kxz2p0ZLg4hayYyxYRq5YdnFedeqZFC0FwuRrh6E6C2GC4w==}
 
-  nitrogen@1.0.0-alpha.nightly.138.g43e09c161101:
-    resolution: {integrity: sha512-cFf+u0MQqy7e1uipRBoipkYVHMxN8KaB2LUs/9G0BHQPMZJu7KjVt7t1moPicBtrMPfZPDW/aClpUylYfNDpkA==}
+  nitrogen@1.0.0-alpha.nightly.137.gd4793c40b8b8:
+    resolution: {integrity: sha512-U+/MugSAIfM55gzXCFyND9vb2c4FCOWROr/TlYEHE3Bt+55lXmxEFsmK/ohdGL3n7jiDrrWcR2gf7uf55C9eHw==}
     hasBin: true
 
   node-domexception@1.0.0:
@@ -4414,49 +4408,6 @@ packages:
 
   vfile@6.0.3:
     resolution: {integrity: sha512-KzIbH/9tXat2u30jf+smMwFCsno4wHVdNmzFyL+T/L3UGqqk6JKfVqOFOZEpZSHADH1k40ab6NUIXZq422ov3Q==}
-
-  vite@8.4.0:
-    resolution: {integrity: sha512-X2nUJg+9cutlz3hzqyO6p+WTwk9H257DjwAEf9EQYUFrQbDItmetadi9gYmb+l7VDy4r3VXLUnmLTwuPmzejDw==}
-    engines: {node: ^20.19.0 || >=22.12.0}
-    hasBin: true
-    peerDependencies:
-      '@types/node': ^20.19.0 || >=22.12.0
-      '@vitejs/devtools': ^0.7.1 || ^0.8.0
-      esbuild: ^0.27.0 || ^0.28.0
-      jiti: '>=1.21.0'
-      less: ^4.0.0
-      sass: ^1.70.0
-      sass-embedded: ^1.70.0
-      stylus: '>=0.54.8'
-      sugarss: ^5.0.0
-      terser: ^5.16.0
-      tsx: ^4.8.1
-      yaml: ^2.4.2
-    peerDependenciesMeta:
-      '@types/node':
-        optional: true
-      '@vitejs/devtools':
-        optional: true
-      esbuild:
-        optional: true
-      jiti:
-        optional: true
-      less:
-        optional: true
-      sass:
-        optional: true
-      sass-embedded:
-        optional: true
-      stylus:
-        optional: true
-      sugarss:
-        optional: true
-      terser:
-        optional: true
-      tsx:
-        optional: true
-      yaml:
-        optional: true
 
   vite@8.4.2:
     resolution: {integrity: sha512-d4dCHvfwICKgIMhjM/z7jeDck0b8i/Wx+gXXKNPeJ/kWiwssd8b0euHVSV1AXPJfnT/WcTIaxsueWBemexUpzw==}
@@ -6273,13 +6224,6 @@ snapshots:
 
   '@ungap/structured-clone@1.4.0': {}
 
-  '@vitejs/plugin-react@6.3.0(oxc-transform-react@0.156.0)(vite@8.4.0(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
-    dependencies:
-      '@rolldown/pluginutils': 1.1.1
-      vite: 8.4.0(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
-    optionalDependencies:
-      oxc-transform-react: 0.156.0
-
   '@vitejs/plugin-react@6.3.1(oxc-transform-react@0.156.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
@@ -7723,183 +7667,149 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  nitro-core@1.0.0-alpha.nightly.138.g43e09c161101: {}
+  nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8: {}
 
-  nitro-hermes-darwin-arm64@0.0.0-g26fbb82fad39d9d06901adb1d6d630dacc84c877.b3bb940fc2ef06cd7:
+  nitro-hermes-darwin-arm64@0.0.0-g563b73fc868409b3b59ca77278b9fad963e507aa.bd8fa4c217e528a82:
     optional: true
 
-  nitro-hermes-linux-x64@0.0.0-g26fbb82fad39d9d06901adb1d6d630dacc84c877.b3bb940fc2ef06cd7:
+  nitro-hermes-darwin-x64@0.0.0-g563b73fc868409b3b59ca77278b9fad963e507aa.bd8fa4c217e528a82:
     optional: true
 
-  nitro-hermes-windows64@0.0.0-g26fbb82fad39d9d06901adb1d6d630dacc84c877.b3bb940fc2ef06cd7:
+  nitro-hermes-linux-x64@0.0.0-g563b73fc868409b3b59ca77278b9fad963e507aa.bd8fa4c217e528a82:
     optional: true
 
-  nitro-hermes@0.3.0:
+  nitro-hermes-windows64@0.0.0-g563b73fc868409b3b59ca77278b9fad963e507aa.bd8fa4c217e528a82:
+    optional: true
+
+  nitro-hermes@0.6.1:
     optionalDependencies:
-      nitro-hermes-darwin-arm64: 0.0.0-g26fbb82fad39d9d06901adb1d6d630dacc84c877.b3bb940fc2ef06cd7
-      nitro-hermes-linux-x64: 0.0.0-g26fbb82fad39d9d06901adb1d6d630dacc84c877.b3bb940fc2ef06cd7
-      nitro-hermes-windows64: 0.0.0-g26fbb82fad39d9d06901adb1d6d630dacc84c877.b3bb940fc2ef06cd7
+      nitro-hermes-darwin-arm64: 0.0.0-g563b73fc868409b3b59ca77278b9fad963e507aa.bd8fa4c217e528a82
+      nitro-hermes-darwin-x64: 0.0.0-g563b73fc868409b3b59ca77278b9fad963e507aa.bd8fa4c217e528a82
+      nitro-hermes-linux-x64: 0.0.0-g563b73fc868409b3b59ca77278b9fad963e507aa.bd8fa4c217e528a82
+      nitro-hermes-windows64: 0.0.0-g563b73fc868409b3b59ca77278b9fad963e507aa.bd8fa4c217e528a82
 
-  nitro-networking@0.3.0:
+  nitro-links@0.6.1:
+    dependencies:
+      nitro-core: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+
+  nitro-networking@0.6.1:
     dependencies:
       event-target-shim: 5.0.1
-      nitro-core: 1.0.0-alpha.nightly.138.g43e09c161101
+      nitro-core: 1.0.0-alpha.nightly.137.gd4793c40b8b8
       web-streams-polyfill: 4.2.0
 
-  nitro-ui-bundler@0.3.0(patch_hash=ac22606519a6856ae22151a188bc79f2355ffe4c48b3aa751c62ba9f80a347cb)(@oxc-project/types@0.160.0)(@types/node@26.6.12)(@types/react@19.3.3)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1):
+  nitro-ui-bundler@0.6.1(patch_hash=55f42be528af1867c897747bca8b5fd0b049656b304ef303b72a8a8e301f39b5)(@oxc-project/types@0.160.0)(@types/react@19.3.3):
     dependencies:
-      '@vitejs/plugin-react': 6.3.0(oxc-transform-react@0.156.0)(vite@8.4.0(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       launch-editor: 2.14.2
-      nitro-hermes: 0.3.0
-      nitro-networking: 0.3.0
-      nitro-ui-core: 0.3.0
-      nitro-ui-dev: 0.3.0
-      nitro-ui-renderer: 0.3.0(patch_hash=704593087141722f81abd7f1d0d0e447183920f6af4fc8bab5a37abcadfdc891)(@types/react@19.3.3)
-      nitro-ui-runtime: 0.3.0(patch_hash=be8681e9d7a03b2960ee8841920f6606cee4204ef735cc3a519312247828dc04)
+      nitro-hermes: 0.6.1
+      nitro-networking: 0.6.1
+      nitro-ui-core: 0.6.1
+      nitro-ui-dev: 0.6.1
+      nitro-ui-renderer: 0.6.1(patch_hash=747edaa1b6e8b651fa4813493c641f56ad3e402f591ee6753c1028620284bbd0)(@types/react@19.3.3)
+      nitro-ui-runtime: 0.6.1(patch_hash=63b5560fb0f05e7dc15c34a53389878cac9af697477144986ec69cc5662f12ca)
       oxc-transform-react: 0.156.0
       oxc-walker: 1.1.1(@oxc-project/types@0.160.0)(rolldown@1.3.4)
       react-refresh: 0.19.0
       rolldown: 1.3.4
       shiki: 4.6.1
-      vite: 8.4.0(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+      source-map-js: 1.3.0
     transitivePeerDependencies:
       - '@oxc-project/types'
-      - '@rolldown/plugin-babel'
-      - '@types/node'
       - '@types/react'
-      - '@vitejs/devtools'
-      - babel-plugin-react-compiler
-      - esbuild
-      - jiti
-      - less
       - oxc-parser
-      - sass
-      - sass-embedded
-      - stylus
-      - sugarss
-      - terser
-      - tsx
-      - yaml
 
-  nitro-ui-cli@0.3.0(@oxc-project/types@0.160.0)(@types/node@26.6.12)(@types/react@19.3.3)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1):
+  nitro-ui-cli@0.6.1(@oxc-project/types@0.160.0)(@types/react@19.3.3):
     dependencies:
-      nitro-core: 1.0.0-alpha.nightly.138.g43e09c161101
-      nitro-hermes: 0.3.0
-      nitro-networking: 0.3.0
-      nitro-ui-bundler: 0.3.0(patch_hash=ac22606519a6856ae22151a188bc79f2355ffe4c48b3aa751c62ba9f80a347cb)(@oxc-project/types@0.160.0)(@types/node@26.6.12)(@types/react@19.3.3)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
-      nitro-ui-core: 0.3.0
-      nitro-ui-dev: 0.3.0
-      nitro-ui-harness: 0.3.0(@oxc-project/types@0.160.0)(@types/node@26.6.12)(@types/react@19.3.3)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
-      nitro-ui-layout: 0.3.0
-      nitro-ui-layout-starlight: 0.3.0
-      nitro-ui-navigation: 0.3.0(@types/react@19.3.3)
-      nitro-ui-renderer: 0.3.0(patch_hash=704593087141722f81abd7f1d0d0e447183920f6af4fc8bab5a37abcadfdc891)(@types/react@19.3.3)
-      nitro-ui-runtime: 0.3.0(patch_hash=be8681e9d7a03b2960ee8841920f6606cee4204ef735cc3a519312247828dc04)
-      nitrogen: 1.0.0-alpha.nightly.138.g43e09c161101
+      nitro-core: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+      nitro-hermes: 0.6.1
+      nitro-networking: 0.6.1
+      nitro-ui-bundler: 0.6.1(patch_hash=55f42be528af1867c897747bca8b5fd0b049656b304ef303b72a8a8e301f39b5)(@oxc-project/types@0.160.0)(@types/react@19.3.3)
+      nitro-ui-core: 0.6.1
+      nitro-ui-dev: 0.6.1
+      nitro-ui-harness: 0.6.1(@oxc-project/types@0.160.0)(@types/react@19.3.3)
+      nitro-ui-layout: 0.6.1
+      nitro-ui-layout-starlight: 0.6.1
+      nitro-ui-navigation: 0.6.1(@types/react@19.3.3)
+      nitro-ui-renderer: 0.6.1(patch_hash=747edaa1b6e8b651fa4813493c641f56ad3e402f591ee6753c1028620284bbd0)(@types/react@19.3.3)
+      nitro-ui-runtime: 0.6.1(patch_hash=63b5560fb0f05e7dc15c34a53389878cac9af697477144986ec69cc5662f12ca)
+      nitrogen: 1.0.0-alpha.nightly.137.gd4793c40b8b8
       zod: 4.6.7
     transitivePeerDependencies:
       - '@oxc-project/types'
-      - '@rolldown/plugin-babel'
-      - '@types/node'
       - '@types/react'
-      - '@vitejs/devtools'
-      - babel-plugin-react-compiler
-      - esbuild
-      - jiti
-      - less
       - oxc-parser
-      - sass
-      - sass-embedded
-      - stylus
-      - sugarss
-      - terser
-      - tsx
-      - yaml
 
-  nitro-ui-core@0.3.0:
+  nitro-ui-core@0.6.1:
     dependencies:
-      nitro-core: 1.0.0-alpha.nightly.138.g43e09c161101
+      nitro-core: 1.0.0-alpha.nightly.137.gd4793c40b8b8
 
-  nitro-ui-dev@0.3.0:
+  nitro-ui-dev@0.6.1:
     dependencies:
-      nitro-core: 1.0.0-alpha.nightly.138.g43e09c161101
+      nitro-core: 1.0.0-alpha.nightly.137.gd4793c40b8b8
 
-  nitro-ui-glass@0.3.0(patch_hash=c4b0f7e94f042227da0114b8680611f8eab0191ee322b6148ce337d71044e34e)(@types/react@19.3.3):
+  nitro-ui-glass@0.6.1(patch_hash=8933f5445a3fb655354c0473bbf529c9672ea948f28fe8cb10908c5abbaeea48)(@types/react@19.3.3):
     dependencies:
-      nitro-core: 1.0.0-alpha.nightly.138.g43e09c161101
-      nitro-ui-renderer: 0.3.0(patch_hash=704593087141722f81abd7f1d0d0e447183920f6af4fc8bab5a37abcadfdc891)(@types/react@19.3.3)
+      nitro-core: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+      nitro-ui-renderer: 0.6.1(patch_hash=747edaa1b6e8b651fa4813493c641f56ad3e402f591ee6753c1028620284bbd0)(@types/react@19.3.3)
       react: 19.3.0
     transitivePeerDependencies:
       - '@types/react'
 
-  nitro-ui-harness@0.3.0(@oxc-project/types@0.160.0)(@types/node@26.6.12)(@types/react@19.3.3)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1):
+  nitro-ui-harness@0.6.1(@oxc-project/types@0.160.0)(@types/react@19.3.3):
     dependencies:
-      nitro-networking: 0.3.0
-      nitro-ui-bundler: 0.3.0(patch_hash=ac22606519a6856ae22151a188bc79f2355ffe4c48b3aa751c62ba9f80a347cb)(@oxc-project/types@0.160.0)(@types/node@26.6.12)(@types/react@19.3.3)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
-      nitro-ui-core: 0.3.0
-      nitro-ui-dev: 0.3.0
-      nitro-ui-renderer: 0.3.0(patch_hash=704593087141722f81abd7f1d0d0e447183920f6af4fc8bab5a37abcadfdc891)(@types/react@19.3.3)
-      nitro-ui-runtime: 0.3.0(patch_hash=be8681e9d7a03b2960ee8841920f6606cee4204ef735cc3a519312247828dc04)
+      nitro-networking: 0.6.1
+      nitro-ui-bundler: 0.6.1(patch_hash=55f42be528af1867c897747bca8b5fd0b049656b304ef303b72a8a8e301f39b5)(@oxc-project/types@0.160.0)(@types/react@19.3.3)
+      nitro-ui-core: 0.6.1
+      nitro-ui-dev: 0.6.1
+      nitro-ui-renderer: 0.6.1(patch_hash=747edaa1b6e8b651fa4813493c641f56ad3e402f591ee6753c1028620284bbd0)(@types/react@19.3.3)
+      nitro-ui-runtime: 0.6.1(patch_hash=63b5560fb0f05e7dc15c34a53389878cac9af697477144986ec69cc5662f12ca)
       react: 19.3.0
       rolldown: 1.3.4
       zod: 4.6.7
     transitivePeerDependencies:
       - '@oxc-project/types'
-      - '@rolldown/plugin-babel'
-      - '@types/node'
       - '@types/react'
-      - '@vitejs/devtools'
-      - babel-plugin-react-compiler
-      - esbuild
-      - jiti
-      - less
       - oxc-parser
-      - sass
-      - sass-embedded
-      - stylus
-      - sugarss
-      - terser
-      - tsx
-      - yaml
 
-  nitro-ui-layout-starlight@0.3.0:
+  nitro-ui-layout-starlight@0.6.1:
     dependencies:
-      nitro-ui-layout: 0.3.0
+      nitro-ui-layout: 0.6.1
 
-  nitro-ui-layout@0.3.0: {}
+  nitro-ui-layout@0.6.1: {}
 
-  nitro-ui-navigation@0.3.0(@types/react@19.3.3):
+  nitro-ui-navigation@0.6.1(@types/react@19.3.3):
     dependencies:
       '@react-navigation/core': 7.24.0(react@19.3.0)
       '@react-navigation/routers': 7.6.5
-      nitro-core: 1.0.0-alpha.nightly.138.g43e09c161101
-      nitro-ui-renderer: 0.3.0(patch_hash=704593087141722f81abd7f1d0d0e447183920f6af4fc8bab5a37abcadfdc891)(@types/react@19.3.3)
+      nitro-core: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+      nitro-ui-renderer: 0.6.1(patch_hash=747edaa1b6e8b651fa4813493c641f56ad3e402f591ee6753c1028620284bbd0)(@types/react@19.3.3)
       react: 19.3.0
       sf-symbols-typescript: 2.2.0
     transitivePeerDependencies:
       - '@types/react'
 
-  nitro-ui-renderer@0.3.0(patch_hash=704593087141722f81abd7f1d0d0e447183920f6af4fc8bab5a37abcadfdc891)(@types/react@19.3.3):
+  nitro-ui-renderer@0.6.1(patch_hash=747edaa1b6e8b651fa4813493c641f56ad3e402f591ee6753c1028620284bbd0)(@types/react@19.3.3):
     dependencies:
       '@types/react-reconciler': 0.34.1(@types/react@19.3.3)
-      nitro-core: 1.0.0-alpha.nightly.138.g43e09c161101
-      nitro-ui-layout: 0.3.0
-      nitro-ui-runtime: 0.3.0(patch_hash=be8681e9d7a03b2960ee8841920f6606cee4204ef735cc3a519312247828dc04)
+      nitro-core: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+      nitro-ui-core: 0.6.1
+      nitro-ui-layout: 0.6.1
+      nitro-ui-runtime: 0.6.1(patch_hash=63b5560fb0f05e7dc15c34a53389878cac9af697477144986ec69cc5662f12ca)
       react: 19.3.0
       react-reconciler: 0.34.0(react@19.3.0)
     transitivePeerDependencies:
       - '@types/react'
 
-  nitro-ui-runtime@0.3.0(patch_hash=be8681e9d7a03b2960ee8841920f6606cee4204ef735cc3a519312247828dc04):
+  nitro-ui-runtime@0.6.1(patch_hash=63b5560fb0f05e7dc15c34a53389878cac9af697477144986ec69cc5662f12ca):
     dependencies:
-      nitro-core: 1.0.0-alpha.nightly.138.g43e09c161101
-      nitro-networking: 0.3.0
-      nitro-ui-core: 0.3.0
+      nitro-core: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+      nitro-networking: 0.6.1
+      nitro-ui-core: 0.6.1
 
-  nitrogen@1.0.0-alpha.nightly.138.g43e09c161101:
+  nitrogen@1.0.0-alpha.nightly.137.gd4793c40b8b8:
     dependencies:
       chalk: 5.6.2
-      nitro-core: 1.0.0-alpha.nightly.138.g43e09c161101
+      nitro-core: 1.0.0-alpha.nightly.137.gd4793c40b8b8
       ts-morph: 28.0.0
       yargs: 18.2.0
       zod: 4.6.7
@@ -8598,21 +8508,6 @@ snapshots:
     dependencies:
       '@types/unist': 3.0.3
       vfile-message: 4.0.4
-
-  vite@8.4.0(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1):
-    dependencies:
-      lightningcss: 1.33.0
-      picomatch: 4.0.7
-      postcss: 8.5.34
-      rolldown: 1.3.4
-      tinyglobby: 0.2.17
-    optionalDependencies:
-      '@types/node': 26.6.12
-      esbuild: 0.28.2
-      fsevents: 2.3.3
-      jiti: 2.7.0
-      napi-windows-process-start-time: 0.1.0
-      yaml: 2.9.1
 
   vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1):
     dependencies:

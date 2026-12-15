@@ -2,10 +2,9 @@ diff --git a/Sources/NitroUIRuntime/NitroUIAppDelegate.swift b/Sources/NitroUIRu
 index 93dd01444ef176ffbdeccef984cd0594f00c96e4..477be893eedc9e59b0328f0ffbe2df309bb91fff 100644
 --- a/Sources/NitroUIRuntime/NitroUIAppDelegate.swift
 +++ b/Sources/NitroUIRuntime/NitroUIAppDelegate.swift
-@@ -56,16 +56,32 @@ open class NitroUIAppDelegate: UIResponder, UIApplicationDelegate, @MainActor Ru
-     }
+@@ -57,14 +57,30 @@ open class NitroUIAppDelegate: UIResponder, UIApplicationDelegate, @MainActor Ru
    }
- 
+
 +  /// Selects the local bytecode file for a Release start: the launch and each `reloadRuntime()`.
 +  open func releaseBundleURL(embeddedURL: URL) -> URL {
 +    return embeddedURL
@@ -37,13 +36,11 @@ index 93dd01444ef176ffbdeccef984cd0594f00c96e4..477be893eedc9e59b0328f0ffbe2df30
 +      #endif
        fatalError("Could not start NitroUI: \(error)")
      }
-   }
 diff --git a/Sources/NitroUIRuntime/NitroUISceneDelegate.swift b/Sources/NitroUIRuntime/NitroUISceneDelegate.swift
 index fa0ca59af0f30c07459746fa1866b6b31e56bfff..dd1d048a6c724140aa4dfe9c13c6a29dd0916518 100644
 --- a/Sources/NitroUIRuntime/NitroUISceneDelegate.swift
 +++ b/Sources/NitroUIRuntime/NitroUISceneDelegate.swift
-@@ -34,6 +34,9 @@ open class NitroUISceneDelegate: UIResponder, UIWindowSceneDelegate {
-       window.makeKeyAndVisible()
+@@ -35,4 +35,7 @@ open class NitroUISceneDelegate: UIResponder, UIWindowSceneDelegate {
        self.window = window
      } catch {
 +      #if !DEBUG
@@ -51,55 +48,43 @@ index fa0ca59af0f30c07459746fa1866b6b31e56bfff..dd1d048a6c724140aa4dfe9c13c6a29d
 +      #endif
        fatalError("Could not mount NitroUI: \(error)")
      }
-   }
 diff --git a/android/src/main/java/com/margelo/nitroui/runtime/NitroActivity.kt b/android/src/main/java/com/margelo/nitroui/runtime/NitroActivity.kt
-index 33461cb97e2c1076bf875c0edaf46cd4c0bd42f5..6d39297454a7621a59c50e3bc6efb3957fb1c349 100644
+index a7b16bd8b6aa9c7217cf0bab3f74abb12a127a80..07f8002a46ac89383b46d1380d669ac102edfd69 100644
 --- a/android/src/main/java/com/margelo/nitroui/runtime/NitroActivity.kt
 +++ b/android/src/main/java/com/margelo/nitroui/runtime/NitroActivity.kt
-@@ -13,6 +13,7 @@ import androidx.lifecycle.LifecycleEventObserver
- import androidx.lifecycle.ViewModelProvider
+@@ -15,4 +15,5 @@ import androidx.lifecycle.ViewModelProvider
  import com.margelo.nitro.renderer.AndroidHost
  import com.margelo.nitro.renderer.HybridApplication
 +import java.io.File
- 
+
  /** Hosts a JS application whose runtime survives Activity recreation. */
- open class NitroActivity : AppCompatActivity() {
-@@ -56,18 +57,37 @@ open class NitroActivity : AppCompatActivity() {
-     if (BuildConfig.DEBUG) DevServerStart.start(this) else startBundled()
+@@ -61,12 +62,29 @@ open class NitroActivity : AppCompatActivity() {
    }
- 
--  private fun startBundled() {
--    session.close()
-+  /** Selects the local bytecode file for this Release process and again on each reload. Called on the main thread. */
-+  protected open fun resolveReleaseBundleFile(): File {
-     val source = filesDir.resolve(bundleAsset)
-     assets.open(bundleAsset).use { input ->
-       source.outputStream().use { output -> input.copyTo(output) }
-     }
--    val runtime = JSRuntime(this)
--    session.runtime = runtime
--    runtime.evaluateFile(source.absolutePath)
--    val window = HybridApplication.createWindow()
--    session.window = window
--    window.makeKeyAndVisible()
-+    return source
-+  }
+
++  /** Return null to evaluate the embedded asset directly. */
++  protected open fun resolveReleaseBundleFile(): File? = null
 +
-+  /** Called before a fatal Release evaluation or root mounting error. */
 +  protected open fun releaseBundleDidFail() {}
 +
-+  /** Called before a fatal Release evaluation or root mounting error, with the error. The default calls [releaseBundleDidFail]. */
 +  protected open fun releaseBundleDidFail(error: Throwable) {
 +    releaseBundleDidFail()
 +  }
 +
-+  private fun startBundled() {
-+    session.close()
-+    val source = releaseBundleFiles.getOrPut(javaClass) { resolveReleaseBundleFile() }
+   private fun startBundled() {
+     session.close()
+-    val runtime = JSRuntime(this)
+-    session.runtime = runtime
+-    runtime.evaluateAsset(applicationContext.assets, bundleAsset)
+-    val window = HybridApplication.createWindow()
+-    session.window = window
+-    window.makeKeyAndVisible()
++    if (javaClass !in releaseBundleFiles) releaseBundleFiles[javaClass] = resolveReleaseBundleFile()
++    val source = releaseBundleFiles[javaClass]
 +    try {
 +      val runtime = JSRuntime(this)
 +      session.runtime = runtime
-+      runtime.evaluateFile(source.absolutePath)
++      if (source == null) runtime.evaluateAsset(applicationContext.assets, bundleAsset)
++      else runtime.evaluateFile(source.absolutePath)
 +      val window = HybridApplication.createWindow()
 +      session.window = window
 +      window.makeKeyAndVisible()
@@ -108,25 +93,20 @@ index 33461cb97e2c1076bf875c0edaf46cd4c0bd42f5..6d39297454a7621a59c50e3bc6efb395
 +      throw error
 +    }
    }
- 
-   private fun reload() {
-@@ -83,6 +103,8 @@ open class NitroActivity : AppCompatActivity() {
-       transaction.remove(fragment)
+
+@@ -84,4 +102,6 @@ open class NitroActivity : AppCompatActivity() {
        transaction.commitNow()
      }
 +    // A reload selects the Release bundle again; Activity recreation keeps the process's selection.
 +    releaseBundleFiles.remove(javaClass)
      // Starting closes the old runtime, after a Debug app has started downloading its next scripts.
      start()
+@@ -100,4 +120,8 @@ open class NitroActivity : AppCompatActivity() {
    }
-@@ -99,6 +121,10 @@ open class NitroActivity : AppCompatActivity() {
-       session.runtime?.handleMemoryPressure()
-   }
- 
+
 +  private companion object {
-+    val releaseBundleFiles = mutableMapOf<Class<out NitroActivity>, File>()
++    val releaseBundleFiles = mutableMapOf<Class<out NitroActivity>, File?>()
 +  }
 +
    override fun onLowMemory() {
      super.onLowMemory()
-     session.runtime?.handleMemoryPressure()

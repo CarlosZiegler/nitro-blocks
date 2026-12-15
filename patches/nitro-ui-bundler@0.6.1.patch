@@ -1,0 +1,111 @@
+diff --git a/src/release.ts b/src/release.ts
+index 0910943c3a612ef99727a6c6596bacfa91caced8..f69ae60a39f3b1e2b53237422adeffd3e710890e 100644
+--- a/src/release.ts
++++ b/src/release.ts
+@@ -1,2 +1,3 @@
++import { createHash } from 'node:crypto'
+ import { existsSync } from 'node:fs'
+ import { appendFile, copyFile, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises'
+@@ -7,5 +8,5 @@ import { bundle, type BundleOptions } from './bundle'
+ import type { BundlePlatform } from './inlinePlatform'
+ import type { AppPlugins } from './plugins'
+-import { splitStaticFramework } from './staticFramework'
++import { appIndexMap, splitStaticFramework } from './staticFramework'
+
+ /** Static Hermes and Hermes bytecode flags of a Release build. */
+@@ -23,4 +24,10 @@ export function bundleStaticFramework(entry: string, file: string, frameworkSour
+ }
+
++/** Compile the application half of a static build without generating native C. */
++export function bundleStaticApplication(entry: string, file: string, assetsDirectory: string, platform: BundlePlatform, reactCompiler?: boolean, appPlugins?: AppPlugins) {
++  const assets = platform === 'ios' ? { assetCatalog: assetsDirectory } : { androidAssetsDirectory: assetsDirectory }
++  return buildRelease(entry, file, { ...assets, mode: 'production', platform, reactCompiler, appPlugins }, undefined, undefined, true)
++}
++
+ async function compile(compiler: string, flags: string[], directory: string) {
+   if (!existsSync(compiler)) throw new Error(`${compiler} does not exist. Reinstall nitro-hermes to restore the matching compiler`)
+@@ -33,5 +40,5 @@ async function compile(compiler: string, flags: string[], directory: string) {
+ }
+
+-async function buildRelease(entry: string, file: string, options: BundleOptions, frameworkSource?: string, sourceMapOutput?: string) {
++async function buildRelease(entry: string, file: string, options: BundleOptions, frameworkSource?: string, sourceMapOutput?: string, appOnly = false) {
+   if (sourceMapOutput !== undefined && (resolve(sourceMapOutput) === resolve(file) || (frameworkSource !== undefined && resolve(sourceMapOutput) === resolve(frameworkSource)))) {
+     throw new Error('The source map must have a different output path from the bytecode and native framework.')
+@@ -47,15 +54,20 @@ async function buildRelease(entry: string, file: string, options: BundleOptions,
+     const unit = join(directory, 'framework.c')
+     let appMaps: Awaited<ReturnType<typeof splitStaticFramework>>['appMaps'] = []
+-    if (frameworkSource === undefined) {
++    const mapDirectory = (frameworkSource !== undefined || appOnly) && process.env.NITRO_UI_SOURCE_MAP_DIR
++    const sourceMaps = sourceMapOutput !== undefined || !!mapDirectory
++    let frameworkId: string | undefined
++    if (frameworkSource === undefined && !appOnly) {
+       await bundle(entry, source, options)
+     } else {
+-      const split = await splitStaticFramework(entry, options, sourceMapOutput !== undefined)
++      const split = await splitStaticFramework(entry, options, sourceMaps)
++      frameworkId = split.frameworkId
+       appMaps = split.appMaps
+-      const framework = join(directory, 'framework.js')
+-      await writeFile(framework, split.framework)
+       await writeFile(source, split.app)
+-      await compile(shermesPath, ['-w', '-emit-c', '-exported-unit=nitro_framework', '-o', 'framework.c', 'framework.js'], directory)
+-      if (options.platform === 'ios') {
+-        await appendFile(unit, `
++      if (frameworkSource !== undefined) {
++        const framework = join(directory, 'framework.js')
++        await writeFile(framework, split.framework)
++        await compile(shermesPath, ['-w', '-emit-c', '-exported-unit=nitro_framework', '-o', 'framework.c', 'framework.js'], directory)
++        if (options.platform === 'ios') {
++          await appendFile(unit, `
+ #include <NitroUIRuntimeCxx/StaticFramework.h>
+
+@@ -64,12 +76,21 @@ __attribute__((constructor)) static void registerNitroUIFramework(void) {
+ }
+ `)
++        }
++        await appendFile(unit, `\n// NitroUI frameworkId: ${frameworkId}\n`)
+       }
+     }
+
+-    const mapFlags = sourceMapOutput === undefined ? [] : ['-output-source-map']
++    const mapFlags = sourceMaps ? ['-output-source-map'] : []
+     await compile(hermescPath, ['-emit-binary', ...mapFlags, '-out', 'main.hbc', 'main.js'], directory)
+     if (sourceMapOutput !== undefined) await writeSourceMap(join(directory, 'main.hbc.map'), appMaps, sourceMapOutput, basename(file))
++    if (mapDirectory) {
++      const digest = createHash('sha256').update(await readFile(bytecode)).digest('hex')
++      await mkdir(mapDirectory, { recursive: true })
++      await copyFile(join(directory, 'main.hbc.map'), join(mapDirectory, `${digest}.hbc.map`))
++      await writeFile(join(mapDirectory, `${digest}.js.map`), JSON.stringify(appIndexMap(appMaps)))
++    }
+     if (frameworkSource !== undefined) await publishFrameworkSource(unit, frameworkSource)
+     await rename(bytecode, file)
++    return frameworkId
+   } finally {
+     await rm(directory, { recursive: true, force: true })
+diff --git a/src/staticFramework.ts b/src/staticFramework.ts
+index 7151d923dee5b16e13e3b8ec6dca37d1820a4da9..ffe16e2f874c6331dcb3989b3c0ad8fc6ba267ea 100644
+--- a/src/staticFramework.ts
++++ b/src/staticFramework.ts
+@@ -49,5 +49,5 @@ interface AppChunkMap {
+ }
+
+-function chunkFactories(chunks: OutputChunk[], prefix = '') {
++export function chunkFactories(chunks: OutputChunk[], prefix = '') {
+   let code = prefix
+   let line = prefix.split('\n').length - 1
+@@ -65,4 +65,9 @@ function chunkFactories(chunks: OutputChunk[], prefix = '') {
+ }
+
++export function appIndexMap(maps: AppChunkMap[]) {
++  const sections = maps.map(({ line, map }) => ({ offset: { line, column: 0 }, map: JSON.parse(map.toString()) }))
++  return { version: 3, sections }
++}
++
+ export async function splitStaticFramework(entry: string, options: BundleOptions, sourceMaps = false) {
+   const roots = new Set<string>()
+@@ -118,4 +123,5 @@ function start(factories, entry) {
+   ${returnExports}framework.start({`)
+   return {
++    frameworkId: fingerprint,
+     appMaps: appFactories.maps,
+     framework: `(function () {\n${frameworkCode}\nglobalThis.__nitroUIFramework = { id: ${id}, start: start }\n})()\n`,

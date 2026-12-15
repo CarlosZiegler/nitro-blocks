@@ -63,8 +63,11 @@ async function exampleBundler() {
   const sdk = createRequire(app.resolve("nitro-ui-cli/package.json"));
   const root = dirname(sdk.resolve("nitro-ui-bundler/package.json"));
   return (await import(pathToFileURL(join(root, "src/staticFramework.ts")).href)) as {
-    chunkFactories: (chunks: { fileName: string; code: string }[]) => string;
-    appIndexMap: (prefix: string, chunks: { code: string; map: { toString(): string } | null }[]) => IndexSourceMap;
+    chunkFactories: (
+      chunks: { fileName: string; code: string; map: { toString(): string } | null }[],
+      prefix: string,
+    ) => { code: string; maps: { line: number; map: { toString(): string } }[] };
+    appIndexMap: (maps: { line: number; map: { toString(): string } }[]) => IndexSourceMap;
   };
 }
 
@@ -84,8 +87,9 @@ test("the bundler's index map places every app chunk at the line its code starts
     return { fileName: `${chunk.name}.js`, code, map: chunk.noMap ? null : { toString: () => JSON.stringify(map) }, lines: chunk.lines };
   });
   const prefix = "var NitroExample = (function () {\n  const framework = globalThis.__nitroUIFramework\n  return framework.start({";
-  const generated = (prefix + chunkFactories(chunks)).split("\n");
-  const index = appIndexMap(prefix, chunks);
+  const { code, maps } = chunkFactories(chunks, prefix);
+  const generated = code.split("\n");
+  const index = appIndexMap(maps);
   expect(index.sections).toHaveLength(3);
   const lookup = createLookup(flattenIndexMap(index));
   for (const chunk of chunks.filter((candidate) => candidate.map)) {

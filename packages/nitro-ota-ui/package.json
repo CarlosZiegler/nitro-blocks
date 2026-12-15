@@ -20,7 +20,7 @@
   },
   "peerDependencies": {
     "nitro-ota": "^0.1.0",
-    "nitro-ui-renderer": "0.3.0",
+    "nitro-ui-renderer": "0.6.1",
     "nitroui-kit": "^0.1.0",
     "react": "19.3.0"
   },

@@ -74,6 +74,8 @@ export async function compileForRenderTest<Exports>(entry: string, options: Comp
   const defaultStubs: Stubs = {
     "nitro-ui-core": `
       export const Platform = { OS: "ios" };
+    `,
+    "nitro-links": `
       export const Linking = { openURL: async () => {} };
     `,
     "nitro-ui-glass": `
@@ -144,7 +146,7 @@ export async function compileForRenderTest<Exports>(entry: string, options: Comp
   const { output: [bundle] } = await build({
     input: "compiled-render-test",
     external: /^react(?:\/|$)/,
-    plugins: [...(reactCompilerEnabled === false ? [] : reactCompiler()), {
+    plugins: [reactCompilerEnabled && reactCompiler(), {
       name: "test-native-stubs",
       resolveId(source: string) {
         if (source.endsWith(".nitro")) return `\0${source}`;
