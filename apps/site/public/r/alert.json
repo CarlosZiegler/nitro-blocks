@@ -28,11 +28,22 @@
       "content": "/*\nMIT License\n\nCopyright (c) 2026 Carlos Ziegler\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies\nof the Software, and to permit persons to whom the Software is furnished to do\nso, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n\nimport { useCallback, useLayoutEffect, useMemo, useRef, useState } from \"react\";\nimport { createValue, useStableCallback, type ActionDetails, type ActionSource, type ChangeStatus, type Controller } from \"nitroui-kit/core\";\nimport { useSettleChange } from \"nitroui-kit/runtime/core/use-settle-change.js\";\nimport { impact } from \"nitroui-kit/runtime/native/actions/haptics.js\";\nimport {\n  closeAlert,\n  readAlertOpen,\n  shouldImpactOnAlertClose,\n  type AlertActions,\n  type AlertIntent,\n  type AlertState,\n} from \"./primitive\";\n\nexport type AlertControl = {\n  title: string;\n  description?: string;\n  intent: AlertIntent;\n  live: boolean;\n  open?: boolean;\n  defaultOpen?: boolean;\n  onClose?: (details: ActionDetails) => void;\n  api?: Controller<AlertActions>;\n  agentId?: string;\n};\n\nexport function useAlertControl({\n  title,\n  description,\n  intent,\n  live,\n  open,\n  defaultOpen = true,\n  onClose,\n  api,\n  agentId,\n}: AlertControl) {\n  const [value] = useState(() => createValue(() => ({ defaultValue: defaultOpen }), true));\n  const [uncontrolledOpen, setUncontrolledOpen] = useState(() => value.get());\n  const latest = useRef({ open, onClose, intent, live });\n  // Publish committed props before the settlement effect reads them.\n  useLayoutEffect(() => {\n    latest.current = { open, onClose, intent, live };\n  });\n  const settleChange = useSettleChange();\n\n  const read = useCallback(() => readAlertOpen(latest.current.open, value.get()), [value]);\n  const hasCloseHandler = useCallback(() => latest.current.onClose !== undefined, []);\n\n  const dismiss = useStableCallback((source: ActionSource = \"api\") => {\n    const current = latest.current;\n    if (source === \"agent\" && current.onClose === undefined) return \"unavailable\";\n    return closeAlert({\n      open: read(),\n      controlled: current.open !== undefined,\n      source,\n      onClose: current.onClose,\n      commit() {\n        value.change(false, source);\n        setUncontrolledOpen(value.get());\n      },\n    });\n  });\n\n  const activateClose = useStableCallback((fromTouch: boolean) => {\n    const status = dismiss(\"user\");\n    const giveFeedback = (settled: ChangeStatus) => {\n      if (shouldImpactOnAlertClose(fromTouch, settled)) impact(\"light\");\n    };\n    if (fromTouch && status === \"requested\") void settleChange(status, false, read).then(giveFeedback);\n    else giveFeedback(status);\n  });\n\n  const controller = useMemo<AlertActions>(\n    () => ({\n      dismiss,\n      getState: () => ({\n        open: read(),\n        live: latest.current.live,\n        intent: latest.current.intent,\n      }),\n    }),\n    [dismiss, read],\n  );\n  useLayoutEffect(() => api?.attach(controller), [api, controller]);\n\n  const resolved = readAlertOpen(open, uncontrolledOpen);\n  const state: AlertState = { open: resolved, live, intent };\n  return {\n    open: resolved,\n    state,\n    dismiss,\n    hasCloseHandler,\n    activateClose,\n    settleChange,\n    read,\n    title,\n    description,\n    agentId,\n  };\n}\n"
     }
   ],
+  "title": "Alert",
+  "description": "An inline status message with an intent.",
+  "categories": [
+    "feedback"
+  ],
   "meta": {
-    "license": "MIT"
+    "license": "MIT",
+    "implementation": "composed"
   },
   "dependencies": [
-    "nitroui-kit@0.1.0"
+    "nitroui-kit@^0.1.0",
+    "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+    "nitro-ui-core@0.6.1",
+    "nitro-ui-glass@0.6.1",
+    "nitro-ui-renderer@0.6.1",
+    "react@19.3.0"
   ],
   "registryDependencies": []
 }

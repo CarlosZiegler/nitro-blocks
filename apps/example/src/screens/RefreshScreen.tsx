@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
-  createListDataSource,
+  ListDataSource,
   List,
   Text,
   View,
@@ -53,7 +53,7 @@ export function RefreshScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const pending = useRef(false);
   const [source] = useState(() =>
-    createListDataSource<Rows>({ isContentEqualByType: { transfer: (a, b) => a.data === b.data } }),
+    new ListDataSource<Rows>({ isContentEqualByType: { transfer: (a, b) => a.data === b.data } }),
   );
   useLayoutEffect(() => {
     const rows: ListItem<Rows>[] = [{ key: "intro", type: "intro", data: null }];

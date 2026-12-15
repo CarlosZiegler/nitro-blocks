@@ -2,16 +2,13 @@ diff --git a/ios/HybridNativeLiquidGlassView.swift b/ios/HybridNativeLiquidGlass
 index 4d691d0e7d542270efa5ab1ab195b46bccc493a4..d125866cabdaf1df19184563b2daf008c37b7f2f 100644
 --- a/ios/HybridNativeLiquidGlassView.swift
 +++ b/ios/HybridNativeLiquidGlassView.swift
-@@ -9,6 +9,7 @@ final class HybridNativeLiquidGlassView: HybridNativeLiquidGlassViewSpec {
-   let layoutNode = LayoutNode()
+@@ -10,4 +10,5 @@ final class HybridNativeLiquidGlassView: HybridNativeLiquidGlassViewSpec {
    var parentReference: (any HybridViewSpec)?
    var gestureRecognizers: [any HybridGestureRecognizerSpec] = []
 +  private var tintChanged = false
 
    override init() throws {
-     try super.init()
-@@ -31,20 +32,30 @@ final class HybridNativeLiquidGlassView: HybridNativeLiquidGlassViewSpec {
-
+@@ -32,19 +33,29 @@ final class HybridNativeLiquidGlassView: HybridNativeLiquidGlassViewSpec {
    var tintColor: Double? {
      didSet {
 +      guard oldValue != tintColor else { return }

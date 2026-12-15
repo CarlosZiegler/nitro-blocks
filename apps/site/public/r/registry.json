@@ -1,20 +1,31 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "@kit",
+  "name": "@nitroui",
   "homepage": "https://nitroui.zietec.dev",
   "items": [
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "accordion",
       "type": "registry:item",
+      "title": "Accordion",
+      "description": "Sections that expand and collapse in place.",
+      "categories": [
+        "collections"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/separator"
+        "https://nitroui.zietec.dev/r/separator.json"
       ],
       "files": [
         {
@@ -63,11 +74,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "action-sheet",
       "type": "registry:item",
+      "title": "ActionSheet",
+      "description": "A set of actions for the current context, with cancel.",
+      "categories": [
+        "overlays"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -92,14 +114,24 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "activity-list",
       "type": "registry:item",
+      "title": "ActivityList",
+      "description": "Recycled transaction rows with pinned date sections and foreign exchange amounts.",
+      "categories": [
+        "collections"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/amount-field"
+        "https://nitroui.zietec.dev/r/amount-field.json"
       ],
       "files": [
         {
@@ -133,11 +165,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "alert",
       "type": "registry:item",
+      "title": "Alert",
+      "description": "An inline status message with an intent.",
+      "categories": [
+        "feedback"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -167,15 +210,25 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "amount-field",
       "type": "registry:item",
+      "title": "AmountField",
+      "description": "Currency entry in integer minor units with quick amounts and limit feedback.",
+      "categories": [
+        "forms"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/button",
-        "@kit/keypad"
+        "https://nitroui.zietec.dev/r/button.json",
+        "https://nitroui.zietec.dev/r/keypad.json"
       ],
       "files": [
         {
@@ -209,14 +262,25 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "autocomplete",
       "type": "registry:item",
+      "title": "Autocomplete",
+      "description": "A text field with suggestions from a list or a loader, for one value or many.",
+      "categories": [
+        "forms"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/chip"
+        "https://nitroui.zietec.dev/r/chip.json"
       ],
       "files": [
         {
@@ -245,11 +309,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "avatar",
       "type": "registry:item",
+      "title": "Avatar",
+      "description": "A person or entity, with image and initials fallback.",
+      "categories": [
+        "media"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -279,11 +354,21 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "badge",
       "type": "registry:item",
+      "title": "Badge",
+      "description": "A count or status attached to content.",
+      "categories": [
+        "feedback"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -308,11 +393,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "bar-chart",
       "type": "registry:item",
+      "title": "BarChart",
+      "description": "Grouped or stacked bars that grow in turn, with value labels and selection.",
+      "categories": [
+        "charts"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -337,11 +433,21 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "border-beam",
       "type": "registry:item",
+      "title": "BorderBeam",
+      "description": "A soft glow that travels along the border of a card, input or button.",
+      "categories": [
+        "effects"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -366,16 +472,26 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "bottom-action-bar",
       "type": "registry:item",
+      "title": "BottomActionBar",
+      "description": "A docked summary and primary action that turns to glass when content scrolls under it.",
+      "categories": [
+        "actions"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/button",
-        "@kit/glass-surface",
-        "@kit/link-button"
+        "https://nitroui.zietec.dev/r/button.json",
+        "https://nitroui.zietec.dev/r/glass-surface.json",
+        "https://nitroui.zietec.dev/r/link-button.json"
       ],
       "files": [
         {
@@ -399,14 +515,25 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "button",
       "type": "registry:item",
+      "title": "Button",
+      "description": "Runs a command, with pending, disabled and glass states.",
+      "categories": [
+        "actions"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/pressable-feedback"
+        "https://nitroui.zietec.dev/r/pressable-feedback.json"
       ],
       "files": [
         {
@@ -440,11 +567,21 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "card",
       "type": "registry:item",
+      "title": "Card",
+      "description": "Groups related content and actions.",
+      "categories": [
+        "layout"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -484,11 +621,21 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "carousel",
       "type": "registry:item",
+      "title": "Carousel",
+      "description": "Pages through items with snapping, peeks, loop, autoplay and a page indicator.",
+      "categories": [
+        "collections"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -533,18 +680,28 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "chat",
       "type": "registry:item",
+      "title": "Chat",
+      "description": "A conversation: an inverted recycled message list with streaming replies and a composer above the keyboard.",
+      "categories": [
+        "collections"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/avatar",
-        "@kit/icon-button",
-        "@kit/pressable-feedback",
-        "@kit/progress",
-        "@kit/text-area"
+        "https://nitroui.zietec.dev/r/avatar.json",
+        "https://nitroui.zietec.dev/r/icon-button.json",
+        "https://nitroui.zietec.dev/r/pressable-feedback.json",
+        "https://nitroui.zietec.dev/r/progress.json",
+        "https://nitroui.zietec.dev/r/text-area.json"
       ],
       "files": [
         {
@@ -583,11 +740,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "checkbox",
       "type": "registry:item",
+      "title": "Checkbox",
+      "description": "An independent on, off or mixed choice.",
+      "categories": [
+        "selection"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -612,11 +780,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "chip",
       "type": "registry:item",
+      "title": "Chip",
+      "description": "A compact token that can be selected or removed.",
+      "categories": [
+        "collections"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -646,11 +825,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "choice-card",
       "type": "registry:item",
+      "title": "ChoiceCard",
+      "description": "Large selectable cards for one choice or several, with price, badge and an expanding detail.",
+      "categories": [
+        "selection"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -680,16 +870,26 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "close-button",
       "type": "registry:item",
+      "title": "CloseButton",
+      "description": "The standard dismiss control for sheets, dialogs and banners.",
+      "categories": [
+        "actions"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/button",
-        "@kit/icon-button",
-        "@kit/pressable-feedback"
+        "https://nitroui.zietec.dev/r/button.json",
+        "https://nitroui.zietec.dev/r/icon-button.json",
+        "https://nitroui.zietec.dev/r/pressable-feedback.json"
       ],
       "files": [
         {
@@ -718,11 +918,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "color-picker",
       "type": "registry:item",
+      "title": "ColorPicker",
+      "description": "Picks a color with the system color well or swatches.",
+      "categories": [
+        "selection"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -747,11 +958,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "control-field",
       "type": "registry:item",
+      "title": "ControlField",
+      "description": "A label and description row around a switch, checkbox or stepper.",
+      "categories": [
+        "forms"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -776,20 +998,31 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "data-table",
       "type": "registry:item",
+      "title": "DataTable",
+      "description": "A recycled table with sorting, selection, a sticky header and column, paging and cards on narrow screens.",
+      "categories": [
+        "collections"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/action-sheet",
-        "@kit/button",
-        "@kit/checkbox",
-        "@kit/empty-state",
-        "@kit/icon-button",
-        "@kit/progress",
-        "@kit/skeleton"
+        "https://nitroui.zietec.dev/r/action-sheet.json",
+        "https://nitroui.zietec.dev/r/button.json",
+        "https://nitroui.zietec.dev/r/checkbox.json",
+        "https://nitroui.zietec.dev/r/empty-state.json",
+        "https://nitroui.zietec.dev/r/icon-button.json",
+        "https://nitroui.zietec.dev/r/progress.json",
+        "https://nitroui.zietec.dev/r/skeleton.json"
       ],
       "files": [
         {
@@ -823,11 +1056,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "date-picker",
       "type": "registry:item",
+      "title": "DatePicker",
+      "description": "Selects a civil date with the system calendar.",
+      "categories": [
+        "selection"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -857,14 +1101,24 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "time-picker",
       "type": "registry:item",
+      "title": "TimePicker",
+      "description": "Selects a wall-clock time with the system time control: field, compact, wheels or inline.",
+      "categories": [
+        "selection"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/calendar"
+        "https://nitroui.zietec.dev/r/calendar.json"
       ],
       "files": [
         {
@@ -888,15 +1142,26 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "date-range-picker",
       "type": "registry:item",
+      "title": "DateRangePicker",
+      "description": "Selects a start and end day in a calendar sheet or inline, with presets and night limits.",
+      "categories": [
+        "selection"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/calendar",
-        "@kit/icon-button"
+        "https://nitroui.zietec.dev/r/calendar.json",
+        "https://nitroui.zietec.dev/r/icon-button.json"
       ],
       "files": [
         {
@@ -920,17 +1185,28 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "calendar",
       "type": "registry:item",
+      "title": "Calendar",
+      "description": "A month calendar for single, multiple or range selection: paged, scrolling or a week strip.",
+      "categories": [
+        "selection"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/button",
-        "@kit/chip",
-        "@kit/date-picker",
-        "@kit/icon-button"
+        "https://nitroui.zietec.dev/r/button.json",
+        "https://nitroui.zietec.dev/r/chip.json",
+        "https://nitroui.zietec.dev/r/date-picker.json",
+        "https://nitroui.zietec.dev/r/icon-button.json"
       ],
       "files": [
         {
@@ -984,11 +1260,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "description",
       "type": "registry:item",
+      "title": "Description",
+      "description": "Helper text tied to a field.",
+      "categories": [
+        "forms"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -1013,11 +1300,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "dialog",
       "type": "registry:item",
+      "title": "Dialog",
+      "description": "System alerts and custom modal dialogs.",
+      "categories": [
+        "overlays"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -1052,11 +1350,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "empty-state",
       "type": "registry:item",
+      "title": "EmptyState",
+      "description": "Explains an empty screen and offers the next step.",
+      "categories": [
+        "feedback"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -1081,14 +1390,24 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "exchange-pair",
       "type": "registry:item",
+      "title": "ExchangePair",
+      "description": "Two currency amounts with a reversible quote and localized rate.",
+      "categories": [
+        "forms"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/amount-field"
+        "https://nitroui.zietec.dev/r/amount-field.json"
       ],
       "files": [
         {
@@ -1112,11 +1431,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "field-error",
       "type": "registry:item",
+      "title": "FieldError",
+      "description": "An announced validation message tied to a field.",
+      "categories": [
+        "forms"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -1141,16 +1471,26 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "floating-action-button",
       "type": "registry:item",
+      "title": "FloatingActionButton",
+      "description": "The primary floating action of a screen.",
+      "categories": [
+        "actions"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/button",
-        "@kit/icon-button",
-        "@kit/pressable-feedback"
+        "https://nitroui.zietec.dev/r/button.json",
+        "https://nitroui.zietec.dev/r/icon-button.json",
+        "https://nitroui.zietec.dev/r/pressable-feedback.json"
       ],
       "files": [
         {
@@ -1179,11 +1519,21 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "gauge",
       "type": "registry:item",
+      "title": "Gauge",
+      "description": "A circular gauge for a value within a range.",
+      "categories": [
+        "feedback"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -1208,11 +1558,21 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "generation-loader",
       "type": "registry:item",
+      "title": "GenerationLoader",
+      "description": "A churning mosaic over a blur that dissolves into the generated image.",
+      "categories": [
+        "effects"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -1237,11 +1597,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "glass-surface",
       "type": "registry:item",
+      "title": "Toolbar",
+      "description": "Floating commands on Liquid Glass.",
+      "categories": [
+        "layout"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -1286,11 +1657,21 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "gooey",
       "type": "registry:item",
+      "title": "Gooey",
+      "description": "Blobs that merge: a page indicator that melts between segments, or a loader.",
+      "categories": [
+        "effects"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -1315,11 +1696,21 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "grid",
       "type": "registry:item",
+      "title": "Grid",
+      "description": "Recycled rows of items with columns, scroll to a key and the visible range.",
+      "categories": [
+        "collections"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -1359,15 +1750,26 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "icon-button",
       "type": "registry:item",
+      "title": "IconButton",
+      "description": "A compact action with a required spoken name.",
+      "categories": [
+        "actions"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/button",
-        "@kit/pressable-feedback"
+        "https://nitroui.zietec.dev/r/button.json",
+        "https://nitroui.zietec.dev/r/pressable-feedback.json"
       ],
       "files": [
         {
@@ -1396,18 +1798,28 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "image-viewer",
       "type": "registry:item",
+      "title": "ImageViewer",
+      "description": "Opens thumbnails full screen with zoom, paging and swipe to dismiss.",
+      "categories": [
+        "media"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/button",
-        "@kit/carousel",
-        "@kit/close-button",
-        "@kit/icon-button",
-        "@kit/progress"
+        "https://nitroui.zietec.dev/r/button.json",
+        "https://nitroui.zietec.dev/r/carousel.json",
+        "https://nitroui.zietec.dev/r/close-button.json",
+        "https://nitroui.zietec.dev/r/icon-button.json",
+        "https://nitroui.zietec.dev/r/progress.json"
       ],
       "files": [
         {
@@ -1441,11 +1853,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "input",
       "type": "registry:item",
+      "title": "Input",
+      "description": "The bare native editor, for custom field layouts.",
+      "categories": [
+        "forms"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -1470,11 +1893,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "input-group",
       "type": "registry:item",
+      "title": "InputGroup",
+      "description": "An editor with leading and trailing adornments.",
+      "categories": [
+        "forms"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -1499,11 +1933,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "input-otp",
       "type": "registry:item",
+      "title": "InputOTP",
+      "description": "One-time code entry with platform code autofill.",
+      "categories": [
+        "forms"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -1533,11 +1978,21 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "keypad",
       "type": "registry:item",
+      "title": "Keypad",
+      "description": "A localized numeric keypad with repeat deletion and a biometric key.",
+      "categories": [
+        "forms"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -1567,11 +2022,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "label",
       "type": "registry:item",
+      "title": "Label",
+      "description": "The visible name of a field, with required and disabled states.",
+      "categories": [
+        "forms"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -1596,11 +2062,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "line-chart",
       "type": "registry:item",
+      "title": "LineChart",
+      "description": "Lines and gradient areas that draw in, with a scrub crosshair, tooltip and axes.",
+      "categories": [
+        "charts"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -1625,14 +2102,26 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "link-button",
       "type": "registry:item",
+      "title": "LinkButton",
+      "description": "Text-styled action or link that opens a URL.",
+      "categories": [
+        "actions"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-links@0.6.1",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/pressable-feedback"
+        "https://nitroui.zietec.dev/r/pressable-feedback.json"
       ],
       "files": [
         {
@@ -1666,11 +2155,21 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "liquid-metal",
       "type": "registry:item",
+      "title": "LiquidMetal",
+      "description": "A slow liquid metal fill or ring for buttons and surfaces.",
+      "categories": [
+        "effects"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -1695,14 +2194,25 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "list-row",
       "type": "registry:item",
+      "title": "ListGroup",
+      "description": "Grouped settings rows and recyclable records.",
+      "categories": [
+        "collections"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/separator"
+        "https://nitroui.zietec.dev/r/separator.json"
       ],
       "files": [
         {
@@ -1751,14 +2261,25 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "live-line",
       "type": "registry:item",
+      "title": "LiveLine",
+      "description": "A streaming line with a time window and a dot at the live tip.",
+      "categories": [
+        "charts"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/segmented-control"
+        "https://nitroui.zietec.dev/r/segmented-control.json"
       ],
       "files": [
         {
@@ -1787,11 +2308,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "menu",
       "type": "registry:item",
+      "title": "Menu",
+      "description": "Anchored actions, submenus and context menus.",
+      "categories": [
+        "collections"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -1826,14 +2358,25 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "navigation-drawer",
       "type": "registry:item",
+      "title": "NavigationDrawer",
+      "description": "Top-level destinations in a side panel: modal on phones, beside the content on wide screens.",
+      "categories": [
+        "collections"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/icon-button"
+        "https://nitroui.zietec.dev/r/icon-button.json"
       ],
       "files": [
         {
@@ -1857,14 +2400,24 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "passcode-lock",
       "type": "registry:item",
+      "title": "PasscodeLock",
+      "description": "Masked passcode entry with confirmation, lockout and app-switcher privacy.",
+      "categories": [
+        "forms"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/keypad"
+        "https://nitroui.zietec.dev/r/keypad.json"
       ],
       "files": [
         {
@@ -1893,11 +2446,21 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "persistent-sheet",
       "type": "registry:item",
+      "title": "PersistentSheet",
+      "description": "A non-modal sheet over live content with peek, half and full detents.",
+      "categories": [
+        "overlays"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -1922,14 +2485,25 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "popover",
       "type": "registry:item",
+      "title": "Popover",
+      "description": "Content anchored to its trigger.",
+      "categories": [
+        "overlays"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/dialog"
+        "https://nitroui.zietec.dev/r/dialog.json"
       ],
       "files": [
         {
@@ -1953,11 +2527,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "pressable-feedback",
       "type": "registry:item",
+      "title": "PressableFeedback",
+      "description": "Native press feedback (scale, highlight or opacity) for custom tappable content.",
+      "categories": [
+        "actions"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2002,11 +2587,21 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "progress",
       "type": "registry:item",
+      "title": "Progress",
+      "description": "Determinate bars and indeterminate spinners.",
+      "categories": [
+        "feedback"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2031,11 +2626,21 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "radio-group",
       "type": "registry:item",
+      "title": "RadioGroup",
+      "description": "Exactly one visible option from a short list.",
+      "categories": [
+        "selection"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2060,11 +2665,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "range-slider",
       "type": "registry:item",
+      "title": "RangeSlider",
+      "description": "Adjusts a bounded min/max range with two non-crossing thumbs, optional live histogram and synced fields.",
+      "categories": [
+        "selection"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2089,15 +2705,25 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "reorderable-grid",
       "type": "registry:item",
+      "title": "ReorderableGrid",
+      "description": "A grid of shortcuts with an edit mode and drag to reorder across rows.",
+      "categories": [
+        "collections"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/grid",
-        "@kit/reorderable-list"
+        "https://nitroui.zietec.dev/r/grid.json",
+        "https://nitroui.zietec.dev/r/reorderable-list.json"
       ],
       "files": [
         {
@@ -2121,11 +2747,21 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "reorderable-list",
       "type": "registry:item",
+      "title": "ReorderableList",
+      "description": "A recycled list a person reorders with a handle, a long press or assistive actions.",
+      "categories": [
+        "collections"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2180,14 +2816,25 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "ring-chart",
       "type": "registry:item",
+      "title": "RingChart",
+      "description": "A donut with rounded segments, a center readout and a legend.",
+      "categories": [
+        "charts"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/pressable-feedback"
+        "https://nitroui.zietec.dev/r/pressable-feedback.json"
       ],
       "files": [
         {
@@ -2211,11 +2858,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "scroll-shadow",
       "type": "registry:item",
+      "title": "ScrollShadow",
+      "description": "Fades scroll content at the edges that can still scroll.",
+      "categories": [
+        "layout"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2240,11 +2898,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "search-field",
       "type": "registry:item",
+      "title": "SearchField",
+      "description": "A search editor with clear and cancel affordances.",
+      "categories": [
+        "forms"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2274,11 +2943,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "secure-field",
       "type": "registry:item",
+      "title": "SecureField",
+      "description": "Platform password entry with autofill and fixed redaction.",
+      "categories": [
+        "forms"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2303,11 +2983,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "segmented-control",
       "type": "registry:item",
+      "title": "SegmentedControl",
+      "description": "Switches between a few mutually exclusive views or modes.",
+      "categories": [
+        "selection"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2332,11 +3023,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "select",
       "type": "registry:item",
+      "title": "Select",
+      "description": "Chooses one option from a native picker.",
+      "categories": [
+        "selection"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2366,11 +3068,21 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "separator",
       "type": "registry:item",
+      "title": "Separator",
+      "description": "A hairline between content.",
+      "categories": [
+        "layout"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2395,11 +3107,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "sheet",
       "type": "registry:item",
+      "title": "Sheet",
+      "description": "A secondary task in a native sheet with detents.",
+      "categories": [
+        "overlays"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "navigation"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2429,11 +3152,21 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "skeleton",
       "type": "registry:item",
+      "title": "Skeleton",
+      "description": "Placeholders that keep the loaded layout, alone, grouped, or traced from the content.",
+      "categories": [
+        "feedback"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2468,11 +3201,21 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "slide-to-confirm",
       "type": "registry:item",
+      "title": "SlideToConfirm",
+      "description": "A native swipe to commit with threshold feedback and accessible activation.",
+      "categories": [
+        "actions"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2497,11 +3240,21 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "slider",
       "type": "registry:item",
+      "title": "Slider",
+      "description": "Adjusts a bounded value, with one commit per drag.",
+      "categories": [
+        "selection"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2526,11 +3279,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "sparkline",
       "type": "registry:item",
+      "title": "Sparkline",
+      "description": "A word-sized line, area or bar chart for rows and KPI cards.",
+      "categories": [
+        "charts"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2555,11 +3319,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "stepper",
       "type": "registry:item",
+      "title": "Stepper",
+      "description": "Increments or decrements a bounded number.",
+      "categories": [
+        "selection"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2584,16 +3359,26 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "summary-list",
       "type": "registry:item",
+      "title": "SummaryList",
+      "description": "Receipt rows with totals, discounts, information and expandable groups.",
+      "categories": [
+        "collections"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/amount-field",
-        "@kit/button",
-        "@kit/separator"
+        "https://nitroui.zietec.dev/r/amount-field.json",
+        "https://nitroui.zietec.dev/r/button.json",
+        "https://nitroui.zietec.dev/r/separator.json"
       ],
       "files": [
         {
@@ -2622,11 +3407,21 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "surface",
       "type": "registry:item",
+      "title": "Surface",
+      "description": "A themed container at one of three elevations.",
+      "categories": [
+        "layout"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2651,11 +3446,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "swipe-actions",
       "type": "registry:item",
+      "title": "SwipeActions",
+      "description": "Wraps any row with native leading/trailing swipe actions, full-swipe threshold, group coordination and destructive collapse.",
+      "categories": [
+        "collections"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2680,11 +3486,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "switch",
       "type": "registry:item",
+      "title": "Switch",
+      "description": "A persistent on or off setting.",
+      "categories": [
+        "selection"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2709,14 +3526,25 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "tabs",
       "type": "registry:item",
+      "title": "Tabs",
+      "description": "Switches panels within one screen.",
+      "categories": [
+        "collections"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/separator"
+        "https://nitroui.zietec.dev/r/separator.json"
       ],
       "files": [
         {
@@ -2765,14 +3593,24 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "tag-group",
       "type": "registry:item",
+      "title": "TagGroup",
+      "description": "A set of selectable or removable tags.",
+      "categories": [
+        "collections"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/chip"
+        "https://nitroui.zietec.dev/r/chip.json"
       ],
       "files": [
         {
@@ -2796,11 +3634,21 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "text",
       "type": "registry:item",
+      "title": "Text",
+      "description": "Typography on the type scale, with semantic colors.",
+      "categories": [
+        "media"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2825,11 +3673,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "text-area",
       "type": "registry:item",
+      "title": "TextArea",
+      "description": "A multiline native editor with a character counter.",
+      "categories": [
+        "forms"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2859,11 +3718,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "text-field",
       "type": "registry:item",
+      "title": "TextField",
+      "description": "A labeled single-line native editor with hint and error.",
+      "categories": [
+        "forms"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2888,11 +3758,21 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "thinking-orb",
       "type": "registry:item",
+      "title": "ThinkingOrb",
+      "description": "An animated orb for an assistant that is idle, thinking or speaking.",
+      "categories": [
+        "effects"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2917,11 +3797,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "timeline",
       "type": "registry:item",
+      "title": "Timeline",
+      "description": "A vertical event log or horizontal milestone tracker with a pulsing current step.",
+      "categories": [
+        "feedback"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2951,11 +3842,22 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "toast",
       "type": "registry:item",
+      "title": "Toast",
+      "description": "A brief outcome with an optional action.",
+      "categories": [
+        "overlays"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -2995,15 +3897,26 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "toggle-button",
       "type": "registry:item",
+      "title": "ToggleButton",
+      "description": "A pressed or unpressed action, alone or in a group.",
+      "categories": [
+        "actions"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "composed"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-core@0.6.1",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [
-        "@kit/button",
-        "@kit/pressable-feedback"
+        "https://nitroui.zietec.dev/r/button.json",
+        "https://nitroui.zietec.dev/r/pressable-feedback.json"
       ],
       "files": [
         {
@@ -3042,11 +3955,21 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "tooltip",
       "type": "registry:item",
+      "title": "Tooltip",
+      "description": "A short label for a control, shown on long press, hover or focus.",
+      "categories": [
+        "overlays"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -3071,11 +3994,21 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "voice-glow",
       "type": "registry:item",
+      "title": "VoiceGlow",
+      "description": "A glow that rises with the voice level the app passes in.",
+      "categories": [
+        "effects"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [
@@ -3100,11 +4033,21 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "voice-ring",
       "type": "registry:item",
+      "title": "VoiceRing",
+      "description": "A ring of light that bends with the voice level and spins while processing.",
+      "categories": [
+        "effects"
+      ],
       "meta": {
-        "license": "MIT"
+        "license": "MIT",
+        "implementation": "native"
       },
       "dependencies": [
-        "nitroui-kit@0.1.0"
+        "nitroui-kit@^0.1.0",
+        "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+        "nitro-ui-glass@0.6.1",
+        "nitro-ui-renderer@0.6.1",
+        "react@19.3.0"
       ],
       "registryDependencies": [],
       "files": [

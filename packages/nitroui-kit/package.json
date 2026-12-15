@@ -120,18 +120,19 @@
   },
   "devDependencies": {
     "@types/bun": "1.4.5",
-    "@types/react": "19.3.0",
-    "typescript": "7.0.2",
+    "@types/react": "19.3.3",
+    "nitro-foldable": "link:../nitro-foldable",
     "nitrogen": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
-    "nitro-foldable": "link:../nitro-foldable"
+    "typescript": "7.0.2"
   },
   "description": "Native-first component kit for NitroUI apps: typed primitives, controllers, agent registry and Liquid Glass.",
   "peerDependencies": {
     "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
     "nitro-foldable": "^0.1.0",
-    "nitro-ui-core": "0.3.0",
-    "nitro-ui-glass": "0.3.0",
-    "nitro-ui-renderer": "0.3.0",
+    "nitro-links": "0.6.1",
+    "nitro-ui-core": "0.6.1",
+    "nitro-ui-glass": "0.6.1",
+    "nitro-ui-renderer": "0.6.1",
     "react": "19.3.0"
   },
   "peerDependenciesMeta": {

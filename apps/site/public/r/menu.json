@@ -34,11 +34,22 @@
       "content": "/*\nMIT License\n\nCopyright (c) 2026 Carlos Ziegler\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies\nof the Software, and to permit persons to whom the Software is furnished to do\nso, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n\nimport { useCallback, useLayoutEffect, useMemo, useRef, useState } from \"react\";\nimport type { MenuProps } from \"./menu\";\nimport type { NativeMenu } from \"nitroui-kit/runtime/components/menu/NativeMenu.nitro.js\";\nimport { menuActions, pressMenuItem, type MenuActions } from \"./primitive\";\n\nexport function useMenu(props: MenuProps) {\n  const current = useRef(props);\n  const showing = useRef(false);\n  const pressing = useRef(false);\n  const trigger = useRef<NativeMenu | null>(null);\n  const contextTrigger = useRef<NativeMenu | null>(null);\n  const [open, setShowing] = useState(false);\n  useLayoutEffect(() => {\n    current.current = props;\n  });\n  const bindTrigger = useCallback((view: NativeMenu | null) => {\n    trigger.current = view;\n  }, []);\n  const bindContext = useCallback((view: NativeMenu | null) => {\n    contextTrigger.current = view;\n  }, []);\n  const setOpen = useCallback((open: boolean) => {\n    if (showing.current === open) return;\n    showing.current = open;\n    setShowing(open);\n  }, []);\n  const api = useMemo<MenuActions>(\n    () => ({\n      open() {\n        if (current.current.disabled) return \"disabled\";\n        const anchor = trigger.current ?? contextTrigger.current;\n        if (!anchor) return \"unavailable\";\n        if (showing.current) return \"accepted\";\n        if (!anchor.showMenu()) return \"unavailable\";\n        setOpen(true);\n        return \"accepted\";\n      },\n      close() {\n        if (!trigger.current && !contextTrigger.current) return \"unavailable\";\n        trigger.current?.hideMenu();\n        contextTrigger.current?.hideMenu();\n        setOpen(false);\n        return \"accepted\";\n      },\n      press(id, source = \"api\") {\n        if (pressing.current || (!trigger.current && !contextTrigger.current)) return \"unavailable\";\n        pressing.current = true;\n        try {\n          const item = menuActions(current.current.groups).find((option) => option.id === id);\n          const result = pressMenuItem(\n            { open: showing.current, disabled: !!current.current.disabled },\n            item,\n            source,\n          );\n          if (result === \"accepted\") api.close(source);\n          return result;\n        } finally {\n          pressing.current = false;\n        }\n      },\n    }),\n    [setOpen],\n  );\n  useLayoutEffect(() => props.api?.attach(api), [props.api, api]);\n\n  return { api, bindTrigger, bindContext, setOpen, open };\n}\n"
     }
   ],
+  "title": "Menu",
+  "description": "Anchored actions, submenus and context menus.",
+  "categories": [
+    "collections"
+  ],
   "meta": {
-    "license": "MIT"
+    "license": "MIT",
+    "implementation": "native"
   },
   "dependencies": [
-    "nitroui-kit@0.1.0"
+    "nitroui-kit@^0.1.0",
+    "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+    "nitro-ui-core@0.6.1",
+    "nitro-ui-glass@0.6.1",
+    "nitro-ui-renderer@0.6.1",
+    "react@19.3.0"
   ],
   "registryDependencies": []
 }

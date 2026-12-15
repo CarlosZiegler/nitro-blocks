@@ -1,6 +1,6 @@
 import { createContext, useContext, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
-  createListDataSource,
+  ListDataSource,
   List,
   type EdgeInsets,
   type ListItem,
@@ -101,7 +101,7 @@ function Root<Item extends ReorderableItem>({
     styles, "reorderableList",
   );
   const [source] = useState(() =>
-    createListDataSource<Rows<ReorderableItem>>({
+    new ListDataSource<Rows<ReorderableItem>>({
       isContentEqualByType: { item: (previous, next) => previous.data === next.data },
     }),
   );

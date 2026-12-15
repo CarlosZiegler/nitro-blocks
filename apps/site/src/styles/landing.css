@@ -1022,7 +1022,7 @@
 body:has(.landing) .site-footer {
   margin-top: 0;
 }
-@media (min-width: 561px) {
+@media (min-width: 761px) {
   body:has(.landing) .primary {
     margin-left: auto;
   }

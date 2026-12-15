@@ -20,7 +20,7 @@
     "format:check": "prettier --check \"**/*.{ts,tsx,json,css}\""
   },
   "devDependencies": {
-    "turbo": "2.11.13",
-    "prettier": "3.10.1"
+    "prettier": "3.10.2",
+    "turbo": "2.11.14"
   }
 }

@@ -21,21 +21,22 @@
   "dependencies": {
     "app-examplesupport": "workspace:*",
     "nitro-foldable": "workspace:*",
+    "nitro-links": "0.6.1",
     "nitro-observe": "workspace:*",
     "nitro-ota": "workspace:*",
     "nitro-ota-ui": "workspace:*",
-    "nitro-ui-cli": "0.3.0",
-    "nitro-ui-core": "0.3.0",
-    "nitro-ui-glass": "0.3.0",
-    "nitro-ui-navigation": "0.3.0",
-    "nitro-ui-renderer": "0.3.0",
+    "nitro-ui-cli": "0.6.1",
+    "nitro-ui-core": "0.6.1",
+    "nitro-ui-glass": "0.6.1",
+    "nitro-ui-navigation": "0.6.1",
+    "nitro-ui-renderer": "0.6.1",
     "nitroui-kit": "workspace:*",
     "react": "19.3.0"
   },
   "devDependencies": {
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.3",
     "nitro-ship": "workspace:*",
-    "typescript": "7.0.2",
-    "nitro-ui-harness": "0.3.0"
+    "nitro-ui-harness": "0.6.1",
+    "typescript": "7.0.2"
   }
 }

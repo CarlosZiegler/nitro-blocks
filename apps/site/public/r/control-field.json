@@ -22,11 +22,22 @@
       "content": "/*\nMIT License\n\nCopyright (c) 2026 Carlos Ziegler\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies\nof the Software, and to permit persons to whom the Software is furnished to do\nso, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n\nimport { activate, definePrimitive, type ActionDetails, type ActionSource, type ChangeStatus } from \"nitroui-kit/core\";\n\nexport type ControlFieldState = { disabled: boolean; actionable: boolean };\nexport type ControlFieldActions = { press(source?: ActionSource): ChangeStatus };\ntype ControlAction = (source?: ActionSource) => ChangeStatus;\n\nexport type ControlFieldTarget = {\n  readonly current?: { toggle: ControlAction } | { increment: ControlAction };\n};\ntype PressOptions = { disabled?: boolean; onPress?: (details: ActionDetails) => void; controlApi?: ControlFieldTarget };\n\nexport const controlFieldPrimitive = definePrimitive<ControlFieldState, ControlFieldActions>()({\n  parts: [\"root\", \"leading\", \"label\", \"description\", \"control\"],\n});\n\nexport function pressControlField(\n  options: PressOptions,\n  source: ActionSource,\n): ChangeStatus {\n  if (options.disabled) return \"disabled\";\n  if (options.onPress) return pressControlFieldHandler(options, source);\n  const target = options.controlApi?.current;\n  if (!target) return \"unavailable\";\n  return \"toggle\" in target ? target.toggle(source) : target.increment(source);\n}\n\n/** Only an explicit row handler can settle as a row action. */\nexport function pressControlFieldHandler({ disabled, onPress }: PressOptions, source: ActionSource) {\n  return activate(disabled ?? false, source, onPress);\n}\n"
     }
   ],
+  "title": "ControlField",
+  "description": "A label and description row around a switch, checkbox or stepper.",
+  "categories": [
+    "forms"
+  ],
   "meta": {
-    "license": "MIT"
+    "license": "MIT",
+    "implementation": "composed"
   },
   "dependencies": [
-    "nitroui-kit@0.1.0"
+    "nitroui-kit@^0.1.0",
+    "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+    "nitro-ui-core@0.6.1",
+    "nitro-ui-glass@0.6.1",
+    "nitro-ui-renderer@0.6.1",
+    "react@19.3.0"
   ],
   "registryDependencies": []
 }

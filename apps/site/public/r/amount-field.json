@@ -34,14 +34,24 @@
       "content": "/*\nMIT License\n\nCopyright (c) 2026 Carlos Ziegler\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies\nof the Software, and to permit persons to whom the Software is furnished to do\nso, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n\nimport { definePrimitive, type ActionSource, type ChangeStatus } from \"nitroui-kit/core\";\nimport { isKeypadKey, type KeypadKey } from \"../keypad/primitive\";\nimport { isMinorAmount, type AmountDraft } from \"./money\";\n\nexport type AmountFieldActions = {\n  press(key: KeypadKey, source?: ActionSource): ChangeStatus;\n  setValue(value: number, source?: ActionSource): ChangeStatus;\n};\nexport type AmountFieldState = { value: number; overLimit: boolean; disabled: boolean };\nexport const amountFieldPrimitive = definePrimitive<AmountFieldState, AmountFieldActions>()({\n  parts: [\"root\", \"amount\", \"error\", \"presets\", \"preset\", \"keypad\"],\n});\n\nexport function amountEditMaximum(precision: number, max?: number, maxDigits?: number): number {\n  const ceiling = isMinorAmount(max) && max >= 0 ? max : Number.MAX_SAFE_INTEGER;\n  if (!Number.isInteger(maxDigits) || maxDigits === undefined || maxDigits < 1) return ceiling;\n  const digits = Math.min(16, maxDigits + precision);\n  return Math.min(ceiling, 10 ** digits - 1);\n}\n\nexport function editAmount(draft: AmountDraft, key: KeypadKey, precision: number) {\n  const { whole, fraction, decimal } = draft;\n  let next: AmountDraft;\n  if (!isKeypadKey(key) || key === \"biometric\") return undefined;\n  if (key === \"decimal\") {\n    if (precision === 0 || decimal) return undefined;\n    next = { ...draft, decimal: true };\n  } else if (key === \"backspace\") {\n    next =\n      fraction.length > 0\n        ? { ...draft, fraction: fraction.slice(0, -1) }\n        : decimal\n          ? { ...draft, decimal: false }\n          : { ...draft, whole: whole.slice(0, -1) || \"0\" };\n  } else if (decimal) {\n    if (fraction.length >= precision) return undefined;\n    next = { ...draft, fraction: fraction + key };\n  } else {\n    next = { ...draft, whole: whole === \"0\" ? String(key) : whole + key };\n  }\n  const value = Number(next.whole + next.fraction.padEnd(precision, \"0\"));\n  return isMinorAmount(value) ? { draft: next, value } : undefined;\n}\n"
     }
   ],
+  "title": "AmountField",
+  "description": "Currency entry in integer minor units with quick amounts and limit feedback.",
+  "categories": [
+    "forms"
+  ],
   "meta": {
-    "license": "MIT"
+    "license": "MIT",
+    "implementation": "native"
   },
   "dependencies": [
-    "nitroui-kit@0.1.0"
+    "nitroui-kit@^0.1.0",
+    "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+    "nitro-ui-glass@0.6.1",
+    "nitro-ui-renderer@0.6.1",
+    "react@19.3.0"
   ],
   "registryDependencies": [
-    "@kit/button",
-    "@kit/keypad"
+    "https://nitroui.zietec.dev/r/button.json",
+    "https://nitroui.zietec.dev/r/keypad.json"
   ]
 }

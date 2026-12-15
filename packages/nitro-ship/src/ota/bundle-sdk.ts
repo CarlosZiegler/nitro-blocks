@@ -20,10 +20,17 @@ const split = bundler.splitStaticFramework as
         mode: "production";
         platform: Platform;
         reactCompiler: boolean;
+        appPlugins: { root: string; entries: BundleRequest["plugins"] };
         assetCatalog?: string;
         androidAssetsDirectory?: string;
       },
-    ) => Promise<{ app: string; frameworkId?: string; appSourceMap?: unknown }>)
+      sourceMaps: boolean,
+    ) => Promise<{
+      app: string;
+      frameworkId?: string;
+      appSourceMap?: unknown;
+      appMaps?: { line: number; map: { toString(): string } }[];
+    }>)
   | undefined;
 if (!split) {
   throw new ShipError(
@@ -37,12 +44,20 @@ const assets =
   input.platform === "ios"
     ? { assetCatalog: assetDirectory }
     : { androidAssetsDirectory: assetDirectory };
-const { app, frameworkId: splitId, appSourceMap } = await split(entry, {
+const { app, frameworkId: splitId, appSourceMap: legacyMap, appMaps } = await split(entry, {
   mode: "production",
   platform: input.platform,
   reactCompiler: input.reactCompiler,
+  appPlugins: { root: input.root, entries: input.plugins },
   ...assets,
-});
+}, true);
+// NitroUI 0.6 supplies the zero-based start of each chunk in the assembled script.
+const appSourceMap = appMaps?.length
+  ? {
+      version: 3,
+      sections: appMaps.map(({ line, map }) => ({ offset: { line, column: 0 }, map: JSON.parse(map.toString()) })),
+    }
+  : legacyMap;
 const frameworkId = splitId ?? app.match(/framework\?\.id !== "([0-9a-f]{64})"/)?.[1];
 if (!frameworkId) {
   throw new ShipError("OTA", "The split app bundle has no Static Hermes framework id.");

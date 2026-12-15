@@ -22,14 +22,25 @@
       "content": "/*\nMIT License\n\nCopyright (c) 2026 Carlos Ziegler\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies\nof the Software, and to permit persons to whom the Software is furnished to do\nso, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n\nimport { definePrimitive, type ActionSource, type ActionStatus } from \"nitroui-kit/core\";\nimport type { CivilDate } from \"../calendar/civil\";\n\n/** A complete range: both days chosen, `end` on or after `start`. */\nexport type CompleteDateRange = { readonly start: CivilDate; readonly end: CivilDate };\n\nexport type DateRangePickerPresentation = \"sheet\" | \"inline\";\n\nexport type DateRangePickerState = {\n  open: boolean;\n  disabled: boolean;\n  presentation: DateRangePickerPresentation;\n  value: CompleteDateRange | null;\n  /** The range being edited: the start alone while the end is open. */\n  draft: { start: CivilDate; end: CivilDate | null } | null;\n};\n\nexport type DateRangePickerActions = {\n  /** Presents the sheet with the committed range as the draft. Inline pickers are always open. */\n  open(source?: ActionSource): ActionStatus;\n  /** Replaces the draft. Inline pickers commit a complete range at once. */\n  setRange(range: CompleteDateRange | null, source?: ActionSource): Promise<ActionStatus>;\n  /** Commits the draft and closes the sheet. */\n  confirm(source?: ActionSource): Promise<ActionStatus>;\n  /** Discards the draft and closes the sheet. */\n  cancel(source?: ActionSource): ActionStatus;\n};\n\nexport const dateRangePickerPrimitive = definePrimitive<DateRangePickerState, DateRangePickerActions>()({\n  parts: [\"root\", \"label\", \"trigger\", \"value\", \"sheetTitle\"],\n});\n\nexport function isCompleteRange(input: unknown): input is CompleteDateRange {\n  return typeof input === \"object\" && input !== null\n    && typeof (input as CompleteDateRange).start === \"string\"\n    && typeof (input as CompleteDateRange).end === \"string\";\n}\n"
     }
   ],
+  "title": "DateRangePicker",
+  "description": "Selects a start and end day in a calendar sheet or inline, with presets and night limits.",
+  "categories": [
+    "selection"
+  ],
   "meta": {
-    "license": "MIT"
+    "license": "MIT",
+    "implementation": "native"
   },
   "dependencies": [
-    "nitroui-kit@0.1.0"
+    "nitroui-kit@^0.1.0",
+    "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+    "nitro-ui-core@0.6.1",
+    "nitro-ui-glass@0.6.1",
+    "nitro-ui-renderer@0.6.1",
+    "react@19.3.0"
   ],
   "registryDependencies": [
-    "@kit/calendar",
-    "@kit/icon-button"
+    "https://nitroui.zietec.dev/r/calendar.json",
+    "https://nitroui.zietec.dev/r/icon-button.json"
   ]
 }

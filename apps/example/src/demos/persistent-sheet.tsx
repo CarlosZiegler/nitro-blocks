@@ -2,7 +2,7 @@ import { useLayoutEffect, useMemo, useState } from "react";
 import { Platform } from "nitro-ui-core";
 import { useNavigation, type StackNavigationProp } from "nitro-ui-navigation";
 import {
-  createListDataSource,
+  ListDataSource,
   List,
   Text,
   View,
@@ -82,7 +82,7 @@ export default function PersistentSheetDemo() {
     const search = query.trim().toLocaleLowerCase();
     return places.filter(({ name, kind }) => `${name} ${kind}`.toLocaleLowerCase().includes(search));
   }, [query]);
-  const [source] = useState(() => createListDataSource<Rows>({ isContentEqualByType: { place: (a, b) => a.data === b.data } }));
+  const [source] = useState(() => new ListDataSource<Rows>({ isContentEqualByType: { place: (a, b) => a.data === b.data } }));
   useLayoutEffect(() => {
     source.replaceData(visiblePlaces.map((place): ListItem<Rows> => ({ key: place.key, type: "place", data: place })), true);
   }, [source, visiblePlaces]);

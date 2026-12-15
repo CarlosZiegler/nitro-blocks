@@ -123,7 +123,7 @@ Apps with custom families can augment `ComponentThemes` from `nitroui-kit/theme`
 
 ## Bundle your brand fonts [#fonts]
 
-Place licensed TTF or OTF files in your NitroUI app and import each face from your theme module. Release builds package imported faces into the iOS asset catalog and Android font resources. Debug bundles register imported faces at runtime. On iOS with the stock 0.3.0 renderer, native editors and triggers can’t read those runtime faces. [Patch the renderer](#ios-debug-fonts) or verify those hosts in a release build. Android native hosts also look in the renderer’s Debug font cache. When a native host can’t load an asset, it uses the system face and logs the asset name once in Debug.
+Place licensed TTF or OTF files in your NitroUI app and import each face from your theme module. Release builds package imported faces into the iOS asset catalog and Android font resources. Debug bundles register imported faces at runtime. On iOS with the stock 0.6.1 renderer, native editors and triggers can’t read those runtime faces. [Patch the renderer](#ios-debug-fonts) or verify those hosts in a release build. Android native hosts also look in the renderer’s Debug font cache. When a native host can’t load an asset, it uses the system face and logs the asset name once in Debug.
 
 ```ts
 import { createTheme, themes } from "nitroui-kit/theme";
@@ -142,7 +142,7 @@ Each import selects the exact face in the file. Map the weights you use, includi
 
 ### Debug fonts in iOS native hosts [#ios-debug-fonts]
 
-To share Debug faces with iOS native editors and triggers, patch `Sources/NitroUIRenderer/Components/AssetFonts.swift` in `nitro-ui-renderer@0.3.0` with your package manager’s patch command, for example `pnpm patch nitro-ui-renderer@0.3.0`. Change `internal import UIKit` to `public import UIKit` and turn the `AssetFonts` enum into the class below. Keep the rest of the file unchanged, commit the patch and rebuild the iOS app. The kit finds `NitroUIAssetFonts` at runtime and uses the system face when it is missing, so apps without the patch still build.
+To share Debug faces with iOS native editors and triggers, patch `Sources/NitroUIRenderer/Components/AssetFonts.swift` in `nitro-ui-renderer@0.6.1` with your package manager’s patch command, for example `pnpm patch nitro-ui-renderer@0.6.1`. Change `internal import UIKit` to `public import UIKit` and turn the `AssetFonts` enum into the class below. Keep the rest of the file unchanged, commit the patch and rebuild the iOS app. The kit finds `NitroUIAssetFonts` at runtime and uses the system face when it is missing, so apps without the patch still build.
 
 ```swift
 @objc(NitroUIAssetFonts)

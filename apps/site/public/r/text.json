@@ -22,11 +22,21 @@
       "content": "/*\nMIT License\n\nCopyright (c) 2026 Carlos Ziegler\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies\nof the Software, and to permit persons to whom the Software is furnished to do\nso, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n\nimport { memo, useMemo } from \"react\";\nimport { Text as NativeText, type SharedViewProps } from \"nitro-ui-renderer\";\nimport { Semantics } from \"nitroui-kit/semantics\";\nimport { usePartStyles, type PartStyles } from \"nitroui-kit/parts\";\nimport { useTheme, type FontWeight, type TextVariant } from \"nitroui-kit/theme\";\nimport { resolveTextProps, textPrimitive, type TextAlign, type TextColor, type TextState } from \"./primitive\";\n\nexport type TextPart = (typeof textPrimitive.parts)[number];\n/** Text has one size; the type scale is its variant. */\nexport type TextSize = \"md\";\nexport type TextStyles = PartStyles<TextPart, TextVariant, TextSize, TextState>;\n\nexport type TextProps = Pick<SharedViewProps, \"layout\"> & {\n  /** A step of the type scale. Defaults to `body`. */\n  variant?: TextVariant;\n  /** A semantic color token. Defaults to `foreground`. */\n  color?: TextColor;\n  /** Overrides the variant's weight. */\n  weight?: FontWeight;\n  align?: TextAlign;\n  /** Truncates after this many lines. Omit for no limit. */\n  numberOfLines?: number;\n  /** Marks the text as a heading so VoiceOver can jump between sections. */\n  heading?: boolean;\n  styles?: TextStyles;\n  children?: string | string[];\n};\n\nconst defaults: TextStyles = {\n  root: ({ tokens, variant, state }) => ({ text: resolveTextProps(tokens, variant, state) }),\n};\n\n/** The text of `children`, read as one heading. */\nfunction spoken(children: string | string[] | undefined) {\n  return Array.isArray(children) ? children.join(\"\") : children;\n}\n\nfunction TextRoot({\n  variant = \"body\",\n  color = \"foreground\",\n  weight,\n  align,\n  numberOfLines,\n  heading = false,\n  styles,\n  layout,\n  children,\n}: TextProps) {\n  const { tokens } = useTheme();\n  const { style } = usePartStyles(\n    tokens,\n    variant,\n    \"md\",\n    { color, weight, align, numberOfLines },\n    defaults,\n    styles, \"text\",\n  );\n  const root = style(\"root\");\n  const merged = useMemo(() => ({ ...root.layout, ...layout }), [root.layout, layout]);\n  if (!heading) {\n    return (\n      <NativeText layout={merged} style={root.style} {...root.text}>\n        {children}\n      </NativeText>\n    );\n  }\n  return (\n    <Semantics role=\"text\" heading label={spoken(children)} layout={merged} style={root.style}>\n      <NativeText {...root.text}>{children}</NativeText>\n    </Semantics>\n  );\n}\n\nconst MemoText = memo(TextRoot);\n\n/** Typography on the type scale with a semantic color. `Text.Root` is the same component. */\nexport const Text = Object.assign(MemoText, { Root: MemoText });\n"
     }
   ],
+  "title": "Text",
+  "description": "Typography on the type scale, with semantic colors.",
+  "categories": [
+    "media"
+  ],
   "meta": {
-    "license": "MIT"
+    "license": "MIT",
+    "implementation": "composed"
   },
   "dependencies": [
-    "nitroui-kit@0.1.0"
+    "nitroui-kit@^0.1.0",
+    "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+    "nitro-ui-glass@0.6.1",
+    "nitro-ui-renderer@0.6.1",
+    "react@19.3.0"
   ],
   "registryDependencies": []
 }

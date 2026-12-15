@@ -1,5 +1,5 @@
 import { useLayoutEffect, useState } from "react";
-import { createListDataSource, List, Text, View, type ListRenderers } from "nitro-ui-renderer";
+import { ListDataSource, List, Text, View, type ListRenderers } from "nitro-ui-renderer";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
 import { PersistentSheet, persistentSheetPrimitive, type PersistentSheetChangeDetails } from "nitroui-kit/persistent-sheet";
@@ -25,7 +25,7 @@ function Example({
   api?: ReturnType<typeof persistentSheetPrimitive.createApi>;
 }) {
   const [index, setIndex] = useState(0);
-  const [source] = useState(() => createListDataSource<Rows>());
+  const [source] = useState(() => new ListDataSource<Rows>());
   useLayoutEffect(() => {
     source.replaceData(Array.from({ length: 40 }, (_, row) => ({ key: `row-${row}`, type: "row" as const, data: row })), false);
   }, [source]);

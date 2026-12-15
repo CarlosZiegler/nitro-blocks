@@ -1,6 +1,4 @@
 .wip-banner {
-  position: relative;
-  z-index: 45;
   min-height: var(--wip-banner-h, 36px);
   background: var(--accent-soft);
   color: var(--accent-soft-fg);
@@ -97,12 +95,21 @@
   background: transparent;
   color: var(--ink-2);
   cursor: pointer;
+  touch-action: manipulation;
 }
-.icon-button:hover {
-  color: var(--ink);
-  background: var(--paper-2);
+@media (hover: hover) and (pointer: fine) {
+  .icon-button:hover {
+    color: var(--ink);
+    background: var(--paper-2);
+  }
 }
-@media (max-width: 560px) {
+.icon-button:active {
+  background: var(--paper-3);
+}
+@media (max-width: 760px) {
+  .marketing {
+    --header-h: 93px;
+  }
   .site-header {
     --header-row-h: 44px;
     min-height: var(--header-h);
@@ -120,7 +127,6 @@
   .site-header .primary {
     grid-column: 1 / -1;
     grid-row: 2;
-    flex-wrap: wrap;
     margin: 0;
   }
   .home svg {

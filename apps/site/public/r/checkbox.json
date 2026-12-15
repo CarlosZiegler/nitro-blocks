@@ -22,11 +22,22 @@
       "content": "/*\nMIT License\n\nCopyright (c) 2026 Carlos Ziegler\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies\nof the Software, and to permit persons to whom the Software is furnished to do\nso, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n\nimport { definePrimitive, type ActionSource, type ValueOptions } from \"nitroui-kit/core\";\nimport { createCheckable } from \"nitroui-kit/runtime/native/selection/checkable.js\";\n\nexport type CheckboxValue = boolean | \"mixed\";\nexport type CheckboxVariant = \"binary\" | \"mixed\";\nexport type CheckboxColor = \"accent\" | \"success\" | \"danger\";\nexport type CheckboxState = {\n  disabled: boolean;\n  checked: CheckboxValue;\n  color: CheckboxColor;\n};\nexport type CheckboxActions = ReturnType<typeof createCheckboxModel>[\"actions\"];\n\nexport const checkboxPrimitive = definePrimitive<CheckboxState, CheckboxActions>()({\n  parts: [\"root\", \"control\", \"indicator\", \"label\", \"hint\"],\n});\n\nexport function createCheckboxModel(\n  options: () => ValueOptions<CheckboxValue> & { variant?: CheckboxVariant },\n  changed = () => {},\n) {\n  const model = createCheckable(options, (checked) => checked !== true, false, changed);\n  return {\n    ...model,\n    actions: {\n      ...model.actions,\n      setChecked(checked: CheckboxValue, source?: ActionSource) {\n        const { disabled, variant = \"binary\" } = options();\n        if (disabled) return \"disabled\";\n        if (variant === \"binary\" && checked === \"mixed\") return \"refused\";\n        return model.actions.setChecked(checked, source);\n      },\n    },\n  };\n}\n"
     }
   ],
+  "title": "Checkbox",
+  "description": "An independent on, off or mixed choice.",
+  "categories": [
+    "selection"
+  ],
   "meta": {
-    "license": "MIT"
+    "license": "MIT",
+    "implementation": "native"
   },
   "dependencies": [
-    "nitroui-kit@0.1.0"
+    "nitroui-kit@^0.1.0",
+    "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+    "nitro-ui-core@0.6.1",
+    "nitro-ui-glass@0.6.1",
+    "nitro-ui-renderer@0.6.1",
+    "react@19.3.0"
   ],
   "registryDependencies": []
 }

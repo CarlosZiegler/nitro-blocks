@@ -2,7 +2,7 @@ diff --git a/Sources/NitroUIRenderer/Components/AssetFonts.swift b/Sources/Nitro
 index 7bf5af3fcbe48ef9077e939b251d19934646cc64..e5a1bea083e4940442b71a9946cbd974e77cc6ff 100644
 --- a/Sources/NitroUIRenderer/Components/AssetFonts.swift
 +++ b/Sources/NitroUIRenderer/Components/AssetFonts.swift
-@@ -1,8 +1,15 @@
+@@ -1,7 +1,14 @@
  internal import CoreText
  internal import NitroModules
 -internal import UIKit
@@ -19,22 +19,18 @@ index 7bf5af3fcbe48ef9077e939b251d19934646cc64..e5a1bea083e4940442b71a9946cbd974
 -enum AssetFonts {
    // The UIKit renderer accesses the font cache on the main thread.
    private static var descriptors: [String: CTFontDescriptor] = [:]
-
-@@ -13,7 +20,7 @@ enum AssetFonts {
-     descriptors[name] = descriptor
+@@ -14,5 +21,5 @@ enum AssetFonts {
    }
 
 -  static func load(name: String, size: CGFloat) throws -> UIFont {
 +  public static func load(name: String, size: CGFloat) throws -> UIFont {
      let descriptor: CTFontDescriptor
      if let cached = descriptors[name] {
-       descriptor = cached
 diff --git a/Sources/NitroUIRenderer/Components/List/NativeListCell.swift b/Sources/NitroUIRenderer/Components/List/NativeListCell.swift
 index 7a200d3d72630a7b0c61063fe0391c5630e8ee88..1c568aec05cf17e0fc73dd37088d821c13a60435 100644
 --- a/Sources/NitroUIRenderer/Components/List/NativeListCell.swift
 +++ b/Sources/NitroUIRenderer/Components/List/NativeListCell.swift
-@@ -41,11 +41,19 @@ final class NativeListCell: UICollectionViewCell {
-   }
+@@ -42,9 +42,17 @@ final class NativeListCell: UICollectionViewCell {
 
    override func preferredLayoutAttributesFitting(_ layoutAttributes: UICollectionViewLayoutAttributes) -> UICollectionViewLayoutAttributes {
 +    guard let collectionView, let descriptor = collectionView.descriptor(for: itemId) else {
@@ -53,30 +49,24 @@ index 7a200d3d72630a7b0c61063fe0391c5630e8ee88..1c568aec05cf17e0fc73dd37088d821c
 +      size.height = descriptor.height.map { CGFloat($0) } ?? size.height
      }
      attributes.size = size
-     return attributes
 diff --git a/Sources/NitroUIRenderer/Components/List/NativeListCollectionView.swift b/Sources/NitroUIRenderer/Components/List/NativeListCollectionView.swift
-index a48e0c60f771618bb1aa32484a32289e46fd1cab..364f0ea1ea64654e38edd2fb4cc388de4f1d9b84 100644
+index 2cff4bcb5a48e0c54830fad217fa65b1406efdaa..51bfea0579659c18568bff4ee7eab8c5c134629f 100644
 --- a/Sources/NitroUIRenderer/Components/List/NativeListCollectionView.swift
 +++ b/Sources/NitroUIRenderer/Components/List/NativeListCollectionView.swift
-@@ -2,7 +2,7 @@ internal import Dispatch
- internal import NitroModules
+@@ -3,5 +3,5 @@ internal import NitroModules
  internal import UIKit
 
 -final class NativeListCollectionView: UICollectionView, UICollectionViewDelegate {
 +final class NativeListCollectionView: UICollectionView, UICollectionViewDelegateFlowLayout {
    private let flowLayout: UICollectionViewFlowLayout
    private var diffableDataSource: UICollectionViewDiffableDataSource<Int, String>!
-   private var anchorId: String?
-@@ -19,6 +19,7 @@ final class NativeListCollectionView: UICollectionView, UICollectionViewDelegate
-   private var applyGeneration = 0
+@@ -20,4 +20,5 @@ final class NativeListCollectionView: UICollectionView, UICollectionViewDelegate
    private weak var bindingCell: NativeListCell?
    private var hasScheduledLayoutInvalidation = false
 +  private var estimatedItemSize: CGFloat = 44
    private(set) var crossAxisSize: CGFloat = 0
-
-   init() {
-@@ -47,6 +48,28 @@ final class NativeListCollectionView: UICollectionView, UICollectionViewDelegate
-     flowLayout.scrollDirection = horizontal ? .horizontal : .vertical
+   var onScroll: (any Callback<ScrollEvent, Void>)?
+@@ -49,4 +50,26 @@ final class NativeListCollectionView: UICollectionView, UICollectionViewDelegate
    }
 
 +  func descriptor(for itemId: String?) -> ListItemDescriptor? {
@@ -103,25 +93,19 @@ index a48e0c60f771618bb1aa32484a32289e46fd1cab..364f0ea1ea64654e38edd2fb4cc388de
 +
    func setAnchorItemId(_ id: String?, alignment: CGFloat) {
      anchorAlignment = alignment
-     anchorId = id
-@@ -111,6 +134,7 @@ final class NativeListCollectionView: UICollectionView, UICollectionViewDelegate
-   }
+@@ -118,4 +141,5 @@ final class NativeListCollectionView: UICollectionView, UICollectionViewDelegate
 
    func updateFrame(_ frame: CGRect, estimatedItemSize: Double, contentPadding: UIEdgeInsets) -> Bool {
 +    self.estimatedItemSize = estimatedItemSize
      let availableSize = isHorizontal
        ? frame.height - contentPadding.top - contentPadding.bottom
-       : frame.width - contentPadding.left - contentPadding.right
-@@ -139,6 +163,7 @@ final class NativeListCollectionView: UICollectionView, UICollectionViewDelegate
-     var nativeSnapshot = NSDiffableDataSourceSnapshot<Int, String>()
+@@ -146,4 +170,5 @@ final class NativeListCollectionView: UICollectionView, UICollectionViewDelegate
      nativeSnapshot.appendSections([0])
      let animated: Bool
 +    var itemSizeChanged = false
      switch update {
      case .snapshot(let target, let shouldAnimate, let renderer, let completion):
-       let currentSnapshot = diffableDataSource.snapshot()
-@@ -153,6 +178,9 @@ final class NativeListCollectionView: UICollectionView, UICollectionViewDelegate
-           let oldItem = snapshot?.itemsById[item.id]
+@@ -160,4 +185,7 @@ final class NativeListCollectionView: UICollectionView, UICollectionViewDelegate
            let oldIndex = snapshot?.indices[item.id]
            let indexChanged = oldIndex != target.indices[item.id]
 +          if oldItem?.width != item.width || oldItem?.height != item.height {
@@ -129,9 +113,7 @@ index a48e0c60f771618bb1aa32484a32289e46fd1cab..364f0ea1ea64654e38edd2fb4cc388de
 +          }
            if crossAxisChanged || oldItem != item || indexChanged {
              reconfiguredIds.append(item.id)
-           }
-@@ -181,6 +209,9 @@ final class NativeListCollectionView: UICollectionView, UICollectionViewDelegate
-     diffableDataSource.apply(nativeSnapshot, animatingDifferences: animated) { [weak self] in
+@@ -188,4 +216,7 @@ final class NativeListCollectionView: UICollectionView, UICollectionViewDelegate
        self?.snapshotApplied(generation: generation)
      }
 +    if itemSizeChanged {
@@ -139,13 +121,11 @@ index a48e0c60f771618bb1aa32484a32289e46fd1cab..364f0ea1ea64654e38edd2fb4cc388de
 +    }
      layoutIfNeeded()
    }
-
 diff --git a/android/src/main/java/com/margelo/nitro/renderer/HybridListView.kt b/android/src/main/java/com/margelo/nitro/renderer/HybridListView.kt
-index e0e8bc31b66e9a6494dc6d9c4e5f993fc0770987..e567164cd1ab95b202715282356b98e1a17a41e1 100644
+index 945081000bda76cb86de3c93b04c544d1a8550e6..71af423b6e64f9df8626f9805e1ccc3f682f81cc 100644
 --- a/android/src/main/java/com/margelo/nitro/renderer/HybridListView.kt
 +++ b/android/src/main/java/com/margelo/nitro/renderer/HybridListView.kt
-@@ -308,7 +308,8 @@ class HybridListView private constructor(
-       override fun areContentsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
+@@ -402,5 +402,6 @@ class HybridListView private constructor(
          val oldItem = previous[oldItemPosition].descriptor
          val newItem = next[newItemPosition].descriptor
 -        return oldItem.version == newItem.version && oldItemPosition == newItemPosition
@@ -153,57 +133,50 @@ index e0e8bc31b66e9a6494dc6d9c4e5f993fc0770987..e567164cd1ab95b202715282356b98e1
 +          oldItem.width == newItem.width && oldItem.height == newItem.height
        }
      })
-     recyclerView.itemAnimator?.endAnimations()
-@@ -377,6 +378,7 @@ class HybridListView private constructor(
-       val availableHeight = if (horizontal) appliedCrossAxisSize else null
+@@ -474,7 +475,8 @@ class HybridListView private constructor(
        val width = descriptor.width ?: availableWidth
        val height = descriptor.height ?: availableHeight
-+      holder.cell.setLayoutConstraints(width, height)
-       val layoutWidth = width?.toFloat() ?: Float.NaN
-       val layoutHeight = height?.toFloat() ?: Float.NaN
-       content.layoutNode.setLayoutConstraints(layoutWidth, layoutHeight)
-@@ -402,19 +404,31 @@ class HybridListView private constructor(
-   )
+-      if (holder.constrainedWidth != width || holder.constrainedHeight != height) {
+-        holder.constrainedWidth = width
+-        holder.constrainedHeight = height
++      if (holder.cell.constrainedWidth != width || holder.cell.constrainedHeight != height) {
++        holder.cell.constrainedWidth = width
++        holder.cell.constrainedHeight = height
++        holder.cell.requestLayout()
+         val layoutWidth = width?.toFloat() ?: Float.NaN
+         val layoutHeight = height?.toFloat() ?: Float.NaN
+@@ -511,13 +513,13 @@ class HybridListView private constructor(
 
    private class CellHolder(
 -    view: CellView,
 +    val cell: CellView,
      val container: HybridView,
      val cellId: Int,
--  ) : RecyclerView.ViewHolder(view)
+-  ) : RecyclerView.ViewHolder(view) {
 +  ) : RecyclerView.ViewHolder(cell)
++
++  private class CellView(context: Context, private val content: ViewState) : ViewGroup(context) {
+     var constrainedWidth: Double? = null
+     var constrainedHeight: Double? = null
+-  }
 
-   private class CellView(context: Context, private val content: ViewState) : ViewGroup(context) {
+-  private class CellView(context: Context, private val content: ViewState) : ViewGroup(context) {
      init {
        addView(content.view)
-     }
+@@ -525,6 +527,6 @@ class HybridListView private constructor(
 
-+    private var constrainedWidth: Double? = null
-+    private var constrainedHeight: Double? = null
-+
-+    fun setLayoutConstraints(width: Double?, height: Double?) {
-+      if (width == constrainedWidth && height == constrainedHeight) return
-+      constrainedWidth = width
-+      constrainedHeight = height
-+      requestLayout()
-+    }
-+
      override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
 -      val pixelWidth = content.layoutFrame.width * content.density
 -      val pixelHeight = content.layoutFrame.height * content.density
-+      // A fixed extent is known before the portal lays out. Use the portal frame
-+      // only for dimensions that have to be measured from the content.
 +      val pixelWidth = (constrainedWidth ?: content.layoutFrame.width) * content.density
 +      val pixelHeight = (constrainedHeight ?: content.layoutFrame.height) * content.density
        val naturalWidth = pixelWidth.roundToInt()
        val naturalHeight = pixelHeight.roundToInt()
-       val width = naturalWidth.coerceAtLeast(0)
 diff --git a/android/src/main/java/com/margelo/nitro/renderer/TextMeasurement.kt b/android/src/main/java/com/margelo/nitro/renderer/TextMeasurement.kt
-index d465380c57630e4480d2844a2f46eded33b1f394..654272d330a4039d022d6a2b92bf770b4f68da45 100644
+index 9c19fa457adbb6ff2e27626e3dcfc452bde84bb6..823d16be3d7150a608728d466bf2133e4cdbf060 100644
 --- a/android/src/main/java/com/margelo/nitro/renderer/TextMeasurement.kt
 +++ b/android/src/main/java/com/margelo/nitro/renderer/TextMeasurement.kt
-@@ -15,7 +15,16 @@ internal fun textMeasure(label: TextView): LayoutNode.Measure =
-     val bottom = label.paddingBottom
+@@ -16,5 +16,14 @@ internal fun textMeasure(label: TextView): LayoutNode.Measure =
      label.setPadding(0, 0, 0, 0)
      label.measure(widthSpec, heightSpec)
 -    val measuredWidth = label.measuredWidth / density
@@ -219,4 +192,3 @@ index d465380c57630e4480d2844a2f46eded33b1f394..654272d330a4039d022d6a2b92bf770b
 +    val measuredWidth = widthPixels / density
      val measuredHeight = label.measuredHeight / density
      label.setPadding(left, top, right, bottom)
-     val rawWidth = measuredWidth.toRawBits()

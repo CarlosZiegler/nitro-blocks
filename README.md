@@ -6,8 +6,6 @@ Docs and catalog: **https://nitroui.zietec.dev**
 
 [Try it on iPhone (TestFlight)](https://testflight.apple.com/join/dD1K2Zys)
 
-The GitHub repository keeps its original name, `nitro-ui-sdk`.
-
 | Path | What it is |
 | --- | --- |
 | [`packages/nitroui-kit`](packages/nitroui-kit) | The kit: `src/{core,parts,theme,agent,testing,native,components}`, Swift in `ios/`, Kotlin in `android/`, Nitro specs in `src/**/*.nitro.ts`. |
@@ -19,7 +17,7 @@ The GitHub repository keeps its original name, `nitro-ui-sdk`.
 
 ## Develop
 
-Requirements: Node.js 26, pnpm 12, and Bun 1.4. To run the example on iOS, use Xcode 27 with an iOS 26 simulator.
+Requirements: Node.js 26.15.0 or later, pnpm 12, and Bun 1.4. To run the example on iOS, use Xcode 27 with an iOS 26 simulator.
 
 Set `SIMULATOR_UDID` to an installed simulator’s identifier from `xcrun simctl list devices`.
 

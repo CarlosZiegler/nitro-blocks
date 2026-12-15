@@ -20,7 +20,7 @@ Use the copy installed in the project, because it matches the version the app bu
 
 The website mirrors these docs at https://nitroui.zietec.dev/docs/.
 
-No kit in `node_modules` yet? Follow `INSTALL.md` from this package. The kit needs NitroUI 0.3.0, React 19.3.0 and a direct dependency on `nitro-ui-glass@0.3.0`; after installing, run `bun run nitro-ui prepare` and rebuild the native app.
+No kit in `node_modules` yet? Follow `INSTALL.md` from this package. The kit needs NitroUI 0.6.1, React 19.3.0 and direct dependencies on `nitro-ui-glass@0.6.1` and `nitro-links@0.6.1`. After installing, run `bun run nitro-ui prepare` and rebuild the native app.
 
 ## What are you doing?
 

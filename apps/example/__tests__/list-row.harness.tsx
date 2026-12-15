@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { createListDataSource, List, View, type ViewRef } from "nitro-ui-renderer";
+import { ListDataSource, List, View, type ViewRef } from "nitro-ui-renderer";
 import { AgentProvider, AgentScope, createAgentRegistry, REDACTED } from "nitroui-kit/agent";
 import { Button } from "nitroui-kit/button";
 import { ListGroup, ListRow, listRowPrimitive } from "nitroui-kit/list-row";
@@ -15,7 +15,7 @@ it("presses a row, rebinds the agent ref on recycle, and refuses a disabled choi
   const api = listRowPrimitive.createApi();
   const sources: ActionSource[] = [];
   const edits: string[] = [];
-  const source = createListDataSource<{ row: { title: string } }>();
+  const source = new ListDataSource<{ row: { title: string } }>();
   source.replaceData([{ type: "row", key: "alpha", data: { title: "Alpha" } }]);
 
   function example(itemKey: string, title: string, disabled: boolean) {

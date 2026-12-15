@@ -1,28 +1,40 @@
 ---
 title: Installation
-description: Create a NitroUI 0.3.0 app, install the kit and run your first screen.
+description: Create a NitroUI 0.6.1 app, install the kit and run your first screen.
 ---
 
-## Early access
+## Package source [#early-access]
 
-NitroUI Kit is in early access and is not yet published on npm. Until it is, build the package from the [GitHub repository](https://github.com/CarlosZiegler/nitro-ui-sdk): clone it, run `pnpm install` at the root, then run `npm pack` in `packages/nitroui-kit` to create a `.tgz` archive. The registry commands below need the published package.
+__KIT_PREREQUISITE__
+
+<LocalKit>
+For a source install, clone the [GitHub repository](__KIT_REPOSITORY_URL__) alongside your app. Build the archive with pnpm and npm. If you already have the `.tgz`, skip this step.
+
+```sh
+git clone __KIT_REPOSITORY_URL__.git
+(cd nitro-ui-sdk && pnpm install --frozen-lockfile && cd packages/nitroui-kit && npm pack)
+```
+</LocalKit>
 
 ## Create the app
 
-Install [Bun](https://bun.sh/) and the [NitroUI platform tools](https://nitro-ui.com/). The kit targets NitroUI 0.3.0.
+Install [Bun](https://bun.sh/) and the [NitroUI platform tools](https://nitro-ui.com/). The kit targets NitroUI 0.6.1.
 
 ```sh
-bunx create-nitro-ui@0.3.0 MyApp
+bunx create-nitro-ui@0.6.1 MyApp
 cd MyApp
 ```
 
 ## Install the package
 
-Run these commands from the app directory. Until the package is on npm, replace `nitroui-kit` in the first command with the path to your `.tgz` archive.
+<LocalKit>
+For a local install, copy the archive into `vendor/` in your app. The shadcn CLI requests `nitroui-kit@^0.1.0` even if you installed the tarball. The `resolutions` entry in `package.json` tells Bun to use that archive for the version range. See the [package instructions](__KIT_REPOSITORY_URL__/blob/main/packages/nitroui-kit/INSTALL.md#install-the-package).
+</LocalKit>
+
+Run the following commands in your app.
 
 ```sh
-bun add nitroui-kit nitro-ui-glass@0.3.0
-bun run nitro-ui prepare
+__KIT_INSTALL__
 ```
 
 `prepare` links the native modules. Rebuild the app after installing or upgrading the kit.
@@ -71,23 +83,35 @@ Press `i` to build and open Debug on an iOS simulator, or `a` with an Android em
 
 If the screen is blank, check the dev server for bundling errors and the Xcode console or Android Studio Logcat for startup errors. Check that `src/index.tsx` still calls `registerApp(App)`. If native modules are missing, run `bun run nitro-ui prepare` and rebuild. Reproduce Release startup failures in Debug to see JavaScript errors in the dev server.
 
-## Copy a family into your app
+<div id="copy-a-family-into-your-app" />
 
-Once the package is on npm, use the registry if you want to edit a family’s source. In the app’s `package.json`, add this registry mapping.
+## Add with shadcn
+
+__KIT_PREREQUISITE__
+
+The registry copies the component’s TypeScript and TSX files into `src/ui/<component>/`. You can edit the variants, slots, styles and controllers there. Native hosts, view registrations, `ThemeProvider` and the agent registry stay in `nitroui-kit`.
+
+```sh
+npx shadcn@4.24.1 add https://nitroui.zietec.dev/r/button.json
+bun run nitro-ui prepare
+```
+
+Dependent families are resolved automatically through their public URLs (for example, `close-button` also copies `button`, `icon-button` and `pressable-feedback`).
+
+If you prefer short `@nitroui/<component>` names, add an optional registry mapping to `components.json` or `package.json`:
 
 ```json
 {
   "registries": {
-    "@kit": "https://nitroui.zietec.dev/r/{name}.json"
+    "@nitroui": "https://nitroui.zietec.dev/r/{name}.json"
   }
 }
 ```
 
 ```sh
-bunx shadcn@4.23.1 add https://nitroui.zietec.dev/r/button.json
-bun run nitro-ui prepare
+npx shadcn@4.24.1 add @nitroui/button
 ```
 
-Import the copied Button from `./ui/button` in files under `src/`. Keep importing `ThemeProvider` from the package.
+The full registry index is published at `https://nitroui.zietec.dev/r/registry.json`. Import copied components from `./ui/button` in files under `src/`, and keep importing `ThemeProvider` from `nitroui-kit/theme`.
 
 [Browse components](/docs/components/) · [Customize your theme](/docs/theming/)

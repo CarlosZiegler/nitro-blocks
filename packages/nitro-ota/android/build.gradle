@@ -6,6 +6,16 @@ dependencies {
   testImplementation "org.robolectric:robolectric:4.15.1"
 }
 
+// NitroUI 0.6 stages only API 34 for offline Robolectric tests. Keep API 35
+// for ReloadPresentationTest in a separate configuration so Gradle retains both.
+def otaRobolectricSdk = configurations.detachedConfiguration(
+  dependencies.create("org.robolectric:android-all-instrumented:15-robolectric-12650502-i7")
+)
+otaRobolectricSdk.transitive = false
+tasks.withType(Sync).matching { it.name == "prepareRobolectricSdk" }.configureEach {
+  from(otaRobolectricSdk)
+}
+
 def otaAndroid = buildscript.sourceFile.parentFile
 android.sourceSets.test.java.srcDir(new File(otaAndroid, "src/test/java"))
 def localVectors = new File(otaAndroid, "../spec/test-vectors").canonicalFile

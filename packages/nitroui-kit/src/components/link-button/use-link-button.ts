@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useMemo, useRef } from "react";
-import { Linking } from "nitro-ui-core";
+import { Linking } from "nitro-links";
 import { action, noArgs, useAgentControl, type Confirmation } from "../../agent";
 import type { ActionSource, Controller } from "../../core";
 import { impact, type HapticStyle } from "../../native/actions/haptics";

@@ -1,10 +1,12 @@
 import { expect, test } from "bun:test";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { mkdir, readFile, symlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   fallbackDescriptor,
   hbcSha256,
+  readHbcVersion,
   runtimeFingerprint,
   sha256Hex,
   syntheticHbc,
@@ -21,7 +23,7 @@ import { readZipEntries, writeDeflatedZip, writeStoredZip } from "../../src/ota/
 import type { Providers } from "../../src/core/providers.ts";
 import type { PlatformProvider } from "../../src/core/types.ts";
 import type { BytecodeBundler } from "../../src/ota/bundle.ts";
-import { captureOutput, fakeRunner, fakeSecrets, inTemp, log, testGit } from "./support.ts";
+import { captureOutput, exampleRoot, fakeRunner, fakeSecrets, inTemp, log, testGit } from "./support.ts";
 
 const appId = "dev.example.ota";
 const publicKey = "Fh0d3bFNMLkWBnwoWmc-w9sSCU6A-EBKy2DNMI7cK5k";
@@ -96,6 +98,46 @@ async function writeRegistry(root: string, builds: StoreBuildRecord[]): Promise<
   await mkdir(directory, { recursive: true });
   await writeFile(join(directory, "production.json"), `${JSON.stringify({ schema: 1, builds }, null, 2)}\n`);
 }
+
+test("OTA matches store bytecode with an app.json bundler plugin", () =>
+  inTemp(async (root) => {
+    await writeApp(root);
+    await symlink(join(exampleRoot, "node_modules"), join(root, "node_modules"), "dir");
+    await writeFile(join(root, "package.json"), "{}");
+    await writeFile(join(root, "app.json"), JSON.stringify({
+      name: "Example",
+      entry: "entry.ts",
+      bundler: { plugins: [["./plugin.ts", { label: "plugin-active" }]] },
+    }));
+    await writeFile(join(root, "entry.ts"), 'console.log("placeholder");');
+    await writeFile(join(root, "plugin.ts"), `
+      export default ({ platform, mode }, { label }) => ({
+        name: "test-plugin",
+        transform(code) {
+          return { code: code.replace("placeholder", [label, platform, mode].join("-")), map: null };
+        },
+      });
+    `);
+    execFileSync("bun", [
+      "node_modules/nitro-ui-cli/src/cli.ts", "bundle", "--release", "--platform", "android",
+      "--output", "store.hbc", "--static-framework-output", "framework.c",
+      "--android-assets-dir", "assets", "--sourcemap-output", "store.map",
+    ], { cwd: root });
+    const store = await readFile(join(root, "store.hbc"));
+    expect(store.includes("plugin-active-android-production")).toBe(true);
+    const framework = await readFile(join(root, "framework.c"), "utf8");
+    const id = framework.match(/frameworkId: ([a-f0-9]{64})/)![1];
+    await writeRegistry(root, [storeRecord({
+      platform: "android", frameworkId: id, hbcVersion: readHbcVersion(store),
+    })]);
+
+    const { output, stdout } = captureOutput();
+    const code = await main(["update", "--platform", "android", "--channel", "production", "--rollout", "25", "--dry-run", "--json"], {
+      root, output, env: {}, runner: fakeRunner().runner, secrets: fakeSecrets(),
+    });
+    expect(code, stdout.join("")).toBe(0);
+    expect(JSON.parse(stdout.join("")).result.bundle).toMatchObject(hbcSha256(store));
+  }), 30_000);
 
 test("dry-run compares bytecode and does not upload", () =>
   inTemp(async (root) => {

@@ -34,11 +34,22 @@
       "content": "/*\nMIT License\n\nCopyright (c) 2026 Carlos Ziegler\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies\nof the Software, and to permit persons to whom the Software is furnished to do\nso, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n\nimport type { Confirmation } from \"nitroui-kit/runtime/agent/registry.js\";\nimport type { OverlayChangeReason } from \"nitroui-kit/runtime/native/presentation/overlay-backdrop.js\";\nimport type { NativePartStyle } from \"nitroui-kit/parts\";\nimport type { ThemeTokens } from \"nitroui-kit/theme\";\nimport {\n  activate,\n  definePrimitive,\n  type ActionDetails,\n  type ActionSource,\n  type ActionStatus,\n  type ChangeStatus,\n} from \"nitroui-kit/core\";\n\nexport type DialogState = { open: boolean; disabled: boolean };\nexport type DialogActions = {\n  open(source?: ActionSource, reason?: OverlayChangeReason): ChangeStatus;\n  cancel(source?: ActionSource, reason?: OverlayChangeReason): ChangeStatus;\n  press(id: string, source?: ActionSource): ActionStatus;\n};\nexport type DialogAction = {\n  id: string;\n  label: string;\n  onPress(details: ActionDetails): void;\n  disabled?: boolean;\n  destructive?: boolean;\n  confirm?: Confirmation;\n};\n\nexport const dialogPrimitive = definePrimitive<DialogState, DialogActions>()({\n  parts: [\"trigger\", \"content\", \"title\", \"description\", \"action\", \"cancel\"],\n});\n\nexport function resolveDialogActionStyle(\n  resolved: NativePartStyle,\n  destructive: boolean | undefined,\n  tokens: ThemeTokens,\n): NativePartStyle {\n  if (!destructive) return resolved;\n  return { ...resolved, text: { ...resolved.text, color: tokens.colors.danger } };\n}\n\nexport function pressDialogAction(\n  state: DialogState,\n  option: DialogAction | undefined,\n  source: ActionSource,\n) {\n  if (!state.open) return \"unavailable\";\n  return activate(state.disabled || !!option?.disabled, source, option?.onPress);\n}\n"
     }
   ],
+  "title": "Dialog",
+  "description": "System alerts and custom modal dialogs.",
+  "categories": [
+    "overlays"
+  ],
   "meta": {
-    "license": "MIT"
+    "license": "MIT",
+    "implementation": "native"
   },
   "dependencies": [
-    "nitroui-kit@0.1.0"
+    "nitroui-kit@^0.1.0",
+    "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+    "nitro-ui-core@0.6.1",
+    "nitro-ui-glass@0.6.1",
+    "nitro-ui-renderer@0.6.1",
+    "react@19.3.0"
   ],
   "registryDependencies": []
 }

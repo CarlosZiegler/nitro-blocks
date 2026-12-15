@@ -1,6 +1,6 @@
 import { createContext, useContext, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
-  createListDataSource,
+  ListDataSource,
   List,
   View,
   type EdgeInsets,
@@ -98,7 +98,7 @@ export function GridRows({
   registerRow,
 }: GridRowsProps) {
   const [source] = useState(() =>
-    createListDataSource<Rows>({
+    new ListDataSource<Rows>({
       isContentEqualByType: { row: (previous, next) => sameKeys(previous.data.keys, next.data.keys) },
     }),
   );

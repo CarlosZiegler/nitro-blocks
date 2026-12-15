@@ -8,7 +8,8 @@ import defaultComponents from "fumadocs-ui/mdx";
 import { loadArticle, loadedArticle } from "../lib/content";
 import { catalogView, pageTree, type PageInfo } from "../lib/pages";
 import { useLocale } from "../lib/locale";
-import { Logo, ThemeToggle } from "./Navigation";
+import { kitRepositoryUrl } from "../lib/site";
+import { GitHubButton, GitHubIcon, Logo, ThemeToggle } from "./Navigation";
 import { AppearancePreview, Catalog, CatalogContext } from "./Reference";
 import { IconGallery } from "./IconGallery";
 import {
@@ -38,13 +39,22 @@ export function Document({ info }: { info: PageInfo }) {
   const catalog = info.slug === "components" ? catalogView(lang, query ?? "") : null;
   const tree = catalog?.tree ?? pageTree(lang);
   const toc = catalog?.toc ?? (typeof page.toc === "function" ? page.toc({}) : page.toc);
+  const directory = info.sourcePath.endsWith("/");
   const markdown = "/markdown/" + info.key + ".md";
   return (
     <DocsLayout
       tree={tree}
-      nav={{ title: <Logo height={21} />, url: url("/") }}
+      nav={{ title: <Logo height={21} />, url: url("/"), children: <GitHubButton /> }}
       themeSwitch={{ enabled: false }}
-      sidebar={{ defaultOpenLevel: 0, footer: <ThemeToggle /> }}
+      sidebar={{
+        defaultOpenLevel: 0,
+        footer: (
+          <div className="docs-tools">
+            <ThemeToggle />
+            <GitHubButton />
+          </div>
+        ),
+      }}
       containerProps={{ className: catalog && query === null ? "catalog-pending" : undefined }}
     >
       <DocsPage toc={toc} breadcrumb={{ enabled: true, includePage: true, includeSeparator: true }}>
@@ -105,6 +115,12 @@ export function Document({ info }: { info: PageInfo }) {
             />
           </CatalogContext>
         </DocsBody>
+        <a
+          className="edit-page"
+          href={`${kitRepositoryUrl}/${directory ? "tree" : "edit"}/main/${info.sourcePath}`}
+        >
+          <GitHubIcon /> {t(directory ? "View source on GitHub" : "Edit this page on GitHub")}
+        </a>
       </DocsPage>
     </DocsLayout>
   );

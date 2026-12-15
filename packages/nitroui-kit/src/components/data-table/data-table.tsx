@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import {
-  createListDataSource,
+  ListDataSource,
   List,
   ScrollViewContent,
   Text,
@@ -732,7 +732,7 @@ function Root<Row>({
 
   // The rows the list shows. Identity follows the record key, so a sort moves rows natively.
   const [source] = useState(() =>
-    createListDataSource<Items<unknown>>({
+    new ListDataSource<Items<unknown>>({
       isContentEqualByType: {
         row: (a, b) => a.data.row === b.data.row && a.data.selected === b.data.selected && a.data.index === b.data.index,
         card: (a, b) => a.data.row === b.data.row && a.data.selected === b.data.selected && a.data.index === b.data.index,

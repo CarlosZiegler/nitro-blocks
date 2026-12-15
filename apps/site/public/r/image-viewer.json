@@ -34,17 +34,27 @@
       "content": "/*\nMIT License\n\nCopyright (c) 2026 Carlos Ziegler\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies\nof the Software, and to permit persons to whom the Software is furnished to do\nso, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n\nimport type { PartStyles } from \"nitroui-kit/parts\";\nimport { textStyle } from \"nitroui-kit/theme\";\nimport type { ImageViewerState, imageViewerPrimitive } from \"./primitive\";\n\nexport type ImageViewerPart = (typeof imageViewerPrimitive.parts)[number];\nexport type ImageViewerVariant = \"default\";\nexport type ImageViewerSize = \"md\";\nexport type ImageViewerStyles = PartStyles<ImageViewerPart, ImageViewerVariant, ImageViewerSize, ImageViewerState>;\n\n/** Height of the toolbar row; every control in it keeps a 44 pt target. */\nexport const imageViewerToolbarHeight = 56;\n\nexport const imageViewerStyles: ImageViewerStyles = {\n  root: () => ({}),\n  trigger: ({ tokens }) => ({ style: { cornerRadius: tokens.radius.md, cornerCurve: \"continuous\" } }),\n  // The scrim behind the images follows the theme's screen background, like the system photo viewer.\n  content: ({ tokens }) => ({ style: { background: tokens.colors.background } }),\n  page: () => ({ style: { background: \"transparent\", cornerRadius: 0 } }),\n  toolbar: ({ tokens }) => ({\n    layout: {\n      height: imageViewerToolbarHeight,\n      flexDirection: \"row\",\n      alignItems: \"center\",\n      justifyContent: \"space-between\",\n      paddingHorizontal: tokens.spacing.md,\n      gap: tokens.spacing.sm,\n    },\n  }),\n  counter: ({ tokens }) => ({ text: { ...textStyle(tokens, \"headline\"), textAlign: \"center\", numberOfLines: 1 } }),\n  caption: ({ tokens }) => ({\n    layout: { padding: tokens.spacing.md, marginHorizontal: tokens.spacing.md },\n    style: { background: tokens.colors.overlay, cornerRadius: tokens.radius.card, cornerCurve: \"continuous\" },\n    text: { ...textStyle(tokens, \"subheadline\", tokens.colors.overlayForeground), numberOfLines: 3 },\n  }),\n  action: () => ({}),\n  status: ({ tokens }) => ({\n    layout: { alignItems: \"center\", gap: tokens.spacing.md, padding: tokens.spacing.xl },\n    text: { ...textStyle(tokens, \"body\", tokens.colors.muted), textAlign: \"center\" },\n  }),\n};\n"
     }
   ],
+  "title": "ImageViewer",
+  "description": "Opens thumbnails full screen with zoom, paging and swipe to dismiss.",
+  "categories": [
+    "media"
+  ],
   "meta": {
-    "license": "MIT"
+    "license": "MIT",
+    "implementation": "native"
   },
   "dependencies": [
-    "nitroui-kit@0.1.0"
+    "nitroui-kit@^0.1.0",
+    "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+    "nitro-ui-glass@0.6.1",
+    "nitro-ui-renderer@0.6.1",
+    "react@19.3.0"
   ],
   "registryDependencies": [
-    "@kit/button",
-    "@kit/carousel",
-    "@kit/close-button",
-    "@kit/icon-button",
-    "@kit/progress"
+    "https://nitroui.zietec.dev/r/button.json",
+    "https://nitroui.zietec.dev/r/carousel.json",
+    "https://nitroui.zietec.dev/r/close-button.json",
+    "https://nitroui.zietec.dev/r/icon-button.json",
+    "https://nitroui.zietec.dev/r/progress.json"
   ]
 }

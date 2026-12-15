@@ -145,10 +145,11 @@ Keep project IDs, ingest keys and bearer secrets out of Git. The ingest key is p
 
 After setup, connect automation with an account or project token. [Nitro Cloud for agents](/docs/nitro-cloud-agents/)
 
-Clone the [GitHub repository](https://github.com/CarlosZiegler/nitro-ui-sdk) and install the skill into your app project from that checkout.
+Clone the [GitHub repository](__KIT_REPOSITORY_URL__) and install the skill into your app project from that checkout.
 
 ```sh
-npx skills add /path/to/nitro-ui-sdk --skill nitro-cloud-self-host
+git clone __KIT_REPOSITORY_URL__.git
+npx skills add ./nitro-ui-sdk --skill nitro-cloud-self-host
 ```
 
 > Use the nitro-cloud-self-host skill to set up my Nitro Cloud dashboard. Run the local migrations and verify sign-in, then plan the EU bindings, OAuth and producer integrations. Wait for approval before creating remote resources, applying remote migrations or deploying.

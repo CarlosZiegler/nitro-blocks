@@ -5,9 +5,9 @@ import { FernwayShowcase } from "./FernwayShowcase";
 import { useLocale } from "../lib/locale";
 import { groupedCatalog, catalog } from "../data/catalog";
 import { darkColors, lightColors } from "../data/tokens";
-import { frameworkUrl, uiSdkUrl } from "../lib/site";
+import { frameworkUrl, kitRepositoryUrl, uiSdkUrl } from "../lib/site";
 import { sample } from "../lib/samples";
-import { Header, Footer } from "./Navigation";
+import { Header, Footer, GitHubIcon } from "./Navigation";
 import { CodeSample } from "./CodeSample";
 import { AppShowcase } from "./AppShowcase";
 import { ShipSection } from "./ShipSection";
@@ -269,6 +269,9 @@ export function Landing() {
               </a>
               <a className="action action-secondary" href={url("/docs/components/")}>
                 {hero.components}
+              </a>
+              <a className="action action-secondary" href={kitRepositoryUrl}>
+                <GitHubIcon /> {t("View source on GitHub")}
               </a>
             </div>
             <a className="text-link hero-comparison" href={url("/docs/nitroui-vs-react-native/")}>

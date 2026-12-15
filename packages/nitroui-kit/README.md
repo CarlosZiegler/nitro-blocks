@@ -1,12 +1,12 @@
 # NitroUI Kit
 
-An independent component kit for standalone NitroUI 0.3.0 apps. It pairs native controls, presentations and renderer views with typed React parts, attachable controllers and a local agent registry. The Components tab in `apps/example` has a demo for each of the 89 families.
+An independent component kit for standalone NitroUI 0.6.1 apps. It pairs native controls, presentations and renderer views with typed React parts, attachable controllers and a local agent registry. The Components tab in `apps/example` has a demo for each of the 89 families.
 
 ## Use it in a NitroUI app
 
 ### Install the package
 
-The [installation guide](INSTALL.md) shows how to pack a local tarball and add it to a standalone app. Make `nitro-ui-glass@0.3.0` a direct app dependency, then run `bun run nitro-ui prepare` from the app directory to discover and integrate the native modules. Rebuild the app when its native dependencies change. Import components from their family subpaths.
+The [installation guide](INSTALL.md) shows how to pack a local tarball and add it to a standalone app. Make `nitro-ui-glass@0.6.1` and `nitro-links@0.6.1` direct app dependencies, then run `bun run nitro-ui prepare` from the app directory to discover and integrate the native modules. Rebuild the app when its native dependencies change. Import components from their family subpaths.
 
 In this monorepo, `apps/example` already depends on the package through the workspace.
 

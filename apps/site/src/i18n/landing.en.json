@@ -219,7 +219,7 @@
   },
   "start": {
     "title": "Build your first screen",
-    "intro": "The setup guide covers NitroUI 0.3.0, early access and your first screen.",
+    "intro": "The setup guide covers NitroUI 0.6.1, early access and your first screen.",
     "link": "Open the setup guide",
     "framework": "Explore the NitroUI framework"
   },

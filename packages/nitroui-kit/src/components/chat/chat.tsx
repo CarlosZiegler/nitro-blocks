@@ -12,7 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import {
-  createListDataSource,
+  ListDataSource,
   Image,
   List,
   Text,
@@ -600,7 +600,7 @@ function Messages(props: PartProps<ChatPart>) {
   const { props: chat, theme } = instance;
   const style = instance.style(props.part ?? "list");
   const [source] = useState(() =>
-    createListDataSource<Items>({
+    new ListDataSource<Items>({
       isContentEqualByType: {
         message: (a, b) =>
           a.data.message === b.data.message && a.data.groupStart === b.data.groupStart && a.data.groupEnd === b.data.groupEnd,

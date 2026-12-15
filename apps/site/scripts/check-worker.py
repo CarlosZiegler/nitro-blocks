@@ -44,6 +44,9 @@ def check(base, previous, public_urls):
             if file.is_file():
                 with fetch("/" + group + "/" + file.name) as response:
                     assert response.status == 200 and response.read() == file.read_bytes(), file
+                    if group == "r" and file.suffix == ".json":
+                        assert response.headers.get_content_type() == "application/json", file
+                        assert response.headers.get("Access-Control-Allow-Origin") == "*", file
                 files.append(file)
     routes = json.loads((ROOT / ".generated/paths.json").read_text())
     for lang in LANGUAGES:

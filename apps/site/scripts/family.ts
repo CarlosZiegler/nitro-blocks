@@ -1,10 +1,11 @@
 import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { fromMarkdown } from "mdast-util-from-markdown";
 import { catalog, type CatalogEntry } from "../src/data/catalog";
 import { familyExports } from "./exports";
 import { rewriteHref } from "./readme";
 import { clip, shots } from "./media";
-import { install } from "../src/lib/samples";
+import { install, prerequisite } from "./installation";
 import { slugify } from "./markdown";
 
 const slugs = new Set(catalog.map((e) => e.slug));
@@ -86,8 +87,9 @@ function propSections(body: string, familyName: string) {
 }
 
 export async function familyDocument(entry: CatalogEntry) {
-  const directory = "../../packages/nitroui-kit/src/components/" + entry.slug;
-  const text = readFileSync(directory + "/README.md", "utf8")
+  const directory = "packages/nitroui-kit/src/components/" + entry.slug;
+  const sourcePath = directory + "/README.md";
+  const text = readFileSync("../../" + sourcePath, "utf8")
     .replace(/^# [^\n]*\n/, "")
     .replace(/\]\(([^\s)]+)\)/g, (_, href) => `](${rewriteHref(href, entry.slug, slugs)})`);
   const headings = fromMarkdown(text).children.flatMap((node) => {
@@ -108,7 +110,7 @@ export async function familyDocument(entry: CatalogEntry) {
     if (!sections.get(required)) throw new Error(`Missing ${required} for ${entry.slug}`);
   }
   const { components, primitives } = familyExports(entry.slug);
-  const module = await import(process.cwd() + "/" + directory + "/primitive.ts");
+  const module = await import(resolve("../..", directory, "primitive.ts"));
   const parts = [...new Set<string>(primitives.flatMap((name) => module[name]?.parts ?? []))];
   const styles = sections.get("Customization") ?? sections.get("Styles");
   const preview = shots(entry.slug).some((shot) => shot.appearance !== "glass") || clip(entry.slug);
@@ -126,12 +128,18 @@ export async function familyDocument(entry: CatalogEntry) {
   );
   const blocks = [
     "## Installation",
-    "The npm package is in [early access](/docs/installation/#early-access). Run this command after public release.",
+    prerequisite,
     `\`\`\`sh
 ${install}
 \`\`\``,
     `\`\`\`ts
 import { ${components.join(", ")} } from "nitroui-kit/${entry.slug}";
+\`\`\``,
+    "### Add with shadcn",
+    "Complete the [package installation](/docs/installation/#install-the-package) above before running shadcn. It copies this family to `src/ui/`. The native hosts and theme stay in `nitroui-kit`.",
+    `\`\`\`sh
+npx shadcn@4.24.1 add https://nitroui.zietec.dev/r/${entry.slug}.json
+bun run nitro-ui prepare
 \`\`\``,
     "## Usage",
     sections.get("Usage")!,
@@ -189,5 +197,5 @@ import { ${components.join(", ")} } from "nitroui-kit/${entry.slug}";
       .map((e) => `- [${e.name}](/docs/components/${e.slug}/) — ${e.summary}`)
       .join("\n"),
   );
-  return blocks.join("\n\n");
+  return { sourcePath, body: blocks.join("\n\n") };
 }

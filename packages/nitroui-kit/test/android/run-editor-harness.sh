@@ -6,7 +6,8 @@ device=${1:?Specify the Android emulator serial}
 baseline=${2:-}
 repo=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
 package_dir=packages/nitroui-kit
-editor_dir=$package_dir/android/src/main/java/com/margelo/nitro/uikit/editing
+kit_dir=$package_dir/android/src/main/java/com/margelo/nitro/uikit
+editor_dir=$kit_dir/editing
 generated=$package_dir/nitrogen/generated/android/kotlin/com/margelo/nitro/uikit
 sdk=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}
 platform=$sdk/platforms/android-36/android.jar
@@ -31,6 +32,11 @@ if [[ -z $core ]]; then
   done
 fi
 [[ -f $core ]] || { echo 'Set ANDROIDX_CORE_JAR or make AndroidX Core available in the Gradle cache.' >&2; exit 1; }
+
+# A fresh checkout has no generated Kotlin specs.
+if [[ ! -f $generated/HybridNativeTextEditorSpec.kt || ! -f $generated/HybridNativeTextAreaEditorSpec.kt ]]; then
+  (cd "$package_dir" && pnpm exec nitrogen .)
+fi
 
 # Stub the Nitro renderer and JS callback boundary. The editors, view, IME and accessibility run
 # against Android itself. This harness can run with the platform SDK when the app NDK is absent.
@@ -85,13 +91,17 @@ cat > "$work/AndroidManifest.xml" <<XML
 </manifest>
 XML
 
-kotlinc "$work"/*.kt "$package_dir/test/android/EditorHarness.kt" -classpath "$platform:$core" -include-runtime -d "$work/editor.jar"
+kotlinc "$work"/*.kt "$kit_dir/text/ThemeFont.kt" "$package_dir/test/android/EditorHarness.kt" \
+  -classpath "$platform:$core" -include-runtime -d "$work/editor.jar"
 mkdir "$work/dex"
 "$build_tools/d8" --lib "$platform" --min-api 26 --output "$work/dex" "$work/editor.jar" "$core"
 "$build_tools/aapt2" link -I "$platform" --min-sdk-version 26 --target-sdk-version 36 \
   --manifest "$work/AndroidManifest.xml" -o "$work/unsigned.apk"
 (cd "$work/dex" && zip -q "$work/unsigned.apk" classes*.dex)
-"$build_tools/apksigner" sign --ks apps/mobilenitro/android/app/debug.keystore --ks-pass pass:android \
+# Sign only this run's APK. The exit trap removes the key with the rest of the harness.
+keytool -genkeypair -keystore "$work/debug.keystore" -storepass android -keypass android \
+  -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 1 -dname "CN=Android Debug"
+"$build_tools/apksigner" sign --ks "$work/debug.keystore" --ks-pass pass:android \
   --out "$work/editor-harness.apk" "$work/unsigned.apk"
 adb -s "$device" install "$work/editor-harness.apk"
 installed=true

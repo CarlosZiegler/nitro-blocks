@@ -115,10 +115,11 @@ For signing rotation, pin the new public key on the Worker and in a new store bi
 
 ## Do it with an agent
 
-Clone the [GitHub repository](https://github.com/CarlosZiegler/nitro-ui-sdk) and install the skill into your app project from that checkout.
+Clone the [GitHub repository](__KIT_REPOSITORY_URL__) and install the skill into your app project from that checkout.
 
 ```sh
-npx skills add /path/to/nitro-ui-sdk --skill nitro-ota-self-host
+git clone __KIT_REPOSITORY_URL__.git
+npx skills add ./nitro-ui-sdk --skill nitro-ota-self-host
 ```
 
 > Use the nitro-ota-self-host skill to prepare staging OTA for my app. Check my runtime, channels and public key pins, run the local Worker tests and an offline update dry run if a store baseline exists. Give me the exact owner steps and wait for approval before touching an account or publishing.

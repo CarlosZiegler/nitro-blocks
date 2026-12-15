@@ -1,10 +1,10 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { createListDataSource, List, View, type ViewRef } from "nitro-ui-renderer";
+import { ListDataSource, List, View, type ViewRef } from "nitro-ui-renderer";
 
 for (const horizontal of [false, true]) {
   const axis = horizontal ? "horizontal" : "vertical";
   it(`lays out fixed and intrinsic ${axis} list cells on the first snapshot and after resizing`, async () => {
-    const source = createListDataSource<{ row: number }>();
+    const source = new ListDataSource<{ row: number }>();
     const views = new Map<string, ViewRef>();
     const size = horizontal ? "width" : "height";
     const origin = horizontal ? "x" : "y";

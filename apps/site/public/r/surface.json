@@ -22,11 +22,21 @@
       "content": "/*\nMIT License\n\nCopyright (c) 2026 Carlos Ziegler\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies\nof the Software, and to permit persons to whom the Software is furnished to do\nso, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\n\nimport { memo, useMemo } from \"react\";\nimport { Application, View, type SharedViewProps } from \"nitro-ui-renderer\";\nimport { withBoxShadow } from \"nitroui-kit/runtime/native/layout/box-shadow.js\";\nimport { usePartStyles, type PartStyles } from \"nitroui-kit/parts\";\nimport { useTheme, type RadiusToken, type SpacingToken } from \"nitroui-kit/theme\";\nimport {\n  surfaceFill,\n  surfacePrimitive,\n  surfaceShadow,\n  type SurfaceState,\n  type SurfaceVariant,\n} from \"./primitive\";\n\nexport type SurfacePart = (typeof surfacePrimitive.parts)[number];\nexport type SurfaceSize = \"md\";\nexport type SurfaceStyles = PartStyles<SurfacePart, SurfaceVariant, SurfaceSize, SurfaceState>;\n\nexport type SurfaceProps = Pick<SharedViewProps, \"layout\" | \"children\"> & {\n  /** Elevation step: `surface`, `surfaceSecondary` or `surfaceTertiary`. Defaults to `default`. */\n  variant?: SurfaceVariant;\n  /** Casts `shadow.surface` in light mode. Dark mode separates surfaces by fill alone. */\n  shadow?: boolean;\n  /** Corner radius token. Defaults to `card`. */\n  radius?: RadiusToken;\n  /** Inner padding token. Defaults to `lg`. */\n  padding?: SpacingToken;\n  styles?: SurfaceStyles;\n};\n\nconst defaults: SurfaceStyles = {\n  root: ({ tokens, variant, state }) => ({\n    layout: { padding: tokens.spacing[state.padding] },\n    style: {\n      background: surfaceFill(tokens, variant),\n      cornerRadius: tokens.radius[state.radius],\n      cornerCurve: \"continuous\",\n    },\n  }),\n};\n\nfunction SurfaceRoot({\n  variant = \"default\",\n  shadow = false,\n  radius = \"card\",\n  padding = \"lg\",\n  styles,\n  layout,\n  children,\n}: SurfaceProps) {\n  const { tokens } = useTheme();\n  const { style } = usePartStyles(tokens, variant, \"md\", { shadow, radius, padding }, defaults, styles, \"surface\");\n  const root = style(\"root\");\n  const merged = useMemo(() => ({ ...root.layout, ...layout }), [root.layout, layout]);\n  const boxShadow = surfaceShadow(tokens, shadow);\n  const viewStyle = useMemo(\n    () => withBoxShadow(root.style, Application.supportsShadows, boxShadow),\n    [root.style, boxShadow],\n  );\n  return (\n    <View layout={merged} style={viewStyle}>\n      {children}\n    </View>\n  );\n}\n\nconst MemoSurface = memo(SurfaceRoot);\n\n/** A themed container at one of three elevations. `Surface.Root` is the same component. */\nexport const Surface = Object.assign(MemoSurface, { Root: MemoSurface });\n"
     }
   ],
+  "title": "Surface",
+  "description": "A themed container at one of three elevations.",
+  "categories": [
+    "layout"
+  ],
   "meta": {
-    "license": "MIT"
+    "license": "MIT",
+    "implementation": "composed"
   },
   "dependencies": [
-    "nitroui-kit@0.1.0"
+    "nitroui-kit@^0.1.0",
+    "nitro-core@1.0.0-alpha.nightly.137.gd4793c40b8b8",
+    "nitro-ui-glass@0.6.1",
+    "nitro-ui-renderer@0.6.1",
+    "react@19.3.0"
   ],
   "registryDependencies": []
 }
