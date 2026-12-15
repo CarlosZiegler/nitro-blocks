@@ -2,6 +2,12 @@
 
 Only the owner releases the unscoped package `nitroui-kit`. Its first release is **0.1.0**. The 89 registry items request `nitroui-kit@^0.1.0`. Keep `npmPublished` false until that version is live and verified. A reserved name or a staged package does not count.
 
+## Prerequisites
+
+Confirm that `CarlosZiegler/nitro-ui-sdk` is public before configuring the first release. The repository must be public for [npm provenance](https://docs.npmjs.com/trusted-publishers/#automatic-provenance-generation), even with Trusted Publishing and a public package.
+
+The release workflow supports only stable `X.Y.Z` versions on `latest`. It rejects prereleases and requires a version strictly greater than `npm view nitroui-kit version` under SemVer. The reservation placeholder `0.0.0-stage` sorts below `0.1.0`. Only a missing package (npm `E404`) skips the comparison. If the name is new, reserve it below before configuring Trusted Publishing.
+
 ## Reserve a never-published name
 
 [npm trust requires an existing package](https://docs.npmjs.com/cli/v11/commands/npm-trust/#prerequisites). The first real release can still use OIDC. [Staging a new package](https://docs.npmjs.com/staged-publishing/) creates a public `0.0.0-stage` placeholder while the submitted contents stay private.
@@ -40,7 +46,7 @@ Verify the account and the one-file listing before submitting. Record the stage 
 
 ## Release a version
 
-1. For the first release, keep `packages/nitroui-kit/package.json` at `0.1.0`. For later releases, bump that manifest in a reviewed PR. Run `pnpm --filter component-registry build` and review the generated files. The registry derives its caret range from the manifest. Run `pnpm check:all` with the [repository prerequisites](../README.md#develop). It includes `pnpm pack:check`, which prints the file list, compressed size (maximum 2 MiB) and integrity. Review any change to the allowlist or budget.
+1. For the first release, keep `packages/nitroui-kit/package.json` at `0.1.0`. For later releases, bump that manifest in a reviewed PR. Run `pnpm --filter component-registry build` and review the generated files. The registry derives its caret range from the manifest. Run `pnpm check:all` with the [repository prerequisites](../README.md#develop). It includes `pnpm pack:check`, which prints the file list, compressed size (maximum 2 MiB), SHA-1 shasum and full SHA-512 integrity. Review any change to the allowlist or budget.
 2. After merge, check out the reviewed commit in a clean tree. Verify the SHA and version, then create and push just its annotated tag. The first tag is `kit-v0.1.0`.
 
    ```sh
@@ -51,7 +57,26 @@ Verify the account and the one-file listing before submitting. Record the stage 
    git push origin "refs/tags/kit-v$version"
    ```
 
-3. In GitHub Actions, open **Stage nitroui-kit**, verify the tag, commit and workflow, then **Review deployments → npm-publish → Approve and deploy**. The job runs on a GitHub-hosted runner with Node 24 and npm 11.21.3. It builds the kit, including the types needed from the optional foldable peer, then checks the exact file set before running `npm stage publish --provenance --access public` via OIDC. No npm login or token configuration belongs in this job.
-4. Save the stage ID from the run. In **npmjs.com → Staged Packages**, match the ID, name, version and `latest` tag to the CI run. Check the contents and integrity against the pack log. Reject unexpected submissions. Select the reviewed version alone, click **Approve**, and complete 2FA. The equivalent [npm CLI](https://docs.npmjs.com/cli/v11/commands/npm-stage/) commands for an authenticated owner are `npm stage list nitroui-kit`, `npm stage view <stage-id>`, `npm stage download <stage-id>` and `npm stage approve <stage-id>` or `npm stage reject <stage-id>`. Use the website to avoid local CLI credentials.
-5. Check `npm view "nitroui-kit@$version" dist.integrity dist.attestations` against the CI output and verify the source commit on npmjs.com. In a clean npm consumer with the version installed, run `npm audit signatures` as described in [SECURITY.md](../SECURITY.md#release-integrity).
+3. In GitHub Actions, open **Stage nitroui-kit**, verify the tag, commit and workflow, then **Review deployments → npm-publish → Approve and deploy**. The job runs on a GitHub-hosted runner with Node 24 and npm 11.21.3. It builds the kit and the types needed from the optional foldable peer. After tests and the version check, `npm pack` creates one `.tgz`. The `pack:check` step compares its size and both hashes with the npm pack report and inspects the archived manifest, scripts, exports, bindings, paths and contents.
+
+   The job runs [`npm stage publish "$tarball" --provenance --access public`](https://docs.npmjs.com/cli/v11/commands/npm-stage/) via OIDC. **The verified file is the file published after approval.** No npm login or token configuration belongs in this job.
+4. Save the stage ID from the run and both full hashes from its `pack:check` log. **Before approving**, perform these checks.
+
+   - In [**Staged Packages** on npmjs.com](https://docs.npmjs.com/staged-publishing/), match the stage ID, publisher, name, version and `latest` tag to the run.
+   - Compare the review UI's **SHASUM** with the 40-character `shasum (SHA-1)` in CI.
+   - Download that staged tarball and inspect its contents. An authenticated owner can also use `npm stage download <stage-id>`. Compute both hashes over the downloaded file, replacing the path below.
+
+   ```sh
+   node -e '
+     const bytes = require("node:fs").readFileSync(process.argv[1])
+     const { createHash } = require("node:crypto")
+     console.log(createHash("sha1").update(bytes).digest("hex"))
+     console.log("sha512-" + createHash("sha512").update(bytes).digest("base64"))
+   ' ./downloaded.tgz
+   ```
+
+   Match the first line to both the UI and CI. Match the entire second line, including `sha512-` and any trailing `=`, to `integrity (SHA-512)` in CI. The abbreviated npm summary is insufficient. Stop if either check is unavailable. Reject any mismatch.
+
+   Once both match, select the reviewed version alone, click **Approve**, and complete 2FA. An authenticated owner can also use `npm stage list nitroui-kit`, `npm stage view <stage-id>`, `npm stage approve <stage-id>` or `npm stage reject <stage-id>`. Use the website to avoid local CLI credentials.
+5. Check `npm view "nitroui-kit@$version" dist.shasum dist.integrity dist.attestations` against the CI output and verify the source commit on npmjs.com. In a clean npm consumer with the version installed, run `npm audit signatures` as described in [SECURITY.md](../SECURITY.md#release-integrity).
 6. After verifying the first release, set only `npmPublished` to `true` in [distribution.json](../packages/registry/distribution.json). Run `pnpm test:release` and `pnpm --filter site build`, then deploy the updated docs through the normal site process. The installation guide and every family page now use npm without the archive or local Bun resolution.
