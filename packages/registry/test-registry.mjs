@@ -3,6 +3,7 @@ import { execFile } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import http from "node:http";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
@@ -116,18 +117,18 @@ function validateAllGeneratedItems() {
 }
 
 async function runShadcnE2E({ itemsByName, kitPkg, publicBase }) {
-  // 3 representative components:
-  // 1. separator: simple composed component with no registryDependencies
-  // 2. close-button: component with transitive registryDependencies (button, icon-button, pressable-feedback)
-  // 3. switch: component with native Swift/Kotlin host binding in nitroui-kit
-  const targets = ["separator", "close-button", "switch"];
+  const shadcn = "shadcn@4.24.1";
+  const sdk = kitPkg.peerDependencies["nitro-ui-renderer"];
+  const targets = ["separator", "close-button", "switch", "link-button"];
   assert.equal(itemsByName.get("separator").registryDependencies.length, 0);
   assert(itemsByName.get("close-button").registryDependencies.length >= 2);
   assert.equal(itemsByName.get("switch").meta?.implementation, "native");
 
-  const scratch = await mkdtemp(path.join(root, ".registry-e2e-"));
-  const appDir = path.join(scratch, "sample-app");
-  const vendorDir = path.join(scratch, "vendor/nitroui-kit");
+  const scratch = await mkdtemp(path.join(tmpdir(), "registry-e2e-"));
+  const appName = "RegistryTest";
+  const appDir = path.join(scratch, appName);
+  const run = (command, args, cwd = appDir) =>
+    exec(command, args, { cwd, env: { ...process.env, CI: "1" }, maxBuffer: 8_000_000 });
 
   let base = "";
   const server = http.createServer(async (req, res) => {
@@ -155,64 +156,27 @@ async function runShadcnE2E({ itemsByName, kitPkg, publicBase }) {
     );
     base = `http://127.0.0.1:${server.address().port}/r`;
 
-    // Pack the real local nitroui-kit package so pnpm resolves nitroui-kit@^0.1.0 locally
-    // before npm publication without hitting the public npm registry for nitroui-kit.
-    const packedName = (
-      await exec("npm", ["pack", "--pack-destination", scratch], { cwd: kitDir })
-    ).stdout
-      .trim()
-      .split("\n")
-      .at(-1);
-    await mkdir(vendorDir, { recursive: true });
-    await exec("tar", ["-xzf", path.join(scratch, packedName), "--strip-components=1", "-C", vendorDir]);
-
-    // Throwaway React Native / Expo-style sample app (no components.json, no registries config).
-    await mkdir(path.join(appDir, "src"), { recursive: true });
-    await writeFile(
-      path.join(appDir, "package.json"),
-      JSON.stringify(
-        {
-          name: "nitroui-registry-sample",
-          version: "1.0.0",
-          private: true,
-          dependencies: {
-            react: "19.3.0",
-            "react-native": "0.79.0",
-          },
-        },
-        null,
-        2,
-      ) + "\n",
-    );
-    await writeFile(
-      path.join(appDir, "app.json"),
-      JSON.stringify({ expo: { name: "nitroui-registry-sample", slug: "nitroui-registry-sample" } }, null, 2) +
-        "\n",
-    );
-    await writeFile(
-      path.join(appDir, "tsconfig.json"),
-      JSON.stringify({ compilerOptions: { target: "esnext", jsx: "react-jsx", strict: true } }, null, 2) + "\n",
-    );
-    await writeFile(
-      path.join(scratch, "pnpm-workspace.yaml"),
-      "packages:\n  - sample-app\n  - vendor/*\nlinkWorkspacePackages: true\npreferWorkspacePackages: true\n",
-    );
-    await writeFile(path.join(scratch, "pnpm-lock.yaml"), "lockfileVersion: '9.0'\n");
+    await run("bunx", [`create-nitro-ui@${sdk}`, appName], scratch);
+    // The starter includes both modules. Require the registry to restore them.
+    await run("bun", ["remove", "nitro-links", "nitro-ui-glass"]);
+    const vendor = path.join(appDir, "vendor");
+    await mkdir(vendor);
+    const { stdout: packed } = await run("npm", ["pack", "--pack-destination", vendor], kitDir);
+    const archive = "./vendor/" + packed.trim().split("\n").at(-1);
+    // shadcn adds the kit by semver even after a tarball install.
+    await run("npm", ["pkg", "set", `resolutions.${kitPkg.name}=file:${archive}`]);
+    await run("bun", ["add", archive]);
+    const appManifest = () => JSON.parse(readFileSync(path.join(appDir, "package.json"), "utf8"));
+    const before = appManifest();
+    assert(before.dependencies[kitPkg.name], "Install the local kit before running shadcn");
+    assert(!before.dependencies["nitro-links"] && !before.dependencies["nitro-ui-glass"]);
 
     for (const component of targets) {
       const url = `${base}/${component}.json`;
-      const { stdout, stderr } = await exec(
-        "npx",
-        ["--yes", "shadcn@latest", "add", url, "--yes"],
-        {
-          cwd: appDir,
-          env: { ...process.env, CI: "1", npm_config_offline: "true" },
-          maxBuffer: 8_000_000,
-        },
-      );
+      const { stdout, stderr } = await run("npx", ["--yes", shadcn, "add", url, "--yes"]);
       const summaryLine =
         (stdout + "\n" + stderr).match(/Created \d+ files/)?.[0] ?? "installed";
-      console.log(`npx shadcn@latest add ${url} -> ${summaryLine}`);
+      console.log(`npx ${shadcn} add ${url} -> ${summaryLine}`);
     }
 
     // Verify all direct and transitive families landed with exact file contents.
@@ -223,6 +187,7 @@ async function runShadcnE2E({ itemsByName, kitPkg, publicBase }) {
       "icon-button",
       "close-button",
       "switch",
+      "link-button",
     ];
     for (const family of expectedFamilies) {
       const item = itemsByName.get(family);
@@ -239,21 +204,49 @@ async function runShadcnE2E({ itemsByName, kitPkg, publicBase }) {
     }
 
     // Verify nitroui-kit native package was added and linked into node_modules.
-    const updatedPkg = JSON.parse(await readFile(path.join(appDir, "package.json"), "utf8"));
+    const updatedPkg = appManifest();
     assert(
       kitPkg.name in (updatedPkg.dependencies ?? {}),
       `Expected ${kitPkg.name} in sample app dependencies`,
     );
     const linkedKit = await realpath(path.join(appDir, "node_modules", kitPkg.name));
-    assert.equal(linkedKit, await realpath(vendorDir));
+    for (const name of ["nitro-links", "nitro-ui-glass"]) {
+      assert(name in updatedPkg.dependencies, `Missing direct app dependency: ${name}`);
+      const installed = JSON.parse(await readFile(path.join(appDir, "node_modules", name, "package.json")));
+      assert.equal(installed.version, kitPkg.peerDependencies[name]);
+    }
     assert(existsSync(path.join(linkedKit, "Package.swift")), "Native Swift package missing");
     assert(existsSync(path.join(linkedKit, "android")), "Native Android sources missing");
     assert(existsSync(path.join(linkedKit, "src/theme/index.ts")), "Theme engine missing");
 
     // Verify the native component copy references the native host inside nitroui-kit.
     const switchSource = await readFile(path.join(appDir, "src/ui/switch/switch.tsx"), "utf8");
-    assert.match(switchSource, /nitroui-kit\/runtime\/native\//);
+    assert(switchSource.includes(`${kitPkg.name}/runtime/native/`));
 
+    await writeFile(path.join(appDir, "src/App.tsx"), `
+import { ThemeProvider } from "${kitPkg.name}/theme";
+import { LinkButton } from "./ui/link-button";
+import { Switch } from "./ui/switch";
+
+export function App() {
+  return (
+    <ThemeProvider scheme="light">
+      <LinkButton.Root label="Docs" href="https://nitro-ui.com" />
+      <Switch.Root label="Notifications" />
+    </ThemeProvider>
+  );
+}
+`);
+    const prepared = await run("bun", ["run", "nitro-ui", "prepare"]);
+    console.log(prepared.stdout.trim());
+    const { modules } = JSON.parse(await readFile(path.join(appDir, ".nitro/android/packages.json")));
+    for (const name of ["KitControls", "NitroGlass", "NitroLinks"]) {
+      assert(modules.some((module) => module.name === name), `prepare missed ${name}`);
+    }
+    await run("bun", ["run", "typecheck"]);
+    await run("bun", ["run", "nitro-ui", "bundle", "--platform", "android", "--release",
+      "--android-assets-dir", "assets", "--output", "main.hbc"]);
+    console.log(`NitroUI ${sdk}: prepare, typecheck and Android release bundle passed.`);
     console.log(
       `E2E passed: installed ${targets.join(", ")} (${expectedFamilies.length} families incl. transitive registryDependencies) with zero registry config.`,
     );
