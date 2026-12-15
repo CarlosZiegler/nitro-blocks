@@ -158,7 +158,7 @@ function buildFamily(definition) {
       license: manifest.license,
       implementation: catalogEntry.implementation,
     },
-    dependencies: [`${packageName}@${manifest.version}`],
+    dependencies: [`${packageName}@^${manifest.version}`],
     registryDependencies: [...dependencies]
       .sort()
       .map((dep) => `${registryBaseUrl}/${dep}.json`),

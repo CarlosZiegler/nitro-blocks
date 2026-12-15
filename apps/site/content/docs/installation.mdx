@@ -76,7 +76,7 @@ If the screen is blank, check the dev server for bundling errors and the Xcode c
 NitroUI uses a hybrid open-source distribution model:
 
 - **Copied into your app (`src/ui/<component>/`):** the TSX composition layer — component anatomy, variants, slots, style functions, controllers, primitives and hooks. You own and edit these files directly.
-- **Installed via `nitroui-kit` (npm package coming soon):** what cannot be copied as plain TypeScript — native Swift, Kotlin and C++ hosts, Nitrogen view registrations, the theme engine (`ThemeProvider`, tokens and color roles), accessibility semantics, icon and Liquid Glass material wrappers, and the shared agent registry. Every registry item declares `nitroui-kit@0.1.0` in `dependencies` so one native binary and one `ThemeProvider` serve both copied and package-imported components.
+- **Installed via `nitroui-kit` (npm package coming soon):** what cannot be copied as plain TypeScript — native Swift, Kotlin and C++ hosts, Nitrogen view registrations, the theme engine (`ThemeProvider`, tokens and color roles), accessibility semantics, icon and Liquid Glass material wrappers, and the shared agent registry. Every registry item declares `nitroui-kit@^0.1.0` in `dependencies` so one native binary and one `ThemeProvider` serve both copied and package-imported components.
 
 No private token or registry configuration is required. Copy any component directly from its public URL:
 

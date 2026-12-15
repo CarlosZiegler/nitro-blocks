@@ -32,7 +32,7 @@
     "implementation": "native"
   },
   "dependencies": [
-    "nitroui-kit@0.1.0"
+    "nitroui-kit@^0.1.0"
   ],
   "registryDependencies": [
     "https://nitroui.zietec.dev/r/calendar.json",

@@ -6,7 +6,7 @@ Copy a family only when the task needs to change its code. To change only how it
 
 ## Steps
 
-1. The package must be installed first (`INSTALL.md`). Before `nitroui-kit` is published to npm, shadcn asks the package manager for the exact kit version (`nitroui-kit@0.1.0`). Make the tarball a local workspace member as `INSTALL.md` describes ("Local package resolution before publication").
+1. The package must be installed first (`INSTALL.md`). Before `nitroui-kit` is published to npm, shadcn asks the package manager for the kit version range (`nitroui-kit@^0.1.0`). Make the tarball a local workspace member as `INSTALL.md` describes ("Local package resolution before publication").
 2. From the app directory, add any component directly from its public URL (no `registries` config required) and prepare native code:
 
    ```sh

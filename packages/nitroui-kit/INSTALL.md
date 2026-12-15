@@ -41,7 +41,7 @@ Pass a localized label from the app. A single app-level theme provider can serve
 NitroUI uses a hybrid open-source distribution model:
 
 - **Copied into `src/ui/<family>/`:** the TSX composition layer — controllers, primitives, parts, variants, styles, hooks and component code.
-- **Kept in `nitroui-kit`:** native Swift/Kotlin/C++ hosts and Nitrogen view registrations, the theme engine (`ThemeProvider`, tokens, color roles), accessibility semantics, icon and Liquid Glass material wrappers, and the shared agent registry. Every registry item declares `nitroui-kit@0.1.0` in `dependencies`.
+- **Kept in `nitroui-kit`:** native Swift/Kotlin/C++ hosts and Nitrogen view registrations, the theme engine (`ThemeProvider`, tokens, color roles), accessibility semantics, icon and Liquid Glass material wrappers, and the shared agent registry. Every registry item declares `nitroui-kit@^0.1.0` in `dependencies`.
 
 **Direct public URL (zero configuration).** Once `nitroui-kit` is published on npm, any app can copy a component directly without editing `components.json` or `package.json`:
 
@@ -52,7 +52,7 @@ bun run nitro-ui prepare
 
 Transitive family dependencies resolve automatically from their public URLs (for example, `close-button` also installs `icon-button`, `button` and `pressable-feedback`).
 
-**Local package resolution before publication.** The `nitroui-kit` npm package is coming soon. Until it is published, the shadcn CLI asks the app's package manager to add the exact core version (`nitroui-kit@0.1.0`), even when a tarball is already installed. In a pnpm workspace, extract the tarball as a local workspace member. From the app workspace root:
+**Local package resolution before publication.** The `nitroui-kit` npm package is coming soon. Until it is published, the shadcn CLI asks the app's package manager to add the core version range (`nitroui-kit@^0.1.0`), even when a tarball is already installed. In a pnpm workspace, extract the tarball as a local workspace member. From the app workspace root:
 
 ```sh
 mkdir -p vendor/kit
@@ -68,7 +68,7 @@ linkWorkspacePackages: true
 preferWorkspacePackages: true
 ```
 
-The example repository already contains the kit as a workspace member. For that layout use the same two workspace resolution settings. After a public package release, the exact version resolves directly from npm.
+The example repository already contains the kit as a workspace member. For that layout use the same two workspace resolution settings. After a public package release, the version range resolves directly from npm.
 
 **Optional namespace alias.** To use short `@nitroui/<family>` names instead of full URLs, add a registry entry to `components.json` or `package.json`:
 

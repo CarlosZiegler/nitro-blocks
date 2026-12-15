@@ -56,7 +56,7 @@
     "implementation": "composed"
   },
   "dependencies": [
-    "nitroui-kit@0.1.0"
+    "nitroui-kit@^0.1.0"
   ],
   "registryDependencies": []
 }

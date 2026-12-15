@@ -37,7 +37,7 @@ function validateSchema(name, value, label) {
 
 function validateAllGeneratedItems() {
   const kitPkg = JSON.parse(readFileSync(path.join(kitDir, "package.json"), "utf8"));
-  const expectedDep = `${kitPkg.name}@${kitPkg.version}`;
+  const expectedDep = `${kitPkg.name}@^${kitPkg.version}`;
   const indexPath = path.join(registryDir, "registry.json");
   assert(existsSync(indexPath), `Missing registry index: ${indexPath}`);
 
@@ -160,7 +160,7 @@ async function runShadcnE2E({ itemsByName, kitPkg, publicBase }) {
     );
     base = `http://127.0.0.1:${server.address().port}/r`;
 
-    // Pack the real local nitroui-kit package so pnpm resolves nitroui-kit@0.1.0 locally
+    // Pack the real local nitroui-kit package so pnpm resolves nitroui-kit@^0.1.0 locally
     // before npm publication without hitting the public npm registry for nitroui-kit.
     const packedName = (
       await exec("npm", ["pack", "--pack-destination", scratch], { cwd: kitDir })
