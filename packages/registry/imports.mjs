@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import path from "node:path";
+import { posix as path } from "node:path";
 import { parse } from "@babel/parser";
+
+// Registry paths double as lookup keys for family files and public exports.
+export function registryPath(file) {
+  return file.replaceAll("\\", "/");
+}
 
 export function moduleSources(content) {
   const { program } = parse(content, {
@@ -12,7 +17,7 @@ export function moduleSources(content) {
 }
 
 export function resolveSource(file, specifier) {
-  const target = path.join(path.dirname(file), specifier);
+  const target = path.join(path.dirname(registryPath(file)), registryPath(specifier));
   const candidates = [
     target + ".ts",
     target + ".tsx",
@@ -50,7 +55,7 @@ export function requiredPackages(files, kitDir, manifest) {
         ? key.replace("./runtime/", "./src/").replace(/\.js(x?)$/, ".ts$1")
         : manifest.exports[key];
       assert(target, `Missing kit export ${spec} in ${file}`);
-      visit(path.join(kitDir, target));
+      visit(path.join(registryPath(kitDir), registryPath(target)));
       return;
     }
     const version = manifest.peerDependencies[name] ?? manifest.dependencies?.[name];

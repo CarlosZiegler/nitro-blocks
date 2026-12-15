@@ -9,7 +9,7 @@ import {
 } from "node:fs";
 import { posix as path } from "node:path";
 import { fileURLToPath } from "node:url";
-import { moduleSources, requiredPackages, resolveSource } from "./imports.mjs";
+import { moduleSources, registryPath, requiredPackages, resolveSource } from "./imports.mjs";
 import Ajv from "ajv";
 import { catalog as kitCatalog } from "../nitroui-kit/src/catalog.ts";
 
@@ -81,7 +81,7 @@ function isNativeBinding(file) {
 }
 
 const publicPaths = new Map(
-  Object.entries(manifest.exports).map(([key, file]) => [path.join(kit, file), key.slice(2)]),
+  Object.entries(manifest.exports).map(([key, file]) => [path.join(kit, registryPath(file)), key.slice(2)]),
 );
 function buildFamily(definition) {
   const { name } = definition;
@@ -89,7 +89,7 @@ function buildFamily(definition) {
   assert(existsSync(path.join(folder, "index.ts")), `Missing family entry point: ${name}`);
   const dependencies = new Set();
   const expectedFiles = readdirSync(folder, { recursive: true })
-    .map((file) => file.replaceAll("\\", "/"))
+    .map(registryPath)
     .sort()
     .filter((file) => /\.tsx?$/.test(file) && !isNativeBinding(file))
     .map((file) => path.join(folder, file));

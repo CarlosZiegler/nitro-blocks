@@ -8,7 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import Ajv from "ajv";
-import { requiredPackages } from "./imports.mjs";
+import { moduleSources, requiredPackages, resolveSource } from "./imports.mjs";
 
 const exec = promisify(execFile);
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -114,6 +114,39 @@ function validateAllGeneratedItems() {
     `Validated registry.json and ${itemsByName.size} registry items (${totalFiles} files) against shadcn schemas.`,
   );
   return { index, itemsByName, kitPkg, publicBase };
+}
+
+function validateResolverPortability({ itemsByName, publicBase }) {
+  const sourceRoot = root.replaceAll("\\", "/");
+  const familyByFile = new Map();
+  for (const { name, files } of itemsByName.values()) {
+    for (const file of files) familyByFile.set(path.posix.join(sourceRoot, file.path), name);
+  }
+
+  let withDependencies = 0;
+  for (const { name, files, registryDependencies } of itemsByName.values()) {
+    const dependencies = new Set();
+    for (const file of files) {
+      // Read the original imports before the build rewrites shared and native modules.
+      const source = path.posix.join(sourceRoot, file.path);
+      for (const { value } of moduleSources(readFileSync(source, "utf8"))) {
+        if (!value.startsWith(".")) continue;
+        const posix = resolveSource(source, value);
+        const windows = resolveSource(path.win32.normalize(source), path.win32.normalize(value));
+        assert.equal(windows, posix, `${file.path}: ${value}`);
+        assert(!windows.includes("\\"), `Expected POSIX path: ${windows}`);
+        const family = familyByFile.get(windows);
+        if (family && family !== name) dependencies.add(`${publicBase}${family}.json`);
+      }
+    }
+    assert.deepEqual([...dependencies].sort(), registryDependencies, `${name}: registryDependencies`);
+    if (dependencies.size) withDependencies++;
+  }
+  assert.equal(itemsByName.size, 89);
+  assert.equal(withDependencies, 28);
+  console.log(
+    `POSIX and win32 inputs matched for ${itemsByName.size} families, ${withDependencies} with registryDependencies.`,
+  );
 }
 
 async function runShadcnE2E({ itemsByName, kitPkg, publicBase }) {
@@ -257,6 +290,7 @@ export function App() {
 }
 
 const validated = validateAllGeneratedItems();
+validateResolverPortability(validated);
 if (!schemaOnly) {
   await runShadcnE2E(validated);
 }
