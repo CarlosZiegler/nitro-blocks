@@ -5,7 +5,7 @@ import { catalog, type CatalogEntry } from "../src/data/catalog";
 import { familyExports } from "./exports";
 import { rewriteHref } from "./readme";
 import { clip, shots } from "./media";
-import { install } from "../src/lib/samples";
+import { install, prerequisite } from "./installation";
 import { slugify } from "./markdown";
 
 const slugs = new Set(catalog.map((e) => e.slug));
@@ -128,7 +128,7 @@ export async function familyDocument(entry: CatalogEntry) {
   );
   const blocks = [
     "## Installation",
-    "The `nitroui-kit` npm package is coming soon ([early access](/docs/installation/#early-access)). Install the package or copy this component into your app with shadcn.",
+    prerequisite,
     `\`\`\`sh
 ${install}
 \`\`\``,
@@ -136,9 +136,10 @@ ${install}
 import { ${components.join(", ")} } from "nitroui-kit/${entry.slug}";
 \`\`\``,
     "### Add with shadcn",
-    "Copies this component’s variants, slots and styles into `src/ui/`. The native core and theme engine stay in `nitroui-kit`. See [Add with shadcn](/docs/installation/#add-with-shadcn).",
+    "Complete the [package installation](/docs/installation/#install-the-package) above before running shadcn. It copies this family to `src/ui/`. The native hosts and theme stay in `nitroui-kit`.",
     `\`\`\`sh
-npx shadcn@latest add https://nitroui.zietec.dev/r/${entry.slug}.json
+npx shadcn@4.24.1 add https://nitroui.zietec.dev/r/${entry.slug}.json
+bun run nitro-ui prepare
 \`\`\``,
     "## Usage",
     sections.get("Usage")!,

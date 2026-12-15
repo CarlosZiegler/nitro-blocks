@@ -3,9 +3,18 @@ title: Installation
 description: Create a NitroUI 0.6.1 app, install the kit and run your first screen.
 ---
 
-## Early access
+## Package source [#early-access]
 
-NitroUI Kit is open source under the MIT license. Its public shadcn registry is available at `https://nitroui.zietec.dev/r/registry.json`, and the `nitroui-kit` npm package is coming soon. Until `nitroui-kit` is published on npm, build a local package archive from the [GitHub repository](__KIT_REPOSITORY_URL__): clone it, run `pnpm install` at the root, then run `npm pack` in `packages/nitroui-kit` to create a `.tgz` archive. See `packages/nitroui-kit/INSTALL.md` for local workspace resolution with the shadcn CLI before publication.
+__KIT_PREREQUISITE__
+
+<LocalKit>
+For a source install, clone the [GitHub repository](__KIT_REPOSITORY_URL__) alongside your app. Build the archive with pnpm and npm. If you already have the `.tgz`, skip this step.
+
+```sh
+git clone __KIT_REPOSITORY_URL__.git
+(cd nitro-ui-sdk && pnpm install --frozen-lockfile && cd packages/nitroui-kit && npm pack)
+```
+</LocalKit>
 
 ## Create the app
 
@@ -18,11 +27,14 @@ cd MyApp
 
 ## Install the package
 
-Run these commands from the app directory. Until the package is on npm, replace `nitroui-kit` in the first command with the path to your `.tgz` archive.
+<LocalKit>
+For a local install, copy the archive into `vendor/` in your app. The shadcn CLI requests `nitroui-kit@^0.1.0` even if you installed the tarball. The `resolutions` entry in `package.json` tells Bun to use that archive for the version range. See the [package instructions](__KIT_REPOSITORY_URL__/blob/main/packages/nitroui-kit/INSTALL.md#install-the-package).
+</LocalKit>
+
+Run the following commands in your app.
 
 ```sh
-bun add nitroui-kit nitro-ui-glass@0.6.1 nitro-links@0.6.1
-bun run nitro-ui prepare
+__KIT_INSTALL__
 ```
 
 `prepare` links the native modules. Rebuild the app after installing or upgrading the kit.
@@ -75,15 +87,12 @@ If the screen is blank, check the dev server for bundling errors and the Xcode c
 
 ## Add with shadcn
 
-NitroUI uses a hybrid open-source distribution model:
+__KIT_PREREQUISITE__
 
-- **Copied into your app (`src/ui/<component>/`):** the TSX composition layer — component anatomy, variants, slots, style functions, controllers, primitives and hooks. You own and edit these files directly.
-- **Installed via `nitroui-kit` (npm package coming soon):** what cannot be copied as plain TypeScript — native Swift, Kotlin and C++ hosts, Nitrogen view registrations, the theme engine (`ThemeProvider`, tokens and color roles), accessibility semantics, icon and Liquid Glass material wrappers, and the shared agent registry. Every registry item declares `nitroui-kit@^0.1.0` in `dependencies` so one native binary and one `ThemeProvider` serve both copied and package-imported components.
-
-No private token or registry configuration is required. Copy any component directly from its public URL:
+The registry copies the component’s TypeScript and TSX files into `src/ui/<component>/`. You can edit the variants, slots, styles and controllers there. Native hosts, view registrations, `ThemeProvider` and the agent registry stay in `nitroui-kit`.
 
 ```sh
-npx shadcn@latest add https://nitroui.zietec.dev/r/button.json
+npx shadcn@4.24.1 add https://nitroui.zietec.dev/r/button.json
 bun run nitro-ui prepare
 ```
 
@@ -100,7 +109,7 @@ If you prefer short `@nitroui/<component>` names, add an optional registry mappi
 ```
 
 ```sh
-npx shadcn@latest add @nitroui/button
+npx shadcn@4.24.1 add @nitroui/button
 ```
 
 The full registry index is published at `https://nitroui.zietec.dev/r/registry.json`. Import copied components from `./ui/button` in files under `src/`, and keep importing `ThemeProvider` from `nitroui-kit/theme`.
