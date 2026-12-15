@@ -35,6 +35,7 @@ test("the public manifest has no install hooks", () => {
 test("reject executables, runtime dependencies and changes to peers or provenance", () => {
   for (const key of [
     "bin",
+    "directories",
     "dependencies",
     "optionalDependencies",
     "bundledDependencies",
@@ -104,6 +105,10 @@ function archive(manifest, ...entries) {
 test("inspect the packed manifest and contents independently of the checkout", () => {
   const scripts = { ...pkg.scripts, postinstall: "unexpected" };
   assert.throws(() => checkPack(archive({ ...pkg, scripts })), /lifecycle/);
+  assert.throws(
+    () => checkPack(archive({ ...pkg, directories: { bin: "src" } })),
+    /Forbidden manifest field: directories/,
+  );
   assert.throws(() => checkPack(archive({ ...pkg, version: "9.9.9" })), /package version/);
   assert.throws(() => checkPack(archive(pkg, file("src/index.ts", "localhost"))), /denied content/);
   assert.throws(() => checkPack(archive(pkg, file("src/demo.test.ts"))), /Forbidden filename/);

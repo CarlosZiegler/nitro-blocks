@@ -54,6 +54,7 @@ export function checkManifest(pkg) {
   assert.deepEqual(pkg.scripts, expected.scripts, "Unexpected script command");
   for (const key of [
     "bin",
+    "directories",
     "dependencies",
     "optionalDependencies",
     "bundledDependencies",
