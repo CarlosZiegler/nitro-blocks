@@ -25,6 +25,7 @@ import { localizeMarkdown } from "./markdown";
 import { iconGallery } from "./icons";
 import { localizeChangelog, readChangelog } from "./changelog";
 import { docRedirects } from "../src/lib/redirects";
+import { kitRepositoryUrl } from "../src/lib/site";
 import { changelogFeed } from "../src/lib/changelog";
 
 const write = (file: string, value: string) => {
@@ -46,6 +47,7 @@ json(".generated/landing-code.json", {
 const icons = iconGallery();
 json(".generated/icons.json", icons);
 type Page = {
+  sourcePath: string;
   slug: string;
   title: string;
   description: string;
@@ -61,6 +63,7 @@ const pages: Page[] = readdirSync("content/docs")
       .replace("<ColorTokens />", () => tokenTable("color"))
       .replace(/<ScaleTokens kind="(\w+)" \/>/g, (_, kind) => tokenTable(kind));
     return {
+      sourcePath: "apps/site/content/docs/" + f,
       slug: f === "index.mdx" ? "" : f.slice(0, -4),
       title: meta.match(/^title: (.+)/m)![1],
       description: meta.match(/^description: (.+)/m)![1],
@@ -68,14 +71,16 @@ const pages: Page[] = readdirSync("content/docs")
     };
   });
 pages.push({
+  sourcePath: "packages/nitroui-kit/src/catalog.ts",
   slug: "components",
   title: "Components",
   description: "Browse all component families by category.",
   body: "<Catalog />",
 });
 for (const entry of catalog) {
-  const body = await familyDocument(entry);
+  const { sourcePath, body } = await familyDocument(entry);
   pages.push({
+    sourcePath,
     slug: "components/" + entry.slug,
     title: entry.name,
     description: entry.summary,
@@ -104,8 +109,11 @@ for (const lang of languages) {
   const urls = [pathFor(lang, "/"), pathFor(lang, "/privacy/")];
   const changelog = localizeChangelog(changelogEntries, lang, resolve);
   write("public" + changelogFeed(lang), changelog.feed);
-  for (const page of [...pages, { ...changelog, slug: "changelog" }]) {
-    const { slug } = page;
+  for (const page of [
+    ...pages,
+    { ...changelog, slug: "changelog", sourcePath: "apps/site/scripts/changelog.ts" },
+  ]) {
+    const { slug, sourcePath } = page;
     const url = pathFor(lang, "/docs/" + (slug ? slug + "/" : ""));
     const title =
       page.markdown !== undefined || slug.startsWith("components/")
@@ -120,7 +128,7 @@ for (const lang of languages) {
             resolve,
             lang,
             slug.startsWith("components/") ? page.title : undefined,
-          );
+          ).replaceAll("__KIT_REPOSITORY_URL__", kitRepositoryUrl);
     const key = lang + "/" + (slug || "index");
     write(
       ".generated/docs/" + key + ".mdx",
@@ -137,7 +145,7 @@ for (const lang of languages) {
       "public/markdown/" + key + ".md",
       "# " + title + "\n\n" + description + "\n\n" + markdown + "\n",
     );
-    manifest.push({ slug, title, description, url, key });
+    manifest.push({ slug, title, description, url, key, sourcePath });
     records.push({
       id: key,
       title,
