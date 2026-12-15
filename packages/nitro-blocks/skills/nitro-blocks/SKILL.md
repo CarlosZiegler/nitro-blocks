@@ -18,7 +18,7 @@ Use the copy installed in the project, because it matches the version the app bu
 | Props, defaults, variants, states, accessibility, platform notes of one family | `node_modules/nitro-blocks/src/components/<slug>/README.md`, only for the families you touch |
 | Anything a README leaves open | The family's `index.ts` and `primitive.ts`. The package ships TypeScript sources, so those files are the API. |
 
-The website mirrors these docs at https://nitroui.zietec.dev/docs/.
+The website mirrors these docs at https://nitroblocks.dev/docs/.
 
 No kit in `node_modules` yet? Follow `INSTALL.md` from this package. The kit needs NitroUI 0.6.1, React 19.3.0 and direct dependencies on `nitro-ui-glass@0.6.1` and `nitro-links@0.6.1`. After installing, run `bun run nitro-ui prepare` and rebuild the native app.
 
@@ -45,7 +45,7 @@ No kit in `node_modules` yet? Follow `INSTALL.md` from this package. The kit nee
 
 **Controllers.** Create one per mounted control, `const [api] = useState(switchPrimitive.createApi)`, and pass `api={api}`. Before mount and after unmount `api.current` is `undefined`.
 
-**Motion.** Who owns an animation depends on who owns the interaction. [Motion and feel](https://nitroui.zietec.dev/docs/motion-and-feel/) explains what the platform does, what the kit does, how interrupted gestures and haptics behave, and what to check on a device.
+**Motion.** Who owns an animation depends on who owns the interaction. [Motion and feel](https://nitroblocks.dev/docs/motion-and-feel/) explains what the platform does, what the kit does, how interrupted gestures and haptics behave, and what to check on a device.
 
 **Glass.** Liquid Glass is for chrome that floats over content: toolbars, floating buttons, toasts, sheet grabbers, segmented pills. Body text never sits on glass. Look at the opaque fallback in light and dark.
 

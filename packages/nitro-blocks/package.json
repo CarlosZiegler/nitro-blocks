@@ -180,7 +180,7 @@
     "directory": "packages/nitro-blocks"
   },
   "private": false,
-  "homepage": "https://nitroui.zietec.dev/",
+  "homepage": "https://nitroblocks.dev/",
   "bugs": {
     "url": "https://github.com/CarlosZiegler/nitro-ui-sdk/issues"
   }

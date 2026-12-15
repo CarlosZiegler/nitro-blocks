@@ -10,7 +10,7 @@ Copy a family only when the task needs to change its code. To change only how it
 2. From the app directory, add any component directly from its public URL (no `registries` config required) and prepare native code:
 
    ```sh
-   npx shadcn@4.24.1 add https://nitroui.zietec.dev/r/button.json
+   npx shadcn@4.24.1 add https://nitroblocks.dev/r/button.json
    bun run nitro-ui prepare
    ```
 
@@ -19,7 +19,7 @@ Copy a family only when the task needs to change its code. To change only how it
    ```json
    {
      "registries": {
-       "@nitroui": "https://nitroui.zietec.dev/r/{name}.json"
+       "@nitroui": "https://nitroblocks.dev/r/{name}.json"
      }
    }
    ```
@@ -34,6 +34,6 @@ Copy a family only when the task needs to change its code. To change only how it
 
 - A family pulls in the families it depends on automatically via public `registryDependencies` URLs. CloseButton also installs IconButton, Button and PressableFeedback (`INSTALL.md`).
 - Keep a family's files together: its named parts and controller import each other.
-- Review upstream changes against your edits with `npx shadcn@4.24.1 add https://nitroui.zietec.dev/r/button.json --diff`.
-- The registry index is `https://nitroui.zietec.dev/r/registry.json`. In the kit repository it is built from `registry.json` by `packages/registry/build.mjs`, which rewrites relative imports to the package's public subpaths and `nitro-blocks/runtime/*` paths. That is the only place `runtime/*` imports belong.
+- Review upstream changes against your edits with `npx shadcn@4.24.1 add https://nitroblocks.dev/r/button.json --diff`.
+- The registry index is `https://nitroblocks.dev/r/registry.json`. In the kit repository it is built from `registry.json` by `packages/registry/build.mjs`, which rewrites relative imports to the package's public subpaths and `nitro-blocks/runtime/*` paths. That is the only place `runtime/*` imports belong.
 - Copies carry the MIT license header.

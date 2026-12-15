@@ -6,7 +6,7 @@ Every configured action is also registered as a VoiceOver and TalkBack custom ac
 
 ## Installation
 
-See the [installation guide](https://nitroui.zietec.dev/docs/installation/) to add the kit to your app.
+See the [installation guide](https://nitroblocks.dev/docs/installation/) to add the kit to your app.
 
 ## Usage
 

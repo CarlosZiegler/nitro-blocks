@@ -190,6 +190,7 @@ write(
     .join("\n") + "\n",
 );
 cpSync("public/sitemap-index.xml", "public/sitemap.xml");
+write("public/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 write(
   "public/llms.txt",
   "# NitroUI Kit\n\n" +

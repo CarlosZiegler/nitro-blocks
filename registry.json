@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "@nitroui",
-  "homepage": "https://nitroui.zietec.dev",
+  "homepage": "https://nitroblocks.dev",
   "items": [
     {
       "name": "accordion",

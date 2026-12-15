@@ -4,7 +4,7 @@ Large selectable cards for one choice or several. Each card can show a title, de
 
 ## Installation
 
-See the [installation guide](https://nitroui.zietec.dev/docs/installation/) to add the kit to your app.
+See the [installation guide](https://nitroblocks.dev/docs/installation/) to add the kit to your app.
 
 ## Anatomy
 

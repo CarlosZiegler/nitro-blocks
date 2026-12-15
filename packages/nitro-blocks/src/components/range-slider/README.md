@@ -6,7 +6,7 @@ Use `RangeSlider` for filter intervals like price, duration, or distance where b
 
 ## Installation
 
-See the [installation guide](https://nitroui.zietec.dev/docs/installation/) to add the kit to your app.
+See the [installation guide](https://nitroblocks.dev/docs/installation/) to add the kit to your app.
 
 ## Usage
 

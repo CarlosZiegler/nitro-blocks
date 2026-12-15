@@ -6,7 +6,7 @@ The blobs are a signed-distance shader with a smooth union (Metal on iOS, AGSL o
 
 ## Installation
 
-Follow the [installation guide](https://nitroui.zietec.dev/docs/installation/) for the current package source and native setup.
+Follow the [installation guide](https://nitroblocks.dev/docs/installation/) for the current package source and native setup.
 
 ## Usage
 

@@ -12,5 +12,6 @@ dist/
 /public/feeds/
 /public/_redirects
 /public/sitemap.xml
+/public/robots.txt
 /public/llms.txt
 /compat/

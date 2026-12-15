@@ -25,7 +25,7 @@ const src = path.join(kit, "src");
 const components = path.join(src, "components");
 const output = "apps/site/public/r";
 const source = JSON.parse(readFileSync("registry.json"));
-assert.equal(source.homepage, "https://nitroui.zietec.dev", "Unexpected registry homepage");
+assert.equal(source.homepage, "https://nitroblocks.dev", "Unexpected registry homepage");
 const registryBaseUrl = source.homepage + "/r";
 const catalogBySlug = new Map(kitCatalog.map((entry) => [entry.slug, entry]));
 const schema = "https://ui.shadcn.com/schema/";

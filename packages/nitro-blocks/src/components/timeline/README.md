@@ -4,7 +4,7 @@ A vertical event log or a horizontal milestone tracker. Each step has a time, a 
 
 ## Installation
 
-See the [installation guide](https://nitroui.zietec.dev/docs/installation/) to add the kit to your app.
+See the [installation guide](https://nitroblocks.dev/docs/installation/) to add the kit to your app.
 
 ## Anatomy
 

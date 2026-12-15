@@ -92,7 +92,7 @@ __KIT_PREREQUISITE__
 The registry copies the component’s TypeScript and TSX files into `src/ui/<component>/`. You can edit the variants, slots, styles and controllers there. Native hosts, view registrations, `ThemeProvider` and the agent registry stay in `nitro-blocks`.
 
 ```sh
-npx shadcn@4.24.1 add https://nitroui.zietec.dev/r/button.json
+npx shadcn@4.24.1 add https://nitroblocks.dev/r/button.json
 bun run nitro-ui prepare
 ```
 
@@ -103,7 +103,7 @@ If you prefer short `@nitroui/<component>` names, add an optional registry mappi
 ```json
 {
   "registries": {
-    "@nitroui": "https://nitroui.zietec.dev/r/{name}.json"
+    "@nitroui": "https://nitroblocks.dev/r/{name}.json"
   }
 }
 ```
@@ -112,6 +112,6 @@ If you prefer short `@nitroui/<component>` names, add an optional registry mappi
 npx shadcn@4.24.1 add @nitroui/button
 ```
 
-The full registry index is published at `https://nitroui.zietec.dev/r/registry.json`. Import copied components from `./ui/button` in files under `src/`, and keep importing `ThemeProvider` from `nitro-blocks/theme`.
+The full registry index is published at `https://nitroblocks.dev/r/registry.json`. Import copied components from `./ui/button` in files under `src/`, and keep importing `ThemeProvider` from `nitro-blocks/theme`.
 
 [Browse components](/docs/components/) · [Customize your theme](/docs/theming/)

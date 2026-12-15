@@ -1,6 +1,6 @@
 # First release: store setup
 
-What has to exist before `doctor` can pass, split into the person's steps and yours. The public guide walks through the same console screens: https://nitroui.zietec.dev/docs/publish-your-app/. Send the person the step and its official link; wait for them to confirm and to send back the non-secret values.
+What has to exist before `doctor` can pass, split into the person's steps and yours. The public guide walks through the same console screens: https://nitroblocks.dev/docs/publish-your-app/. Send the person the step and its official link; wait for them to confirm and to send back the non-secret values.
 
 ## iOS and TestFlight
 

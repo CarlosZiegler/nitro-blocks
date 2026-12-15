@@ -55,7 +55,7 @@ pnpm exec nitro-ship update --platform all --channel staging --rollout 50
 
 ## nitro-ship vs EAS
 
-nitro-ship covers EAS Build (local), EAS Submit, the credentials EAS manages and EAS Update on your own Mac, without a hosted service. It uses App Store Connect API keys only and does not sign in with an Apple ID: that sign-in goes through Apple's private web endpoints with two-factor prompts, while a team API key is scoped, revocable and works unattended. The full matrix is on [nitro-ship vs EAS](https://nitroui.zietec.dev/docs/nitro-ship-vs-eas/).
+nitro-ship covers EAS Build (local), EAS Submit, the credentials EAS manages and EAS Update on your own Mac, without a hosted service. It uses App Store Connect API keys only and does not sign in with an Apple ID: that sign-in goes through Apple's private web endpoints with two-factor prompts, while a team API key is scoped, revocable and works unattended. The full matrix is on [nitro-ship vs EAS](https://nitroblocks.dev/docs/nitro-ship-vs-eas/).
 
 Not built yet, roughly in order of cost: Play rollout promotion and halting from the CLI (small), store metadata and screenshots through `asc` (medium), and hosted install pages with QR codes and build history in Nitro Cloud (medium, in progress). The APNs push key stays a one-time portal step because Apple's API cannot create keys.
 
@@ -73,13 +73,13 @@ ln -s ../../.agents/skills/nitro-ship .claude/skills/nitro-ship
 
 `.agents/skills` is read by Codex and other agents that follow the shared skills layout, and `.claude/skills` by Claude Code. For an app in a workspace folder such as `apps/mobile`, create the links at the repository root and point them at `../../apps/mobile/node_modules/nitro-blocks-ship/skills/nitro-ship`. Commit the links, not a copy.
 
-The step-by-step console guide for a first release is [Publish your app](https://nitroui.zietec.dev/docs/publish-your-app/).
+The step-by-step console guide for a first release is [Publish your app](https://nitroblocks.dev/docs/publish-your-app/).
 
-Use `nitro-ship update` to publish a signed JavaScript update for a recorded release. See [Ship a JavaScript update](https://nitroui.zietec.dev/docs/ota-updates/).
+Use `nitro-ship update` to publish a signed JavaScript update for a recorded release. See [Ship a JavaScript update](https://nitroblocks.dev/docs/ota-updates/).
 
 ## Report to Nitro Cloud
 
-Add a `cloud` block to send every build attempt, store submission and OTA publication to a self-hosted [Nitro Cloud](https://nitroui.zietec.dev/docs/nitro-cloud/):
+Add a `cloud` block to send every build attempt, store submission and OTA publication to a self-hosted [Nitro Cloud](https://nitroblocks.dev/docs/nitro-cloud/):
 
 ```json
 "cloud": {
@@ -93,7 +93,7 @@ Add a `cloud` block to send every build attempt, store submission and OTA public
 
 With `cloud` configured, every store build and every OTA update also sends a source map for its Hermes bytecode, so Nitro Cloud can show JavaScript crashes as TypeScript files, lines and functions. nitro-ship sets `NITRO_UI_SOURCE_MAP_DIR` for the native build; the NitroUI release bundler keeps hermesc's bytecode map and the Rolldown map there (the bytecode itself is unchanged, and no map goes into the app). nitro-ship composes them into one map keyed by the bytecode SHA-256, with project-relative paths and without source code, and uploads it with the build or update report. A build whose bundler keeps no map is reported as before, with a warning that its JavaScript crashes stay unsymbolicated.
 
-Use `nitro-ship cloud --help` to manage projects, apps, OTA configuration and tokens or inspect release health. Run `nitro-ship mcp --config /path/to/nitro-ship.json` from an MCP client for the same tools over stdio. The proxy uses the configured secret reference. [Nitro Cloud for agents](https://nitroui.zietec.dev/docs/nitro-cloud-agents/)
+Use `nitro-ship cloud --help` to manage projects, apps, OTA configuration and tokens or inspect release health. Run `nitro-ship mcp --config /path/to/nitro-ship.json` from an MCP client for the same tools over stdio. The proxy uses the configured secret reference. [Nitro Cloud for agents](https://nitroblocks.dev/docs/nitro-cloud-agents/)
 
 ## Credentials to create once
 

@@ -17,7 +17,7 @@ async function check(command, args) {
   if (status !== 0) failures.push(`${script} (${status})`);
 }
 
-await check("bun", ["test", "scripts/catalog-filter.test.ts"]);
+await check("bun", ["test", "scripts/catalog-filter.test.ts", "scripts/worker.test.ts"]);
 await check("bun", ["scripts/check-changelog.ts"]);
 await check("bun", ["scripts/check-community.ts"]);
 await check("bun", ["scripts/check-icons.ts"]);
@@ -39,6 +39,12 @@ try {
   });
   try {
     const url = `http://${worker.address}:${worker.port}`;
+    const legacy = await fetch(url + "/docs/build-in-ci/", { redirect: "manual" });
+    const location = legacy.headers.get("location");
+    const target = location && new URL(location, url).href;
+    if (legacy.status !== 301 || target !== url + "/docs/publish-your-app/") {
+      failures.push(`Legacy CI guide redirect (${legacy.status} to ${location})`);
+    }
     await check("python3", ["scripts/check-worker.py", url]);
     await check("node", ["scripts/check-catalog.mjs", url]);
     await check("node", ["scripts/check-search.mjs", url]);

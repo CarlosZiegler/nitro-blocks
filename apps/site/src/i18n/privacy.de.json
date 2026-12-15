@@ -1,6 +1,6 @@
 {
   "title": "Datenschutzerklärung",
-  "description": "Wie die Beispiel-App von NitroUI Kit und die Website nitroui.zietec.dev mit personenbezogenen Daten umgehen.",
+  "description": "Wie die Beispiel-App von NitroUI Kit und die Website nitroblocks.dev mit personenbezogenen Daten umgehen.",
   "updated": "Stand: 2. Dezember 2026",
   "summary": "Die Beispiel-App von NitroUI Kit erhebt keine personenbezogenen Daten und sendet nichts von deinem Gerät an uns. Wenn du sie über TestFlight testest, teilt Apple die unten beschriebenen Testinformationen mit uns. Diese Website setzt keine Cookies und verwendet weder Analyse noch Tracking.",
   "sections": [
@@ -17,7 +17,7 @@
       "id": "scope",
       "title": "Geltungsbereich",
       "body": [
-        "Die Beispiel-App von NitroUI Kit für iOS (Bundle-ID `dev.zietec.nitroui.example`), einschließlich der über TestFlight verteilten Builds, und die Website nitroui.zietec.dev."
+        "Die Beispiel-App von NitroUI Kit für iOS (Bundle-ID `dev.zietec.nitroui.example`), einschließlich der über TestFlight verteilten Builds, und die Website nitroblocks.dev."
       ],
       "items": [],
       "after": []

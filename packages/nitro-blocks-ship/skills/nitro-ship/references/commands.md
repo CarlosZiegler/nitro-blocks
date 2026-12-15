@@ -70,7 +70,7 @@ Manages Nitro Cloud through its versioned API. Use `cloud --help` to discover re
 
 ## mcp
 
-Proxies Nitro Cloud's remote MCP tools through stdio. Use an absolute `--config` path to resolve the Cloud origin and its existing token reference. [Client setup](https://nitroui.zietec.dev/docs/nitro-cloud-agents/)
+Proxies Nitro Cloud's remote MCP tools through stdio. Use an absolute `--config` path to resolve the Cloud origin and its existing token reference. [Client setup](https://nitroblocks.dev/docs/nitro-cloud-agents/)
 
 ## init
 

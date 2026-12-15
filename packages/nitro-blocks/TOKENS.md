@@ -1,6 +1,6 @@
 # Theme tokens
 
-Use `createTheme` from `nitro-blocks/theme` to set both palettes, typography and bundled font families, spacing, radii, density, shadows, motion, chart colors, materials and per-component part defaults. Pass the result to `<ThemeProvider scheme={scheme} theme={brand}>`. The built-in Slate, Fintech and Editorial presets are starting points with light and dark appearances. The original Ember preset and `createTokens` remain available. The [customization guide](https://nitroui.zietec.dev/docs/theming/) has a complete example. These tables show the Slate defaults.
+Use `createTheme` from `nitro-blocks/theme` to set both palettes, typography and bundled font families, spacing, radii, density, shadows, motion, chart colors, materials and per-component part defaults. Pass the result to `<ThemeProvider scheme={scheme} theme={brand}>`. The built-in Slate, Fintech and Editorial presets are starting points with light and dark appearances. The original Ember preset and `createTokens` remain available. The [customization guide](https://nitroblocks.dev/docs/theming/) has a complete example. These tables show the Slate defaults.
 
 | Color role | Light | Dark |
 | --- | --- | --- |

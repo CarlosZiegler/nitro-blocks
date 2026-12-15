@@ -6,7 +6,7 @@ The beam is a native shader (Metal on iOS, AGSL on Android 13+) that follows any
 
 ## Installation
 
-Follow the [installation guide](https://nitroui.zietec.dev/docs/installation/) for the current package source and native setup.
+Follow the [installation guide](https://nitroblocks.dev/docs/installation/) for the current package source and native setup.
 
 ## Usage
 

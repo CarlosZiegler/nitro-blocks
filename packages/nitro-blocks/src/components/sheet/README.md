@@ -4,7 +4,7 @@ Sheet opens a native modal route with one or more heights. Use it for a secondar
 
 ## Installation
 
-See the [installation guide](https://nitroui.zietec.dev/docs/installation/) to add the kit to your app.
+See the [installation guide](https://nitroblocks.dev/docs/installation/) to add the kit to your app.
 
 ## Usage
 

@@ -13,7 +13,7 @@ In a workspace app, run `pnpm add 'nitro-blocks-ota@workspace:*'` and then `bun 
 descriptor, channel, public key map and HTTPS base URL. The
 [manifest protocol](spec/manifest-v1.md) defines the signed payload.
 
-For signing, rollout and rollback commands, see [Ship a JavaScript update](https://nitroui.zietec.dev/docs/ota-updates/). For the optional native UI, see [nitro-blocks-ota-ui](../nitro-blocks-ota-ui/README.md).
+For signing, rollout and rollback commands, see [Ship a JavaScript update](https://nitroblocks.dev/docs/ota-updates/). For the optional native UI, see [nitro-blocks-ota-ui](../nitro-blocks-ota-ui/README.md).
 
 Call `NitroOtaRuntime.selectReleaseBundle` from the Release selection hook.
 NitroUI calls that hook for the launch and for each in-process runtime reload.

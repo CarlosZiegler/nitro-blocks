@@ -4,7 +4,7 @@ A docked summary and a primary action. The leading side shows a price, a subtitl
 
 ## Installation
 
-See the [installation guide](https://nitroui.zietec.dev/docs/installation/) to add the kit to your app.
+See the [installation guide](https://nitroblocks.dev/docs/installation/) to add the kit to your app.
 
 ## Anatomy
 

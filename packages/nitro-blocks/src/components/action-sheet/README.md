@@ -4,7 +4,7 @@ ActionSheet presents actions for the current context. Use Menu for hierarchical 
 
 ## Installation
 
-See the [installation guide](https://nitroui.zietec.dev/docs/installation/) to add the kit to your app.
+See the [installation guide](https://nitroblocks.dev/docs/installation/) to add the kit to your app.
 
 ## Usage
 

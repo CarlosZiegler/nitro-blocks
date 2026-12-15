@@ -139,7 +139,7 @@ import { ${components.join(", ")} } from "${importPath(entry.slug)}";
     "### Add with shadcn",
     `Complete the [package installation](/docs/installation/#install-the-package) above before running shadcn. It copies this family to \`src/ui/\`. The native hosts and theme stay in \`${packageName}\`.`,
     `\`\`\`sh
-npx shadcn@4.24.1 add https://nitroui.zietec.dev/r/${entry.slug}.json
+npx shadcn@4.24.1 add https://nitroblocks.dev/r/${entry.slug}.json
 bun run nitro-ui prepare
 \`\`\``,
     "## Usage",

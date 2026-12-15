@@ -1,6 +1,6 @@
 {
   "title": "Politique de confidentialité",
-  "description": "Comment l’app d’exemple de NitroUI Kit et le site nitroui.zietec.dev traitent les données personnelles.",
+  "description": "Comment l’app d’exemple de NitroUI Kit et le site nitroblocks.dev traitent les données personnelles.",
   "updated": "Dernière mise à jour : 2 décembre 2026",
   "summary": "L’app d’exemple de NitroUI Kit ne collecte aucune donnée personnelle et n’envoie rien de votre appareil vers nous. Si vous la testez via TestFlight, Apple partage avec nous les informations de test décrites ci-dessous. Ce site ne dépose aucun cookie et n’utilise ni mesure d’audience ni suivi.",
   "sections": [
@@ -17,7 +17,7 @@
       "id": "scope",
       "title": "Champ d’application",
       "body": [
-        "L’app d’exemple de NitroUI Kit pour iOS (bundle ID `dev.zietec.nitroui.example`), y compris les versions distribuées via TestFlight, et le site nitroui.zietec.dev."
+        "L’app d’exemple de NitroUI Kit pour iOS (bundle ID `dev.zietec.nitroui.example`), y compris les versions distribuées via TestFlight, et le site nitroblocks.dev."
       ],
       "items": [],
       "after": []

@@ -9,7 +9,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
-SITE = "https://nitroui.zietec.dev"
+SITE = "https://nitroblocks.dev"
 LANGUAGES = ["en", "pt-br", "de", "fr"]
 
 
@@ -20,6 +20,8 @@ def check(base, previous, public_urls):
         except HTTPError as error:
             return error
 
+    with fetch("/robots.txt") as robots:
+        assert f"Sitemap: {SITE}/sitemap.xml" in robots.read().decode().splitlines()
     videos = json.load(fetch("/videos/manifest.json"))
     for name, length in videos.items():
         path = "/videos/" + name

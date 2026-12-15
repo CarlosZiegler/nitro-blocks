@@ -2,7 +2,7 @@
 
 A native-first component kit for [NitroUI](https://nitro-ui.com) apps: 89 component families with typed primitives and controllers, an agent registry, a semantic design system and Liquid Glass on iOS 26 with an opaque fallback everywhere else.
 
-Docs and catalog: **https://nitroui.zietec.dev**
+Docs and catalog: **https://nitroblocks.dev**
 
 [Try it on iPhone (TestFlight)](https://testflight.apple.com/join/dD1K2Zys)
 

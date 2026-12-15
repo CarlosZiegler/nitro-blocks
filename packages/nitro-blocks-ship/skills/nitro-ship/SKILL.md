@@ -12,7 +12,7 @@ nitro-ship is a local EAS-style CLI. It builds a signed release on this Mac with
 - `nitro-ship --help` prints the commands and flags of the installed version. [references/commands.md](references/commands.md) has the same text and what each command does.
 - `README.md` in this package has the config reference, generated from `src/core/types.ts`. `docs/ios.md` and `docs/android.md` cover each platform's one-time setup and release details. `llms.txt` indexes them.
 - A store's first-time setup (developer accounts, app records, API keys) is mostly the person's work in a browser: [references/first-release.md](references/first-release.md) splits it into the person's steps and yours.
-- The public guide with the console screens step by step: https://nitroui.zietec.dev/docs/publish-your-app/.
+- The public guide with the console screens step by step: https://nitroblocks.dev/docs/publish-your-app/.
 
 Run the CLI from the app directory. In a pnpm workspace that depends on it, use `pnpm exec nitro-ship <command>`.
 
@@ -30,7 +30,7 @@ The Mac needs Node 24 or later, the app's NitroUI dependencies, full Xcode and [
 
 ## OTA release notes
 
-Use `update --message <text> --changelog <file>` for editorial notes. Leave out the file to group Git commits since the last non-rollback publish for the target runtime on that channel. Pass `--critical` when the signed update should keep its prompt visible. The metadata budget is 8 KiB. Use `--dry-run --json` to inspect supplied notes in `releaseNotes` before contacting the server. Integrate the banner, sheet and status row with the [native update UI guide](https://nitroui.zietec.dev/docs/ota-update-ui/).
+Use `update --message <text> --changelog <file>` for editorial notes. Leave out the file to group Git commits since the last non-rollback publish for the target runtime on that channel. Pass `--critical` when the signed update should keep its prompt visible. The metadata budget is 8 KiB. Use `--dry-run --json` to inspect supplied notes in `releaseNotes` before contacting the server. Integrate the banner, sheet and status row with the [native update UI guide](https://nitroblocks.dev/docs/ota-update-ui/).
 
 ## Rules
 

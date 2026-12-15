@@ -1,6 +1,6 @@
 # Android releases
 
-[Publish your app](https://nitroui.zietec.dev/docs/publish-your-app/#play-console-app) walks through the Play Console and Google Cloud steps of a first release. This page covers the nitro-ship side: credentials, signing and publishing.
+[Publish your app](https://nitroblocks.dev/docs/publish-your-app/#play-console-app) walks through the Play Console and Google Cloud steps of a first release. This page covers the nitro-ship side: credentials, signing and publishing.
 
 ## One-time setup
 
@@ -13,7 +13,7 @@
    publish. The example uses `android`, module `app`, and
    `com.example.nitroui`.
 3. Create the app in Play Console and a service account with release
-   permissions, as in [Publish your app](https://nitroui.zietec.dev/docs/publish-your-app/#play-console-app). Grant it
+   permissions, as in [Publish your app](https://nitroblocks.dev/docs/publish-your-app/#play-console-app). Grant it
    access to this app with **View app information (read-only)** and
    **Release apps to testing tracks**, and **Release to production, exclude
    devices, and use Play App Signing** only if it will publish to production.

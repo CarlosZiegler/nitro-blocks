@@ -4,7 +4,7 @@ Start with a standalone NitroUI 0.6.1 app and its Bun-based native toolchain. Th
 
 ## Install the package
 
-**Install `nitro-blocks` before running shadcn.** Check the [installation guide](https://nitroui.zietec.dev/docs/installation/) for the current package source.
+**Install `nitro-blocks` before running shadcn.** Check the [installation guide](https://nitroblocks.dev/docs/installation/) for the current package source.
 
 For an unpublished version, use the [GitHub repository](https://github.com/CarlosZiegler/nitro-ui-sdk) and a local tarball. From the directory containing your app, run the following commands. Skip this step if you already have the archive.
 
@@ -47,7 +47,7 @@ Pass a localized label from the app. A single app-level theme provider can serve
 After [installing the kit](#install-the-package), run the following commands from your app. The full URL needs no registry alias.
 
 ```sh
-npx shadcn@4.24.1 add https://nitroui.zietec.dev/r/button.json
+npx shadcn@4.24.1 add https://nitroblocks.dev/r/button.json
 bun run nitro-ui prepare
 ```
 
@@ -58,7 +58,7 @@ You can edit the TSX files, controllers, primitives, variants and styles in `src
 ```json
 {
   "registries": {
-    "@nitroui": "https://nitroui.zietec.dev/r/{name}.json"
+    "@nitroui": "https://nitroblocks.dev/r/{name}.json"
   }
 }
 ```
@@ -71,9 +71,9 @@ bun run nitro-ui prepare
 bun run typecheck
 ```
 
-Use `import { Button } from "./ui/button"` in a file directly under `src/`. Keep the files for a family together when using its named parts or controller. The universal installer works with the NitroUI tsconfig, without Tailwind, CSS, path aliases or a web scaffold. To review upstream changes against your edits, run `npx shadcn@4.24.1 add https://nitroui.zietec.dev/r/button.json --diff`.
+Use `import { Button } from "./ui/button"` in a file directly under `src/`. Keep the files for a family together when using its named parts or controller. The universal installer works with the NitroUI tsconfig, without Tailwind, CSS, path aliases or a web scaffold. To review upstream changes against your edits, run `npx shadcn@4.24.1 add https://nitroblocks.dev/r/button.json --diff`.
 
-The public catalog lives at `https://nitroui.zietec.dev/r/registry.json` and is regenerated at site build time via `pnpm --filter component-registry build`.
+The public catalog lives at `https://nitroblocks.dev/r/registry.json` and is regenerated at site build time via `pnpm --filter component-registry build`.
 
 ## License
 

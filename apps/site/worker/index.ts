@@ -1,8 +1,7 @@
 /**
- * Serves byte ranges for the site's videos. Static assets on Workers answer every request with
+ * Redirects alternate hosts before serving assets. Static assets on Workers answer requests with
  * the whole file, and Safari on iOS will not play a video without `206 Partial Content`
- * responses. `wrangler.jsonc` runs this Worker only for `/videos/*`; every other path is served
- * by the assets layer directly.
+ * responses. Only /videos/* needs special handling after the host check.
  *
  * The assets response carries no `Content-Length`, so the sizes come from
  * `/videos/manifest.json`, written at build time by `scripts/assets.mjs`. The requested
@@ -10,6 +9,7 @@
  */
 
 interface Env {
+  CANONICAL_ORIGIN?: string;
   ASSETS: { fetch(input: Request | string): Promise<Response> };
 }
 
@@ -134,7 +134,16 @@ async function videoSizes(env: Env, url: string): Promise<Record<string, number>
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-    const name = new URL(request.url).pathname.split("/").pop() ?? "";
+    const url = new URL(request.url);
+    if (env.CANONICAL_ORIGIN) {
+      const canonical = new URL(env.CANONICAL_ORIGIN);
+      if (url.host !== canonical.host) {
+        return Response.redirect(canonical.origin + url.pathname + url.search, 301);
+      }
+    }
+    if (!url.pathname.startsWith("/videos/")) return env.ASSETS.fetch(request);
+
+    const name = url.pathname.split("/").pop() ?? "";
     const isVideo = name.endsWith(".mp4") || name.endsWith(".webm");
     const size = isVideo ? (await videoSizes(env, request.url))[name] : undefined;
 

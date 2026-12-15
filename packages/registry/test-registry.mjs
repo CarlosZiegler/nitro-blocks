@@ -40,7 +40,7 @@ function validateSchema(name, value, label) {
 
 function validateAllGeneratedItems() {
   const source = JSON.parse(readFileSync(path.join(root, "registry.json"), "utf8"));
-  assert.equal(source.homepage, "https://nitroui.zietec.dev", "Unexpected registry homepage");
+  assert.equal(source.homepage, "https://nitroblocks.dev", "Unexpected registry homepage");
   const kitPkg = JSON.parse(readFileSync(path.join(kitDir, "package.json"), "utf8"));
   assert.equal(kitPkg.name, distribution.packageName);
   const expectedDep = `${kitPkg.name}@^${kitPkg.version}`;
