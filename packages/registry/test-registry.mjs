@@ -39,6 +39,8 @@ function validateSchema(name, value, label) {
 }
 
 function validateAllGeneratedItems() {
+  const source = JSON.parse(readFileSync(path.join(root, "registry.json"), "utf8"));
+  assert.equal(source.homepage, "https://nitroui.zietec.dev", "Unexpected registry homepage");
   const kitPkg = JSON.parse(readFileSync(path.join(kitDir, "package.json"), "utf8"));
   const expectedDep = `${kitPkg.name}@^${kitPkg.version}`;
   const indexPath = path.join(registryDir, "registry.json");
@@ -46,8 +48,8 @@ function validateAllGeneratedItems() {
 
   const index = JSON.parse(readFileSync(indexPath, "utf8"));
   validateSchema("registry", index, "registry.json");
-  assert(index.homepage, "registry.json must define homepage");
-  const publicBase = new URL("/r/", index.homepage).href;
+  assert.equal(index.homepage, source.homepage, "Unexpected generated registry homepage");
+  const publicBase = source.homepage + "/r/";
 
   const jsonFiles = readdirSync(registryDir)
     .filter((f) => f.endsWith(".json"))
@@ -76,6 +78,7 @@ function validateAllGeneratedItems() {
     assert(item.title && item.title.length > 0, `${item.name}: missing title`);
     assert(item.description && item.description.length > 0, `${item.name}: missing description`);
     assert(Array.isArray(item.registryDependencies), `${item.name}: missing registryDependencies`);
+    assert.deepEqual(summary.registryDependencies, item.registryDependencies, item.name);
     assert(Array.isArray(item.files) && item.files.length > 0, `${item.name}: must include files`);
 
     for (const dep of item.registryDependencies) {
