@@ -4,7 +4,7 @@ MIT-licensed NitroUI Kit surfaces for signed JavaScript updates on iOS and Andro
 
 ## Mount the provider
 
-Install `nitro-ota-ui` alongside its peers `nitro-ota`, `nitroui-kit`, `nitro-ui-renderer`, and React. The native `nitro-ota` module in your binary must include `getConditions()`, foreground notifications, and the release details bridge. Prepare and rebuild the native app after integrating it.
+In this workspace, run `pnpm add 'nitro-ota-ui@workspace:*' 'nitro-ota@workspace:*' 'nitroui-kit@workspace:*'` in an app with `nitro-ui-renderer` and React. The native `nitro-ota` module in your binary must include `getConditions()`, foreground notifications, and the release details bridge. Prepare and rebuild the native app after integrating it.
 
 ```tsx
 import type { ReactNode } from "react";

@@ -1,3 +1,5 @@
+import distribution from "../packages/registry/distribution.json" with { type: "json" };
+import { parse } from "yaml";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { cp, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from "node:fs/promises";
@@ -118,7 +120,8 @@ try {
     archives.set(name, consumer.dependencies[name].slice("file:../".length));
   }
   await saveJson(consumerFile, consumer);
-  const config = `packages:\n  - app\n  - app/Modules/*\n  - vendor/*\noffline: true\nlinkWorkspacePackages: true\npreferWorkspacePackages: true\nminimumReleaseAgeExclude:\n  - nitro-*\n  - nitrogen\n`;
+  const { minimumReleaseAgeExclude } = parse(await readFile(path.join(root, "pnpm-workspace.yaml"), "utf8"));
+  const config = `packages:\n  - app\n  - app/Modules/*\n  - vendor/*\noffline: true\nlinkWorkspacePackages: true\npreferWorkspacePackages: true\nminimumReleaseAgeExclude: ${JSON.stringify(minimumReleaseAgeExclude)}\n`;
   await writeFile(path.join(scratch, "pnpm-workspace.yaml"), config);
   await run("pnpm", ["install", "--offline", "--no-frozen-lockfile", "--ignore-scripts"], scratch);
   if (pkg.name !== path.basename(kit)) await rewriteDemoImports(false);
@@ -135,7 +138,8 @@ try {
     ["-xzf", path.join(scratch, archive), "--strip-components=1", "-C", vendor],
     scratch,
   );
-  delete consumer.dependencies[pkg.name];
+  if (distribution.npmPublished) delete consumer.dependencies[pkg.name];
+  else consumer.dependencies[pkg.name] = "workspace:*";
   // The kit's own peers (nitro-foldable) sit next to it, where its `link:` dev dependency points,
   // and the app uses that same copy.
   for (const name of Object.keys(pkg.peerDependencies ?? {})) {
@@ -152,7 +156,9 @@ try {
   consumer.registries = { [catalog.name]: base + "/{name}.json" };
   await saveJson(consumerFile, consumer);
   await run("pnpm", ["install", "--offline", "--no-frozen-lockfile", "--ignore-scripts"], scratch);
-  await assert.rejects(realpath(path.join(app, "node_modules", pkg.name)), { code: "ENOENT" });
+  if (distribution.npmPublished) {
+    await assert.rejects(realpath(path.join(app, "node_modules", pkg.name)), { code: "ENOENT" });
+  }
   async function add(addresses) {
     const result = await run("npx", ["--offline", "shadcn@4.23.1", "add", ...addresses, "--yes"]);
     console.log(result.match(/Created \d+ files/)?.[0] ?? result.trim());

@@ -23,12 +23,14 @@ const licenseHeader = "/*\n" + license + "\n*/\n\n";
 const src = path.join(kit, "src");
 const components = path.join(src, "components");
 const output = "apps/site/public/r";
-const { packageName } = JSON.parse(readFileSync(new URL("./distribution.json", import.meta.url)));
+const { packageName, npmPublished } = JSON.parse(readFileSync(new URL("./distribution.json", import.meta.url)));
 const source = JSON.parse(readFileSync("registry.json"));
 const registryBaseUrl = new URL("/r", source.homepage).href.replace(/\/$/, "");
 const catalogBySlug = new Map(kitCatalog.map((entry) => [entry.slug, entry]));
 const schema = "https://ui.shadcn.com/schema/";
 const check = process.argv.includes("--check");
+const outputs = [output];
+if (check && process.argv.includes("--dist")) outputs.push("apps/site/dist/client/r");
 const families = readdirSync(components, { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name)
@@ -84,6 +86,8 @@ const publicPaths = new Map(
   Object.entries(manifest.exports).map(([key, file]) => [path.join(kit, registryPath(file)), key.slice(2)]),
 );
 function buildFamily(definition) {
+  assert.deepEqual(Object.keys(definition).sort(), ["files", "name", "type"]);
+  assert.equal(definition.type, "registry:item");
   const { name } = definition;
   const folder = path.join(components, name);
   assert(existsSync(path.join(folder, "index.ts")), `Missing family entry point: ${name}`);
@@ -107,6 +111,8 @@ function buildFamily(definition) {
     ? "/*\n" + [license, ...notices.map((notice) => "Third-party notice:\n\n" + notice)].join("\n\n") + "\n*/\n\n"
     : licenseHeader;
   const files = definition.files.map((file) => {
+    assert.deepEqual(Object.keys(file).sort(), ["path", "target", "type"]);
+    assert.equal(file.type, "registry:file");
     const sourcePath = file.path;
     assert.equal(file.target, "~/src/ui/" + path.relative(components, sourcePath));
     let content = readFileSync(sourcePath, "utf8");
@@ -128,34 +134,35 @@ function buildFamily(definition) {
         JSON.stringify(packageName + "/" + subpath) +
         content.slice(literal.end);
     }
-    return { ...file, content: header + content };
+    return { path: sourcePath, type: file.type, target: file.target, content: header + content };
   });
   const catalogEntry = catalogBySlug.get(name);
   assert(catalogEntry, `Missing catalog entry for registry family: ${name}`);
   const item = {
     $schema: schema + "registry-item.json",
-    ...definition,
-    title: definition.title ?? catalogEntry.name,
-    description: definition.description ?? catalogEntry.summary,
-    categories: definition.categories ?? [catalogEntry.category],
+    name,
+    type: definition.type,
+    files,
+    title: catalogEntry.name,
+    description: catalogEntry.summary,
+    categories: [catalogEntry.category],
     meta: {
-      ...definition.meta,
       license: manifest.license,
       implementation: catalogEntry.implementation,
     },
     dependencies: [
-      `${packageName}@^${manifest.version}`,
+      ...(npmPublished ? [`${packageName}@^${manifest.version}`] : []),
       ...requiredPackages(files, kit, { ...manifest, name: packageName }),
     ],
     registryDependencies: [...dependencies]
       .sort()
       .map((dep) => `${registryBaseUrl}/${dep}.json`),
-    files,
   };
   validate("registry-item", item);
   return item;
 }
 
+assert.deepEqual(Object.keys(source).sort(), ["$schema", "homepage", "items", "name"]);
 validate("registry", source);
 assert.deepEqual(source.items.map((item) => item.name).sort(), families, "Family coverage");
 const items = source.items.map(buildFamily);
@@ -176,7 +183,9 @@ function visit(item, ancestors = []) {
 items.forEach((item) => visit(item));
 
 const catalog = {
-  ...source,
+  $schema: source.$schema,
+  name: source.name,
+  homepage: source.homepage,
   items: items.map(({ files, ...item }) => ({
     ...item,
     files: files.map(({ content, ...metadata }) => metadata),
@@ -190,9 +199,11 @@ if (!check) {
     if (!expectedOutput.has(existing)) rmSync(path.join(output, existing), { force: true });
   }
 }
-emit(path.join(output, "registry.json"), catalog);
-for (const item of items) emit(path.join(output, item.name + ".json"), item);
-assert.deepEqual(readdirSync(output).sort(), [...expectedOutput].sort());
+for (const directory of outputs) {
+  emit(path.join(directory, "registry.json"), catalog);
+  for (const item of items) emit(path.join(directory, item.name + ".json"), item);
+  assert.deepEqual(readdirSync(directory).sort(), [...expectedOutput].sort());
+}
 console.log(
   `${check ? "Verified" : "Built"} ${items.length} families, ${items.flatMap((item) => item.files).length} source files and their registry dependencies.`,
 );

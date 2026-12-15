@@ -6,28 +6,18 @@ Start with a standalone NitroUI 0.6.1 app and its Bun-based native toolchain. Th
 
 **Install `nitroui-kit` before running shadcn.** Check the [installation guide](https://nitroui.zietec.dev/docs/installation/) for the current package source.
 
-For a release available on npm, remove any local resolution for the kit and run these commands in the app directory.
-
-```sh
-bun add nitroui-kit nitro-ui-glass@0.6.1 nitro-links@0.6.1
-bun run nitro-ui prepare
-```
-
-### Unpublished versions
-
 For an unpublished version, use the [GitHub repository](https://github.com/CarlosZiegler/nitro-ui-sdk) and a local tarball. From the directory containing your app, run the following commands. Skip this step if you already have the archive.
 
 ```sh
 git clone https://github.com/CarlosZiegler/nitro-ui-sdk.git
-(cd nitro-ui-sdk && pnpm install --frozen-lockfile && cd packages/nitroui-kit && npm pack)
+(cd nitro-ui-sdk && pnpm install --frozen-lockfile --ignore-scripts --filter nitroui-kit... --filter nitro-foldable... && cd packages/nitroui-kit && npm pack)
 ```
 
-From the app directory, copy the archive into `vendor/` and install it. **Keep the `resolutions` entry in `package.json`.** Even with a tarball installed, shadcn asks Bun to add `nitroui-kit@^0.1.0`. The resolution maps that request back to the same file.
+From the app directory, copy the archive into `vendor/` and install it.
 
 ```sh
 mkdir -p vendor
 cp ../nitro-ui-sdk/packages/nitroui-kit/nitroui-kit-0.1.0.tgz vendor/
-npm pkg set resolutions.nitroui-kit=file:./vendor/nitroui-kit-0.1.0.tgz
 bun add ./vendor/nitroui-kit-0.1.0.tgz nitro-ui-glass@0.6.1 nitro-links@0.6.1
 bun run nitro-ui prepare
 ```
@@ -53,14 +43,14 @@ Pass a localized label from the app. A single app-level theme provider can serve
 
 ## Copy families you want to edit
 
-After [installing the kit](#install-the-package), run the following commands from your app. Keep the local resolution for unpublished versions. The full URL needs no registry alias.
+After [installing the kit](#install-the-package), run the following commands from your app. The full URL needs no registry alias.
 
 ```sh
 npx shadcn@4.24.1 add https://nitroui.zietec.dev/r/button.json
 bun run nitro-ui prepare
 ```
 
-You can edit the TSX files, controllers, primitives, variants and styles in `src/ui/<family>/`. Keep importing the native hosts, theme, semantics and shared agent registry from `nitroui-kit`. Registry items declare the kit and the dependencies their code uses. Related families resolve through their public URLs. For example, `close-button` also installs `icon-button`, `button` and `pressable-feedback`.
+You can edit the TSX files, controllers, primitives, variants and styles in `src/ui/<family>/`. Keep importing the native hosts, theme, semantics and shared agent registry from `nitroui-kit`. Until publication, registry items assume the kit is installed locally. Related families resolve through their public URLs. For example, `close-button` also installs `icon-button`, `button` and `pressable-feedback`.
 
 **Optional namespace alias.** To use short `@nitroui/<family>` names instead of full URLs, add a registry entry to `components.json` or `package.json`:
 

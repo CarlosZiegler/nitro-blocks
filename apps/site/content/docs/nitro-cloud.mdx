@@ -58,7 +58,13 @@ Events wait in a local queue of at most 1 MiB and seven days, excluded from back
 
 ## Configure the resource
 
-Install `nitro-observe` as an app dependency and run `nitro-ui prepare`. Add `nitro-observe.json` to the Release app resources, at the iOS bundle root and in Android `assets/`.
+```sh
+# Standalone app next to a checkout of nitro-ui-sdk
+pnpm add file:../nitro-ui-sdk/packages/nitro-observe
+# Inside this workspace, use pnpm add 'nitro-observe@workspace:*' instead
+```
+
+Run `nitro-ui prepare`. Add `nitro-observe.json` to the Release app resources, at the iOS bundle root and in Android `assets/`.
 
 ```json
 {

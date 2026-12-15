@@ -105,7 +105,7 @@ Copy your complete app config to an ignored `nitro-ship.local.json` alongside `n
 }
 ```
 
-Install `nitro-observe`, run `bun run nitro-ui prepare`, and wire native start, OTA notices, bundle selection and failure callbacks. Generate `nitro-observe.json` from local untracked config or CI environment values at build time. Put the file at the iOS Release bundle root and in Android Release assets. Set `endpoint` to the Cloud HTTPS origin, `ingestKey` to that platform's public key and `requireConsent` according to your app's consent flow. Only the public ingest key belongs in the binary.
+Install `nitro-observe@workspace:*`, run `bun run nitro-ui prepare`, and wire native start, OTA notices, bundle selection and failure callbacks. Generate `nitro-observe.json` from local untracked config or CI environment values at build time. Put the file at the iOS Release bundle root and in Android Release assets. Set `endpoint` to the Cloud HTTPS origin, `ingestKey` to that platform's public key and `requireConsent` according to your app's consent flow. Only the public ingest key belongs in the binary.
 
 The example app's Release hooks run `apps/example/observe/resource.ts`. Copy `apps/example/nitro-cloud.local.json.example` to the ignored `apps/example/nitro-cloud.local.json` and fill in the `observe` settings. Set the `cloud` settings in the same file to enable build reporting through `pnpm ship` from the example app directory. For loopback proofs, the example uses `NITRO_OBSERVE_TEST_ENDPOINT` and `NITRO_OBSERVE_TEST_KEY` on iOS simulators, or `NITRO_OBSERVE_ANDROID_TEST_ENDPOINT` and `NITRO_OBSERVE_ANDROID_TEST_KEY` on Android emulators. These test overrides require the platform's loopback address.
 

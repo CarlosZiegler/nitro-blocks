@@ -12,7 +12,7 @@ For a source install, clone the [GitHub repository](__KIT_REPOSITORY_URL__) alon
 
 ```sh
 git clone __KIT_REPOSITORY_URL__.git
-(cd nitro-ui-sdk && pnpm install --frozen-lockfile && cd packages/nitroui-kit && npm pack)
+(cd nitro-ui-sdk && pnpm install --frozen-lockfile --ignore-scripts --filter nitroui-kit... --filter nitro-foldable... && cd packages/nitroui-kit && npm pack)
 ```
 </LocalKit>
 
@@ -28,7 +28,7 @@ cd MyApp
 ## Install the package
 
 <LocalKit>
-For a local install, copy the archive into `vendor/` in your app. The shadcn CLI requests `nitroui-kit@^0.1.0` even if you installed the tarball. The `resolutions` entry in `package.json` tells Bun to use that archive for the version range. See the [package instructions](__KIT_REPOSITORY_URL__/blob/main/packages/nitroui-kit/INSTALL.md#install-the-package).
+For a local install, copy the archive into `vendor/` in your app. See the [package instructions](__KIT_REPOSITORY_URL__/blob/main/packages/nitroui-kit/INSTALL.md#install-the-package).
 </LocalKit>
 
 Run the following commands in your app.

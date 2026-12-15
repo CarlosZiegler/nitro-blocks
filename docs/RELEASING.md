@@ -1,6 +1,6 @@
 # Releasing nitroui-kit
 
-Only the owner releases the unscoped package `nitroui-kit`. Its first release is **0.1.0**. The 89 registry items request `nitroui-kit@^0.1.0`. Keep `npmPublished` false until that version is live and verified. A reserved name or a staged package does not count.
+Only the owner releases the unscoped package `nitroui-kit`. Its first release is **0.1.0**. The registry omits the kit dependency while the site directs users to a local archive. Keep `npmPublished` false until that version is live and verified. A reserved name or a staged package does not count.
 
 ## Prerequisites
 
@@ -46,7 +46,7 @@ Verify the account and the one-file listing before submitting. Record the stage 
 
 ## Release a version
 
-1. For the first release, keep `packages/nitroui-kit/package.json` at `0.1.0`. For later releases, bump that manifest in a reviewed PR. Run `pnpm --filter component-registry build` and review the generated files. The registry derives its caret range from the manifest. Run `pnpm check:all` with the [repository prerequisites](../README.md#develop). It includes `pnpm pack:check`, which prints the file list, compressed size (maximum 2 MiB), SHA-1 shasum and full SHA-512 integrity. Review any change to the allowlist or budget.
+1. For the first release, keep `packages/nitroui-kit/package.json` at `0.1.0`. For later releases, bump that manifest in a reviewed PR. Run `pnpm --filter component-registry build` and review the generated files. Once published, the registry derives its caret range from the manifest. Run `pnpm check:all` with the [repository prerequisites](../README.md#develop). It includes `pnpm pack:check`, which prints the file list, compressed size (maximum 2 MiB), SHA-1 shasum and full SHA-512 integrity. Review any change to the allowlist or budget.
 2. After merge, check out the reviewed commit in a clean tree. Verify the SHA and version, then create and push just its annotated tag. The first tag is `kit-v0.1.0`.
 
    ```sh
@@ -79,4 +79,4 @@ Verify the account and the one-file listing before submitting. Record the stage 
 
    Once both match, select the reviewed version alone, click **Approve**, and complete 2FA. An authenticated owner can also use `npm stage list nitroui-kit`, `npm stage view <stage-id>`, `npm stage approve <stage-id>` or `npm stage reject <stage-id>`. Use the website to avoid local CLI credentials.
 5. Check `npm view "nitroui-kit@$version" dist.shasum dist.integrity dist.attestations` against the CI output and verify the source commit on npmjs.com. In a clean npm consumer with the version installed, run `npm audit signatures` as described in [SECURITY.md](../SECURITY.md#release-integrity).
-6. After verifying the first release, set only `npmPublished` to `true` in [distribution.json](../packages/registry/distribution.json). Run `pnpm test:release` and `pnpm --filter site build`, then deploy the updated docs through the normal site process. The installation guide and every family page now use npm without the archive or local Bun resolution.
+6. After verifying the first release, set only `npmPublished` to `true` in [distribution.json](../packages/registry/distribution.json). Run `pnpm --filter component-registry build`, review and commit the regenerated items, run `pnpm test:release` and `pnpm --filter site build`, then deploy the updated docs through the normal site process. The installation guide and every family page now use npm and the registry declares the kit dependency.

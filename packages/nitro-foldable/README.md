@@ -5,7 +5,9 @@ Window size classes, fold posture, hinge status and reserved regions for [NitroU
 ## Install
 
 ```sh
-pnpm add nitro-foldable
+# Standalone app next to a checkout of nitro-ui-sdk
+pnpm add file:../nitro-ui-sdk/packages/nitro-foldable
+# Inside this workspace, use pnpm add 'nitro-foldable@workspace:*' instead
 ```
 
 Rebuild the native project. Android registers `NitroFoldableInitializer` through the package's `nitroUI.android.activityInitializer` entry; iOS needs no setup.

@@ -1,3 +1,4 @@
+import { copyOverlay } from "./overlay";
 import { createSearchIndex } from "../src/lib/search-index";
 import { translator } from "./translate";
 import { renderOtaDiagrams } from "./ota-diagrams";
@@ -34,11 +35,10 @@ const write = (file: string, value: string) => {
   writeFileSync(file, value);
 };
 const json = (file: string, value: unknown) => write(file, JSON.stringify(value) + "\n");
+copyOverlay("compat", "public");
 for (const directory of [".generated/docs", "public/markdown"]) {
   rmSync(directory, { recursive: true, force: true });
 }
-// Optional, untracked legacy assets that a deployment may still serve for old cached pages.
-if (existsSync("compat")) cpSync("compat", "public", { recursive: true });
 json(".generated/landing-code.json", {
   [sample]: highlight(sample, "tsx"),
   ...Object.fromEntries(

@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import distribution from "./distribution.json" with { type: "json" };
 import Ajv from "ajv";
 import { moduleSources, requiredPackages, resolveSource } from "./imports.mjs";
 
@@ -65,14 +66,15 @@ function validateAllGeneratedItems() {
     const item = JSON.parse(readFileSync(itemPath, "utf8"));
     validateSchema("registry-item", item, `${summary.name}.json`);
 
+    for (const entry of [item, summary]) {
+      for (const key of ["devDependencies", "envVars", "tailwind", "css", "docs"]) {
+        assert(!Object.hasOwn(entry, key), `${summary.name}: forbidden field ${key}`);
+      }
+    }
     assert.equal(item.name, summary.name);
     assert.equal(item.type, "registry:item");
     assert(item.title && item.title.length > 0, `${item.name}: missing title`);
     assert(item.description && item.description.length > 0, `${item.name}: missing description`);
-    assert(
-      Array.isArray(item.dependencies) && item.dependencies.includes(expectedDep),
-      `${item.name}: dependencies must include ${expectedDep}`,
-    );
     assert(Array.isArray(item.registryDependencies), `${item.name}: missing registryDependencies`);
     assert(Array.isArray(item.files) && item.files.length > 0, `${item.name}: must include files`);
 
@@ -99,9 +101,9 @@ function validateAllGeneratedItems() {
       );
       totalFiles++;
     }
-    for (const dep of requiredPackages(item.files, kitDir, kitPkg)) {
-      assert(item.dependencies.includes(dep), `${item.name}: missing dependency ${dep}`);
-    }
+    const expected = requiredPackages(item.files, kitDir, kitPkg);
+    if (distribution.npmPublished) expected.unshift(expectedDep);
+    assert.deepEqual(item.dependencies, expected, `${item.name}: package dependencies`);
     assert.deepEqual(summary.dependencies, item.dependencies, `${item.name}: index dependencies`);
     itemsByName.set(item.name, item);
   }
@@ -196,8 +198,10 @@ async function runShadcnE2E({ itemsByName, kitPkg, publicBase }) {
     await mkdir(vendor);
     const { stdout: packed } = await run("npm", ["pack", "--pack-destination", vendor], kitDir);
     const archive = "./vendor/" + packed.trim().split("\n").at(-1);
-    // shadcn adds the kit by semver even after a tarball install.
-    await run("npm", ["pkg", "set", `resolutions.${kitPkg.name}=file:${archive}`]);
+    // Also test published manifests against the local archive, never the npm release.
+    if (distribution.npmPublished) {
+      await run("npm", ["pkg", "set", `resolutions.${kitPkg.name}=file:${archive}`]);
+    }
     await run("bun", ["add", archive]);
     const appManifest = () => JSON.parse(readFileSync(path.join(appDir, "package.json"), "utf8"));
     const before = appManifest();
@@ -236,12 +240,15 @@ async function runShadcnE2E({ itemsByName, kitPkg, publicBase }) {
       }
     }
 
-    // Verify nitroui-kit native package was added and linked into node_modules.
+    // The local install must survive shadcn without resolving the kit from npm.
     const updatedPkg = appManifest();
     assert(
       kitPkg.name in (updatedPkg.dependencies ?? {}),
       `Expected ${kitPkg.name} in sample app dependencies`,
     );
+    if (!distribution.npmPublished) {
+      assert.equal(updatedPkg.dependencies[kitPkg.name], before.dependencies[kitPkg.name]);
+    }
     const linkedKit = await realpath(path.join(appDir, "node_modules", kitPkg.name));
     for (const name of ["nitro-links", "nitro-ui-glass"]) {
       assert(name in updatedPkg.dependencies, `Missing direct app dependency: ${name}`);

@@ -1,5 +1,6 @@
 {
   "name": "nitro-ota-ui",
+  "private": true,
   "version": "0.1.0",
   "description": "Native NitroUI surfaces for signed over-the-air updates.",
   "type": "module",

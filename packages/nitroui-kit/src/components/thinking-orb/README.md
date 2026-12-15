@@ -6,12 +6,7 @@ The orb is a native shader (Metal on iOS, AGSL on Android 13+). A status change 
 
 ## Installation
 
-Check the [installation guide](https://nitroui.zietec.dev/docs/installation/) for availability. For releases on npm, run the following commands.
-
-```sh
-bun add nitroui-kit nitro-ui-glass@0.6.1 nitro-links@0.6.1
-bun run nitro-ui prepare
-```
+Follow the [installation guide](https://nitroui.zietec.dev/docs/installation/) for the current package source and native setup.
 
 ## Usage
 

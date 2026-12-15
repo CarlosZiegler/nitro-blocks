@@ -13,7 +13,12 @@ test("before publication the guide and family commands use the same local archiv
   assert(guide.includes("npm pack"));
   assert(prerequisite.includes("not on npm yet"));
   const file = `./vendor/nitroui-kit-${version}.tgz`;
-  assert(install.includes(`npm pkg set resolutions.nitroui-kit=file:${file}`));
+  assert(!install.includes("resolutions"));
+  assert(
+    guide.includes(
+      "pnpm install --frozen-lockfile --ignore-scripts --filter nitroui-kit... --filter nitro-foldable...",
+    ),
+  );
   assert(install.includes(`bun add ${file} `));
   assert.doesNotMatch(guide, /LocalKit|__KIT_(INSTALL|PREREQUISITE)__/);
 });

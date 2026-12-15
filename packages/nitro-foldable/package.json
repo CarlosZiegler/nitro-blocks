@@ -1,5 +1,6 @@
 {
   "name": "nitro-foldable",
+  "private": true,
   "version": "0.1.0",
   "description": "Window size classes, fold posture, hinge and reserved regions for NitroUI apps on foldables and iPhone Duo.",
   "type": "module",

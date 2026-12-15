@@ -18,7 +18,7 @@
     "test:smoke-external-app": "node --test scripts/smoke-external-app.test.mjs",
     "format": "prettier --write \"**/*.{ts,tsx,json,css}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,json,css}\"",
-    "test:release": "node --test scripts/workflows.test.mjs packages/nitroui-kit/scripts/pack-check.test.mjs && bun test ./apps/site/scripts/installation.test.ts",
+    "test:release": "node --test scripts/distribution.test.mjs scripts/workflows.test.mjs packages/nitroui-kit/scripts/pack-check.test.mjs && bun test ./apps/site/scripts/installation.test.ts ./apps/site/scripts/overlay.test.ts",
     "pack:check": "pnpm --filter nitroui-kit build && pnpm --filter nitroui-kit pack:check"
   },
   "devDependencies": {
