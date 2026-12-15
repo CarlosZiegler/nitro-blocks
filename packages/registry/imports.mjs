@@ -17,8 +17,11 @@ export function moduleSources(content) {
   // Check references before they can be aliased, destructured or used in a sequence.
   function isRequireKey(key) {
     if (key?.type === "StringLiteral") return key.value === "require";
-    return key?.type === "TemplateLiteral" && key.expressions.length === 0 &&
-      key.quasis[0].value.cooked === "require";
+    return (
+      key?.type === "TemplateLiteral" &&
+      key.expressions.length === 0 &&
+      key.quasis[0].value.cooked === "require"
+    );
   }
   function check(node) {
     if (!node || typeof node !== "object") return;
@@ -29,7 +32,9 @@ export function moduleSources(content) {
       isRequireKey(node.property) ||
       isRequireKey(node.key)
     ) {
-      throw new Error(`Only static imports are allowed in registry sources (line ${node.loc.start.line})`);
+      throw new Error(
+        `Only static imports are allowed in registry sources (line ${node.loc.start.line})`,
+      );
     }
     for (const child of Object.values(node)) {
       if (Array.isArray(child)) child.forEach(check);

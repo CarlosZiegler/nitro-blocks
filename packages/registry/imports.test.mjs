@@ -3,7 +3,8 @@ import { test } from "node:test";
 import { moduleSources } from "./imports.mjs";
 
 test("only static module specifiers can enter registry sources", () => {
-  const code = 'import "one"; export { two } from "two"; const label = "require"; // require("ignored")';
+  const code =
+    'import "one"; export { two } from "two"; const label = "require"; // require("ignored")';
   assert.deepEqual(
     moduleSources(code).map(({ value }) => value),
     ["one", "two"],

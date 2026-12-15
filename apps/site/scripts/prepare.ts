@@ -42,9 +42,7 @@ for (const directory of [".generated/docs", "public/markdown"]) {
 }
 json(".generated/landing-code.json", {
   [sample]: highlight(sample, "tsx"),
-  ...Object.fromEntries(
-    Object.values(shipSamples).map((code) => [code, highlight(code, "bash")]),
-  ),
+  ...Object.fromEntries(Object.values(shipSamples).map((code) => [code, highlight(code, "bash")])),
 });
 const icons = iconGallery();
 json(".generated/icons.json", icons);
