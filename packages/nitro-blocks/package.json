@@ -130,7 +130,7 @@
     "tar": "8.1.8",
     "typescript": "7.0.2"
   },
-  "description": "Native-first component kit for NitroUI apps: typed primitives, controllers, agent registry and Liquid Glass.",
+  "description": "Nitro Blocks provides typed primitives, controllers, an agent registry and Liquid Glass components for NitroUI apps.",
   "peerDependencies": {
     "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
     "nitro-blocks-foldable": "^0.1.0",

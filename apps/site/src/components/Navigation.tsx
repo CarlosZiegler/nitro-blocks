@@ -27,8 +27,8 @@ export function Logo({ height = 24 }: { height?: number }) {
           strokeLinecap="round"
         />
       </svg>
-      <span>NitroUI</span>
-      <small>Kit</small>
+      <span>Nitro</span>
+      <small>Blocks</small>
     </span>
   );
 }
@@ -43,7 +43,7 @@ export function GitHubIcon() {
 
 export function GitHubButton() {
   const { t } = useLocale();
-  const label = t("NitroUI Kit on GitHub");
+  const label = t("Nitro Blocks on GitHub");
   return (
     <a className="icon-button" href={kitRepositoryUrl} aria-label={label} title={label}>
       <GitHubIcon />
@@ -82,7 +82,7 @@ export function WipBanner() {
       <div className="wip-banner-inner">
         <span aria-hidden="true" className="wip-banner-dot" />
         <span>
-          {t("NitroUI Kit is a work in progress.")}{" "}
+          {t("Nitro Blocks is a work in progress.")}{" "}
           <a href={kitRepositoryUrl}>{t("View source on GitHub")}</a>
         </span>
       </div>
@@ -98,7 +98,7 @@ export function Header() {
       </a>
       <header className="site-header">
         <nav className="bar" aria-label={t("Main navigation")}>
-          <a className="home" href={url("/")} aria-label="NitroUI Kit">
+          <a className="home" href={url("/")} aria-label="Nitro Blocks">
             <Logo />
           </a>
           <div className="primary">
@@ -152,7 +152,7 @@ export function Footer() {
             [changelogTitle, url(changelogPath)],
             ["Community", url("/docs/community/")],
             ["Built for NitroUI", frameworkUrl],
-            ["NitroUI Kit on GitHub", kitRepositoryUrl],
+            ["Nitro Blocks on GitHub", kitRepositoryUrl],
             ["NitroUI on GitHub", frameworkRepositoryUrl],
             ["Privacy policy", url("/privacy/")],
           ].map(([label, href]) => (

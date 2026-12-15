@@ -1,4 +1,4 @@
-# NitroUI Kit
+# Nitro Blocks
 
 An independent component kit for standalone NitroUI 0.6.1 apps. It pairs native controls, presentations and renderer views with typed React parts, attachable controllers and a local agent registry. The Components tab in `apps/example` has a demo for each of the 89 families.
 
@@ -46,7 +46,7 @@ ln -s ../../node_modules/nitro-blocks/skills/nitro-blocks .agents/skills/nitro-b
 ln -s ../../.agents/skills/nitro-blocks .claude/skills/nitro-blocks
 ```
 
-`.agents/skills` is read by Codex and other agents that follow the shared skills layout, and `.claude/skills` by Claude Code. When the app lives in a workspace folder such as `apps/mobile`, create the links at the repository root and point them at `../../apps/mobile/node_modules/nitro-blocks/skills/nitro-blocks`. Commit the links, not a copy. Then add a line to the project's `AGENTS.md`: before using NitroUI Kit, follow the `nitro-blocks` skill and read `node_modules/nitro-blocks/llms.txt`.
+`.agents/skills` is read by Codex and other agents that follow the shared skills layout, and `.claude/skills` by Claude Code. When the app lives in a workspace folder such as `apps/mobile`, create the links at the repository root and point them at `../../apps/mobile/node_modules/nitro-blocks/skills/nitro-blocks`. Commit the links, not a copy. Then add a line to the project's `AGENTS.md`: before using Nitro Blocks, follow the `nitro-blocks` skill and read `node_modules/nitro-blocks/llms.txt`.
 
 ## Component model
 

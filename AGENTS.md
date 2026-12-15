@@ -1,4 +1,4 @@
-# NitroUI Kit
+# Nitro Blocks
 
 - Use [review-animations](.agents/skills/review-animations/SKILL.md) when reviewing motion changes.
 - Use [write-swift](.agents/skills/write-swift/SKILL.md) when editing the kit's Swift hosts in `packages/nitro-blocks/ios`. Follow the existing Swift language mode and Nitro bindings for those hosts.

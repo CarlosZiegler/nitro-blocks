@@ -1,14 +1,14 @@
 {
   "title": "Datenschutzerklärung",
-  "description": "Wie die Beispiel-App von NitroUI Kit und die Website nitroblocks.dev mit personenbezogenen Daten umgehen.",
+  "description": "Wie die Beispiel-App von Nitro Blocks und die Website nitroblocks.dev mit personenbezogenen Daten umgehen.",
   "updated": "Stand: 2. Dezember 2026",
-  "summary": "Die Beispiel-App von NitroUI Kit erhebt keine personenbezogenen Daten und sendet nichts von deinem Gerät an uns. Wenn du sie über TestFlight testest, teilt Apple die unten beschriebenen Testinformationen mit uns. Diese Website setzt keine Cookies und verwendet weder Analyse noch Tracking.",
+  "summary": "Die Beispiel-App von Nitro Blocks erhebt keine personenbezogenen Daten und sendet nichts von deinem Gerät an uns. Wenn du sie über TestFlight testest, teilt Apple die unten beschriebenen Testinformationen mit uns. Diese Website setzt keine Cookies und verwendet weder Analyse noch Tracking.",
   "sections": [
     {
       "id": "responsible",
       "title": "Verantwortlich",
       "body": [
-        "ZIETEC, betrieben von Carlos Ziegler, ist für die Beispiel-App von NitroUI Kit und diese Website verantwortlich. Kontakt: [info@zietec.io](mailto:info@zietec.io)."
+        "ZIETEC, betrieben von Carlos Ziegler, ist für die Beispiel-App von Nitro Blocks und diese Website verantwortlich. Kontakt: [info@zietec.io](mailto:info@zietec.io)."
       ],
       "items": [],
       "after": []
@@ -17,7 +17,7 @@
       "id": "scope",
       "title": "Geltungsbereich",
       "body": [
-        "Die Beispiel-App von NitroUI Kit für iOS (Bundle-ID `dev.zietec.nitroui.example`), einschließlich der über TestFlight verteilten Builds, und die Website nitroblocks.dev."
+        "Die Beispiel-App von Nitro Blocks für iOS (Bundle-ID `dev.zietec.nitroui.example`), einschließlich der über TestFlight verteilten Builds, und die Website nitroblocks.dev."
       ],
       "items": [],
       "after": []
@@ -26,7 +26,7 @@
       "id": "app",
       "title": "Die Beispiel-App",
       "body": [
-        "Die App führt die Komponenten von NitroUI Kit vor. Ihre Fernway-Banking-Ansichten zeigen feste Beispieldaten, die in die App eingebaut sind: Alle Konten, Karten, Kontostände und Umsätze sind erfunden. Es gibt keine Anmeldung, kein Benutzerkonto und kein echtes Geld."
+        "Die App führt die Komponenten von Nitro Blocks vor. Ihre Fernway-Banking-Ansichten zeigen feste Beispieldaten, die in die App eingebaut sind: Alle Konten, Karten, Kontostände und Umsätze sind erfunden. Es gibt keine Anmeldung, kein Benutzerkonto und kein echtes Geld."
       ],
       "items": [],
       "after": []

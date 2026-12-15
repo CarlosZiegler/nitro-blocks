@@ -1,6 +1,6 @@
 # Third-party notices
 
-NitroUI is released under the [MIT License](LICENSE). Some files follow or contain work by others under their own licences, listed here. Where a component ships on its own (an npm package or a registry item), its notice ships next to it as well.
+Nitro Blocks is released under the [MIT License](LICENSE). Some files follow or contain work by others under their own licences, listed here. Where a component ships on its own (an npm package or a registry item), its notice ships next to it as well.
 
 | Work | Licence | Used in | Notice next to the code |
 | --- | --- | --- | --- |

@@ -1,20 +1,20 @@
 {
   "title": "Native Komponenten für NitroUI",
-  "description": "NitroUI ist Margelos React-Framework für native iOS- und Android-Apps. NitroUI Kit bietet dafür {count} Komponentenfamilien.",
+  "description": "NitroUI ist Margelos React-Framework für native iOS- und Android-Apps. Nitro Blocks bietet dafür {count} Komponentenfamilien.",
   "hero": {
-    "firstLine": "NitroUI Kit",
+    "firstLine": "Nitro Blocks",
     "secondLine": "Native Komponenten für NitroUI",
-    "intro": "NitroUI ist Margelos React-Framework für native iOS- und Android-Apps. NitroUI Kit bietet dafür {count} Komponentenfamilien.",
+    "intro": "NitroUI ist Margelos React-Framework für native iOS- und Android-Apps. Nitro Blocks bietet dafür {count} Komponentenfamilien.",
     "start": "Erste Schritte",
     "components": "Komponenten ansehen",
     "study": "Oberflächenmaterial",
     "material": "Oberflächenmaterial",
     "glass": "Glas",
     "opaque": "Deckend",
-    "art": "Explosionsansicht des NitroUI-Kit-Zeichens: Über einem geriffelten bernsteinfarbenen Kern und einem Graphitsockel schwebt ein gravierter Deckel.",
+    "art": "Explosionsansicht des Logos von Nitro Blocks: Über einem geriffelten bernsteinfarbenen Kern und einem Graphitsockel schwebt ein gravierter Deckel.",
     "tour": "Katalogtour ansehen",
     "dialog": "Katalogtour",
-    "movie": "Stumme Aufnahme aus dem iOS-Simulator mit Steuerelementen, nativen Ansichten und Liquid Glass in der NitroUI-Kit-Beispiel-App.",
+    "movie": "Stumme Aufnahme aus dem iOS-Simulator mit Steuerelementen, nativen Ansichten und Liquid Glass in der Beispiel-App von Nitro Blocks.",
     "close": "Tour schließen",
     "comparison": "NitroUI im Vergleich mit React Native / Expo",
     "testflight": "Auf dem iPhone testen (TestFlight)"
@@ -33,7 +33,7 @@
         "headline": "Echte Schalter, Checkboxen und Zustand",
         "summary": "ControlField verbindet native Schalter und Checkboxen mit Beschriftungen, deaktivierten Zuständen und Controller-Aktionen auf UIKit.",
         "link": "ControlField ansehen",
-        "alt": "Stumme Aufnahme von ControlField beim Umschalten nativer Schalter und Checkboxen in der NitroUI-Kit-Beispiel-App."
+        "alt": "Stumme Aufnahme von ControlField beim Umschalten nativer Schalter und Checkboxen in der Beispiel-App von Nitro Blocks."
       },
       {
         "label": "Effekte",
@@ -225,12 +225,12 @@
   },
   "showcase": {
     "title": "Das ist Fernway",
-    "text": "Fernway ist eine Demo-Banking-App, die nur aus NitroUI-Kit-Komponenten besteht, mit erfundenen Konten, Karten und Umsätzen.",
+    "text": "Fernway ist eine Demo-Banking-App, die nur aus Komponenten von Nitro Blocks besteht, mit erfundenen Konten, Karten und Umsätzen.",
     "movie": "Stummer Rundgang durch Fernway im iOS-Simulator: Startseite, Ausgabenanalyse, Umsatzfilter, Betragseingabe und Karten."
   },
   "credit": {
     "title": "Danksagung",
-    "text": "NitroUI Kit ist vom Ansatz von {name} inspiriert, einem Projekt von Vercel Labs: Jede Komponente beginnt als Primitiv, das ihr Verhalten und ihre benannten Teile festlegt.",
+    "text": "Nitro Blocks ist vom Ansatz von {name} inspiriert, einem Projekt von Vercel Labs: Jede Komponente beginnt als Primitiv, das ihr Verhalten und ihre benannten Teile festlegt.",
     "name": "UI SDK"
   },
   "infrastructure": {

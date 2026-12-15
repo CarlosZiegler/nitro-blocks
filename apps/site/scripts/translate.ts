@@ -1,7 +1,7 @@
 import { catalog } from "../src/data/catalog";
 import type { Language } from "../src/lib/languages";
 
-const brands = new Set(["NitroUI Kit", "HeroUI Native", "gluestack-ui", "Expo UI", "Liquid Glass"]);
+const brands = new Set(["Nitro Blocks", "HeroUI Native", "gluestack-ui", "Expo UI", "Liquid Glass"]);
 const familyNames = new Set(catalog.map((entry) => entry.name));
 const familyLinks = new Map(
   catalog.map((entry) => ["[" + entry.name + "](/docs/components/" + entry.slug + "/)", entry]),

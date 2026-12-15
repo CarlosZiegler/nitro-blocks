@@ -1,20 +1,20 @@
 {
   "title": "Componentes nativos para NitroUI",
-  "description": "NitroUI é o framework React da Margelo para apps nativos de iOS e Android. NitroUI Kit oferece {count} famílias de componentes para esse framework.",
+  "description": "NitroUI é o framework React da Margelo para apps nativos de iOS e Android. Nitro Blocks oferece {count} famílias de componentes para esse framework.",
   "hero": {
-    "firstLine": "NitroUI Kit",
+    "firstLine": "Nitro Blocks",
     "secondLine": "Componentes nativos para NitroUI",
-    "intro": "NitroUI é o framework React da Margelo para apps nativos de iOS e Android. NitroUI Kit oferece {count} famílias de componentes para esse framework.",
+    "intro": "NitroUI é o framework React da Margelo para apps nativos de iOS e Android. Nitro Blocks oferece {count} famílias de componentes para esse framework.",
     "start": "Primeiros passos",
     "components": "Ver componentes",
     "study": "Material da superfície",
     "material": "Material da superfície",
     "glass": "Vidro",
     "opaque": "Opaco",
-    "art": "Vista explodida da marca NitroUI Kit, com uma tampa gravada suspensa sobre um núcleo âmbar canelado e uma base de grafite.",
+    "art": "Vista explodida da marca Nitro Blocks, com uma tampa gravada suspensa sobre um núcleo âmbar canelado e uma base de grafite.",
     "tour": "Assistir ao tour do catálogo",
     "dialog": "Tour do catálogo",
-    "movie": "Gravação sem áudio do simulador de iOS mostrando controles, apresentações e Liquid Glass no app de exemplo do NitroUI Kit.",
+    "movie": "Gravação sem áudio do simulador de iOS mostrando controles, apresentações e Liquid Glass no app de exemplo do Nitro Blocks.",
     "close": "Fechar o tour",
     "comparison": "NitroUI comparado a React Native / Expo",
     "testflight": "Experimente no iPhone (TestFlight)"
@@ -33,7 +33,7 @@
         "headline": "Interruptores, caixas e estado real",
         "summary": "ControlField combina interruptores e caixas de seleção nativos com rótulos, estados desabilitados e ações por controlador no UIKit.",
         "link": "Explorar ControlField",
-        "alt": "Gravação sem áudio do ControlField alternando interruptores e caixas de seleção nativos no app de exemplo do NitroUI Kit."
+        "alt": "Gravação sem áudio do ControlField alternando interruptores e caixas de seleção nativos no app de exemplo do Nitro Blocks."
       },
       {
         "label": "Efeitos",
@@ -225,12 +225,12 @@
   },
   "showcase": {
     "title": "Conheça o Fernway",
-    "text": "O Fernway é um app bancário de demonstração feito só com componentes do NitroUI Kit, com contas, cartões e transações fictícios.",
+    "text": "O Fernway é um app bancário de demonstração feito só com componentes do Nitro Blocks, com contas, cartões e transações fictícios.",
     "movie": "Tour sem áudio do Fernway no simulador de iOS: início, análise de gastos, filtros de transações, digitação de valor e cartões."
   },
   "credit": {
     "title": "Agradecimentos",
-    "text": "O NitroUI Kit se inspira na abordagem do {name}, um projeto da Vercel Labs: cada componente começa como um primitivo que declara seu comportamento e suas partes nomeadas.",
+    "text": "O Nitro Blocks se inspira na abordagem do {name}, um projeto da Vercel Labs: cada componente começa como um primitivo que declara seu comportamento e suas partes nomeadas.",
     "name": "UI SDK"
   },
   "infrastructure": {

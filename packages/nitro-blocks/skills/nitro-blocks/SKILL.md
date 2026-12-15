@@ -1,11 +1,11 @@
 ---
 name: nitro-blocks
-description: Use when a NitroUI app has nitro-blocks installed or the user mentions NitroUI Kit, and the task is to build or change a screen, pick or compose component families (Button, TextField, Switch, Select, Sheet, ListGroup and the rest of the kit), wire controllers and values, theme with tokens, use Liquid Glass with its opaque fallback, make a screen operable by an agent (AgentProvider, AgentScope, snapshot, query, act, confirm), build a control the kit doesn't ship, copy a family's source through the shadcn registry, or test any of it.
+description: Use when a NitroUI app has nitro-blocks installed or the user mentions Nitro Blocks, and the task is to build or change a screen, pick or compose component families (Button, TextField, Switch, Select, Sheet, ListGroup and the rest of the kit), wire controllers and values, theme with tokens, use Liquid Glass with its opaque fallback, make a screen operable by an agent (AgentProvider, AgentScope, snapshot, query, act, confirm), build a control the kit doesn't ship, copy a family's source through the shadcn registry, or test any of it.
 ---
 
-# NitroUI Kit
+# Nitro Blocks
 
-NitroUI Kit gives a [NitroUI](https://nitro-ui.com) app 89 component families that render through native hosts. A family is a `Root` with named parts, a `styles` prop typed per part, a controller built by its primitive, and a registration in the kit's agent registry. A tap, a call on the controller and an agent step all land on the same action. `ThemeProvider` owns the semantic tokens for both schemes, respects iOS Reduce Transparency and decides which surfaces get Liquid Glass.
+Nitro Blocks gives a [NitroUI](https://nitro-ui.com) app 89 component families that render through native hosts. A family is a `Root` with named parts, a `styles` prop typed per part, a controller built by its primitive, and a registration in the kit's agent registry. A tap, a call on the controller and an agent step all land on the same action. `ThemeProvider` owns the semantic tokens for both schemes, respects iOS Reduce Transparency and decides which surfaces get Liquid Glass.
 
 ## Where the answers are
 

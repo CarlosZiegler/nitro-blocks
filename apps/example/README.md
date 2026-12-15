@@ -1,6 +1,6 @@
-# NitroUI example app
+# Nitro Blocks example app
 
-The catalog app for NitroUI Kit. Run it with `pnpm --filter example ios` or `pnpm --filter example android` after `pnpm install` at the repository root.
+The catalog app for Nitro Blocks. Run it with `pnpm --filter example ios` or `pnpm --filter example android` after `pnpm install` at the repository root.
 
 ## App id and release configuration
 

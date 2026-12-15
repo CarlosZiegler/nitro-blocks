@@ -9,7 +9,7 @@ The author generated these with AI image tools. They are released under the repo
 - `apps/example/src/assets/photos/*.jpg`: the six example landscape photos (canyon, dunes, fjord, glacier, harbor, meadow).
 - `apps/example/src/assets/logo.svg`: the example app logo.
 - `apps/example/ios/NitroUI/Assets.xcassets/AppIcon.appiconset/icon-1024.png`: the example app icon.
-- `apps/site/public/brand/*`: the NitroUI logo, mark, favicon and icon.
+- `apps/site/public/brand/*`: the Nitro Blocks logo, mark, favicon and icon.
 
 ## Recordings of the example app
 

@@ -1,5 +1,5 @@
 <!-- diagram-design-profile
-name: NitroUI documentation site
+name: Nitro Blocks documentation site
 slug: nitroui-site
 source-url: apps/site/src/styles/site.css
 created: 2026-12-04

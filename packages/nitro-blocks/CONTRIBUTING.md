@@ -1,4 +1,4 @@
-# Authoring a NitroUI Kit family
+# Authoring a Nitro Blocks family
 
 Every family follows the same contract. Read one finished family end to end before writing a new one.
 

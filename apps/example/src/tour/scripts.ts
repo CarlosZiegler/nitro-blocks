@@ -40,7 +40,7 @@ const catalog: TourScript = [
     type: "scroll",
     by: 120,
     seconds: 1.4,
-    chapter: "NitroUI Kit",
+    chapter: "Nitro Blocks",
     caption: "62 native-first components for NitroUI",
   },
   {

@@ -1,6 +1,6 @@
 # nitro-blocks-ota-ui
 
-MIT-licensed NitroUI Kit surfaces for signed JavaScript updates on iOS and Android. The package uses the app's `nitro-blocks-ota` client, Kit theme, and native navigation.
+MIT-licensed Nitro Blocks surfaces for signed JavaScript updates on iOS and Android. The package uses the app's `nitro-blocks-ota` client, Kit theme, and native navigation.
 
 ## Mount the provider
 

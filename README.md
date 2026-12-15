@@ -1,4 +1,4 @@
-# NitroUI Kit
+# Nitro Blocks
 
 A native-first component kit for [NitroUI](https://nitro-ui.com) apps: 89 component families with typed primitives and controllers, an agent registry, a semantic design system and Liquid Glass on iOS 26 with an opaque fallback everywhere else.
 
@@ -9,7 +9,7 @@ Docs and catalog: **https://nitroblocks.dev**
 | Path | What it is |
 | --- | --- |
 | [`packages/nitro-blocks`](packages/nitro-blocks) | The kit: `src/{core,parts,theme,agent,testing,native,components}`, Swift in `ios/`, Kotlin in `android/`, Nitro specs in `src/**/*.nitro.ts`. |
-| [`apps/example`](apps/example) | The NitroUI example app: every component on its own screen, light/dark and glass on/off. |
+| [`apps/example`](apps/example) | The Nitro Blocks example app: every component on its own screen, light/dark and glass on/off. |
 | [`apps/site`](apps/site) | The documentation site and landing page (TanStack Start and Fumadocs, served by Cloudflare Workers). |
 | [`apps/nitro-cloud`](apps/nitro-cloud) | Nitro Cloud: a self-hostable dashboard for builds, submissions, OTA updates and launch health (TanStack Start, D1 and R2 on Workers). |
 | [`packages/nitro-blocks-observe`](packages/nitro-blocks-observe) | Native launch and OTA health events for Nitro Cloud, recorded before JavaScript starts. |
@@ -67,10 +67,10 @@ Each interactive family exposes named parts and typed styles. A controller drive
 
 ## Acknowledgements
 
-The chart families (LineChart, BarChart, RingChart, Sparkline and LiveLine) take their design vocabulary from [Bklit UI](https://github.com/bklit/bklit-ui) by uixmat, MIT licensed: smooth monotone lines, gradient areas that fade toward the baseline, a left-to-right draw-in, a crosshair and tooltip that snap from point to point, bars that grow in turn, rounded ring segments, sparklines and a streaming line. No Bklit code is copied. LiveLine follows the design and behaviour of [Liveline](https://github.com/benjitaylor/liveline) by Benji Taylor, MIT licensed; its notice ships with the component. The scales, ticks, monotone cubic interpolation (after Steffen, 1990) and the native Core Animation and Canvas drawing are written for NitroUI Kit.
+The chart families (LineChart, BarChart, RingChart, Sparkline and LiveLine) take their design vocabulary from [Bklit UI](https://github.com/bklit/bklit-ui) by uixmat, MIT licensed: smooth monotone lines, gradient areas that fade toward the baseline, a left-to-right draw-in, a crosshair and tooltip that snap from point to point, bars that grow in turn, rounded ring segments, sparklines and a streaming line. No Bklit code is copied. LiveLine follows the design and behaviour of [Liveline](https://github.com/benjitaylor/liveline) by Benji Taylor, MIT licensed; its notice ships with the component. The scales, ticks, monotone cubic interpolation (after Steffen, 1990) and the native Core Animation and Canvas drawing are written for Nitro Blocks.
 
-NitroUI Kit is inspired by the approach of [UI SDK](https://ui-sdk.dev), a Vercel Labs project: each component starts as a primitive that declares its behavior and its named parts. NitroUI Kit is an independent project and is not affiliated with or endorsed by Vercel.
+Nitro Blocks is inspired by the approach of [UI SDK](https://ui-sdk.dev), a Vercel Labs project: each component starts as a primitive that declares its behavior and its named parts. Nitro Blocks is an independent project and is not affiliated with or endorsed by Vercel.
 
 ## License
 
-NitroUI Kit and the source copied through its registry are available under the [MIT License](LICENSE), copyright © 2026 Carlos Ziegler. The native package layout follows NitroUI’s glass module and retains [Margelo’s separate MIT notice](packages/nitro-blocks/LICENSE.nitro-ui-glass). Third-party notices are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), and the provenance of images, media and fonts in [ASSETS.md](ASSETS.md).
+Nitro Blocks and the source copied through its registry are available under the [MIT License](LICENSE), copyright © 2026 Carlos Ziegler. The native package layout follows NitroUI’s glass module and retains [Margelo’s separate MIT notice](packages/nitro-blocks/LICENSE.nitro-ui-glass). Third-party notices are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), and the provenance of images, media and fonts in [ASSETS.md](ASSETS.md).

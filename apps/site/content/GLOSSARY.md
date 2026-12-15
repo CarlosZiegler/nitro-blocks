@@ -34,4 +34,4 @@
 | swatch (color) | amostra | Farbfeld | échantillon |
 | color well (`UIColorWell`) | seletor de cor | Farbwähler | sélecteur de couleur |
 
-Use direct instructions in English and Brazilian Portuguese, *du* in German and *vous* in French. Keep NitroUI Kit, Liquid Glass, VoiceOver, TalkBack and other product names intact. Preserve component exports, props, controller and agent actions, theme tokens, literal values, import paths, command examples and source excerpts. Translate their explanations. Reference links keep their English section IDs across languages.
+Use direct instructions in English and Brazilian Portuguese, *du* in German and *vous* in French. Keep Nitro Blocks, Liquid Glass, VoiceOver, TalkBack and other product names intact. Preserve component exports, props, controller and agent actions, theme tokens, literal values, import paths, command examples and source excerpts. Translate their explanations. Reference links keep their English section IDs across languages.

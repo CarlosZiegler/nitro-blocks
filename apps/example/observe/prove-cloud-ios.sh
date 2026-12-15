@@ -209,10 +209,10 @@ from pathlib import Path
 import sys
 path = Path(sys.argv[1])
 source = path.read_text()
-original = 'title: "NitroUI Kit"'
+original = 'title: "Nitro Blocks"'
 if source.count(original) != 1:
     raise SystemExit("Expected the example catalog title once")
-path.write_text(source.replace(original, 'title: "NitroUI Kit OTA B"'))
+path.write_text(source.replace(original, 'title: "Nitro Blocks OTA B"'))
 PY
 id_b="$(publish B)"
 wait_for "update B reported by nitro-ship" "SELECT source || ':' || sequence FROM updates WHERE id = '$id_b'" "ship:1"

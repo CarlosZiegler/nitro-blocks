@@ -29,7 +29,7 @@ export function pageTree(lang: Language): Root {
   });
   return {
     $id: lang,
-    name: "NitroUI Kit",
+    name: "Nitro Blocks",
     children: [
       folder("Getting started", ["", "installation", "platform-support"], true),
       folder(

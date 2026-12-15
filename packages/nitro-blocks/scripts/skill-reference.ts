@@ -221,7 +221,7 @@ export function renderFamilies(all: readonly FamilyFacts[]): string {
 
 export function renderLlms(all: readonly FamilyFacts[]): string {
   return [
-    "# NitroUI Kit",
+    "# Nitro Blocks",
     "",
     "> A native-first component kit for NitroUI apps: typed component families with named parts and controllers, an agent registry, a semantic theme and Liquid Glass on iOS 26 with an opaque fallback. Every file below ships in this package and matches its version.",
     "",

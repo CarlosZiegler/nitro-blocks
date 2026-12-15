@@ -1,20 +1,20 @@
 {
   "title": "Native components for NitroUI",
-  "description": "NitroUI is Margelo’s React framework for native iOS and Android apps. NitroUI Kit provides {count} component families for it.",
+  "description": "NitroUI is Margelo’s React framework for native iOS and Android apps. Nitro Blocks provides {count} component families for it.",
   "hero": {
-    "firstLine": "NitroUI Kit",
+    "firstLine": "Nitro Blocks",
     "secondLine": "Native components for NitroUI",
-    "intro": "NitroUI is Margelo’s React framework for native iOS and Android apps. NitroUI Kit provides {count} component families for it.",
+    "intro": "NitroUI is Margelo’s React framework for native iOS and Android apps. Nitro Blocks provides {count} component families for it.",
     "start": "Get started",
     "components": "Browse components",
     "study": "Surface material",
     "material": "Surface material",
     "glass": "Glass",
     "opaque": "Opaque",
-    "art": "An exploded study of the NitroUI Kit mark, with an engraved lid suspended above a fluted amber core and graphite base.",
+    "art": "An exploded study of the Nitro Blocks mark, with an engraved lid suspended above a fluted amber core and graphite base.",
     "tour": "Watch catalog tour",
     "dialog": "Catalog tour",
-    "movie": "Silent iOS simulator recording showing controls, presentations and Liquid Glass in the NitroUI Kit example app.",
+    "movie": "Silent iOS simulator recording showing controls, presentations and Liquid Glass in the Nitro Blocks example app.",
     "close": "Close tour",
     "comparison": "NitroUI vs React Native / Expo",
     "testflight": "Try it on iPhone (TestFlight)"
@@ -33,7 +33,7 @@
         "headline": "Real switches, checkboxes and state",
         "summary": "ControlField pairs native switches and checkboxes with labels, disabled states and controller actions on UIKit.",
         "link": "Explore ControlField",
-        "alt": "Silent recording of ControlField toggling native switches and checkboxes in the NitroUI Kit example app."
+        "alt": "Silent recording of ControlField toggling native switches and checkboxes in the Nitro Blocks example app."
       },
       {
         "label": "Effects",
@@ -225,12 +225,12 @@
   },
   "showcase": {
     "title": "Meet Fernway",
-    "text": "Fernway is a demo banking app built only from NitroUI Kit components, with fake accounts, cards and transactions.",
+    "text": "Fernway is a demo banking app built only from Nitro Blocks components, with fake accounts, cards and transactions.",
     "movie": "Silent iOS simulator tour of Fernway: home, spending analytics, transaction filters, amount entry and cards."
   },
   "credit": {
     "title": "Acknowledgements",
-    "text": "NitroUI Kit is inspired by the approach of {name}, a Vercel Labs project: each component starts as a primitive that declares its behavior and its named parts.",
+    "text": "Nitro Blocks is inspired by the approach of {name}, a Vercel Labs project: each component starts as a primitive that declares its behavior and its named parts.",
     "name": "UI SDK"
   },
   "infrastructure": {

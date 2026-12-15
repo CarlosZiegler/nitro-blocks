@@ -5,7 +5,7 @@
 ## One-time setup
 
 1. Install a JDK supported by the app's Gradle wrapper, Android SDK and NDK, and
-   bundletool. Set `ANDROID_HOME` to the SDK directory. The NitroUI example uses
+   bundletool. Set `ANDROID_HOME` to the SDK directory. The Nitro Blocks example uses
    JDK 17, Android SDK platform 36, and NDK 29.0.14206865.
 2. Run `nitro-ship init` from the app root if it needs a config. Check that
    `android.projectDir` contains

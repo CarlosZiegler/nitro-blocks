@@ -232,9 +232,9 @@ export function localizeChangelog(
       [
         '<?xml version="1.0" encoding="UTF-8"?>',
         `<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${languageTag(lang)}">`,
-        `<title>NitroUI Kit · ${xml(title)}</title><subtitle>${xml(description)}</subtitle>`,
+        `<title>Nitro Blocks · ${xml(title)}</title><subtitle>${xml(description)}</subtitle>`,
         `<id>${xml(href)}</id><link rel="alternate" type="text/html" href="${xml(href)}"/><link rel="self" type="application/atom+xml" href="${xml(feedUrl)}"/>`,
-        `<updated>${new Date(entries[0].date).toISOString()}</updated><author><name>NitroUI Kit</name></author>`,
+        `<updated>${new Date(entries[0].date).toISOString()}</updated><author><name>Nitro Blocks</name></author>`,
         ...feedEntries,
         "</feed>",
       ].join("\n") + "\n",

@@ -15,6 +15,6 @@ for (const [lang, catalog] of Object.entries({ en: {}, ...labels })) {
   const prefix = lang === "en" ? "" : "/" + lang;
   writeFileSync(
     "dist/client" + prefix + "/404.html",
-    `<!doctype html><html lang="${htmlLang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${title} | NitroUI Kit</title><style>:root{color-scheme:light dark}body{margin:12vh 9vw;font:1rem/1.6 system-ui;background:light-dark(#f9f9f9,#151515);color:light-dark(#262626,#f9f9f9)}a{color:light-dark(#aa3900,#ff9b69)}img{width:3rem}</style><main id="main"><img src="/brand/mark.svg" alt="NitroUI Kit"><h1>${title}</h1><a href="${prefix}/docs/">${action}</a></main></html>`,
+    `<!doctype html><html lang="${htmlLang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${title} | Nitro Blocks</title><style>:root{color-scheme:light dark}body{margin:12vh 9vw;font:1rem/1.6 system-ui;background:light-dark(#f9f9f9,#151515);color:light-dark(#262626,#f9f9f9)}a{color:light-dark(#aa3900,#ff9b69)}img{width:3rem}</style><main id="main"><img src="/brand/mark.svg" alt="Nitro Blocks"><h1>${title}</h1><a href="${prefix}/docs/">${action}</a></main></html>`,
   );
 }

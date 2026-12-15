@@ -209,7 +209,7 @@ wait_for_exit() {
 }
 
 launch
-screen_contains "NitroUI Kit" embedded
+screen_contains "Nitro Blocks" embedded
 
 cp "$entry" "$proof/entry-original"
 cp "$source" "$proof/source-original"
@@ -218,20 +218,20 @@ from pathlib import Path
 import sys
 path = Path(sys.argv[1])
 source = path.read_text()
-original = 'title: "NitroUI Kit"'
+original = 'title: "Nitro Blocks"'
 if source.count(original) != 1:
     raise SystemExit("Expected the example catalog title once")
-path.write_text(source.replace(original, 'title: "NitroUI Kit OTA B"'))
+path.write_text(source.replace(original, 'title: "Nitro Blocks OTA B"'))
 PY
 id_b="$(publish B)"
 # The update prompt checks on launch and downloads B in the background.
 launch
 wait_for_state ".sequence == 1 and .staged == \"$id_b\""
 screen_contains "Restart now" prompt-b
-screen_contains "NitroUI Kit" staged-b
+screen_contains "Nitro Blocks" staged-b
 pid="$(app_pid)"
 tap "Restart now"
-screen_contains "NitroUI Kit OTA B" active-b
+screen_contains "Nitro Blocks OTA B" active-b
 [ "$(app_pid)" = "$pid" ] || { echo "Restart now started a new process" >&2; exit 1; }
 wait_for_state ".healthy[0] == \"$id_b\" and .pending == null and .staged == null"
 echo "B applied in process $pid and confirmed after its first screen"
@@ -252,7 +252,7 @@ cp "$proof/entry-original" "$entry"
 rm "$proof/source-original" "$proof/entry-original"
 
 launch
-screen_contains "NitroUI Kit OTA B" running-b
+screen_contains "Nitro Blocks OTA B" running-b
 wait_for_state ".sequence == 2 and .staged == \"$id_c\""
 screen_contains "Restart now" prompt-c
 pid="$(app_pid)"
@@ -267,7 +267,7 @@ if curl -s --max-time 1 -o /dev/null "$latest"; then
   exit 1
 fi
 launch
-screen_contains "NitroUI Kit OTA B" offline-b
+screen_contains "Nitro Blocks OTA B" offline-b
 wait_for_state ".sequence == 2 and .healthy[0] == \"$id_b\" and .pending == null and (.quarantine | length) == 1"
 jq -c '{sequence, healthy, quarantine}' "$state"
 echo "Release proof passed: embedded A, Restart now into signed B, Restart now into crashing C, quarantine, offline B"

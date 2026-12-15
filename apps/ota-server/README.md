@@ -1,6 +1,6 @@
 # ota-server
 
-A deployment template for NitroUI apps with one Cloudflare Worker and one R2 bucket. Copy this folder within your NitroUI workspace to use the template. The same Worker can also be deployed directly from [`packages/nitro-ota-server`](../../packages/nitro-ota-server/README.md) using the package's minimal Wrangler configuration. This app adds a custom domain and public keys to the Wrangler configuration.
+A deployment template for NitroUI apps with one Cloudflare Worker and one R2 bucket. Copy this folder within your Nitro Blocks workspace to use the template. The same Worker can also be deployed directly from [`packages/nitro-ota-server`](../../packages/nitro-ota-server/README.md) using the package's minimal Wrangler configuration. This app adds a custom domain and public keys to the Wrangler configuration.
 
 The server stores signed bytecode and signed manifests. It cannot sign anything itself. The private signing seed stays on the machine that publishes, so a leaked admin token can upload files but cannot make an install accept them.
 

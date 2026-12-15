@@ -1,4 +1,4 @@
-# Ship the NitroUI example to TestFlight
+# Ship the Nitro Blocks example to TestFlight
 
 The example already includes `nitro-ship.json`. Follow the [TestFlight first-run guide](testflight-first-run.md) to set it up. For any other app, [Publish your app](https://nitroblocks.dev/docs/publish-your-app/) walks through the App Store Connect and TestFlight console steps; this page covers what nitro-ship does with them.
 

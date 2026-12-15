@@ -1,4 +1,4 @@
-# First TestFlight release for the NitroUI example
+# First TestFlight release for the Nitro Blocks example
 
 This is the example app's checklist. For your own app, follow [Publish your app](https://nitroblocks.dev/docs/publish-your-app/), which covers the same console steps with placeholders.
 

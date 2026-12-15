@@ -15,7 +15,7 @@ import { symbolFallback } from "../shell/symbols";
 
 const strings = defineStrings({
   en: {
-    title: "NitroUI Kit",
+    title: "Nitro Blocks",
     notice: "Work in progress",
     noticeBody: "The library and example app are still under construction.",
     showcase: "Showcase",
