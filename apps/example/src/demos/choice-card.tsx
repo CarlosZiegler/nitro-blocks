@@ -1,14 +1,14 @@
 import { useMemo, useState } from "react";
 import { ScrollView, ScrollViewContent, Text, View } from "nitro-ui-renderer";
-import { BottomActionBar } from "nitroui-kit/bottom-action-bar";
+import { BottomActionBar } from "nitro-blocks/bottom-action-bar";
 import {
   ChoiceCard,
   choiceCardLabels,
   choicePosition,
   type ChoiceCardItem,
   type ChoiceLocale,
-} from "nitroui-kit/choice-card";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+} from "nitro-blocks/choice-card";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoSection } from "../shell/DemoSection";

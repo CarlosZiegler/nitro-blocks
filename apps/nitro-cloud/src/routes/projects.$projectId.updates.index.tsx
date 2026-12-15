@@ -23,8 +23,8 @@ import {
 } from "../components/ui.tsx";
 import { updateRates } from "../lib/stats.ts";
 import { TimeSeriesChart, type Series } from "../components/viz.tsx";
-import type { UpdateRow } from "nitro-cloud-contract";
-import type { AdoptionCurve } from "nitro-cloud-contract";
+import type { UpdateRow } from "nitro-blocks-cloud-contract";
+import type { AdoptionCurve } from "nitro-blocks-cloud-contract";
 import { loadChannels, syncChannels } from "../server/fns.ts";
 
 export const Route = createFileRoute("/projects/$projectId/updates/")({

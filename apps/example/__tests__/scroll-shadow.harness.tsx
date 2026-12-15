@@ -2,8 +2,8 @@ import { ExampleSupport } from "app-examplesupport";
 import { Platform } from "nitro-ui-core";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { Text, View, type ViewRef } from "nitro-ui-renderer";
-import { ScrollShadow, type ScrollShadowVisibility } from "nitroui-kit/scroll-shadow";
-import { ThemeProvider } from "nitroui-kit/theme";
+import { ScrollShadow, type ScrollShadowVisibility } from "nitro-blocks/scroll-shadow";
+import { ThemeProvider } from "nitro-blocks/theme";
 
 const rows = Array.from({ length: 20 }, (_, index) => `Stop ${index + 1}`);
 const tags = Array.from({ length: 12 }, (_, index) => `Tag ${index + 1}`);

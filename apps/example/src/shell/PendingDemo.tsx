@@ -1,5 +1,5 @@
 import { Text } from "nitro-ui-renderer";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { DemoPage } from "./DemoPage";
 import { DemoSection } from "./DemoSection";
 

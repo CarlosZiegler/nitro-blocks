@@ -1,0 +1,5 @@
+/.github/workflows/** @CarlosZiegler
+/packages/nitro-blocks/scripts/** @CarlosZiegler
+/packages/registry/** @CarlosZiegler
+/scripts/** @CarlosZiegler
+/registry.json @CarlosZiegler

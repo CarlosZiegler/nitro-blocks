@@ -1,9 +1,9 @@
 import { Component, type ReactNode } from "react";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { NavigationContainer } from "nitro-ui-navigation";
-import { catalog } from "nitroui-kit/catalog";
-import { ThemeProvider } from "nitroui-kit/theme";
-import { PressTrackerProbe } from "../../../packages/nitroui-kit/src/native/actions/PressTrackerProbe.nitro";
+import { catalog } from "nitro-blocks/catalog";
+import { ThemeProvider } from "nitro-blocks/theme";
+import { PressTrackerProbe } from "../../../packages/nitro-blocks/src/native/actions/PressTrackerProbe.nitro";
 import { CatalogStack } from "../src/App";
 import { demos } from "../src/demos";
 

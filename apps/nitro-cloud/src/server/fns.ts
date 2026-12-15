@@ -2,7 +2,7 @@ import { redirect, notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { env as workerEnv } from "cloudflare:workers";
-import { cloudName, idPrefix, tokenFields } from "nitro-cloud-contract";
+import { cloudName, idPrefix, tokenFields } from "nitro-blocks-cloud-contract";
 import { signedArtifactPath } from "../api/artifacts.ts";
 import { allScopes, devLoginEnabled, viewerFromRequest, type Role, type Viewer } from "../api/auth.ts";
 import { type Env } from "../api/http.ts";

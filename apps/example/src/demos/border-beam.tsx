@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Text, View } from "nitro-ui-renderer";
-import { BorderBeam, borderBeamPrimitive } from "nitroui-kit/border-beam";
-import { Button } from "nitroui-kit/button";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { BorderBeam, borderBeamPrimitive } from "nitro-blocks/border-beam";
+import { Button } from "nitro-blocks/button";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, useStrings } from "../i18n";
 import { launch } from "../launch";
 import { DemoPage } from "../shell/DemoPage";

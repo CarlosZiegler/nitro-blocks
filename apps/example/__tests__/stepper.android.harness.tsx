@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { registerView } from "nitro-ui-renderer";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import type { ActionSource } from "nitroui-kit/core";
-import { Stepper, stepperPrimitive } from "nitroui-kit/stepper";
-import { createTestDriver } from "nitroui-kit/testing";
-import { NativeSemanticsView } from "../../../packages/nitroui-kit/src/native/semantics/NativeSemanticsView.nitro";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import type { ActionSource } from "nitro-blocks/core";
+import { Stepper, stepperPrimitive } from "nitro-blocks/stepper";
+import { createTestDriver } from "nitro-blocks/testing";
+import { NativeSemanticsView } from "../../../packages/nitro-blocks/src/native/semantics/NativeSemanticsView.nitro";
 
 // Android has no system stepper, so the kit draws two semantic buttons around the value.
 it("renders Stepper as decrement and increment buttons and reconciles touch, agent and limits", async () => {

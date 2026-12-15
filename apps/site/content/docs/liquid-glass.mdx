@@ -14,7 +14,7 @@ Glass belongs to floating chrome: buttons and toolbars over content, toasts, she
 `ThemeProvider` resolves a single `material` value, which `MaterialView`, `MaterialGroup` and kit-rendered glass surfaces read:
 
 ```ts
-import { resolveMaterial } from "nitroui-kit/theme";
+import { resolveMaterial } from "nitro-blocks/theme";
 
 const material = resolveMaterial(true, false); // Request glass with reduced transparency off.
 ```
@@ -33,13 +33,13 @@ In the opaque fallback, `MaterialView` renders a `View` whose fill is `fallback?
 
 ## MaterialView
 
-`MaterialView` from `nitroui-kit/material` is the one glass primitive. It renders NitroUI's `LiquidGlassView` when the theme's material is `glass`, and a plain `View` with the fallback fill otherwise. It carries no semantics or action; put a labeled control inside it.
+`MaterialView` from `nitro-blocks/material` is the one glass primitive. It renders NitroUI's `LiquidGlassView` when the theme's material is `glass`, and a plain `View` with the fallback fill otherwise. It carries no semantics or action; put a labeled control inside it.
 
 ```tsx
-import { Icon } from "nitroui-kit/icon";
-import { IconButton } from "nitroui-kit/icon-button";
-import { MaterialView } from "nitroui-kit/material";
-import { useTokens } from "nitroui-kit/theme";
+import { Icon } from "nitro-blocks/icon";
+import { IconButton } from "nitro-blocks/icon-button";
+import { MaterialView } from "nitro-blocks/material";
+import { useTokens } from "nitro-blocks/theme";
 
 function FloatingShare({ onShare }: { onShare(): void }) {
   const tokens = useTokens();
@@ -75,7 +75,7 @@ function FloatingShare({ onShare }: { onShare(): void }) {
 Nearby glass shapes look best when they merge into one material, as iOS toolbars do. `MaterialGroup` wraps them in NitroUI's `LiquidGlassContainerView` when glass is drawn and in a plain `View` otherwise. In the fallback, `MaterialGroup` forwards `layout` directly without setting a row direction, so pass `layout={{ flexDirection: "row", ... }}` when you want a horizontal group.
 
 ```tsx
-import { MaterialGroup, MaterialView } from "nitroui-kit/material";
+import { MaterialGroup, MaterialView } from "nitro-blocks/material";
 
 <MaterialGroup spacing={12} layout={{ flexDirection: "row", gap: 8 }}>
   <MaterialView interactive>{/* Light / Dark toggle */}</MaterialView>

@@ -1,9 +1,9 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { View, type ViewRef } from "nitro-ui-renderer";
-import { DatePicker } from "nitroui-kit/date-picker";
-import { Dialog } from "nitroui-kit/dialog";
-import { Menu } from "nitroui-kit/menu";
-import { Select } from "nitroui-kit/select";
+import { DatePicker } from "nitro-blocks/date-picker";
+import { Dialog } from "nitro-blocks/dialog";
+import { Menu } from "nitro-blocks/menu";
+import { Select } from "nitro-blocks/select";
 
 for (const [family, trigger] of [
   [

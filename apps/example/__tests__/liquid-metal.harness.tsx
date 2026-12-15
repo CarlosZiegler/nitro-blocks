@@ -1,8 +1,8 @@
 import { Platform } from "nitro-ui-core";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { Text } from "nitro-ui-renderer";
-import { LiquidMetal } from "nitroui-kit/liquid-metal";
-import { ThemeProvider } from "nitroui-kit/theme";
+import { LiquidMetal } from "nitro-blocks/liquid-metal";
+import { ThemeProvider } from "nitro-blocks/theme";
 import { reportGpu, sampleEffect, waitForFrames } from "./effects-support";
 
 function metal(scheme: "light" | "dark", reducedMotion = false) {

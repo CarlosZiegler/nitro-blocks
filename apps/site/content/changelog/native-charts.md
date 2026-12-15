@@ -7,7 +7,7 @@ summary: "Compare categories with bars, show shares with a ring, or plot trends 
 ---
 
 ```tsx
-import { Sparkline } from "nitroui-kit/sparkline";
+import { Sparkline } from "nitro-blocks/sparkline";
 
 <Sparkline.Root label="Revenue" values={[12, 16, 15, 22]} variant="area" />;
 ```

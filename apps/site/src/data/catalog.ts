@@ -2,13 +2,14 @@
  * The kit's catalog is the single source for navigation, component pages and coverage.
  * It is plain data with no runtime imports, so the site reads it straight from the package.
  */
+import { packageName } from "../../../../packages/registry/distribution.json";
 import {
   catalog,
   categories,
   type CatalogCategory,
   type CatalogEntry,
   type Implementation,
-} from "../../../../packages/nitroui-kit/src/catalog";
+} from "../../../../packages/nitro-blocks/src/catalog";
 
 export { catalog, categories };
 export type { CatalogCategory, CatalogEntry, Implementation };
@@ -38,7 +39,7 @@ export function findFamily(slug: string): CatalogEntry | undefined {
   return catalog.find((entry) => entry.slug === slug);
 }
 
-/** `nitroui-kit/<slug>`: every family is a subpath export of the package. */
+/** `nitro-blocks/<slug>`: every family is a subpath export of the package. */
 export function importPath(slug: string): string {
-  return `nitroui-kit/${slug}`;
+  return `${packageName}/${slug}`;
 }

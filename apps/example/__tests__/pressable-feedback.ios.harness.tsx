@@ -3,10 +3,10 @@ import { ScrollView, ScrollViewContent, Text } from "nitro-ui-renderer";
 import {
   PressableFeedback,
   type PressFeedback,
-} from "nitroui-kit/pressable-feedback";
-import { defaultTokens } from "nitroui-kit/theme";
-import { PressableHost } from "../../../packages/nitroui-kit/src/native/actions/pressable-host";
-import { PressTrackerProbe } from "../../../packages/nitroui-kit/src/native/actions/PressTrackerProbe.nitro";
+} from "nitro-blocks/pressable-feedback";
+import { defaultTokens } from "nitro-blocks/theme";
+import { PressableHost } from "../../../packages/nitro-blocks/src/native/actions/pressable-host";
+import { PressTrackerProbe } from "../../../packages/nitro-blocks/src/native/actions/PressTrackerProbe.nitro";
 import { capturePressables } from "./pressable-hosts";
 
 // PressTrackerProbe drives the UIKit touch tracker directly; Android has no equivalent probe.

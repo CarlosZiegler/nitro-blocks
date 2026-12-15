@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { registerView } from "nitro-ui-renderer";
-import { AgentProvider, type Confirmation } from "nitroui-kit/agent";
-import { Chip, chipPrimitive } from "nitroui-kit/chip";
-import type { ActionSource } from "nitroui-kit/core";
-import { createTestDriver, createTestRegistry } from "nitroui-kit/testing";
-import { ThemeProvider } from "nitroui-kit/theme";
-import { NativeSemanticsView } from "../../../packages/nitroui-kit/src/native/semantics/NativeSemanticsView.nitro";
+import { AgentProvider, type Confirmation } from "nitro-blocks/agent";
+import { Chip, chipPrimitive } from "nitro-blocks/chip";
+import type { ActionSource } from "nitro-blocks/core";
+import { createTestDriver, createTestRegistry } from "nitro-blocks/testing";
+import { ThemeProvider } from "nitro-blocks/theme";
+import { NativeSemanticsView } from "../../../packages/nitro-blocks/src/native/semantics/NativeSemanticsView.nitro";
 
 it("settles controlled Chip toggles on acceptance and refusal and gates agent removal on removeConfirm", async () => {
   const prompts: Confirmation[] = [];

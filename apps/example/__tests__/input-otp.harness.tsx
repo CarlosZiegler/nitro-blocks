@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { AgentProvider } from "nitroui-kit/agent";
-import { InputOTP, inputOTPPrimitive } from "nitroui-kit/input-otp";
-import { EditorProbe } from "../../../packages/nitroui-kit/src/native/editing/EditorProbe.nitro";
+import { AgentProvider } from "nitro-blocks/agent";
+import { InputOTP, inputOTPPrimitive } from "nitro-blocks/input-otp";
+import { EditorProbe } from "../../../packages/nitro-blocks/src/native/editing/EditorProbe.nitro";
 import { mountFormsRegistry } from "./forms-support";
 
 it("moves the native caret and active slot to the end of a new code written while focused", async () => {

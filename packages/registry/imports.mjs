@@ -11,8 +11,37 @@ export function registryPath(file) {
 export function moduleSources(content) {
   const { program } = parse(content, {
     sourceType: "module",
+    createImportExpressions: true,
     plugins: ["typescript", "jsx", "decorators-legacy"],
   });
+  // Check references before they can be aliased, destructured or used in a sequence.
+  function isRequireKey(key) {
+    if (key?.type === "StringLiteral") return key.value === "require";
+    return (
+      key?.type === "TemplateLiteral" &&
+      key.expressions.length === 0 &&
+      key.quasis[0].value.cooked === "require"
+    );
+  }
+  function check(node) {
+    if (!node || typeof node !== "object") return;
+    if (
+      node.type === "ImportExpression" ||
+      node.type === "TSExternalModuleReference" ||
+      (node.type === "Identifier" && node.name === "require") ||
+      isRequireKey(node.property) ||
+      isRequireKey(node.key)
+    ) {
+      throw new Error(
+        `Only static imports are allowed in registry sources (line ${node.loc.start.line})`,
+      );
+    }
+    for (const child of Object.values(node)) {
+      if (Array.isArray(child)) child.forEach(check);
+      else if (child?.type) check(child);
+    }
+  }
+  check(program);
   return program.body.flatMap((statement) => statement.source ? [statement.source] : []);
 }
 

@@ -7,7 +7,7 @@ summary: "Large cards select one plan or several add-ons, with a price, a badge,
 ---
 
 ```tsx
-import { ChoiceCard } from "nitroui-kit/choice-card";
+import { ChoiceCard } from "nitro-blocks/choice-card";
 
 export function PlanPicker() {
   return (

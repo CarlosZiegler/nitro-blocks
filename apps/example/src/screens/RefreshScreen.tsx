@@ -8,10 +8,10 @@ import {
   type ListItem,
   type ListRenderers,
 } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { ListRow } from "nitroui-kit/list-row";
-import { announce } from "nitroui-kit/semantics";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { ListRow } from "nitro-blocks/list-row";
+import { announce } from "nitro-blocks/semantics";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 
 const strings = defineStrings({

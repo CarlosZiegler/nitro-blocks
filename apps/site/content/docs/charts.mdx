@@ -21,7 +21,7 @@ description: Pick a chart family, format its values for the reader, and know how
 Every label is user-facing text. Pass `categories`, series `label`s, `summary` and `statusText` from the app's string catalog. `formatValue` formats numbers for the axis, the tooltip, the readout and VoiceOver; the default prints plain digits with no grouping, currency or unit, because those depend on the reader's locale.
 
 ```tsx
-import { LineChart } from "nitroui-kit/line-chart";
+import { LineChart } from "nitro-blocks/line-chart";
 
 const euros = (value: number) => `€${Math.round(value / 100)}`;
 
@@ -38,7 +38,7 @@ export function Spending({ days, totals }: { days: string[]; totals: number[] })
 }
 ```
 
-For common formats, `nitroui-kit/charts` builds formatters on `Intl.NumberFormat`: `formatCompact` (`12.4K`), `formatCurrency` (`€1,234.50`, or `$1.2K` with `compact`), `formatPercent` for ratios, and `numberFormat(options)` for anything else. Pass a `locale` to match the app's language; where the runtime has no `Intl` they fall back to plain digits.
+For common formats, `nitro-blocks/charts` builds formatters on `Intl.NumberFormat`: `formatCompact` (`12.4K`), `formatCurrency` (`€1,234.50`, or `$1.2K` with `compact`), `formatPercent` for ratios, and `numberFormat(options)` for anything else. Pass a `locale` to match the app's language; where the runtime has no `Intl` they fall back to plain digits.
 
 Series colors come from `tokens.chart.series` in order. Give a series its own `color` only when the color carries meaning the reader already knows, such as gains and losses with `tokens.chart.positive` and `tokens.chart.negative`. See [Theming](/docs/theming/) for the palette.
 
@@ -52,7 +52,7 @@ For live data, push into a stream instead of rebuilding an array:
 
 ```tsx
 import { useEffect } from "react";
-import { LiveLine, useLiveStream } from "nitroui-kit/live-line";
+import { LiveLine, useLiveStream } from "nitro-blocks/live-line";
 
 export function Throughput({ subscribe }: { subscribe: (listener: (value: number) => void) => () => void }) {
   const stream = useLiveStream(2000);
@@ -84,10 +84,10 @@ A chart is one adjustable element named by its `label`. It reads the `summary` u
 
 ## Chart math [#math]
 
-`nitroui-kit/charts` exports the pure functions the families use: `valueAxis` and `ticks` for nice domains, `curvePath` for monotone, linear or step curves, `stackValues`, `bands`, `nearestIndex` for snapping, `createLiveBuffer`, `pushLive` and `liveDomain` for streams, and `lttb`, `minMax`, `samplePath` and `sampleBins` for large data. They are the reference the native core is tested against. Use them for a custom chart drawn with the same rules.
+`nitro-blocks/charts` exports the pure functions the families use: `valueAxis` and `ticks` for nice domains, `curvePath` for monotone, linear or step curves, `stackValues`, `bands`, `nearestIndex` for snapping, `createLiveBuffer`, `pushLive` and `liveDomain` for streams, and `lttb`, `minMax`, `samplePath` and `sampleBins` for large data. They are the reference the native core is tested against. Use them for a custom chart drawn with the same rules.
 
 ```tsx
-import { ticks, valueAxis } from "nitroui-kit/charts";
+import { ticks, valueAxis } from "nitro-blocks/charts";
 
 const axis = valueAxis([12, 40, 33], { includeZero: true });
 const labels = ticks(axis.min, axis.max, 4);

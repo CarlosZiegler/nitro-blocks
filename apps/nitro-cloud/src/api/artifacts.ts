@@ -1,6 +1,6 @@
 import { auditWrite } from "../data/audit.ts";
 import { artifactRetentionDays } from "../data/management.ts";
-import { prefixed, sha256Pattern, toHex } from "nitro-cloud-contract";
+import { prefixed, sha256Pattern, toHex } from "nitro-blocks-cloud-contract";
 import { z } from "zod";
 import { authenticateToken, viewerFromRequest } from "./auth.ts";
 import { HttpError, json, nowIso, readJson, type Env } from "./http.ts";

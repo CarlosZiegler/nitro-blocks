@@ -1,0 +1,26 @@
+# nitro-blocks-ship
+
+> A local, EAS-style CLI for NitroUI apps: build a signed iOS or Android release on this Mac and submit it to TestFlight or Google Play, with one nitro-ship.json and credentials kept in the Keychain, 1Password, the environment or a file outside the repository. Every file below ships in this package and matches its version.
+
+Public guide to the store consoles: https://nitroblocks.dev/docs/publish-your-app/
+Comparison with Expo Application Services: https://nitroblocks.dev/docs/nitro-ship-vs-eas/
+
+## Start here
+
+- [Agent skill](skills/nitro-ship/SKILL.md): how an agent runs a release, and what it leaves to the person.
+- [Commands](skills/nitro-ship/references/commands.md): every command and flag, with what it does.
+- [First release](skills/nitro-ship/references/first-release.md): the one-time App Store Connect and Play Console setup, split between the person and the agent.
+- [README](README.md): install, credentials and the nitro-ship.json configuration reference.
+
+## Platforms
+
+- [iOS](docs/ios.md): one-time setup, TestFlight release, signing audit, ad hoc devices, existing asc profiles.
+- [Android](docs/android.md): upload key, service account, first upload, tracks, staged rollouts, universal APK.
+- [TestFlight first run](docs/testflight-first-run.md): the first release of the example app in this repository.
+
+## Source
+
+- [Shared types](src/core/types.ts): ShipConfig, Profile, SecretRef and the provider contract.
+- [Arguments](src/core/args.ts): commands, flags and usage text.
+- [OTA update](src/ota/update.ts): publish JavaScript for a recorded store build.
+- [Spec](SPEC.md): the original design and its rules for secrets and external commands.

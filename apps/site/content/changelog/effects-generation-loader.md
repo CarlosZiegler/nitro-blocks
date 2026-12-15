@@ -7,7 +7,7 @@ summary: "A noise mosaic and a blur cover an image while it generates, then diss
 ---
 
 ```tsx
-import { GenerationLoader } from "nitroui-kit/generation-loader";
+import { GenerationLoader } from "nitro-blocks/generation-loader";
 
 <GenerationLoader.Root label="Lake at dawn" status="generating" />;
 ```

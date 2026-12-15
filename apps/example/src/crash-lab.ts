@@ -1,5 +1,5 @@
 import { ExampleSupport } from "app-examplesupport";
-import { NitroObserve, installErrorHandler } from "nitro-observe";
+import { NitroObserve, installErrorHandler } from "nitro-blocks-observe";
 import { Platform } from "nitro-ui-core";
 import { ota } from "./ota";
 

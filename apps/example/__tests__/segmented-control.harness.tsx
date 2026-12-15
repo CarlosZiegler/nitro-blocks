@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { expect, it, render } from "nitro-ui-harness";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import type { ActionSource } from "nitroui-kit/core";
-import { SegmentedControl, segmentedControlPrimitive } from "nitroui-kit/segmented-control";
-import { createTestDriver } from "nitroui-kit/testing";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import type { ActionSource } from "nitro-blocks/core";
+import { SegmentedControl, segmentedControlPrimitive } from "nitro-blocks/segmented-control";
+import { createTestDriver } from "nitro-blocks/testing";
 
 it("mounts SegmentedControl and applies only eligible choices accepted by the owner", async () => {
   const registry = createAgentRegistry();

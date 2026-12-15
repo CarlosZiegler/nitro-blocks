@@ -2,12 +2,12 @@ import { ExampleSupport } from "app-examplesupport";
 import { useState } from "react";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { processColor, registerView } from "nitro-ui-renderer";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import type { ActionSource } from "nitroui-kit/core";
-import { Stepper, stepperPrimitive } from "nitroui-kit/stepper";
-import { createTestDriver } from "nitroui-kit/testing";
-import { defaultTokens, ThemeProvider } from "nitroui-kit/theme";
-import { NativeStepper } from "../../../packages/nitroui-kit/src/native/selection/NativeStepper.nitro";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import type { ActionSource } from "nitro-blocks/core";
+import { Stepper, stepperPrimitive } from "nitro-blocks/stepper";
+import { createTestDriver } from "nitro-blocks/testing";
+import { defaultTokens, ThemeProvider } from "nitro-blocks/theme";
+import { NativeStepper } from "../../../packages/nitro-blocks/src/native/selection/NativeStepper.nitro";
 
 it("mounts a native Stepper, inspects host props, and reconciles controlled, native, and disabled updates", async () => {
   const registry = createAgentRegistry();

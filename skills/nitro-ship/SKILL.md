@@ -14,4 +14,4 @@ Run `nitro-ship --help` from the app directory. Use the installed workspace bina
 5. Use `nitro-ship update --platform ios --channel staging --rollout 5 --dry-run --json` for an OTA compatibility check. Publish without `--dry-run` after confirming the app, runtime, channel and rollout. For rollback, use `update --rollback <update-id>` or `--rollback embedded` with the correct runtime inputs.
 6. Check results with a project read credential through `nitro-ship cloud builds list`, `submissions list`, `updates list` and `health get`. A Cloud outage queues reports in `.nitro-ship/cloud-outbox` for the next run. Check the store separately for review and distribution status.
 
-See the platform release guides. [Publish your app](https://nitroui.zietec.dev/docs/publish-your-app/) · [Ship a JavaScript update](https://nitroui.zietec.dev/docs/ota-updates/)
+See the platform release guides. [Publish your app](https://nitroblocks.dev/docs/publish-your-app/) · [Ship a JavaScript update](https://nitroblocks.dev/docs/ota-updates/)

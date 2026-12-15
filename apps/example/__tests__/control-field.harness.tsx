@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { AgentProvider } from "nitroui-kit/agent";
-import { ControlField, controlFieldPrimitive } from "nitroui-kit/control-field";
-import { Switch, switchPrimitive } from "nitroui-kit/switch";
+import { AgentProvider } from "nitro-blocks/agent";
+import { ControlField, controlFieldPrimitive } from "nitro-blocks/control-field";
+import { Switch, switchPrimitive } from "nitro-blocks/switch";
 import { mountFormsRegistry } from "./forms-support";
 
 it("forwards a row action to its native switch and disables both activation paths", async () => {

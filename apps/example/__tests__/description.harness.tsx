@@ -1,8 +1,8 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { Description } from "nitroui-kit/description";
-import { Input, inputPrimitive } from "nitroui-kit/input";
-import { Label } from "nitroui-kit/label";
-import { EditorProbe } from "../../../packages/nitroui-kit/src/native/editing/EditorProbe.nitro";
+import { Description } from "nitro-blocks/description";
+import { Input, inputPrimitive } from "nitro-blocks/input";
+import { Label } from "nitro-blocks/label";
+import { EditorProbe } from "../../../packages/nitro-blocks/src/native/editing/EditorProbe.nitro";
 
 it("keeps a native editor's spoken hint in sync with its helper text", async () => {
   const api = inputPrimitive.createApi();

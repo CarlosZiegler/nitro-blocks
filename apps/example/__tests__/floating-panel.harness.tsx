@@ -3,13 +3,13 @@ import { Platform } from "nitro-ui-core";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { ScrollView, ScrollViewContent, Text, View, type ViewRef } from "nitro-ui-renderer";
 import { useState } from "react";
-import { ThemeProvider } from "nitroui-kit/theme";
-import { Tooltip, tooltipPrimitive } from "nitroui-kit/tooltip";
-import { IconButton } from "nitroui-kit/icon-button";
-import { Autocomplete, autocompletePrimitive } from "nitroui-kit/autocomplete";
-import { NativeFloatingPanel, type FloatingGeometry } from "../../../packages/nitroui-kit/src/native/presentation/NativeFloatingPanel.nitro";
-import { EditorProbe } from "../../../packages/nitroui-kit/src/native/editing/EditorProbe.nitro";
-import { FloatingPanelHost } from "../../../packages/nitroui-kit/src/native/presentation/floating-panel";
+import { ThemeProvider } from "nitro-blocks/theme";
+import { Tooltip, tooltipPrimitive } from "nitro-blocks/tooltip";
+import { IconButton } from "nitro-blocks/icon-button";
+import { Autocomplete, autocompletePrimitive } from "nitro-blocks/autocomplete";
+import { NativeFloatingPanel, type FloatingGeometry } from "../../../packages/nitro-blocks/src/native/presentation/NativeFloatingPanel.nitro";
+import { EditorProbe } from "../../../packages/nitro-blocks/src/native/editing/EditorProbe.nitro";
+import { FloatingPanelHost } from "../../../packages/nitro-blocks/src/native/presentation/floating-panel";
 
 type Snapshot = { visible: boolean; side: string; x: number; y: number; width: number; height: number; progress: number; anchorY: number; anchorBottom: number };
 function read(panel: NativeFloatingPanel | null | undefined): Snapshot | undefined {

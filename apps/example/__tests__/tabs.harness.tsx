@@ -3,12 +3,12 @@ import { useEffect, useState } from "react";
 import { Platform } from "nitro-ui-core";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { Application, registerView, Text, View, type ViewRef } from "nitro-ui-renderer";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { Button } from "nitroui-kit/button";
-import type { ActionSource } from "nitroui-kit/core";
-import { createTestDriver } from "nitroui-kit/testing";
-import { ThemeProvider } from "nitroui-kit/theme";
-import { Tabs, tabsPrimitive } from "nitroui-kit/tabs";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { Button } from "nitro-blocks/button";
+import type { ActionSource } from "nitro-blocks/core";
+import { createTestDriver } from "nitro-blocks/testing";
+import { ThemeProvider } from "nitro-blocks/theme";
+import { Tabs, tabsPrimitive } from "nitro-blocks/tabs";
 
 const items = [
   { key: "overview", label: "Overview" },

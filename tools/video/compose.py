@@ -206,7 +206,7 @@ def main():
     parser.add_argument("--out", required=True)
     parser.add_argument("--title", required=True)
     parser.add_argument("--subtitle", required=True)
-    parser.add_argument("--end-title", default="nitroui.zietec.dev")
+    parser.add_argument("--end-title", default="nitroblocks.dev")
     parser.add_argument("--mark")
     parser.add_argument("--fps", type=int, default=30)
     parser.add_argument("--marker-seconds", type=float, default=0.5)

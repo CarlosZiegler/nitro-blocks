@@ -7,7 +7,7 @@ summary: "Recycled transaction rows with pinned date sections and foreign exchan
 ---
 
 ```tsx
-import { ActivityList } from "nitroui-kit/activity-list";
+import { ActivityList } from "nitro-blocks/activity-list";
 
 <ActivityList.Root label="Transactions" sections={[{
   id: "today", label: "Today", items: [

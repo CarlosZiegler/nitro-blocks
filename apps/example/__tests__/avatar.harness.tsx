@@ -1,9 +1,9 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { ImageFactory, ImageLoader } from "nitro-ui-renderer/hybrids";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { Avatar, avatarPrimitive, type AvatarImageStatus } from "nitroui-kit/avatar";
-import type { ActionSource } from "nitroui-kit/core";
-import { createTestDriver } from "nitroui-kit/testing";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { Avatar, avatarPrimitive, type AvatarImageStatus } from "nitro-blocks/avatar";
+import type { ActionSource } from "nitro-blocks/core";
+import { createTestDriver } from "nitro-blocks/testing";
 
 it("exposes standalone avatars as read-only images, hides decorative avatars, and rebinds on sourceKey even with a stable agentId", async () => {
   const registry = createAgentRegistry();

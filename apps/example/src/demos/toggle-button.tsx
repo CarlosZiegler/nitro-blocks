@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Text } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
+import { Button } from "nitro-blocks/button";
 import {
   ToggleButton,
   toggleButtonGroupPrimitive,
   type ToggleButtonSize,
   type ToggleButtonVariant,
-} from "nitroui-kit/toggle-button";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+} from "nitro-blocks/toggle-button";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoRow, DemoSection } from "../shell/DemoSection";

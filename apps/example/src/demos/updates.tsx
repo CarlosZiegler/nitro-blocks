@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { View } from "nitro-ui-renderer";
 import { createStackNavigator, type StackNavigationProp } from "nitro-ui-navigation";
-import { useWindowLayout } from "nitro-foldable";
-import type { OtaEvent, OtaStatus, OtaUpdate } from "nitro-ota";
+import { useWindowLayout } from "nitro-blocks-foldable";
+import type { OtaEvent, OtaStatus, OtaUpdate } from "nitro-blocks-ota";
 import {
   OtaUpdateBanner,
   OtaUpdateProvider,
@@ -11,12 +11,12 @@ import {
   OtaUpdateStatusRow,
   useOtaUpdate,
   type OtaClient,
-} from "nitro-ota-ui";
-import { otaUpdateLabelExamples } from "nitro-ota-ui/labels";
-import { Button } from "nitroui-kit/button";
-import { ListSection } from "nitroui-kit/list-row";
-import { sheetPrimitive, sheetRouteOptions } from "nitroui-kit/sheet";
-import { Switch } from "nitroui-kit/switch";
+} from "nitro-blocks-ota-ui";
+import { otaUpdateLabelExamples } from "nitro-blocks-ota-ui/labels";
+import { Button } from "nitro-blocks/button";
+import { ListSection } from "nitro-blocks/list-row";
+import { sheetPrimitive, sheetRouteOptions } from "nitro-blocks/sheet";
+import { Switch } from "nitro-blocks/switch";
 import { launch } from "../launch";
 import { CONTROL_BAR_CLEARANCE } from "../shell/ControlBar";
 import { DemoPage } from "../shell/DemoPage";

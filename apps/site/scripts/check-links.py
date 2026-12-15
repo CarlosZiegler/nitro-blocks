@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
-SITE = "https://nitroui.zietec.dev"
+SITE = "https://nitroblocks.dev"
 DIST = Path(__file__).resolve().parents[1] / "dist/client"
 
 

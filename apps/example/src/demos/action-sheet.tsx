@@ -1,8 +1,8 @@
 import { useCallback, useMemo, useState } from "react";
 import { Text } from "nitro-ui-renderer";
-import { ActionSheet, actionSheetPrimitive, type ActionSheetAction } from "nitroui-kit/action-sheet";
-import { Button } from "nitroui-kit/button";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { ActionSheet, actionSheetPrimitive, type ActionSheetAction } from "nitro-blocks/action-sheet";
+import { Button } from "nitro-blocks/button";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoSection } from "../shell/DemoSection";

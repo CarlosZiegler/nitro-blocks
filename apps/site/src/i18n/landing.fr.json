@@ -1,20 +1,20 @@
 {
   "title": "Des composants natifs pour NitroUI",
-  "description": "NitroUI est le framework React de Margelo pour les applications iOS et Android natives. NitroUI Kit propose {count} familles de composants pour ce framework.",
+  "description": "NitroUI est le framework React de Margelo pour les applications iOS et Android natives. Nitro Blocks propose {count} familles de composants pour ce framework.",
   "hero": {
-    "firstLine": "NitroUI Kit",
+    "firstLine": "Nitro Blocks",
     "secondLine": "Des composants natifs pour NitroUI",
-    "intro": "NitroUI est le framework React de Margelo pour les applications iOS et Android natives. NitroUI Kit propose {count} familles de composants pour ce framework.",
+    "intro": "NitroUI est le framework React de Margelo pour les applications iOS et Android natives. Nitro Blocks propose {count} familles de composants pour ce framework.",
     "start": "Premiers pas",
     "components": "Voir les composants",
     "study": "Matériau de surface",
     "material": "Matériau de surface",
     "glass": "Verre",
     "opaque": "Opaque",
-    "art": "Vue éclatée de l’emblème NitroUI Kit. Un couvercle gravé surplombe un noyau ambré cannelé et un socle en graphite.",
+    "art": "Vue éclatée de l’emblème Nitro Blocks. Un couvercle gravé surplombe un noyau ambré cannelé et un socle en graphite.",
     "tour": "Voir la visite du catalogue",
     "dialog": "Visite du catalogue",
-    "movie": "Enregistrement sans son du simulateur iOS montrant les contrôles, les présentations et Liquid Glass dans l’application d’exemple NitroUI Kit.",
+    "movie": "Enregistrement sans son du simulateur iOS montrant les contrôles, les présentations et Liquid Glass dans l’application d’exemple Nitro Blocks.",
     "close": "Fermer la visite",
     "comparison": "NitroUI face à React Native / Expo",
     "testflight": "Essayer sur iPhone (TestFlight)"
@@ -33,7 +33,7 @@
         "headline": "Interrupteurs, cases et état natif",
         "summary": "ControlField associe interrupteurs et cases à cocher natifs aux libellés, états désactivés et actions de contrôleur sur UIKit.",
         "link": "Explorer ControlField",
-        "alt": "Enregistrement sans son de ControlField basculant des interrupteurs et cases à cocher natifs dans l’application d’exemple NitroUI Kit."
+        "alt": "Enregistrement sans son de ControlField basculant des interrupteurs et cases à cocher natifs dans l’application d’exemple Nitro Blocks."
       },
       {
         "label": "Effets",
@@ -61,7 +61,7 @@
       },
       {
         "label": "OTA",
-        "tag": "nitro-ota",
+        "tag": "nitro-blocks-ota",
         "headline": "Mises à jour signées avec « Redémarrer »",
         "summary": "Préparez un bundle Hermes signé Ed25519 en arrière-plan, puis basculez le runtime actif en un seul geste.",
         "link": "Lire le guide OTA",
@@ -188,7 +188,7 @@
       },
       {
         "label": "Santé au lancement",
-        "caption": "Sessions sans échec au lancement, échecs au démarrage, retours arrière et rejets collectés par nitro-observe dans l’hôte natif.",
+        "caption": "Sessions sans échec au lancement, échecs au démarrage, retours arrière et rejets collectés par nitro-blocks-observe dans l’hôte natif.",
         "alt": "Écran Santé au lancement de Nitro Cloud présentant les sessions sans échec au lancement, les retours arrière, les échecs au démarrage dans le temps et les échecs par cause."
       },
       {
@@ -225,12 +225,12 @@
   },
   "showcase": {
     "title": "Découvrez Fernway",
-    "text": "Fernway est une application bancaire de démonstration construite uniquement avec des composants NitroUI Kit, avec des comptes, des cartes et des transactions fictifs.",
+    "text": "Fernway est une application bancaire de démonstration construite uniquement avec des composants Nitro Blocks, avec des comptes, des cartes et des transactions fictifs.",
     "movie": "Visite sans son de Fernway dans le simulateur iOS : accueil, analyse des dépenses, filtres des transactions, saisie d’un montant et cartes."
   },
   "credit": {
     "title": "Remerciements",
-    "text": "NitroUI Kit s’inspire de l’approche de {name}, un projet de Vercel Labs : chaque composant part d’un primitif qui déclare son comportement et ses parties nommées.",
+    "text": "Nitro Blocks s’inspire de l’approche de {name}, un projet de Vercel Labs : chaque composant part d’un primitif qui déclare son comportement et ses parties nommées.",
     "name": "UI SDK"
   },
   "infrastructure": {

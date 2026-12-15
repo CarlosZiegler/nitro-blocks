@@ -1,15 +1,15 @@
 import { useMemo, useState } from "react";
 import { Text } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { addDays, civilDate, type CivilDate } from "nitroui-kit/calendar";
+import { Button } from "nitro-blocks/button";
+import { addDays, civilDate, type CivilDate } from "nitro-blocks/calendar";
 import {
   DateRangePicker,
   dateRangePickerPrimitive,
   presetRanges,
   type CalendarPreset,
   type CompleteDateRange,
-} from "nitroui-kit/date-range-picker";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+} from "nitro-blocks/date-range-picker";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoSection } from "../shell/DemoSection";

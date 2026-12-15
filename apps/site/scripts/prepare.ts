@@ -1,3 +1,4 @@
+import { copyOverlay } from "./overlay";
 import { createSearchIndex } from "../src/lib/search-index";
 import { translator } from "./translate";
 import { renderOtaDiagrams } from "./ota-diagrams";
@@ -34,16 +35,14 @@ const write = (file: string, value: string) => {
   writeFileSync(file, value);
 };
 const json = (file: string, value: unknown) => write(file, JSON.stringify(value) + "\n");
+// Refresh legacy assets even when the optional compat directory was removed.
+copyOverlay("compat", "public");
 for (const directory of [".generated/docs", "public/markdown"]) {
   rmSync(directory, { recursive: true, force: true });
 }
-// Optional, untracked legacy assets that a deployment may still serve for old cached pages.
-if (existsSync("compat")) cpSync("compat", "public", { recursive: true });
 json(".generated/landing-code.json", {
   [sample]: highlight(sample, "tsx"),
-  ...Object.fromEntries(
-    Object.values(shipSamples).map((code) => [code, highlight(code, "bash")]),
-  ),
+  ...Object.fromEntries(Object.values(shipSamples).map((code) => [code, highlight(code, "bash")])),
 });
 const icons = iconGallery();
 json(".generated/icons.json", icons);
@@ -72,7 +71,7 @@ const pages: Page[] = readdirSync("content/docs")
     };
   });
 pages.push({
-  sourcePath: "packages/nitroui-kit/src/catalog.ts",
+  sourcePath: "packages/nitro-blocks/src/catalog.ts",
   slug: "components",
   title: "Components",
   description: "Browse all component families by category.",
@@ -191,9 +190,10 @@ write(
     .join("\n") + "\n",
 );
 cpSync("public/sitemap-index.xml", "public/sitemap.xml");
+write("public/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 write(
   "public/llms.txt",
-  "# NitroUI Kit\n\n" +
+  "# Nitro Blocks\n\n" +
     pages
       .map(
         (page) =>

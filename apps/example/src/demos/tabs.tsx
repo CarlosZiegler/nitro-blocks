@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Text, View } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { Tabs, tabsPrimitive, type TabsSize, type TabsVariant } from "nitroui-kit/tabs";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { Tabs, tabsPrimitive, type TabsSize, type TabsVariant } from "nitro-blocks/tabs";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoRow, DemoSection } from "../shell/DemoSection";
 import { defineStrings, format, useStrings } from "../i18n";

@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import { Text } from "nitro-ui-renderer";
-import { BarChart, barChartPrimitive, type ChartSeries } from "nitroui-kit/bar-chart";
-import { Button } from "nitroui-kit/button";
-import { SegmentedControl } from "nitroui-kit/segmented-control";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { BarChart, barChartPrimitive, type ChartSeries } from "nitro-blocks/bar-chart";
+import { Button } from "nitro-blocks/button";
+import { SegmentedControl } from "nitro-blocks/segmented-control";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { launch } from "../launch";
 import { DemoPage } from "../shell/DemoPage";

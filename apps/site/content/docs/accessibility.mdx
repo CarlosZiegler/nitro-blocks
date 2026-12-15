@@ -24,12 +24,12 @@ Keep names stable while a control is busy or disabled; describe the state with t
 
 ## The Semantics host
 
-Use `Semantics` from `nitroui-kit/semantics` for any custom control or meaningful group:
+Use `Semantics` from `nitro-blocks/semantics` for any custom control or meaningful group:
 
 ```tsx
 import { useState } from "react";
 
-import { Semantics } from "nitroui-kit/semantics";
+import { Semantics } from "nitro-blocks/semantics";
 
 export function FavoriteButton() {
   const [favorite, setFavorite] = useState(false);
@@ -74,7 +74,7 @@ All props in the table below are optional:
 Announce outcomes that do not move focus, such as a saved form, a failed upload or a toast:
 
 ```ts
-import { announce } from "nitroui-kit/semantics";
+import { announce } from "nitro-blocks/semantics";
 
 announce("Draft saved");
 ```

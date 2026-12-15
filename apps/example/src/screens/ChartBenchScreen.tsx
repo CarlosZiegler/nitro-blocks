@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ScrollView, ScrollViewContent, Text, View } from "nitro-ui-renderer";
 import { Platform } from "nitro-ui-core";
-import { Button } from "nitroui-kit/button";
-import { ChartBenchmark, ChartSamplesStore, type NativeChartView } from "nitroui-kit/chart-benchmark";
-import { LineChart } from "nitroui-kit/line-chart";
-import { LiveLine, useLiveStream } from "nitroui-kit/live-line";
-import { textStyle, useTheme } from "nitroui-kit/theme";
-import { BarChart } from "nitroui-kit/bar-chart";
-import { RingChart } from "nitroui-kit/ring-chart";
-import { formatCompact, formatCurrency } from "nitroui-kit/charts";
+import { Button } from "nitro-blocks/button";
+import { ChartBenchmark, ChartSamplesStore, type NativeChartView } from "nitro-blocks/chart-benchmark";
+import { LineChart } from "nitro-blocks/line-chart";
+import { LiveLine, useLiveStream } from "nitro-blocks/live-line";
+import { textStyle, useTheme } from "nitro-blocks/theme";
+import { BarChart } from "nitro-blocks/bar-chart";
+import { RingChart } from "nitro-blocks/ring-chart";
+import { formatCompact, formatCurrency } from "nitro-blocks/charts";
 import { defineStrings, useStrings } from "../i18n";
 import { launch } from "../launch";
 

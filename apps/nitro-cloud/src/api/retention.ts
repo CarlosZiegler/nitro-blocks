@@ -1,4 +1,4 @@
-import { retention } from "nitro-cloud-contract";
+import { retention } from "nitro-blocks-cloud-contract";
 import { daysAgo, nowIso, type Env } from "./http.ts";
 
 export interface RetentionResult {

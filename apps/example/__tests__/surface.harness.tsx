@@ -1,9 +1,9 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { View, type ViewRef } from "nitro-ui-renderer";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { Surface } from "nitroui-kit/surface";
-import { createTestDriver } from "nitroui-kit/testing";
-import { ThemeProvider } from "nitroui-kit/theme";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { Surface } from "nitro-blocks/surface";
+import { createTestDriver } from "nitro-blocks/testing";
+import { ThemeProvider } from "nitro-blocks/theme";
 
 it("pads its content with the token, registers nothing for the agent, and renders in both schemes", async () => {
   const registry = createAgentRegistry();

@@ -2,12 +2,12 @@ import { ExampleSupport } from "app-examplesupport";
 import { Platform } from "nitro-ui-core";
 import { expect, it, render, spyOn, waitFor } from "nitro-ui-harness";
 import { Text, View, type ViewRef } from "nitro-ui-renderer";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import type { ActionSource } from "nitroui-kit/core";
-import { GlassSurface, Toolbar, toolbarActionPrimitive } from "nitroui-kit/glass-surface";
-import { reduceTransparency } from "nitroui-kit/runtime/native/semantics/service.js";
-import { createTestDriver } from "nitroui-kit/testing";
-import { ThemeProvider } from "nitroui-kit/theme";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import type { ActionSource } from "nitro-blocks/core";
+import { GlassSurface, Toolbar, toolbarActionPrimitive } from "nitro-blocks/glass-surface";
+import { reduceTransparency } from "nitro-blocks/runtime/native/semantics/service.js";
+import { createTestDriver } from "nitro-blocks/testing";
+import { ThemeProvider } from "nitro-blocks/theme";
 
 it("exposes toolbar actions as buttons sharing one press path, and refuses a disabled one", async () => {
   const registry = createAgentRegistry();

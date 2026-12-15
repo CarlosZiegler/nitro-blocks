@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Text } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { civilTime, TimePicker, timePickerPrimitive, type CivilTime } from "nitroui-kit/time-picker";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { civilTime, TimePicker, timePickerPrimitive, type CivilTime } from "nitro-blocks/time-picker";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoSection } from "../shell/DemoSection";

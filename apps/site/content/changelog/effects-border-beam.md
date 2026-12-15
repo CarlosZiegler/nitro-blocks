@@ -7,7 +7,7 @@ summary: "A beam of light travels around the edge of a card or input while work 
 ---
 
 ```tsx
-import { BorderBeam } from "nitroui-kit/border-beam";
+import { BorderBeam } from "nitro-blocks/border-beam";
 
 <BorderBeam.Root active size="md" />;
 ```

@@ -2,7 +2,7 @@
 
 Build and sign a NitroUI over-the-air manifest. This package is the publishing half of contract v1. The app verifies the same bytes with the public key that was compiled into it. The private seed never goes in the manifest, the logs, or `nitro-ship.json`.
 
-The client package owns `packages/nitro-ota/spec/manifest-v1.md`. The bytes produced here follow that contract:
+The client package owns `packages/nitro-blocks-ota/spec/manifest-v1.md`. The bytes produced here follow that contract:
 
 - The manifest is UTF-8 JSON in a fixed field order, with no extra whitespace. Those bytes are what gets signed.
 - The envelope is `{"manifest":"<base64url>","keyId":"<id>","alg":"ed25519","sig":"<base64url>"}`. A verifier decodes `manifest`, checks `sig` over those exact bytes, and only then parses JSON.
@@ -28,7 +28,7 @@ The public key is what you pin in the app and in the update server's `TRUSTED_PU
 
 ## Publish
 
-`nitro-ship update` in the `nitro-ship` package is the command that builds the manifest, signs it with this package, and uploads it. The server in `packages/nitro-ota-server` stores the blob and the envelope. Admin calls use `Authorization: Bearer $NITRO_OTA_ADMIN_TOKEN`. There is no direct R2 write from the CLI.
+`nitro-ship update` in the `nitro-blocks-ship` package is the command that builds the manifest, signs it with this package, and uploads it. The server in `packages/nitro-ota-server` stores the blob and the envelope. Admin calls use `Authorization: Bearer $NITRO_OTA_ADMIN_TOKEN`. There is no direct R2 write from the CLI.
 
 A publish reads the channel, signs sequence + 1, uploads `PUT /v1/admin/blobs/<sha256>`, uploads `PUT /v1/admin/envelopes/<appId>/<platform>/<updateId>`, then `POST /v1/admin/channels/<appId>/<platform>/<channel>/promote` with `If-Match`. A lost race is retried once with a new update id.
 

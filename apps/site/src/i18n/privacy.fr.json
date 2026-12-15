@@ -1,14 +1,14 @@
 {
   "title": "Politique de confidentialité",
-  "description": "Comment l’app d’exemple de NitroUI Kit et le site nitroui.zietec.dev traitent les données personnelles.",
+  "description": "Comment l’app d’exemple de Nitro Blocks et le site nitroblocks.dev traitent les données personnelles.",
   "updated": "Dernière mise à jour : 2 décembre 2026",
-  "summary": "L’app d’exemple de NitroUI Kit ne collecte aucune donnée personnelle et n’envoie rien de votre appareil vers nous. Si vous la testez via TestFlight, Apple partage avec nous les informations de test décrites ci-dessous. Ce site ne dépose aucun cookie et n’utilise ni mesure d’audience ni suivi.",
+  "summary": "L’app d’exemple de Nitro Blocks ne collecte aucune donnée personnelle et n’envoie rien de votre appareil vers nous. Si vous la testez via TestFlight, Apple partage avec nous les informations de test décrites ci-dessous. Ce site ne dépose aucun cookie et n’utilise ni mesure d’audience ni suivi.",
   "sections": [
     {
       "id": "responsible",
       "title": "Responsable",
       "body": [
-        "ZIETEC, exploitée par Carlos Ziegler, est responsable de l’app d’exemple de NitroUI Kit et de ce site. Contact : [info@zietec.io](mailto:info@zietec.io)."
+        "ZIETEC, exploitée par Carlos Ziegler, est responsable de l’app d’exemple de Nitro Blocks et de ce site. Contact : [info@zietec.io](mailto:info@zietec.io)."
       ],
       "items": [],
       "after": []
@@ -17,7 +17,7 @@
       "id": "scope",
       "title": "Champ d’application",
       "body": [
-        "L’app d’exemple de NitroUI Kit pour iOS (bundle ID `dev.zietec.nitroui.example`), y compris les versions distribuées via TestFlight, et le site nitroui.zietec.dev."
+        "L’app d’exemple de Nitro Blocks pour iOS (bundle ID `dev.zietec.nitroui.example`), y compris les versions distribuées via TestFlight, et le site nitroblocks.dev."
       ],
       "items": [],
       "after": []
@@ -26,7 +26,7 @@
       "id": "app",
       "title": "L’app d’exemple",
       "body": [
-        "L’app présente les composants de NitroUI Kit. Ses écrans bancaires Fernway affichent des données d’exemple fixes intégrées à l’app : tous les comptes, cartes, soldes et transactions sont fictifs. Il n’y a ni connexion, ni compte utilisateur, ni argent réel."
+        "L’app présente les composants de Nitro Blocks. Ses écrans bancaires Fernway affichent des données d’exemple fixes intégrées à l’app : tous les comptes, cartes, soldes et transactions sont fictifs. Il n’y a ni connexion, ni compte utilisateur, ni argent réel."
       ],
       "items": [],
       "after": []

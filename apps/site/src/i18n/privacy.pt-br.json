@@ -1,14 +1,14 @@
 {
   "title": "Política de privacidade",
-  "description": "Como o app de exemplo do NitroUI Kit e o site nitroui.zietec.dev tratam dados pessoais.",
+  "description": "Como o app de exemplo do Nitro Blocks e o site nitroblocks.dev tratam dados pessoais.",
   "updated": "Última atualização: 2 de dezembro de 2026",
-  "summary": "O app de exemplo do NitroUI Kit não coleta dados pessoais e não envia nada do seu aparelho para nós. Se você testar o app pelo TestFlight, a Apple compartilha conosco as informações de teste descritas abaixo. Este site não usa cookies, análises de uso nem rastreamento.",
+  "summary": "O app de exemplo do Nitro Blocks não coleta dados pessoais e não envia nada do seu aparelho para nós. Se você testar o app pelo TestFlight, a Apple compartilha conosco as informações de teste descritas abaixo. Este site não usa cookies, análises de uso nem rastreamento.",
   "sections": [
     {
       "id": "responsible",
       "title": "Quem é o responsável",
       "body": [
-        "A ZIETEC, operada por Carlos Ziegler, é responsável pelo app de exemplo do NitroUI Kit e por este site. Contato: [info@zietec.io](mailto:info@zietec.io)."
+        "A ZIETEC, operada por Carlos Ziegler, é responsável pelo app de exemplo do Nitro Blocks e por este site. Contato: [info@zietec.io](mailto:info@zietec.io)."
       ],
       "items": [],
       "after": []
@@ -17,7 +17,7 @@
       "id": "scope",
       "title": "O que esta política abrange",
       "body": [
-        "O app de exemplo do NitroUI Kit para iOS (bundle ID `dev.zietec.nitroui.example`), incluindo as versões distribuídas pelo TestFlight, e o site nitroui.zietec.dev."
+        "O app de exemplo do Nitro Blocks para iOS (bundle ID `dev.zietec.nitroui.example`), incluindo as versões distribuídas pelo TestFlight, e o site nitroblocks.dev."
       ],
       "items": [],
       "after": []
@@ -26,7 +26,7 @@
       "id": "app",
       "title": "O app de exemplo",
       "body": [
-        "O app demonstra os componentes do NitroUI Kit. As telas bancárias do Fernway mostram dados de exemplo fixos que já vêm dentro do app: todas as contas, cartões, saldos e transações são fictícios. Não há login, conta de usuário nem dinheiro de verdade."
+        "O app demonstra os componentes do Nitro Blocks. As telas bancárias do Fernway mostram dados de exemplo fixos que já vêm dentro do app: todas as contas, cartões, saldos e transações são fictícios. Não há login, conta de usuário nem dinheiro de verdade."
       ],
       "items": [],
       "after": []

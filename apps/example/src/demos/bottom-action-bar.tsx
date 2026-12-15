@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import { ScrollView, ScrollViewContent, Text, View } from "nitro-ui-renderer";
-import { BottomActionBar } from "nitroui-kit/bottom-action-bar";
-import { Semantics } from "nitroui-kit/semantics";
-import { Button } from "nitroui-kit/button";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { BottomActionBar } from "nitro-blocks/bottom-action-bar";
+import { Semantics } from "nitro-blocks/semantics";
+import { Button } from "nitro-blocks/button";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoSection } from "../shell/DemoSection";

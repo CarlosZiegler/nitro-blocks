@@ -1,0 +1,4 @@
+{
+  "extends": "../nitro-blocks/tsconfig.json",
+  "include": ["src"]
+}

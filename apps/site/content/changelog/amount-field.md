@@ -7,7 +7,7 @@ summary: "Currency entry in integer minor units with quick amounts and limit fee
 ---
 
 ```tsx
-import { AmountField } from "nitroui-kit/amount-field";
+import { AmountField } from "nitro-blocks/amount-field";
 
 <AmountField.Root label="Transfer amount" currency="USD" limit={25000} quickAmounts={[2500, 5000]} />
 ```

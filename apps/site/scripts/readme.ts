@@ -5,7 +5,7 @@
  */
 export type ReadmeHeading = { depth: number; slug: string; text: string };
 
-const componentsPath = "/packages/nitroui-kit/src/components/";
+const componentsPath = "/packages/nitro-blocks/src/components/";
 
 /** A README is a placeholder when it is missing, empty or holds nothing beyond a title. */
 export function isPlaceholder(body: string | undefined): boolean {
@@ -21,7 +21,7 @@ export function rewriteHref(href: string, slug: string, knownSlugs: ReadonlySet<
   if (/^([a-z][a-z0-9+.-]*:|#|\/\/)/i.test(href) || href.startsWith("/")) return href;
   const resolved = new URL(href, `https://repo.invalid${componentsPath}${slug}/`);
   const match = resolved.pathname.match(
-    /^\/packages\/nitroui-kit\/src\/components\/([^/]+)\/?(README\.md)?$/,
+    /^\/packages\/nitro-blocks\/src\/components\/([^/]+)\/?(README\.md)?$/,
   );
   if (match?.[1] && knownSlugs.has(match[1]))
     return `/docs/components/${match[1]}/${resolved.hash}`;

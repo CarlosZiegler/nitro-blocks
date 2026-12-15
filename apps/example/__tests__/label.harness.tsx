@@ -1,9 +1,9 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { Platform } from "nitro-ui-core";
-import { AgentProvider } from "nitroui-kit/agent";
-import { Input, inputPrimitive } from "nitroui-kit/input";
-import { Label } from "nitroui-kit/label";
-import { EditorProbe } from "../../../packages/nitroui-kit/src/native/editing/EditorProbe.nitro";
+import { AgentProvider } from "nitro-blocks/agent";
+import { Input, inputPrimitive } from "nitro-blocks/input";
+import { Label } from "nitro-blocks/label";
+import { EditorProbe } from "../../../packages/nitro-blocks/src/native/editing/EditorProbe.nitro";
 import { mountFormsRegistry } from "./forms-support";
 
 // Android scales editor text through the system font scale, so only iOS can set a per-editor size category.

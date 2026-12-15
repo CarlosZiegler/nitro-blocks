@@ -7,7 +7,7 @@ summary: "Two currency amounts with a reversible quote and localized rate."
 ---
 
 ```tsx
-import { ExchangePair } from "nitroui-kit/exchange-pair";
+import { ExchangePair } from "nitro-blocks/exchange-pair";
 
 <ExchangePair.Root from={{ currency: "USD", minorUnits: 20000 }}
   to={{ currency: "EUR", minorUnits: 17240 }} fromLabel="From" toLabel="To"

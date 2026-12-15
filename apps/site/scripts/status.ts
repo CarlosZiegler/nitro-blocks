@@ -11,16 +11,16 @@ import { isPlaceholder } from "./readme";
 
 const repoRoot =
   [join(process.cwd(), "../.."), process.cwd()].find((dir) =>
-    existsSync(join(dir, "packages/nitroui-kit/src/catalog.ts")),
+    existsSync(join(dir, "packages/nitro-blocks/src/catalog.ts")),
   ) ?? join(process.cwd(), "../..");
 
-const sdkSrcDir = join(repoRoot, "packages/nitroui-kit/src");
+const sdkSrcDir = join(repoRoot, "packages/nitro-blocks/src");
 const componentsDir = join(sdkSrcDir, "components");
-const unitTestsDir = join(repoRoot, "packages/nitroui-kit/test");
+const unitTestsDir = join(repoRoot, "packages/nitro-blocks/test");
 const demosDir = join(repoRoot, "apps/example/src/demos");
 const harnessTestsDir = join(repoRoot, "apps/example/__tests__");
-const iosDir = join(repoRoot, "packages/nitroui-kit/ios");
-const androidDir = join(repoRoot, "packages/nitroui-kit/android");
+const iosDir = join(repoRoot, "packages/nitro-blocks/ios");
+const androidDir = join(repoRoot, "packages/nitro-blocks/android");
 
 export type FamilyStatus = {
   slug: string;

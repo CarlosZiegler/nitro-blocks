@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Autocomplete, autocompletePrimitive, type AutocompleteItem } from "nitroui-kit/autocomplete";
+import { Autocomplete, autocompletePrimitive, type AutocompleteItem } from "nitro-blocks/autocomplete";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoRow, DemoSection } from "../shell/DemoSection";

@@ -1,11 +1,11 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { View } from "nitro-ui-renderer";
-import type { NativeRadioGroup } from "../../../packages/nitroui-kit/src/native/selection/NativeRadioGroup.nitro";
-import { CheckboxHost } from "../../../packages/nitroui-kit/src/native/selection/checkbox-host";
-import { RadioGroupHost } from "../../../packages/nitroui-kit/src/native/selection/radio-group-host";
-import { SegmentedControlHost } from "../../../packages/nitroui-kit/src/native/selection/segmented-control-host";
-import { SliderHost } from "../../../packages/nitroui-kit/src/native/selection/slider-host";
-import { SwitchHost } from "../../../packages/nitroui-kit/src/native/selection/switch-host";
+import type { NativeRadioGroup } from "../../../packages/nitro-blocks/src/native/selection/NativeRadioGroup.nitro";
+import { CheckboxHost } from "../../../packages/nitro-blocks/src/native/selection/checkbox-host";
+import { RadioGroupHost } from "../../../packages/nitro-blocks/src/native/selection/radio-group-host";
+import { SegmentedControlHost } from "../../../packages/nitro-blocks/src/native/selection/segmented-control-host";
+import { SliderHost } from "../../../packages/nitro-blocks/src/native/selection/slider-host";
+import { SwitchHost } from "../../../packages/nitro-blocks/src/native/selection/switch-host";
 
 const ignore = () => {};
 const ink = 0x171717ff;

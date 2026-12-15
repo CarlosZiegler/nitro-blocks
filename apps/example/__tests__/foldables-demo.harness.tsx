@@ -1,11 +1,11 @@
 import { createRef, type ComponentRef } from "react";
 import { ExampleSupport } from "app-examplesupport";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { resetMockWindowLayout, setMockWindowLayout } from "nitro-foldable/testing";
+import { resetMockWindowLayout, setMockWindowLayout } from "nitro-blocks-foldable/testing";
 import { NavigationContainer } from "nitro-ui-navigation";
-import { AgentProvider } from "nitroui-kit/agent";
-import { createTestRegistry } from "nitroui-kit/testing";
-import { ThemeProvider } from "nitroui-kit/theme";
+import { AgentProvider } from "nitro-blocks/agent";
+import { createTestRegistry } from "nitro-blocks/testing";
+import { ThemeProvider } from "nitro-blocks/theme";
 import FoldablesDemo from "../src/demos/foldables";
 
 it("keeps all Foldables tabs usable on a phone without a hinge", async () => {

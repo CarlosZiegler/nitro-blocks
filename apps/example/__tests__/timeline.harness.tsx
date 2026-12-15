@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { expect, it, render } from "nitro-ui-harness";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import type { ActionSource } from "nitroui-kit/core";
-import { Timeline, timelinePrimitive, type TimelineItem } from "nitroui-kit/timeline";
-import { createTestDriver } from "nitroui-kit/testing";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import type { ActionSource } from "nitro-blocks/core";
+import { Timeline, timelinePrimitive, type TimelineItem } from "nitro-blocks/timeline";
+import { createTestDriver } from "nitro-blocks/testing";
 
 const items: TimelineItem[] = [
   { id: "placed", title: "Placed", time: "9:02 am", status: "done" },

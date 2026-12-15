@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Checkbox, checkboxPrimitive } from "nitroui-kit/checkbox";
-import { ControlField, controlFieldPrimitive } from "nitroui-kit/control-field";
-import { Switch, switchPrimitive } from "nitroui-kit/switch";
+import { Checkbox, checkboxPrimitive } from "nitro-blocks/checkbox";
+import { ControlField, controlFieldPrimitive } from "nitro-blocks/control-field";
+import { Switch, switchPrimitive } from "nitro-blocks/switch";
 import { defineStrings, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoSection } from "../shell/DemoSection";

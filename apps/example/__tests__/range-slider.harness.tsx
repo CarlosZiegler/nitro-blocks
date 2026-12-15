@@ -2,17 +2,17 @@ import { Platform } from "nitro-ui-core";
 import { ExampleSupport } from "app-examplesupport";
 import { useState } from "react";
 import { processColor, registerView } from "nitro-ui-renderer";
-import { createTheme, ThemeProvider } from "nitroui-kit/theme";
-import { NativeRangeSlider } from "../../../packages/nitroui-kit/src/native/selection/NativeRangeSlider.nitro";
+import { createTheme, ThemeProvider } from "nitro-blocks/theme";
+import { NativeRangeSlider } from "../../../packages/nitro-blocks/src/native/selection/NativeRangeSlider.nitro";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import type { ActionSource } from "nitroui-kit/core";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import type { ActionSource } from "nitro-blocks/core";
 import {
   RangeSlider,
   rangeSliderPrimitive,
   type RangeValue,
-} from "nitroui-kit/range-slider";
-import { createTestDriver } from "nitroui-kit/testing";
+} from "nitro-blocks/range-slider";
+import { createTestDriver } from "nitro-blocks/testing";
 
 it("mounts NativeRangeSlider with histogram, open-ended 1400+ max, and commits once per drag", async () => {
   const hosts: NativeRangeSlider[] = [];

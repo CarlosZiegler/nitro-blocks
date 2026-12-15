@@ -1,6 +1,6 @@
 import { Children, isValidElement, type ReactNode } from "react";
 import { ScrollView, ScrollViewContent, View, useSafeAreaInsets } from "nitro-ui-renderer";
-import { useTheme } from "nitroui-kit/theme";
+import { useTheme } from "nitro-blocks/theme";
 import { launch } from "../launch";
 import { sweepSection } from "../tour/interactions";
 import { CONTROL_BAR_CLEARANCE } from "./ControlBar";

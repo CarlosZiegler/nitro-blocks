@@ -1,0 +1,30 @@
+{
+  "name": "nitro-blocks-observe",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CarlosZiegler/nitro-ui-sdk.git",
+    "directory": "packages/nitro-blocks-observe"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "imports": {
+    "#nitro/*": "./nitrogen/generated/shared/javascript/*.cjs"
+  },
+  "dependencies": {
+    "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8"
+  },
+  "devDependencies": {
+    "nitro-blocks-cloud-contract": "link:../nitro-blocks-cloud-contract"
+  },
+  "scripts": {
+    "test": "bun test test/errors.test.ts && sh test/native.sh",
+    "test:js": "bun test test/errors.test.ts",
+    "test:swift": "sh test/swift.sh",
+    "test:kotlin": "sh test/kotlin.sh"
+  }
+}

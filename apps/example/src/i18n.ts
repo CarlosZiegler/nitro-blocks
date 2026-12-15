@@ -48,7 +48,7 @@ export function formatPlural(forms: PluralForms, count: number): string {
 }
 
 /*
- * The update prompt and its demo follow the device language, like the `nitro-ota-ui` label examples
+ * The update prompt and its demo follow the device language, like the `nitro-blocks-ota-ui` label examples
  * they extend, so their catalogs carry every `DeviceLocale`.
  */
 

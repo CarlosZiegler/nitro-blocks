@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { Platform } from "nitro-ui-core";
 import { View } from "nitro-ui-renderer";
-import { useWindowLayout } from "nitro-foldable";
+import { useWindowLayout } from "nitro-blocks-foldable";
 import {
   OtaUpdateBanner,
   OtaUpdateInfo,
@@ -10,10 +10,10 @@ import {
   applyUpdateNow,
   useOtaUpdate,
   type OtaUpdateLabels,
-} from "nitro-ota-ui";
-import { otaUpdateLabelExamples } from "nitro-ota-ui/labels";
-import { ListSection } from "nitroui-kit/list-row";
-import { useTheme } from "nitroui-kit/theme";
+} from "nitro-blocks-ota-ui";
+import { otaUpdateLabelExamples } from "nitro-blocks-ota-ui/labels";
+import { ListSection } from "nitro-blocks/list-row";
+import { useTheme } from "nitro-blocks/theme";
 import { ota } from "./ota";
 import { deviceLocale } from "./device-locale";
 import { appUpdatesTitles } from "./i18n";

@@ -48,5 +48,5 @@ platform's loopback alias. They write `testOnlyLoopback: true` and
   and `NITRO_OBSERVE_ANDROID_TEST_KEY=nik_…`. Plain HTTP also needs a cleartext
   network policy such as the OTA proof's manifest overlay.
 
-See the [package README](../../../packages/nitro-observe/README.md) for the
+See the [package README](../../../packages/nitro-blocks-observe/README.md) for the
 event model, queue and upload rules.

@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { registerView } from "nitro-ui-renderer";
-import { AmountField, formatMoney } from "nitroui-kit/amount-field";
-import { NativeFintechKey } from "../../../packages/nitroui-kit/src/native/fintech/NativeFintechKey.nitro";
-import { NativeMoneyDisplay } from "../../../packages/nitroui-kit/src/native/fintech/NativeMoneyDisplay.nitro";
+import { AmountField, formatMoney } from "nitro-blocks/amount-field";
+import { NativeFintechKey } from "../../../packages/nitro-blocks/src/native/fintech/NativeFintechKey.nitro";
+import { NativeMoneyDisplay } from "../../../packages/nitro-blocks/src/native/fintech/NativeMoneyDisplay.nitro";
 
 it("routes native keypad events through controlled amount edits with localized semantics", async () => {
   const keys: NativeFintechKey[] = [];

@@ -10,10 +10,10 @@ import { join, relative } from "node:path";
 import {
   androidGlyphName,
   androidGlyphNames,
-} from "../../../packages/nitroui-kit/src/native/icon/android-glyphs";
+} from "../../../packages/nitro-blocks/src/native/icon/android-glyphs";
 
 const root = join(import.meta.dirname, "../../..");
-const iconDir = join(root, "packages/nitroui-kit/src/native/icon");
+const iconDir = join(root, "packages/nitro-blocks/src/native/icon");
 
 export type GalleryGlyph = {
   /** The kit's Android glyph, also the SVG file name. */
@@ -78,10 +78,10 @@ function inlineSvg(file: string) {
 /** SF Symbols named in the kit's docs and the example app that have no Android glyph. */
 function iosOnlySymbols(glyphSymbols: Set<string>): IosOnlySymbol[] {
   const files = [
-    ...readdirSync(join(root, "packages/nitroui-kit/src/components"), { recursive: true })
+    ...readdirSync(join(root, "packages/nitro-blocks/src/components"), { recursive: true })
       .map(String)
       .filter((f) => f.endsWith("README.md"))
-      .map((f) => join(root, "packages/nitroui-kit/src/components", f)),
+      .map((f) => join(root, "packages/nitro-blocks/src/components", f)),
     ...readdirSync(join(root, "apps/site/content/docs"))
       .filter((f) => f.endsWith(".mdx"))
       .map((f) => join(root, "apps/site/content/docs", f)),

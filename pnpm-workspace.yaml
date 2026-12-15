@@ -10,7 +10,16 @@ packages:
 # NitroUI packages are exempt: the owner tracks NitroUI releases as soon as they ship.
 minimumReleaseAge: 2880
 minimumReleaseAgeExclude:
-  - nitro-*
+  - nitro-core
+  - nitro-links
+  - nitro-ui-core
+  - nitro-ui-glass
+  - nitro-ui-renderer
+  - nitro-ui-runtime
+  - nitro-ui-bundler
+  - nitro-ui-cli
+  - nitro-ui-navigation
+  - nitro-ui-harness
   - nitrogen
   - create-nitro-ui
 

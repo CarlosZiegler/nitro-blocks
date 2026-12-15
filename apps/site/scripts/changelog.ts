@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { fromMarkdown } from "mdast-util-from-markdown";
 import { toString } from "mdast-util-to-string";
 import { parse } from "yaml";
-import { parseCliArgs } from "../../../packages/nitro-ship/src/core/args";
+import { parseCliArgs } from "../../../packages/nitro-blocks-ship/src/core/args";
 import { changelogMetaMarkup } from "../src/components/ChangelogMeta";
 import { findFamily } from "../src/data/catalog";
 import {
@@ -232,9 +232,9 @@ export function localizeChangelog(
       [
         '<?xml version="1.0" encoding="UTF-8"?>',
         `<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${languageTag(lang)}">`,
-        `<title>NitroUI Kit · ${xml(title)}</title><subtitle>${xml(description)}</subtitle>`,
+        `<title>Nitro Blocks · ${xml(title)}</title><subtitle>${xml(description)}</subtitle>`,
         `<id>${xml(href)}</id><link rel="alternate" type="text/html" href="${xml(href)}"/><link rel="self" type="application/atom+xml" href="${xml(feedUrl)}"/>`,
-        `<updated>${new Date(entries[0].date).toISOString()}</updated><author><name>NitroUI Kit</name></author>`,
+        `<updated>${new Date(entries[0].date).toISOString()}</updated><author><name>Nitro Blocks</name></author>`,
         ...feedEntries,
         "</feed>",
       ].join("\n") + "\n",

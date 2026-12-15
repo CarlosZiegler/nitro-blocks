@@ -1,7 +1,7 @@
 #!/bin/sh
-# Crash proof on the Android emulator: example app → nitro-observe → local Nitro Cloud → dashboard.
+# Crash proof on the Android emulator: example app → nitro-blocks-observe → local Nitro Cloud → dashboard.
 #
-# Builds an arm64 Release APK with source maps and nitro-observe pointed at a throwaway local Nitro
+# Builds an arm64 Release APK with source maps and nitro-blocks-observe pointed at a throwaway local Nitro
 # Cloud, uploads the bundle's map, and forces crashes through the example's crash lab
 # (`--es exampleCrash …`): an uncaught JVM exception, a native SIGSEGV (ApplicationExitInfo
 # tombstone), a React render failure (js_fatal) and a launch failure. Checks that each crash is

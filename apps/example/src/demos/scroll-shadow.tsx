@@ -1,7 +1,7 @@
 import { Text, View } from "nitro-ui-renderer";
-import { ScrollShadow, type ScrollShadowStyles, type ScrollShadowVisibility } from "nitroui-kit/scroll-shadow";
-import { Surface } from "nitroui-kit/surface";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { ScrollShadow, type ScrollShadowStyles, type ScrollShadowVisibility } from "nitro-blocks/scroll-shadow";
+import { Surface } from "nitro-blocks/surface";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoSection } from "../shell/DemoSection";
 import { defineStrings, format, useStrings } from "../i18n";

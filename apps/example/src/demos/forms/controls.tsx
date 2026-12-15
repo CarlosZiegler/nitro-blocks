@@ -1,6 +1,6 @@
 import { Text, View } from "nitro-ui-renderer";
-import { Semantics } from "nitroui-kit/semantics";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Semantics } from "nitro-blocks/semantics";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 
 export function FormAction({ label, onPress }: { label: string; onPress(): void }) {
   const { tokens } = useTheme();

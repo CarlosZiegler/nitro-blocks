@@ -1,15 +1,15 @@
 import { useState } from "react";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { ScrollView, ScrollViewContent, Text } from "nitro-ui-renderer";
-import { Accordion } from "nitroui-kit/accordion";
-import { Button } from "nitroui-kit/button";
-import { Card } from "nitroui-kit/card";
-import { Chip } from "nitroui-kit/chip";
-import type { ActionSource } from "nitroui-kit/core";
-import { ListGroup, ListRow } from "nitroui-kit/list-row";
-import { Semantics, type SemanticsProps } from "nitroui-kit/semantics";
-import { defaultTokens, ThemeProvider } from "nitroui-kit/theme";
-import { PressTrackerProbe } from "../../../packages/nitroui-kit/src/native/actions/PressTrackerProbe.nitro";
+import { Accordion } from "nitro-blocks/accordion";
+import { Button } from "nitro-blocks/button";
+import { Card } from "nitro-blocks/card";
+import { Chip } from "nitro-blocks/chip";
+import type { ActionSource } from "nitro-blocks/core";
+import { ListGroup, ListRow } from "nitro-blocks/list-row";
+import { Semantics, type SemanticsProps } from "nitro-blocks/semantics";
+import { defaultTokens, ThemeProvider } from "nitro-blocks/theme";
+import { PressTrackerProbe } from "../../../packages/nitro-blocks/src/native/actions/PressTrackerProbe.nitro";
 
 // A finger lands on a row's title or icon, not on its padding. Before the press tracker, those
 // touches went to the passive child view and the row never opened.

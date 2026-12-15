@@ -12,7 +12,7 @@ Create one registry for the app (or one per screen, as the example app does), pr
 
 ```tsx
 import { useLayoutEffect, useState, type ReactNode } from "react";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
 
 export function AgentScreen({ route, focused, children }: { route: string; focused: boolean; children: ReactNode }) {
   const [registry] = useState(createAgentRegistry);
@@ -36,7 +36,7 @@ Only controls on the foreground route get refs. When the route leaves the foregr
 `registry.snapshot()` lists every control on the foreground route:
 
 ```ts
-import type { AgentRegistry } from "nitroui-kit/agent";
+import type { AgentRegistry } from "nitro-blocks/agent";
 
 export function inspectScreen(registry: AgentRegistry) {
   registry.snapshot();
@@ -65,7 +65,7 @@ export function inspectScreen(registry: AgentRegistry) {
 `registry.query({ within, role, name, text })` filters the snapshot. `name` and `text` match case-insensitively and also match option names. A text query also searches option keys and the control name. `within` matches a route or any enclosing scope.
 
 ```ts
-import type { AgentRegistry } from "nitroui-kit/agent";
+import type { AgentRegistry } from "nitro-blocks/agent";
 
 export function findControls(registry: AgentRegistry) {
   registry.query({ role: "button", name: "forget" });
@@ -79,7 +79,7 @@ export function findControls(registry: AgentRegistry) {
 `registry.act({ steps })` runs steps in order and stops at the first one that is not accepted. It returns one result per step it ran. Always pass refs returned by `snapshot()` or `query()` rather than hard-coding generated ref strings:
 
 ```ts
-import type { AgentRegistry } from "nitroui-kit/agent";
+import type { AgentRegistry } from "nitro-blocks/agent";
 
 export async function runSteps(registry: AgentRegistry) {
   const [wifi] = registry.query({ role: "switch", name: "wi-fi" });
@@ -119,9 +119,9 @@ Arguments are validated at runtime by each action's guard (`action(accepts, run)
 `AgentScope` groups controls so an agent can query `within` them, and marks whole regions as secret or hidden from agents.
 
 ```tsx
-import { AgentScope } from "nitroui-kit/agent";
-import { Button } from "nitroui-kit/button";
-import { TextField } from "nitroui-kit/text-field";
+import { AgentScope } from "nitro-blocks/agent";
+import { Button } from "nitro-blocks/button";
+import { TextField } from "nitro-blocks/text-field";
 
 <AgentScope id="billing">
   <AgentScope id="card" secret>
@@ -148,7 +148,7 @@ Mark the final delete, pay or send action with a localized `confirm`. When an ag
 </Callout>
 
 ```tsx
-import { Button } from "nitroui-kit/button";
+import { Button } from "nitro-blocks/button";
 
 export function DeleteAccountButton({ deleteAccount }: { deleteAccount(): void }) {
   return (
@@ -172,7 +172,7 @@ Sheets, dialogs and other presentations cover the screen behind them. Wrap their
 Custom controls register with `useAgentControl`. Describe the control and its actions; read the latest props inside `run`, which the registry calls with the `"agent"` source.
 
 ```tsx
-import { action, noArgs, useAgentControl } from "nitroui-kit/agent";
+import { action, noArgs, useAgentControl } from "nitro-blocks/agent";
 
 function useFavoriteAgent(id: string, favorite: boolean, toggle: (source: "agent") => "accepted" | "refused") {
   useAgentControl(id, {
@@ -189,4 +189,4 @@ The first argument is the control's identity: change it when a reused native cel
 
 ## Testing the contract
 
-`nitroui-kit/testing` gives a registry and a driver for unit tests, with an injectable confirmation. See [Testing](/docs/testing/).
+`nitro-blocks/testing` gives a registry and a driver for unit tests, with an injectable confirmation. See [Testing](/docs/testing/).

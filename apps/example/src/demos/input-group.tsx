@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { FieldError } from "nitroui-kit/field-error";
-import { Icon } from "nitroui-kit/icon";
-import { IconButton } from "nitroui-kit/icon-button";
-import { InputGroup, inputGroupPrimitive } from "nitroui-kit/input-group";
-import { useTheme } from "nitroui-kit/theme";
+import { FieldError } from "nitro-blocks/field-error";
+import { Icon } from "nitro-blocks/icon";
+import { IconButton } from "nitro-blocks/icon-button";
+import { InputGroup, inputGroupPrimitive } from "nitro-blocks/input-group";
+import { useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoRow, DemoSection } from "../shell/DemoSection";

@@ -2,7 +2,7 @@ import { catalog, categories, type CatalogCategory } from "../src/data/catalog";
 import { hasFamilyExports } from "./exports";
 
 export const kits = [
-  { id: "sdk", label: "NitroUI Kit", href: null, description: "Components for the NitroUI renderer, with native hosts and typed controllers." },
+  { id: "sdk", label: "Nitro Blocks", href: null, description: "Components for the NitroUI renderer, with native hosts and typed controllers." },
   { id: "kitA", label: "Kit A", href: null, description: "A cross-platform component system with open-source components and a paid tier." },
   { id: "kitB", label: "gluestack-ui", href: "https://gluestack.io/ui/docs", description: "A utility-first component library for React Native." },
   { id: "kitC", label: "Expo UI", href: "https://docs.expo.dev/versions/latest/sdk/ui/", description: "A library that wraps the two platforms’ native declarative controls." },
@@ -164,6 +164,6 @@ export function comparisonSummary() {
   }));
   return {
     total: rows.length, columns,
-    text: `Compare ${comparedFamilies.length} NitroUI Kit families and ${rows.length - comparedFamilies.length} additional capabilities across four kits.`,
+    text: `Compare ${comparedFamilies.length} Nitro Blocks families and ${rows.length - comparedFamilies.length} additional capabilities across four kits.`,
   };
 }

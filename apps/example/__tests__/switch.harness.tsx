@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { expect, it, render } from "nitro-ui-harness";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import type { ActionSource } from "nitroui-kit/core";
-import { Switch, switchPrimitive, type SwitchValue } from "nitroui-kit/switch";
-import { createTestDriver } from "nitroui-kit/testing";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import type { ActionSource } from "nitro-blocks/core";
+import { Switch, switchPrimitive, type SwitchValue } from "nitro-blocks/switch";
+import { createTestDriver } from "nitro-blocks/testing";
 
 it("reconciles a native Switch when the controlled owner refuses or accepts", async () => {
   const registry = createAgentRegistry();

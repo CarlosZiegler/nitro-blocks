@@ -1,8 +1,8 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { Platform } from "nitro-ui-core";
-import { AgentProvider } from "nitroui-kit/agent";
-import { Input, inputPrimitive } from "nitroui-kit/input";
-import { EditorProbe } from "../../../packages/nitroui-kit/src/native/editing/EditorProbe.nitro";
+import { AgentProvider } from "nitro-blocks/agent";
+import { Input, inputPrimitive } from "nitro-blocks/input";
+import { EditorProbe } from "../../../packages/nitro-blocks/src/native/editing/EditorProbe.nitro";
 import { mountFormsRegistry } from "./forms-support";
 
 // The small input still meets the platform's minimum touch target: 44pt on iOS, 48dp on Android.

@@ -7,8 +7,8 @@ summary: "Grid recycles rows of tiles. ReorderableList and ReorderableGrid give 
 ---
 
 ```tsx
-import { Grid } from "nitroui-kit/grid";
-import { Text } from "nitroui-kit/text";
+import { Grid } from "nitro-blocks/grid";
+import { Text } from "nitro-blocks/text";
 
 <Grid.Root
   label="Swatches"

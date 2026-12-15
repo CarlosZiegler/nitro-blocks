@@ -1,7 +1,7 @@
 #!/bin/sh
-# Release proof on the iOS simulator: example app → nitro-observe → local Nitro Cloud → dashboard.
+# Release proof on the iOS simulator: example app → nitro-blocks-observe → local Nitro Cloud → dashboard.
 #
-# Builds Release A with nitro-observe pointed at a throwaway local Nitro Cloud, reports the build
+# Builds Release A with nitro-blocks-observe pointed at a throwaway local Nitro Cloud, reports the build
 # through nitro-ship's Cloud reporter, publishes B and a failing C with `nitro-ship update`, and
 # checks that the Cloud records the sessions, the OTA funnel (offered → staged → executed →
 # confirmed) and C's launch failure and rollback, attributed to C after the app returns to B.
@@ -130,7 +130,7 @@ umask 077
 printf 'INSTALL_HASH_SALT=%s\nDEV_LOGIN=1\nOTA_ADMIN_TOKEN=%s\n' "$(openssl rand -hex 24)" "$admin_token" > "$dev_vars"
 umask 022
 
-key_fixture="$workspace/packages/nitro-ota/spec/test-vectors/test-key.json"
+key_fixture="$workspace/packages/nitro-blocks-ota/spec/test-vectors/test-key.json"
 install -m 600 "$key_fixture" "$proof/test-key.json"
 public_keys="$(jq -c '{(.keyId): .publicKeyBase64url}' "$key_fixture")"
 (
@@ -209,10 +209,10 @@ from pathlib import Path
 import sys
 path = Path(sys.argv[1])
 source = path.read_text()
-original = 'title: "NitroUI Kit"'
+original = 'title: "Nitro Blocks"'
 if source.count(original) != 1:
     raise SystemExit("Expected the example catalog title once")
-path.write_text(source.replace(original, 'title: "NitroUI Kit OTA B"'))
+path.write_text(source.replace(original, 'title: "Nitro Blocks OTA B"'))
 PY
 id_b="$(publish B)"
 wait_for "update B reported by nitro-ship" "SELECT source || ':' || sequence FROM updates WHERE id = '$id_b'" "ship:1"

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Text } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { Card, cardPrimitive, type CardSize, type CardVariant } from "nitroui-kit/card";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { Card, cardPrimitive, type CardSize, type CardVariant } from "nitro-blocks/card";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { DemoPage } from "../shell/DemoPage";
 import { usePressEcho } from "../shell/PressEcho";
 import { DemoRow, DemoSection } from "../shell/DemoSection";

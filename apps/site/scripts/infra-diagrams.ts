@@ -224,7 +224,7 @@ const figures: Record<string, Figure> = {
   ota: {
     title: "Self-hosted OTA infrastructure",
     description:
-      "nitro-ship signs each release on the publisher’s Mac, one Worker and one R2 bucket in your Cloudflare account deliver it, and nitro-ota on the device verifies the signature before it stages the bytecode.",
+      "nitro-ship signs each release on the publisher’s Mac, one Worker and one R2 bucket in your Cloudflare account deliver it, and nitro-blocks-ota on the device verifies the signature before it stages the bytecode.",
     caption:
       "The update server runs in your own Cloudflare account: one Worker and one R2 bucket. The signature, not the server, decides what a device accepts.",
     outline: [
@@ -233,7 +233,7 @@ const figures: Record<string, Figure> = {
       "At promotion the Worker verifies the signature against `TRUSTED_PUBLIC_KEYS` and writes the channel with a conditional (if-match) write.",
       "One R2 bucket stores the bytecode by SHA-256, the signed envelopes and the channel history.",
       "The device asks the Worker over HTTPS with the app ID, platform, channel, runtime fingerprint and install ID. The Worker picks the newest release whose rollout includes the install’s bucket from 0 to 99.",
-      "`nitro-ota` verifies the envelope with the public keys pinned in the store binary and checks the SHA-256 of the bytecode before it stages the update.",
+      "`nitro-blocks-ota` verifies the envelope with the public keys pinned in the store binary and checks the SHA-256 of the bytecode before it stages the update.",
       "Bytes altered in the Worker or R2 fail that check and are rejected. If an update fails to launch, the app falls back to the last healthy or the embedded bundle.",
       "The signature covers the manifest: app, platform, channel, fingerprint, sequence, expiry and the bytecode’s SHA-256 and size. The rollout percentage and which signed releases are offered live in the channel state, outside the signature.",
     ],
@@ -274,7 +274,7 @@ const figures: Record<string, Figure> = {
         "`GET /v1/blobs/<sha256>`",
       ]);
       node("Store binary", C2, 412, 128, 88, "store", "APP", ["Pinned keys", "Embedded bundle"]);
-      node("`nitro-ota`", C3, 412, 160, 88, "focal", "SDK", [
+      node("`nitro-blocks-ota`", C3, 412, 160, 88, "focal", "SDK", [
         "Checks over HTTPS",
         "`fingerprint, install`",
         "Verifies, then stages",
@@ -302,13 +302,13 @@ const figures: Record<string, Figure> = {
   "nitro-cloud": {
     title: "Nitro Cloud infrastructure",
     description:
-      "nitro-ship reports and source maps and nitro-observe launch and crash events reach one Nitro Cloud Worker in your Cloudflare account, which symbolicates JavaScript frames when the matching source map was uploaded and stores records in D1 and source maps, plus opt-in artifacts, in a private R2 bucket.",
+      "nitro-ship reports and source maps and nitro-blocks-observe launch and crash events reach one Nitro Cloud Worker in your Cloudflare account, which symbolicates JavaScript frames when the matching source map was uploaded and stores records in D1 and source maps, plus opt-in artifacts, in a private R2 bucket.",
     caption:
       "Nitro Cloud runs in your own Cloudflare account: one Worker, one D1 database and one private R2 bucket. Apps keep talking to the update server directly.",
     outline: [
       "`nitro-ship` sends build, submission and update reports with the project API token. Reports that cannot be delivered wait in `.nitro-ship/cloud-outbox` for the next run.",
       "When Cloud reporting is on, `nitro-ship` also tries to upload a source map for each build and OTA update, which the Worker stores in the private R2 bucket. A map the bundler did not keep, an invalid or oversized map, or one the Cloud refuses is skipped with a warning, and one that cannot reach the Cloud waits in the outbox for the next run, so a crash can arrive without a map.",
-      "`nitro-observe` sends launch, update and crash events from the native host with the app’s public ingest key, from a local queue of at most 1 MiB.",
+      "`nitro-blocks-observe` sends launch, update and crash events from the native host with the app’s public ingest key, from a local queue of at most 1 MiB.",
       "iOS reads `MetricKit` on the next launch, Android reads `ApplicationExitInfo` and a chained uncaught-exception handler, and a JavaScript handler installed before `registerApp` captures uncaught and `captureError` throws.",
       "Your team opens the dashboard in a browser and signs in with GitHub. `ADMIN_GITHUB_IDS` lists the numeric IDs of the administrators.",
       "One Worker serves the TanStack Start dashboard and the API. Ingest checks the ingest key for each app and platform and applies four rate limiters.",
@@ -340,7 +340,7 @@ const figures: Record<string, Figure> = {
         "Reports and source maps",
         "Outbox for retries",
       ]);
-      node("`nitro-observe`", C2, 40, 160, 76, "backend", "SDK", [
+      node("`nitro-blocks-observe`", C2, 40, 160, 76, "backend", "SDK", [
         "Launch and crash events",
         "Public ingest key",
       ]);
@@ -380,7 +380,7 @@ const figures: Record<string, Figure> = {
   "nitro-cloud-crashes": {
     title: "Crash reporting and source maps",
     description:
-      "nitro-observe queues launch and crash events from MetricKit, ApplicationExitInfo and the JavaScript handler on the device; the Nitro Cloud Worker fetches the bundle’s source map from R2 when one was uploaded, symbolicates the JavaScript frames and writes crashes and groups in D1.",
+      "nitro-blocks-observe queues launch and crash events from MetricKit, ApplicationExitInfo and the JavaScript handler on the device; the Nitro Cloud Worker fetches the bundle’s source map from R2 when one was uploaded, symbolicates the JavaScript frames and writes crashes and groups in D1.",
     caption:
       "The symbolication path is inside the Worker. With Cloud reporting on, nitro-ship tries to upload a source map for each build or OTA update; a crash whose bundle has no usable map is shown with bytecode offsets.",
     outline: [
@@ -388,7 +388,7 @@ const figures: Record<string, Figure> = {
       "The Worker stores the JSON map in the private R2 bucket under `sourcemaps/<appId>/<sha256>.json` and records its size and digest in the `source_maps` table.",
       "On the device, three sources feed the queue: iOS reads `MetricKit` on the next launch, Android reads `ApplicationExitInfo` and a chained uncaught-exception handler, and a JavaScript handler records uncaught, timer, promise and `captureError` throws.",
       "Each crash belongs to the session that crashed. It counts toward the app version, build and OTA update or embedded bundle that was running, even after a rollback.",
-      "`nitro-observe` queues the crash with the other launch events in a local queue of at most 1 MiB, excluded from backup, and sends it on the next upload.",
+      "`nitro-blocks-observe` queues the crash with the other launch events in a local queue of at most 1 MiB, excluded from backup, and sends it on the next upload.",
       "The Worker enforces four rate limits, validates the schema and the time window and enters one D1 transaction for the batch.",
       "For a batch’s crashes, the Worker fetches the source map of the crashed bundle from R2 by `app_id` and bundle SHA-256, if one is stored, at most twice per batch, decodes it once and keeps a few maps in the isolate.",
       "The Worker symbolicates JavaScript frames to TypeScript files, lines and functions, groups the crash by kind, exception type and top in-app frames, and scrubs messages a second time.",
@@ -419,7 +419,7 @@ const figures: Record<string, Figure> = {
         "AEI on Android",
         "JS error handler",
       ]);
-      node("`nitro-observe`", 364, 196, 160, 88, "backend", "SDK", [
+      node("`nitro-blocks-observe`", 364, 196, 160, 88, "backend", "SDK", [
         "Queues with launches",
         "At most 1 MiB",
         "Batches on upload",

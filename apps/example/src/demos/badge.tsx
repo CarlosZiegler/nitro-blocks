@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Text } from "nitro-ui-renderer";
-import { Avatar } from "nitroui-kit/avatar";
-import { Badge, badgePrimitive } from "nitroui-kit/badge";
-import { Button } from "nitroui-kit/button";
-import { Icon } from "nitroui-kit/icon";
-import { IconButton } from "nitroui-kit/icon-button";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Avatar } from "nitro-blocks/avatar";
+import { Badge, badgePrimitive } from "nitro-blocks/badge";
+import { Button } from "nitro-blocks/button";
+import { Icon } from "nitro-blocks/icon";
+import { IconButton } from "nitro-blocks/icon-button";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { usePressEcho } from "../shell/PressEcho";

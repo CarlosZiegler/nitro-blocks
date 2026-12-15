@@ -10,14 +10,14 @@ import {
 } from "react";
 import { useNavigation, type StackNavigationProp } from "nitro-ui-navigation";
 import { ScrollView, ScrollViewContent, Text, View, useSafeAreaInsets } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
+import { Button } from "nitro-blocks/button";
 import {
   RangeSlider,
   rangeSliderPrimitive,
   type RangeValue,
-} from "nitroui-kit/range-slider";
-import { Sheet, sheetRouteOptions } from "nitroui-kit/sheet";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+} from "nitro-blocks/range-slider";
+import { Sheet, sheetRouteOptions } from "nitro-blocks/sheet";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import type { CatalogRoutes } from "../App";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";

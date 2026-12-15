@@ -1,6 +1,6 @@
-# NitroUI example app
+# Nitro Blocks example app
 
-The catalog app for NitroUI Kit. Run it with `pnpm --filter example ios` or `pnpm --filter example android` after `pnpm install` at the repository root.
+The catalog app for Nitro Blocks. Run it with `pnpm --filter example ios` or `pnpm --filter example android` after `pnpm install` at the repository root.
 
 ## App id and release configuration
 
@@ -15,4 +15,4 @@ The committed configuration is a template that builds and runs for anyone:
 
 Keep the app ID in `nitro-ship.local.json` and `NITROUI_APP_ID` the same: Nitro Ship checks that the Xcode target and the Gradle application ID match its configuration.
 
-Debug Android builds are signed with the Android Gradle Plugin's default debug keystore (`~/.android/debug.keystore`), which the plugin creates on the first build. Release signing comes from the keystore configured in `nitro-ship.json`; see [Nitro Ship for Android](../../packages/nitro-ship/docs/android.md).
+Debug Android builds are signed with the Android Gradle Plugin's default debug keystore (`~/.android/debug.keystore`), which the plugin creates on the first build. Release signing comes from the keystore configured in `nitro-ship.json`; see [Nitro Ship for Android](../../packages/nitro-blocks-ship/docs/android.md).

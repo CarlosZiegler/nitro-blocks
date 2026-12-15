@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Text, View } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { CloseButton, closeButtonPrimitive } from "nitroui-kit/close-button";
-import type { IconButtonSize } from "nitroui-kit/icon-button";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { CloseButton, closeButtonPrimitive } from "nitro-blocks/close-button";
+import type { IconButtonSize } from "nitro-blocks/icon-button";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { usePressEcho } from "../shell/PressEcho";

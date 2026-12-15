@@ -1,14 +1,14 @@
 ---
 title: Design system & customization
-description: Rebrand NitroUI Kit from one theme with semantic colors, bundled fonts, density, motion and component defaults.
+description: Rebrand Nitro Blocks from one theme with semantic colors, bundled fonts, density, motion and component defaults.
 ---
 
 ## Rebrand in five minutes [#quick-start]
 
 ```tsx
 import { useColorScheme } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { createTheme, ThemeProvider } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { createTheme, ThemeProvider } from "nitro-blocks/theme";
 
 const brand = createTheme({
   light: {
@@ -70,11 +70,11 @@ Set color pairs together and check foreground and focus contrast on the surfaces
 | `fontFamilies.body`, `fontFamilies.heading` | Assign bundled faces by weight. Headings cover `largeTitle` and the three title roles. |
 | `text.body.font` | Choose an exact face for a single role. |
 
-Text sizes and line heights use points on iOS and sp on Android. Changing just the role’s font size scales its line height proportionally. NitroUI Kit applies iOS Dynamic Type and Android font scaling. Let text containers grow and check your font at accessibility sizes.
+Text sizes and line heights use points on iOS and sp on Android. Changing just the role’s font size scales its line height proportionally. Nitro Blocks applies iOS Dynamic Type and Android font scaling. Let text containers grow and check your font at accessibility sizes.
 
 ```tsx
 import { Text } from "nitro-ui-renderer";
-import { textStyle, useTokens } from "nitroui-kit/theme";
+import { textStyle, useTokens } from "nitro-blocks/theme";
 
 export function SavingsHeading() {
   const tokens = useTokens();
@@ -119,14 +119,14 @@ Set different chart colors in `schemes.light.chart` and `schemes.dark.chart` whe
 
 The order is family defaults, themed parts, variant, size, and the instance's `styles` prop. Fields merge inside each part's `layout`, `style` and `text`. Use a `text.variant` to apply a typography role while preserving the part's color, then override any text field you need. [Instance styles](/docs/styles/).
 
-Apps with custom families can augment `ComponentThemes` from `nitroui-kit/theme` with their own `ComponentTheme<Part, Variant, Size>` entries. Use the same family key when resolving part styles.
+Apps with custom families can augment `ComponentThemes` from `nitro-blocks/theme` with their own `ComponentTheme<Part, Variant, Size>` entries. Use the same family key when resolving part styles.
 
 ## Bundle your brand fonts [#fonts]
 
 Place licensed TTF or OTF files in your NitroUI app and import each face from your theme module. Release builds package imported faces into the iOS asset catalog and Android font resources. Debug bundles register imported faces at runtime. On iOS with the stock 0.6.1 renderer, native editors and triggers can’t read those runtime faces. [Patch the renderer](#ios-debug-fonts) or verify those hosts in a release build. Android native hosts also look in the renderer’s Debug font cache. When a native host can’t load an asset, it uses the system face and logs the asset name once in Debug.
 
 ```ts
-import { createTheme, themes } from "nitroui-kit/theme";
+import { createTheme, themes } from "nitro-blocks/theme";
 import regular from "./assets/fonts/Brand-Regular.ttf";
 import bold from "./assets/fonts/Brand-Bold.ttf";
 

@@ -57,7 +57,7 @@ test("manifest bytes are stable and verification follows the contract order", ()
   }
 });
 
-const clientVectors = new URL("../../nitro-ota/spec/test-vectors/", import.meta.url);
+const clientVectors = new URL("../../nitro-blocks-ota/spec/test-vectors/", import.meta.url);
 for (const name of readdirSync(clientVectors).filter((name) => name.endsWith(".json") && name !== "test-key.json")) {
   const vector: VectorFile = JSON.parse(readFileSync(new URL(name, clientVectors), "utf8"));
   test(`verifies client vector: ${vector.name}`, () => {

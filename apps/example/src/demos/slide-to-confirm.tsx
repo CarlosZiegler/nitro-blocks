@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Button } from "nitroui-kit/button";
-import { SlideToConfirm, slideToConfirmPrimitive } from "nitroui-kit/slide-to-confirm";
+import { Button } from "nitro-blocks/button";
+import { SlideToConfirm, slideToConfirmPrimitive } from "nitro-blocks/slide-to-confirm";
 import { defineStrings, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoSection } from "../shell/DemoSection";

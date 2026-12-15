@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { registerView } from "nitro-ui-renderer";
-import { AgentProvider } from "nitroui-kit/agent";
-import { PasscodeLock, type PasscodeAttemptFailure } from "nitroui-kit/passcode-lock";
-import { createTestDriver, createTestRegistry } from "nitroui-kit/testing";
-import { NativeFintechKey } from "../../../packages/nitroui-kit/src/native/fintech/NativeFintechKey.nitro";
-import { NativePasscodeDots } from "../../../packages/nitroui-kit/src/native/fintech/NativePasscodeDots.nitro";
+import { AgentProvider } from "nitro-blocks/agent";
+import { PasscodeLock, type PasscodeAttemptFailure } from "nitro-blocks/passcode-lock";
+import { createTestDriver, createTestRegistry } from "nitro-blocks/testing";
+import { NativeFintechKey } from "../../../packages/nitro-blocks/src/native/fintech/NativeFintechKey.nitro";
+import { NativePasscodeDots } from "../../../packages/nitro-blocks/src/native/fintech/NativePasscodeDots.nitro";
 
 it("masks passcode entry, enforces lockout, and wipes the verifier buffer", async () => {
   const keys: NativeFintechKey[] = [];

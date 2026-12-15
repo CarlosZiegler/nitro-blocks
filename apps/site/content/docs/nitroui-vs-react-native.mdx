@@ -3,7 +3,7 @@ title: NitroUI vs React Native / Expo
 description: Compare the two React runtimes and the tools you use to develop, integrate native code and ship an app.
 ---
 
-[NitroUI](https://nitro-ui.com) is Margelo's native React framework for iOS and Android. NitroUI Kit is this project's component library for it. Expo is a framework and set of tools and services for React Native.
+[NitroUI](https://nitro-ui.com) is Margelo's native React framework for iOS and Android. Nitro Blocks is this project's component library for it. Expo is a framework and set of tools and services for React Native.
 
 
 ## What carries over
@@ -20,7 +20,7 @@ NitroUI's renderer mounts UIKit and Android views directly through `nitro-core`.
 | Development | The Bun-based `nitro-ui` CLI builds and runs your own app locally. There is no shared app like Expo Go. | React Native CLI or Expo CLI. Expo Go includes a fixed set of native modules. A development build can include your own. |
 | Performance model | Release uses a native Static Hermes framework plus app bytecode. Native views and services use Nitro bindings. | Hermes executes the app's bytecode. React Native's native renderer is Fabric. Profile each app's own startup, rendering and native calls. |
 | Native access | Commit `ios/` and `android/` and edit them directly. Add an app-local Nitro module or a compatible `bare` dependency. | Use native modules and views in a development build. Expo can regenerate projects with Prebuild and config plugins, or use projects you maintain directly. |
-| Over-the-air updates | Opt in to [signed JavaScript updates](/docs/ota-updates/) with `nitro-ota` and an HTTPS server you operate. A new native runtime or bundled asset requires a new store build. | [Expo Update](https://docs.expo.dev/eas-update/introduction/) provides a hosted option. The `expo-updates` client also supports [custom servers](https://docs.expo.dev/distribution/custom-updates-server/). |
+| Over-the-air updates | Opt in to [signed JavaScript updates](/docs/ota-updates/) with `nitro-blocks-ota` and an HTTPS server you operate. A new native runtime or bundled asset requires a new store build. | [Expo Update](https://docs.expo.dev/eas-update/introduction/) provides a hosted option. The `expo-updates` client also supports [custom servers](https://docs.expo.dev/distribution/custom-updates-server/). |
 | Store builds | [Build and submit locally](/docs/publish-your-app/) with `nitro-ship`, or run the native toolchains in your own CI. | Expo Build and Submit offer hosted workflows. [Local releases](https://docs.expo.dev/guides/local-app-production/) are also supported. |
 | Library ecosystem | Reuse portable JavaScript and compatible Nitro packages. Check native integrations individually. | The [React Native Directory](https://reactnative.directory/) and [Expo SDK reference](https://docs.expo.dev/versions/v58.0.0/) catalog native integrations. |
 | Maturity | An early framework. Check SDK pins, host support and device coverage before committing to a port. | An established ecosystem with a published [release policy](https://reactnative.dev/docs/releases/versioning-policy) and a wider range of maintained integrations. |

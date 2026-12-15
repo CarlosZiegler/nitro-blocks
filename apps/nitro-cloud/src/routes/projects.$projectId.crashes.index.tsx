@@ -17,7 +17,7 @@ import {
   Tick,
   Time,
 } from "../components/ui.tsx";
-import type { CrashBreakdownRow, CrashFreeCounts } from "nitro-cloud-contract";
+import type { CrashBreakdownRow, CrashFreeCounts } from "nitro-blocks-cloud-contract";
 import { crashGroupParam, crashKindLabel } from "../lib/crash.ts";
 import { loadCrashes } from "../server/fns.ts";
 
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/projects/$projectId/crashes/")({
 const copy = {
   title: "Crashes",
   description:
-    "Native crashes (MetricKit on iOS, ApplicationExitInfo on Android), JavaScript errors and ANRs reported by nitro-observe, attributed to the store build and the OTA update that crashed. JavaScript frames are resolved with the source map nitro-ship uploads for each bundle.",
+    "Native crashes (MetricKit on iOS, ApplicationExitInfo on Android), JavaScript errors and ANRs reported by nitro-blocks-observe, attributed to the store build and the OTA update that crashed. JavaScript frames are resolved with the source map nitro-ship uploads for each bundle.",
   kpis: "Crash health, last 14 days",
   window: "Last 14 days",
   sessions: {
@@ -74,7 +74,7 @@ const copy = {
   },
   noSessions: {
     title: "No sessions yet",
-    body: "Enable nitro-observe in a release build. Each launch reports the build and bundle it ran; crashes arrive on the next launch.",
+    body: "Enable nitro-blocks-observe in a release build. Each launch reports the build and bundle it ran; crashes arrive on the next launch.",
   },
   groups: {
     title: "Top crash groups",

@@ -1,7 +1,7 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { Text, View, type ViewRef } from "nitro-ui-renderer";
-import { hairlineWidth, Separator } from "nitroui-kit/separator";
-import { ThemeProvider } from "nitroui-kit/theme";
+import { hairlineWidth, Separator } from "nitro-blocks/separator";
+import { ThemeProvider } from "nitro-blocks/theme";
 
 it("reads one device pixel from the platform", () => {
   const hairline = hairlineWidth();

@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Image, Text, View } from "nitro-ui-renderer";
 import type { ImageLoader } from "nitro-ui-renderer/hybrids";
-import { Button } from "nitroui-kit/button";
-import { ImageViewer, imageViewerPrimitive, type ImageViewerItem } from "nitroui-kit/image-viewer";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { ImageViewer, imageViewerPrimitive, type ImageViewerItem } from "nitro-blocks/image-viewer";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import canyon from "../assets/photos/canyon.jpg";
 import dunes from "../assets/photos/dunes.jpg";
 import fjord from "../assets/photos/fjord.jpg";

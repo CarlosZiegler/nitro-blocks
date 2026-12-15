@@ -5,7 +5,7 @@ import {
   maxSourceMapLines,
   maxSourceMapSegments,
   sourceMapUpload,
-} from "nitro-cloud-contract";
+} from "nitro-blocks-cloud-contract";
 import { authenticateToken } from "./auth.ts";
 import { HttpError, json, nowIso, readJson, type Env } from "./http.ts";
 import { auditWrite } from "../data/audit.ts";

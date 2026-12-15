@@ -14,7 +14,7 @@ origin="http://127.0.0.1:$port"
 bundle_id="${NITROUI_APP_ID:-com.example.nitroui}"
 component="$bundle_id/.MainActivity"
 worker="$workspace/packages/nitro-ota-server"
-key_fixture="$workspace/packages/nitro-ota/spec/test-vectors/test-key.json"
+key_fixture="$workspace/packages/nitro-blocks-ota/spec/test-vectors/test-key.json"
 source="$app/src/screens/CatalogScreen.tsx"
 entry="$app/src/index.tsx"
 gradle="$app/android/app/build.gradle.kts"
@@ -170,8 +170,8 @@ registered=1
 version="$(jq -er '.elements[0].versionName' "$metadata")"
 build="$(cat "$proof/version-A")"
 node --input-type=module - "$app" "$proof/A.apk" "$version" "$build" <<'JS'
-import { loadConfig, resolveProfile } from "./packages/nitro-ship/src/core/config.ts";
-import { recordStoreBuild } from "./packages/nitro-ship/src/ota/registry.ts";
+import { loadConfig, resolveProfile } from "./packages/nitro-blocks-ship/src/core/config.ts";
+import { recordStoreBuild } from "./packages/nitro-blocks-ship/src/ota/registry.ts";
 const [root, artifactPath, version, buildNumber] = process.argv.slice(2);
 const config = await loadConfig(root);
 const profileName = "development";
@@ -297,19 +297,19 @@ publish() {
 }
 
 cold_launch
-screen_contains "NitroUI Kit" embedded-a
+screen_contains "Nitro Blocks" embedded-a
 cp "$source" "$proof/source-original"
 cp "$entry" "$proof/entry-original"
-replace_once "$source" 'title: "NitroUI Kit"' 'title: "NitroUI Kit OTA B"'
+replace_once "$source" 'title: "Nitro Blocks"' 'title: "Nitro Blocks OTA B"'
 id_b="$(publish B)"
 # The update prompt checks on launch and downloads B in the background.
 cold_launch
 wait_for_notice "staged $id_b"
 screen_contains "Restart now" prompt-b
-screen_contains "NitroUI Kit" staged-b
+screen_contains "Nitro Blocks" staged-b
 pid_b="$(on_device shell pidof "$bundle_id")"
 tap_text "Restart now"
-screen_contains "NitroUI Kit OTA B" active-b
+screen_contains "Nitro Blocks OTA B" active-b
 [ "$(on_device shell pidof "$bundle_id")" = "$pid_b" ] || fail "Restart now started a new process"
 wait_for_notice "launchStarted $id_b 1" --pid="$pid_b"
 wait_for_notice "ready $id_b" --pid="$pid_b"
@@ -322,7 +322,7 @@ id_c="$(publish C)"
 cp "$proof/entry-original" "$entry"
 cold_launch
 wait_for_notice "staged $id_c"
-screen_contains "NitroUI Kit OTA B" staged-c
+screen_contains "Nitro Blocks OTA B" staged-c
 pid_b="$(on_device shell pidof "$bundle_id")"
 wait_for_notice "ready $id_b" --pid="$pid_b"
 
@@ -342,7 +342,7 @@ echo "C failed during the in-process reload and was quarantined"
 stop_server
 if curl -s --max-time 1 -o /dev/null "$latest"; then fail "Local Worker still answers"; fi
 cold_launch
-screen_contains "NitroUI Kit OTA B" offline-b
+screen_contains "Nitro Blocks OTA B" offline-b
 pid_b="$(on_device shell pidof "$bundle_id")"
 wait_for_notice "launchStarted $id_b 1" --pid="$pid_b"
 wait_for_notice "ready $id_b" --pid="$pid_b"
@@ -361,21 +361,21 @@ for attempt in $(seq 1 20); do
 done
 [ "$(activity_creations)" -gt "$creations" ] || fail "Rotation did not recreate MainActivity"
 [ "$(on_device shell pidof "$bundle_id")" = "$pid_b" ] || fail "Rotation restarted the process"
-screen_contains "NitroUI Kit OTA B" rotated-b
+screen_contains "Nitro Blocks OTA B" rotated-b
 on_device shell wm user-rotation lock 0
 
 cp "$gradle" "$proof/gradle-original"
 cp "$strings" "$proof/strings-original"
 replace_once "$gradle" "versionCode = $build" "versionCode = $((build + 1))"
-replace_once "$strings" '>NitroUI Kit</string>' '>NitroUI Kit New Build</string>'
-replace_once "$source" 'title: "NitroUI Kit OTA B"' 'title: "NitroUI Kit New Build"'
+replace_once "$strings" '>Nitro Blocks</string>' '>Nitro Blocks New Build</string>'
+replace_once "$source" 'title: "Nitro Blocks OTA B"' 'title: "Nitro Blocks New Build"'
 build_release D
 new_fingerprint="$(jq -er .runtimeFingerprint "$proof/descriptor-D.json")"
 [ "$new_fingerprint" != "$fingerprint" ] || fail "APK D did not change the native fingerprint"
 [ "$(cat "$proof/version-D")" -gt "$build" ] || fail "APK D did not increase the version code"
 on_device install -r "$proof/D.apk"
 cold_launch
-screen_contains "NitroUI Kit New Build" replacement-d
+screen_contains "Nitro Blocks New Build" replacement-d
 pid_d="$(on_device shell pidof "$bundle_id")"
 wait_for_notice "rejected $id_b wrong-fingerprint" --pid="$pid_d"
 echo "Release proof passed: embedded A, Restart now into B, Restart now into crashing C, quarantine, offline B, Activity recreation on B, and incompatible binary replacement D"

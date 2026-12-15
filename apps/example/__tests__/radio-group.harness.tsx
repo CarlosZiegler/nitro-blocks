@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { expect, it, render } from "nitro-ui-harness";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import type { ActionSource } from "nitroui-kit/core";
-import { RadioGroup, radioGroupPrimitive } from "nitroui-kit/radio-group";
-import { createTestDriver } from "nitroui-kit/testing";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import type { ActionSource } from "nitro-blocks/core";
+import { RadioGroup, radioGroupPrimitive } from "nitro-blocks/radio-group";
+import { createTestDriver } from "nitro-blocks/testing";
 
 it("mounts RadioGroup and applies only eligible choices accepted by the owner", async () => {
   const registry = createAgentRegistry();

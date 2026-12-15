@@ -6,10 +6,10 @@
  */
 import { readFile } from "node:fs/promises";
 import { hbcSha256 } from "../../../packages/nitro-ota-publish/src/hbc.ts";
-import { createCloudReporter } from "../../../packages/nitro-ship/src/cloud/reporter.ts";
-import { composeBytecodeSourceMap } from "../../../packages/nitro-ship/src/cloud/sourcemaps.ts";
-import { loadConfig, resolveProfile } from "../../../packages/nitro-ship/src/core/config.ts";
-import type { Context } from "../../../packages/nitro-ship/src/core/types.ts";
+import { createCloudReporter } from "../../../packages/nitro-blocks-ship/src/cloud/reporter.ts";
+import { composeBytecodeSourceMap } from "../../../packages/nitro-blocks-ship/src/cloud/sourcemaps.ts";
+import { loadConfig, resolveProfile } from "../../../packages/nitro-blocks-ship/src/core/config.ts";
+import type { Context } from "../../../packages/nitro-blocks-ship/src/core/types.ts";
 
 const [root, maps, bytecode, platform, buildId] = process.argv.slice(2);
 if (!root || !maps || !bytecode || (platform !== "ios" && platform !== "android")) {

@@ -1,7 +1,7 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { AgentProvider } from "nitroui-kit/agent";
-import { ExchangePair, exchangePairPrimitive } from "nitroui-kit/exchange-pair";
-import { createTestDriver, createTestRegistry } from "nitroui-kit/testing";
+import { AgentProvider } from "nitro-blocks/agent";
+import { ExchangePair, exchangePairPrimitive } from "nitro-blocks/exchange-pair";
+import { createTestDriver, createTestRegistry } from "nitro-blocks/testing";
 
 it("keeps the agent's quoted rate synchronized with rapid controller swaps", async () => {
   const api = exchangePairPrimitive.createApi();

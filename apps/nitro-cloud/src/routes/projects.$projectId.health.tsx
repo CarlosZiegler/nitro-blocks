@@ -32,7 +32,7 @@ export const Route = createFileRoute("/projects/$projectId/health")({
 const copy = {
   title: "Launch health",
   description:
-    "Recorded by nitro-observe in the native host before JavaScript starts, so a bundle that never boots is still attributed to the update that failed. Crashes after the first screen are on the Crashes page.",
+    "Recorded by nitro-blocks-observe in the native host before JavaScript starts, so a bundle that never boots is still attributed to the update that failed. Crashes after the first screen are on the Crashes page.",
   period: "Launch health period",
   periodNote: "Device detail is kept 14 days",
   kpis: (period: string) => `Launch health, ${period.toLowerCase()}`,
@@ -68,7 +68,7 @@ const copy = {
     period: "Failed launch chart period",
     series: "Failed launches",
     caption: "Failed launches as a share of all launches, per day",
-    empty: "No launch reported in this period. Enable nitro-observe in a release build.",
+    empty: "No launch reported in this period. Enable nitro-blocks-observe in a release build.",
     failed: (count: number) => `${integer.format(count)} failed`,
     launched: (count: number) => `${integer.format(count)} launches`,
     footer: "UTC days; today so far. Daily counts are kept 90 days",
@@ -78,7 +78,7 @@ const copy = {
     description: (period: string) => `Sessions and installs per store build, ${period.toLowerCase()}`,
     label: "Launch health by app version",
     emptyTitle: "No sessions yet",
-    empty: "Enable nitro-observe in a release build; each launch then reports the version it ran.",
+    empty: "Enable nitro-blocks-observe in a release build; each launch then reports the version it ran.",
     columns: {
       version: "App version",
       sessions: "Sessions",
@@ -136,7 +136,7 @@ const copy = {
     search: "Search sessions",
     placeholder: "Search install, version or OS",
     emptyTitle: "No sessions yet",
-    empty: "Enable nitro-observe in a release build; each launch then reports the bundle it ran.",
+    empty: "Enable nitro-blocks-observe in a release build; each launch then reports the bundle it ran.",
     noResults: "No session matches the search.",
     ota: "OTA",
     unconfirmed: "Unconfirmed",

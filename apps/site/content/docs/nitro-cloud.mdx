@@ -7,7 +7,7 @@ Nitro Cloud is a self-hostable dashboard for NitroUI apps. It records which bina
 
 The app keeps talking to the update server directly. If Nitro Cloud, GitHub sign-in or the network is down, launches, offline starts and update checks work as before.
 
-Two producers report to it. `nitro-ship` sends build attempts, store submissions and OTA publications. `nitro-observe` sends launch, update and crash events from the native host. Both follow the versioned contract in `nitro-cloud-contract`.
+Two producers report to it. `nitro-ship` sends build attempts, store submissions and OTA publications. `nitro-blocks-observe` sends launch, update and crash events from the native host. Both follow the versioned contract in `nitro-blocks-cloud-contract`.
 
 <CloudScreenshotGallery />
 
@@ -45,7 +45,7 @@ A report that cannot be delivered waits in `.nitro-ship/cloud-outbox` and is sen
 
 ## Record launches
 
-`nitro-observe` records launch and update events in the native host, before JavaScript starts. A bundle that never boots is still attributed to the update that failed.
+`nitro-blocks-observe` records launch and update events in the native host, before JavaScript starts. A bundle that never boots is still attributed to the update that failed.
 
 - `session_started` names the bundle the process selected: the embedded bundle or an update, with its SHA-256.
 - `ota_offered`, `ota_staged`, `ota_executed` and `ota_ready` follow an update from the server offer to a confirmed launch.
@@ -58,7 +58,13 @@ Events wait in a local queue of at most 1 MiB and seven days, excluded from back
 
 ## Configure the resource
 
-Install `nitro-observe` as an app dependency and run `nitro-ui prepare`. Add `nitro-observe.json` to the Release app resources, at the iOS bundle root and in Android `assets/`.
+```sh
+# Standalone app next to a checkout of nitro-ui-sdk
+pnpm add file:../nitro-ui-sdk/packages/nitro-blocks-observe
+# Inside this workspace, use pnpm add 'nitro-blocks-observe@workspace:*' instead
+```
+
+Run `nitro-ui prepare`. Add `nitro-observe.json` to the Release app resources, at the iOS bundle root and in Android `assets/`.
 
 ```json
 {
@@ -122,7 +128,7 @@ Each crash belongs to the session that crashed. It counts toward the app version
 Install the JavaScript handler once, before `registerApp`:
 
 ```ts
-import { NitroObserve, captureError, installErrorHandler } from "nitro-observe";
+import { NitroObserve, captureError, installErrorHandler } from "nitro-blocks-observe";
 
 const observe = new NitroObserve();
 installErrorHandler(observe);
@@ -151,7 +157,7 @@ Crashes are grouped by their top symbolicated frames, without line numbers, so a
 
 With `requireConsent`, nothing is recorded until the app calls `setConsent(true)`. Without it, the module collects until `setConsent(false)`. Withdrawing consent stops collection and deletes the queue and the install id. The choice is stored on the device.
 
-Create a `NitroObserve` object from `nitro-observe` to call these from JavaScript. `getConsent()` returns `"granted"`, `"denied"` or `"unset"`. `isEnabled()` is false when the app has no valid resource. `flush()` resolves to true when the queue is empty afterwards.
+Create a `NitroObserve` object from `nitro-blocks-observe` to call these from JavaScript. `getConsent()` returns `"granted"`, `"denied"` or `"unset"`. `isEnabled()` is false when the app has no valid resource. `flush()` resolves to true when the queue is empty afterwards.
 
 ## Read the dashboard
 

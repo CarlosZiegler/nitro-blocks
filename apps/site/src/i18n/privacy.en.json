@@ -1,14 +1,14 @@
 {
   "title": "Privacy policy",
-  "description": "How the NitroUI Kit example app and the nitroui.zietec.dev website handle personal data.",
+  "description": "How the Nitro Blocks example app and the nitroblocks.dev website handle personal data.",
   "updated": "Last updated: 2 December 2026",
-  "summary": "The NitroUI Kit example app collects no personal data and sends nothing from your device to us. If you test it through TestFlight, Apple shares the testing information described below with us. This website sets no cookies and uses no analytics or tracking.",
+  "summary": "The Nitro Blocks example app collects no personal data and sends nothing from your device to us. If you test it through TestFlight, Apple shares the testing information described below with us. This website sets no cookies and uses no analytics or tracking.",
   "sections": [
     {
       "id": "responsible",
       "title": "Who is responsible",
       "body": [
-        "ZIETEC, operated by Carlos Ziegler, is responsible for the NitroUI Kit example app and this website. Contact: [info@zietec.io](mailto:info@zietec.io)."
+        "ZIETEC, operated by Carlos Ziegler, is responsible for the Nitro Blocks example app and this website. Contact: [info@zietec.io](mailto:info@zietec.io)."
       ],
       "items": [],
       "after": []
@@ -17,7 +17,7 @@
       "id": "scope",
       "title": "What this policy covers",
       "body": [
-        "The NitroUI Kit example app for iOS (bundle ID `dev.zietec.nitroui.example`), including the builds distributed through TestFlight, and the website nitroui.zietec.dev."
+        "The Nitro Blocks example app for iOS (bundle ID `dev.zietec.nitroui.example`), including the builds distributed through TestFlight, and the website nitroblocks.dev."
       ],
       "items": [],
       "after": []
@@ -26,7 +26,7 @@
       "id": "app",
       "title": "The example app",
       "body": [
-        "The app demonstrates the NitroUI Kit components. Its Fernway banking screens show fixed sample data that is built into the app: every account, card, balance and transaction is fictional. There is no sign-in, no user account and no real money."
+        "The app demonstrates the Nitro Blocks components. Its Fernway banking screens show fixed sample data that is built into the app: every account, card, balance and transaction is fictional. There is no sign-in, no user account and no real money."
       ],
       "items": [],
       "after": []

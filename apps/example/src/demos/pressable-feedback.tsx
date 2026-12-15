@@ -1,13 +1,13 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { Text, View } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { Icon } from "nitroui-kit/icon";
+import { Button } from "nitro-blocks/button";
+import { Icon } from "nitro-blocks/icon";
 import {
   PressableFeedback,
   pressableFeedbackPrimitive,
   type PressFeedback,
-} from "nitroui-kit/pressable-feedback";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+} from "nitro-blocks/pressable-feedback";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { usePressEcho } from "../shell/PressEcho";

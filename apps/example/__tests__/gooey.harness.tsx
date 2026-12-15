@@ -1,7 +1,7 @@
 import { Platform } from "nitro-ui-core";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { Gooey } from "nitroui-kit/gooey";
-import { ThemeProvider } from "nitroui-kit/theme";
+import { Gooey } from "nitro-blocks/gooey";
+import { ThemeProvider } from "nitro-blocks/theme";
 import { reportGpu, sampleEffect, waitForFrames, waitForIdle } from "./effects-support";
 
 function indicator(index: number, reducedMotion = false) {

@@ -7,7 +7,7 @@ summary: "A subtle brushed-metal surface or border that flows slowly behind its 
 ---
 
 ```tsx
-import { LiquidMetal } from "nitroui-kit/liquid-metal";
+import { LiquidMetal } from "nitro-blocks/liquid-metal";
 
 <LiquidMetal.Root variant="border" />;
 ```

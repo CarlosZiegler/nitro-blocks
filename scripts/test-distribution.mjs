@@ -1,3 +1,4 @@
+import { parse } from "yaml";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { cp, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from "node:fs/promises";
@@ -8,7 +9,7 @@ import { promisify } from "node:util";
 
 const exec = promisify(execFile);
 const root = fileURLToPath(new URL("../", import.meta.url));
-const kit = path.join(root, "packages/nitroui-kit");
+const kit = path.join(root, "packages/nitro-blocks");
 const registry = path.join(root, "apps/site/public/r");
 const scratch = await mkdtemp(path.join(root, ".distribution-test-"));
 const app = path.join(scratch, "app");
@@ -104,11 +105,11 @@ try {
   }
   const consumer = await readJson(path.join(example, "package.json"));
   const consumerFile = path.join(app, "package.json");
-  delete consumer.devDependencies["nitro-ship"];
+  delete consumer.devDependencies["nitro-blocks-ship"];
   delete consumer.dependencies[path.basename(kit)];
   consumer.dependencies[pkg.name] = "file:../" + archive;
   const archives = new Map();
-  // The example's other workspace packages (nitro-ota, nitro-foldable, ...) install from their own
+  // The example's other workspace packages (nitro-blocks-ota, nitro-blocks-foldable, ...) install from their own
   // npm tarballs, as an app outside this repository would get them. Modules/* stay workspace links.
   for (const [name, spec] of Object.entries(consumer.dependencies)) {
     if (!spec.startsWith("workspace:")) continue;
@@ -118,7 +119,8 @@ try {
     archives.set(name, consumer.dependencies[name].slice("file:../".length));
   }
   await saveJson(consumerFile, consumer);
-  const config = `packages:\n  - app\n  - app/Modules/*\n  - vendor/*\noffline: true\nlinkWorkspacePackages: true\npreferWorkspacePackages: true\nminimumReleaseAgeExclude:\n  - nitro-*\n  - nitrogen\n`;
+  const { minimumReleaseAgeExclude } = parse(await readFile(path.join(root, "pnpm-workspace.yaml"), "utf8"));
+  const config = `packages:\n  - app\n  - app/Modules/*\n  - vendor/*\noffline: true\nlinkWorkspacePackages: true\npreferWorkspacePackages: true\nminimumReleaseAgeExclude: ${JSON.stringify(minimumReleaseAgeExclude)}\n`;
   await writeFile(path.join(scratch, "pnpm-workspace.yaml"), config);
   await run("pnpm", ["install", "--offline", "--no-frozen-lockfile", "--ignore-scripts"], scratch);
   if (pkg.name !== path.basename(kit)) await rewriteDemoImports(false);
@@ -136,7 +138,7 @@ try {
     scratch,
   );
   delete consumer.dependencies[pkg.name];
-  // The kit's own peers (nitro-foldable) sit next to it, where its `link:` dev dependency points,
+  // The kit's own peers (nitro-blocks-foldable) sit next to it, where its `link:` dev dependency points,
   // and the app uses that same copy.
   for (const name of Object.keys(pkg.peerDependencies ?? {})) {
     if (!archives.has(name)) continue;

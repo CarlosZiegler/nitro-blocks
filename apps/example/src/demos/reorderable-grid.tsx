@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
 import { Text, View, useSafeAreaInsets } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { Icon } from "nitroui-kit/icon";
-import { ReorderableGrid, reorderableGridPrimitive } from "nitroui-kit/reorderable-grid";
-import type { ReorderLabels, ReorderMove } from "nitroui-kit/reorderable-list";
-import { textStyle, useTheme, type IntentColor } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { Icon } from "nitro-blocks/icon";
+import { ReorderableGrid, reorderableGridPrimitive } from "nitro-blocks/reorderable-grid";
+import type { ReorderLabels, ReorderMove } from "nitro-blocks/reorderable-list";
+import { textStyle, useTheme, type IntentColor } from "nitro-blocks/theme";
 import { CONTROL_BAR_CLEARANCE } from "../shell/ControlBar";
 import { DemoIntro } from "../shell/DemoIntro";
 import { DemoSection } from "../shell/DemoSection";

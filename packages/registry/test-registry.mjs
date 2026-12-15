@@ -7,12 +7,13 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import distribution from "./distribution.json" with { type: "json" };
 import Ajv from "ajv";
 import { moduleSources, requiredPackages, resolveSource } from "./imports.mjs";
 
 const exec = promisify(execFile);
 const root = fileURLToPath(new URL("../../", import.meta.url));
-const kitDir = path.join(root, "packages/nitroui-kit");
+const kitDir = path.join(root, "packages", distribution.packageName);
 const registryDir = path.join(root, "apps/site/public/r");
 const schemasDir = fileURLToPath(new URL("./schemas", import.meta.url));
 const schemaBase = "https://ui.shadcn.com/schema/";
@@ -38,15 +39,18 @@ function validateSchema(name, value, label) {
 }
 
 function validateAllGeneratedItems() {
+  const source = JSON.parse(readFileSync(path.join(root, "registry.json"), "utf8"));
+  assert.equal(source.homepage, "https://nitroblocks.dev", "Unexpected registry homepage");
   const kitPkg = JSON.parse(readFileSync(path.join(kitDir, "package.json"), "utf8"));
+  assert.equal(kitPkg.name, distribution.packageName);
   const expectedDep = `${kitPkg.name}@^${kitPkg.version}`;
   const indexPath = path.join(registryDir, "registry.json");
   assert(existsSync(indexPath), `Missing registry index: ${indexPath}`);
 
   const index = JSON.parse(readFileSync(indexPath, "utf8"));
   validateSchema("registry", index, "registry.json");
-  assert(index.homepage, "registry.json must define homepage");
-  const publicBase = new URL("/r/", index.homepage).href;
+  assert.equal(index.homepage, source.homepage, "Unexpected generated registry homepage");
+  const publicBase = source.homepage + "/r/";
 
   const jsonFiles = readdirSync(registryDir)
     .filter((f) => f.endsWith(".json"))
@@ -65,15 +69,17 @@ function validateAllGeneratedItems() {
     const item = JSON.parse(readFileSync(itemPath, "utf8"));
     validateSchema("registry-item", item, `${summary.name}.json`);
 
+    for (const entry of [item, summary]) {
+      for (const key of ["devDependencies", "envVars", "tailwind", "css", "docs"]) {
+        assert(!Object.hasOwn(entry, key), `${summary.name}: forbidden field ${key}`);
+      }
+    }
     assert.equal(item.name, summary.name);
     assert.equal(item.type, "registry:item");
     assert(item.title && item.title.length > 0, `${item.name}: missing title`);
     assert(item.description && item.description.length > 0, `${item.name}: missing description`);
-    assert(
-      Array.isArray(item.dependencies) && item.dependencies.includes(expectedDep),
-      `${item.name}: dependencies must include ${expectedDep}`,
-    );
     assert(Array.isArray(item.registryDependencies), `${item.name}: missing registryDependencies`);
+    assert.deepEqual(summary.registryDependencies, item.registryDependencies, item.name);
     assert(Array.isArray(item.files) && item.files.length > 0, `${item.name}: must include files`);
 
     for (const dep of item.registryDependencies) {
@@ -99,9 +105,9 @@ function validateAllGeneratedItems() {
       );
       totalFiles++;
     }
-    for (const dep of requiredPackages(item.files, kitDir, kitPkg)) {
-      assert(item.dependencies.includes(dep), `${item.name}: missing dependency ${dep}`);
-    }
+    const expected = requiredPackages(item.files, kitDir, kitPkg);
+    expected.unshift(expectedDep);
+    assert.deepEqual(item.dependencies, expected, `${item.name}: package dependencies`);
     assert.deepEqual(summary.dependencies, item.dependencies, `${item.name}: index dependencies`);
     itemsByName.set(item.name, item);
   }
@@ -196,7 +202,7 @@ async function runShadcnE2E({ itemsByName, kitPkg, publicBase }) {
     await mkdir(vendor);
     const { stdout: packed } = await run("npm", ["pack", "--pack-destination", vendor], kitDir);
     const archive = "./vendor/" + packed.trim().split("\n").at(-1);
-    // shadcn adds the kit by semver even after a tarball install.
+    // Resolve the registry range against the packed release, even before publication.
     await run("npm", ["pkg", "set", `resolutions.${kitPkg.name}=file:${archive}`]);
     await run("bun", ["add", archive]);
     const appManifest = () => JSON.parse(readFileSync(path.join(appDir, "package.json"), "utf8"));
@@ -236,12 +242,10 @@ async function runShadcnE2E({ itemsByName, kitPkg, publicBase }) {
       }
     }
 
-    // Verify nitroui-kit native package was added and linked into node_modules.
+    // The local install must survive shadcn without resolving the kit from npm.
     const updatedPkg = appManifest();
-    assert(
-      kitPkg.name in (updatedPkg.dependencies ?? {}),
-      `Expected ${kitPkg.name} in sample app dependencies`,
-    );
+    assert.equal(updatedPkg.dependencies[kitPkg.name], `^${kitPkg.version}`);
+    assert.equal(updatedPkg.resolutions[kitPkg.name], `file:${archive}`);
     const linkedKit = await realpath(path.join(appDir, "node_modules", kitPkg.name));
     for (const name of ["nitro-links", "nitro-ui-glass"]) {
       assert(name in updatedPkg.dependencies, `Missing direct app dependency: ${name}`);
@@ -252,7 +256,7 @@ async function runShadcnE2E({ itemsByName, kitPkg, publicBase }) {
     assert(existsSync(path.join(linkedKit, "android")), "Native Android sources missing");
     assert(existsSync(path.join(linkedKit, "src/theme/index.ts")), "Theme engine missing");
 
-    // Verify the native component copy references the native host inside nitroui-kit.
+    // Verify the native component copy references the native host inside nitro-blocks.
     const switchSource = await readFile(path.join(appDir, "src/ui/switch/switch.tsx"), "utf8");
     assert(switchSource.includes(`${kitPkg.name}/runtime/native/`));
 
@@ -273,7 +277,11 @@ export function App() {
     const prepared = await run("bun", ["run", "nitro-ui", "prepare"]);
     console.log(prepared.stdout.trim());
     const { modules } = JSON.parse(await readFile(path.join(appDir, ".nitro/android/packages.json")));
-    for (const name of ["KitControls", "NitroGlass", "NitroLinks"]) {
+    const controls = modules.find((module) => module.name === "KitControls");
+    assert(controls, "prepare missed KitControls");
+    assert.equal(await realpath(controls.directory), linkedKit);
+    console.log(`KitControls resolved from ${kitPkg.name}@${kitPkg.version} (${archive}).`);
+    for (const name of ["NitroGlass", "NitroLinks"]) {
       assert(modules.some((module) => module.name === name), `prepare missed ${name}`);
     }
     await run("bun", ["run", "typecheck"]);

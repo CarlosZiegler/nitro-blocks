@@ -7,7 +7,7 @@ summary: "The icon catalog shows which SF Symbol names have a kit glyph on Andro
 ---
 
 ```ts
-import { hasIcon } from "nitroui-kit/icon";
+import { hasIcon } from "nitro-blocks/icon";
 
 const drawsShare = hasIcon("square.and.arrow.up");
 ```

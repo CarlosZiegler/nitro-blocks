@@ -18,7 +18,7 @@ import {
 } from "../components/ui.tsx";
 import { inWindow } from "../lib/days.ts";
 import { leadSeconds, summarizeLeadTimes } from "../lib/stats.ts";
-import type { SubmissionRow } from "nitro-cloud-contract";
+import type { SubmissionRow } from "nitro-blocks-cloud-contract";
 import { loadSubmissions } from "../server/fns.ts";
 
 export const Route = createFileRoute("/projects/$projectId/submissions")({

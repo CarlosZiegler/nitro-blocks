@@ -1,5 +1,5 @@
-import type { ActivitySection } from "nitroui-kit/activity-list";
-import type { Money } from "nitroui-kit/amount-field";
+import type { ActivitySection } from "nitro-blocks/activity-list";
+import type { Money } from "nitro-blocks/amount-field";
 
 export const dollars = (minorUnits: number): Money => ({ currency: "USD", minorUnits });
 export const euros = (minorUnits: number): Money => ({ currency: "EUR", minorUnits });

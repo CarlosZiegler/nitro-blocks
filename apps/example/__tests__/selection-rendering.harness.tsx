@@ -2,16 +2,16 @@ import { Platform } from "nitro-ui-core";
 import { expect, it, render } from "nitro-ui-harness";
 import { View, processColor, registerView } from "nitro-ui-renderer";
 import { isValidElement } from "react";
-import { Checkbox } from "nitroui-kit/checkbox";
-import { RadioGroup } from "nitroui-kit/radio-group";
-import { Semantics } from "nitroui-kit/semantics";
-import { Slider } from "nitroui-kit/slider";
-import { Switch } from "nitroui-kit/switch";
-import { defaultTokens, ThemeProvider } from "nitroui-kit/theme";
-import { mixSelectionColors } from "../../../packages/nitroui-kit/src/native/selection/color";
-import { NativeRadioGroup } from "../../../packages/nitroui-kit/src/native/selection/NativeRadioGroup.nitro";
-import { NativeSwitch } from "../../../packages/nitroui-kit/src/native/selection/NativeSwitch.nitro";
-import { NativeSemanticsView } from "../../../packages/nitroui-kit/src/native/semantics/NativeSemanticsView.nitro";
+import { Checkbox } from "nitro-blocks/checkbox";
+import { RadioGroup } from "nitro-blocks/radio-group";
+import { Semantics } from "nitro-blocks/semantics";
+import { Slider } from "nitro-blocks/slider";
+import { Switch } from "nitro-blocks/switch";
+import { defaultTokens, ThemeProvider } from "nitro-blocks/theme";
+import { mixSelectionColors } from "../../../packages/nitro-blocks/src/native/selection/color";
+import { NativeRadioGroup } from "../../../packages/nitro-blocks/src/native/selection/NativeRadioGroup.nitro";
+import { NativeSwitch } from "../../../packages/nitro-blocks/src/native/selection/NativeSwitch.nitro";
+import { NativeSemanticsView } from "../../../packages/nitro-blocks/src/native/semantics/NativeSemanticsView.nitro";
 
 it("keeps compound captions out of the accessibility tree and dims disabled captions", async () => {
   const snippets = new Map<string, NativeSemanticsView>();

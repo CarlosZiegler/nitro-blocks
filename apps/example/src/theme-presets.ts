@@ -1,4 +1,4 @@
-import { createTheme, themes } from "nitroui-kit/theme";
+import { createTheme, themes } from "nitro-blocks/theme";
 import atkinsonBold from "./assets/fonts/AtkinsonHyperlegible-Bold.ttf";
 import atkinsonRegular from "./assets/fonts/AtkinsonHyperlegible-Regular.ttf";
 

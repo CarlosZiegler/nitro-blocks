@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Text } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { textStyle, useTheme } from "nitroui-kit/theme";
-import { VoiceRing, voiceRingPrimitive, type VoiceRingStatus } from "nitroui-kit/voice-ring";
+import { Button } from "nitro-blocks/button";
+import { textStyle, useTheme } from "nitro-blocks/theme";
+import { VoiceRing, voiceRingPrimitive, type VoiceRingStatus } from "nitro-blocks/voice-ring";
 import { defineStrings, format, useStrings } from "../i18n";
 import { launch } from "../launch";
 import { DemoPage } from "../shell/DemoPage";

@@ -1,7 +1,7 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { AgentProvider } from "nitroui-kit/agent";
-import { InputGroup, inputGroupPrimitive } from "nitroui-kit/input-group";
-import { EditorProbe } from "../../../packages/nitroui-kit/src/native/editing/EditorProbe.nitro";
+import { AgentProvider } from "nitro-blocks/agent";
+import { InputGroup, inputGroupPrimitive } from "nitro-blocks/input-group";
+import { EditorProbe } from "../../../packages/nitro-blocks/src/native/editing/EditorProbe.nitro";
 import { mountFormsRegistry } from "./forms-support";
 
 it("edits a single native input inside the shared adornment frame", async () => {

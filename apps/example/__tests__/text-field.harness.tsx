@@ -1,9 +1,9 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import type { ActionSource } from "nitroui-kit/core";
-import { createTestDriver } from "nitroui-kit/testing";
-import { TextField, textFieldPrimitive } from "nitroui-kit/text-field";
-import { EditorProbe } from "../../../packages/nitroui-kit/src/native/editing/EditorProbe.nitro";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import type { ActionSource } from "nitro-blocks/core";
+import { createTestDriver } from "nitro-blocks/testing";
+import { TextField, textFieldPrimitive } from "nitro-blocks/text-field";
+import { EditorProbe } from "../../../packages/nitro-blocks/src/native/editing/EditorProbe.nitro";
 
 function mountRegistry() {
   const registry = createAgentRegistry();

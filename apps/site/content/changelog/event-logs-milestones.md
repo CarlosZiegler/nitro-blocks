@@ -7,7 +7,7 @@ summary: "A vertical event log or a horizontal milestone tracker, with the curre
 ---
 
 ```tsx
-import { Timeline } from "nitroui-kit/timeline";
+import { Timeline } from "nitro-blocks/timeline";
 
 export function DeliveryStatus() {
   return (

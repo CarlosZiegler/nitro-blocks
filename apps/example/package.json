@@ -20,22 +20,22 @@
   },
   "dependencies": {
     "app-examplesupport": "workspace:*",
-    "nitro-foldable": "workspace:*",
+    "nitro-blocks-foldable": "workspace:*",
     "nitro-links": "0.6.1",
-    "nitro-observe": "workspace:*",
-    "nitro-ota": "workspace:*",
-    "nitro-ota-ui": "workspace:*",
+    "nitro-blocks-observe": "workspace:*",
+    "nitro-blocks-ota": "workspace:*",
+    "nitro-blocks-ota-ui": "workspace:*",
     "nitro-ui-cli": "0.6.1",
     "nitro-ui-core": "0.6.1",
     "nitro-ui-glass": "0.6.1",
     "nitro-ui-navigation": "0.6.1",
     "nitro-ui-renderer": "0.6.1",
-    "nitroui-kit": "workspace:*",
+    "nitro-blocks": "workspace:*",
     "react": "19.3.0"
   },
   "devDependencies": {
     "@types/react": "19.3.3",
-    "nitro-ship": "workspace:*",
+    "nitro-blocks-ship": "workspace:*",
     "nitro-ui-harness": "0.6.1",
     "typescript": "7.0.2"
   }

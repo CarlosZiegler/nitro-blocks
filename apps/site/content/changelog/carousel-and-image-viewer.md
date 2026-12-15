@@ -8,7 +8,7 @@ summary: "Carousel pages through items on a native strip with snapping, peeking 
 
 ```tsx
 import { Text } from "nitro-ui-renderer";
-import { Carousel } from "nitroui-kit/carousel";
+import { Carousel } from "nitro-blocks/carousel";
 
 <Carousel.Root
   label="Featured trips"

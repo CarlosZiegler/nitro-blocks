@@ -7,7 +7,7 @@ summary: "Receipt rows with totals, discounts, information and expandable groups
 ---
 
 ```tsx
-import { SummaryList } from "nitroui-kit/summary-list";
+import { SummaryList } from "nitro-blocks/summary-list";
 
 <SummaryList.Root label="Receipt" items={[{ id: "total", label: "Total", value: "$125.00", kind: "total" }]} />
 ```

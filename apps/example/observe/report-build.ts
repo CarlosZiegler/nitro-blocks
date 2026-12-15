@@ -7,10 +7,10 @@
  * Usage: bun observe/report-build.ts <app root> <artifact.ipa> <version> <build number>
  */
 import { uuidv7 } from "../../../packages/nitro-ota-publish/src/uuid.ts";
-import { createCloudReporter, gitInfo, phase, sha256File, toolVersion } from "../../../packages/nitro-ship/src/cloud/reporter.ts";
-import { loadConfig, resolveProfile } from "../../../packages/nitro-ship/src/core/config.ts";
-import type { Context } from "../../../packages/nitro-ship/src/core/types.ts";
-import { recordStoreBuild } from "../../../packages/nitro-ship/src/ota/registry.ts";
+import { createCloudReporter, gitInfo, phase, sha256File, toolVersion } from "../../../packages/nitro-blocks-ship/src/cloud/reporter.ts";
+import { loadConfig, resolveProfile } from "../../../packages/nitro-blocks-ship/src/core/config.ts";
+import type { Context } from "../../../packages/nitro-blocks-ship/src/core/types.ts";
+import { recordStoreBuild } from "../../../packages/nitro-blocks-ship/src/ota/registry.ts";
 
 const [root, artifactPath, version, buildNumber] = process.argv.slice(2);
 if (!root || !artifactPath || !version || !buildNumber) throw new Error("Usage: report-build.ts <root> <ipa> <version> <build>");

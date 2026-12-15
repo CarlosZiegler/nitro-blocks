@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { expect, it, render } from "nitro-ui-harness";
 import { processColor, registerView } from "nitro-ui-renderer";
-import { AgentProvider, type Confirmation } from "nitroui-kit/agent";
-import { Chip } from "nitroui-kit/chip";
-import type { ActionSource } from "nitroui-kit/core";
-import { TagGroup, tagGroupPrimitive } from "nitroui-kit/tag-group";
-import { createTestDriver, createTestRegistry } from "nitroui-kit/testing";
-import { NativeSemanticsView } from "../../../packages/nitroui-kit/src/native/semantics/NativeSemanticsView.nitro";
+import { AgentProvider, type Confirmation } from "nitro-blocks/agent";
+import { Chip } from "nitro-blocks/chip";
+import type { ActionSource } from "nitro-blocks/core";
+import { TagGroup, tagGroupPrimitive } from "nitro-blocks/tag-group";
+import { createTestDriver, createTestRegistry } from "nitro-blocks/testing";
+import { NativeSemanticsView } from "../../../packages/nitro-blocks/src/native/semantics/NativeSemanticsView.nitro";
 
 it("mounts TagGroup, gates agent removal on removeConfirm, forwards styles.tag paint, and handles selection", async () => {
   const prompts: Confirmation[] = [];

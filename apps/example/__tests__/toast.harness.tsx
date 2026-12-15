@@ -1,11 +1,11 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { registerView, type ViewRef } from "nitro-ui-renderer";
-import { NativeSemanticsView } from "../../../packages/nitroui-kit/src/native/semantics/NativeSemanticsView.nitro";
-import { AgentProvider, AgentScope, createAgentRegistry, REDACTED } from "nitroui-kit/agent";
-import { ThemeProvider } from "nitroui-kit/theme";
-import type { ActionSource } from "nitroui-kit/core";
-import { Toast, createToaster, toastPrimitive, type ToastActionConfig } from "nitroui-kit/toast";
-import { createTestDriver, createTestRegistry } from "nitroui-kit/testing";
+import { NativeSemanticsView } from "../../../packages/nitro-blocks/src/native/semantics/NativeSemanticsView.nitro";
+import { AgentProvider, AgentScope, createAgentRegistry, REDACTED } from "nitro-blocks/agent";
+import { ThemeProvider } from "nitro-blocks/theme";
+import type { ActionSource } from "nitro-blocks/core";
+import { Toast, createToaster, toastPrimitive, type ToastActionConfig } from "nitro-blocks/toast";
+import { createTestDriver, createTestRegistry } from "nitro-blocks/testing";
 
 it("announces each toast once and lets the agent press its action or dismiss", async () => {
   const registry = createAgentRegistry();

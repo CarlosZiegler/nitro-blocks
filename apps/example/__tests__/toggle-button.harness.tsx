@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
 import {
   ToggleButton,
   toggleButtonGroupPrimitive,
   toggleButtonPrimitive,
-} from "nitroui-kit/toggle-button";
-import { createTestDriver } from "nitroui-kit/testing";
-import { ThemeProvider } from "nitroui-kit/theme";
+} from "nitro-blocks/toggle-button";
+import { createTestDriver } from "nitro-blocks/testing";
+import { ThemeProvider } from "nitro-blocks/theme";
 import { capturePressables } from "./pressable-hosts";
 
 it("toggles uncontrolled, reports a selected native state and settles agent changes", async () => {

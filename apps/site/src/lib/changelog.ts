@@ -3,7 +3,7 @@ import type { Language } from "./languages";
 export const changelogPath = "/docs/changelog/";
 export const changelogTitle = "Changelog";
 export const changelogDescription =
-  "Updates to NitroUI Kit, the example app, and the tools and guides that support them.";
+  "Updates to Nitro Blocks, the example app, and the tools and guides that support them.";
 export const changelogFeedLabel = "Subscribe via Atom";
 export const atomContentType = "application/atom+xml";
 

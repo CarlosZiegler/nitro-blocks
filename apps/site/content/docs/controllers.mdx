@@ -3,7 +3,7 @@ title: Controllers and values
 description: How controllers attach to mounted components, how controlled and uncontrolled values work, what details.source and preventDefault do, and what the action results accepted, refused and requested mean.
 ---
 
-Touch, the agent and your code reach a component through the same actions. A **controller** exposes those actions to your code; a **value** is the state those actions change. This page covers both, using the types in `nitroui-kit/core`.
+Touch, the agent and your code reach a component through the same actions. A **controller** exposes those actions to your code; a **value** is the state those actions change. This page covers both, using the types in `nitro-blocks/core`.
 
 
 ## Controllers
@@ -12,7 +12,7 @@ Every primitive has `createApi()`. It returns a `Controller<Actions>` whose `cur
 
 ```tsx
 import { useState } from "react";
-import { Slider, sliderPrimitive } from "nitroui-kit/slider";
+import { Slider, sliderPrimitive } from "nitro-blocks/slider";
 
 export function Volume() {
   const [volume] = useState(sliderPrimitive.createApi); // one controller per mounted instance
@@ -51,7 +51,7 @@ Value families (Switch, Checkbox, Slider, Stepper, RadioGroup, SegmentedControl,
 
 ```tsx
 import { useState } from "react";
-import { Switch } from "nitroui-kit/switch";
+import { Switch } from "nitro-blocks/switch";
 
 export function UncontrolledWifi({ save }: { save(on: boolean): void }) {
   return <Switch.Root label="Wi-Fi" defaultValue onValueChange={save} />;
@@ -81,7 +81,7 @@ interface ActionDetails {
 
 ```tsx
 import { useState } from "react";
-import { Switch } from "nitroui-kit/switch";
+import { Switch } from "nitro-blocks/switch";
 
 export function LocationSetting() {
   const [sharing, setSharing] = useState(false);
@@ -104,21 +104,21 @@ export function LocationSetting() {
 In controlled mode, requesting the value that is already current (`Object.is(next, get())`) returns `"accepted"` immediately without calling `onValueChange`. Requesting a different value cannot finish inside the action call because the new value only exists after the owner renders, so a controller action on a controlled component returns `"requested"` (unless `onValueChange` synchronously updates what `get()` reads).
 
 ```ts
-import { switchPrimitive } from "nitroui-kit/switch";
+import { switchPrimitive } from "nitro-blocks/switch";
 
 export function toggleWifi(wifi: ReturnType<typeof switchPrimitive.createApi>) {
   return wifi.current?.toggle();
 }
 ```
 
-Settling a controlled change for agents is each family's responsibility — the agent registry itself passes through whatever status an action returns (including `"requested"` if a custom action returns it directly). Several built-in value families settle controlled requests with `useSettleChange()` from `nitroui-kit/core` (or the native value hook): `useSettleChange()` returns a function `(status: ChangeStatus, requested: Value, read: () => Value) => Promise<ActionStatus>` that waits for the next render and resolves to `"accepted"` if `Object.is(read(), requested)`, `"refused"` if the owner kept the old value, or `"unavailable"` if the control unmounted. Collection controls can use a family-specific comparison. For example, TagGroup compares the selected keys and resolves a pending selection as refused when it unmounts.
+Settling a controlled change for agents is each family's responsibility — the agent registry itself passes through whatever status an action returns (including `"requested"` if a custom action returns it directly). Several built-in value families settle controlled requests with `useSettleChange()` from `nitro-blocks/core` (or the native value hook): `useSettleChange()` returns a function `(status: ChangeStatus, requested: Value, read: () => Value) => Promise<ActionStatus>` that waits for the next render and resolves to `"accepted"` if `Object.is(read(), requested)`, `"refused"` if the owner kept the old value, or `"unavailable"` if the control unmounted. Collection controls can use a family-specific comparison. For example, TagGroup compares the selected keys and resolves a pending selection as refused when it unmounts.
 
 ## One commit per interaction
 
 Ranges report every intermediate value through `onValueChange` while a drag is in progress, and the final accepted change once through `onValueCommit` when it ends. Use the commit for work that should not run per frame, such as saving or sending.
 
 ```tsx
-import { Slider } from "nitroui-kit/slider";
+import { Slider } from "nitro-blocks/slider";
 
 export function Brightness({ preview, persist }: { preview(value: number): void; persist(value: number): void }) {
   return (

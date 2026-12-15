@@ -1,8 +1,8 @@
 import { useState } from "react";
 
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { Select, selectPrimitive } from "nitroui-kit/select";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { Select, selectPrimitive } from "nitro-blocks/select";
 
 it("keeps a native picker open after controlled refusal and expires its ref on close", async () => {
   const api = selectPrimitive.createApi();

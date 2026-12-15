@@ -7,7 +7,7 @@ summary: "A conversation with recycled messages, streaming replies, reactions an
 ---
 
 ```tsx
-import { Chat, type ChatProps } from "nitroui-kit/chat";
+import { Chat, type ChatProps } from "nitro-blocks/chat";
 
 export function Conversation(props: Pick<ChatProps, "labels" | "messages" | "participants" | "me" | "onSend">) {
   return <Chat.Root label="Conversation" {...props} />;

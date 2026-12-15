@@ -10,16 +10,16 @@ import {
   type ListItem,
   type ListRenderers,
 } from "nitro-ui-renderer";
-import { Button } from "nitroui-kit/button";
-import { useStableCallback } from "nitroui-kit/core";
-import { IconButton } from "nitroui-kit/icon-button";
-import { hasIcon, Icon } from "nitroui-kit/icon";
-import { ListRow, type ListRowIconTint } from "nitroui-kit/list-row";
-import { PersistentSheet, persistentSheetPrimitive } from "nitroui-kit/persistent-sheet";
-import { PressSurface } from "nitroui-kit/pressable-feedback";
-import { SearchField } from "nitroui-kit/search-field";
-import { announce, Semantics } from "nitroui-kit/semantics";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Button } from "nitro-blocks/button";
+import { useStableCallback } from "nitro-blocks/core";
+import { IconButton } from "nitro-blocks/icon-button";
+import { hasIcon, Icon } from "nitro-blocks/icon";
+import { ListRow, type ListRowIconTint } from "nitro-blocks/list-row";
+import { PersistentSheet, persistentSheetPrimitive } from "nitro-blocks/persistent-sheet";
+import { PressSurface } from "nitro-blocks/pressable-feedback";
+import { SearchField } from "nitro-blocks/search-field";
+import { announce, Semantics } from "nitro-blocks/semantics";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import type { CatalogRoutes } from "../App";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoIntro } from "../shell/DemoIntro";

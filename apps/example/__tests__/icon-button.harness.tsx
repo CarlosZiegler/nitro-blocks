@@ -1,11 +1,11 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { isLiquidGlassSupported } from "nitro-ui-glass";
 import { Text } from "nitro-ui-renderer";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import type { ActionSource } from "nitroui-kit/core";
-import { IconButton, iconButtonPrimitive, type IconButtonVariant } from "nitroui-kit/icon-button";
-import { createTestDriver } from "nitroui-kit/testing";
-import { defaultTokens, ThemeProvider } from "nitroui-kit/theme";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import type { ActionSource } from "nitro-blocks/core";
+import { IconButton, iconButtonPrimitive, type IconButtonVariant } from "nitro-blocks/icon-button";
+import { createTestDriver } from "nitro-blocks/testing";
+import { defaultTokens, ThemeProvider } from "nitro-blocks/theme";
 import { capturePressables, feedbackSettles } from "./pressable-hosts";
 
 it("names a glyph-only action and presses it once through the shared button controller", async () => {

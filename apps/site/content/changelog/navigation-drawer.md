@@ -7,7 +7,7 @@ summary: "NavigationDrawer keeps top-level destinations in a side panel. It can 
 ---
 
 ```tsx
-import { NavigationDrawer } from "nitroui-kit/navigation-drawer";
+import { NavigationDrawer } from "nitro-blocks/navigation-drawer";
 
 <NavigationDrawer.Root label="Mailboxes" items={[{ key: "inbox", label: "Inbox" }]}>
   <NavigationDrawer.Trigger label="Open mailboxes" />

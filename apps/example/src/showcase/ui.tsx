@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import { Text, View, ScrollView, ScrollViewContent, useSafeAreaInsets } from "nitro-ui-renderer";
-import { Icon } from "nitroui-kit/icon";
-import { IconButton } from "nitroui-kit/icon-button";
-import { Card } from "nitroui-kit/card";
-import { PressableFeedback } from "nitroui-kit/pressable-feedback";
-import { useTheme, textStyle, type TextVariant } from "nitroui-kit/theme";
+import { Icon } from "nitro-blocks/icon";
+import { IconButton } from "nitro-blocks/icon-button";
+import { Card } from "nitro-blocks/card";
+import { PressableFeedback } from "nitro-blocks/pressable-feedback";
+import { useTheme, textStyle, type TextVariant } from "nitro-blocks/theme";
 import { format } from "../i18n";
 import { useKeyboardCover } from "../shell/keyboard";
 import { useCopy } from "./copy";

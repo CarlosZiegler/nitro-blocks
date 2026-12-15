@@ -2,7 +2,7 @@ import { ExampleSupport } from "app-examplesupport";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { createStackNavigator, NavigationContainer } from "nitro-ui-navigation";
 import { Text } from "nitro-ui-renderer";
-import { ActivityList, activityListPrimitive } from "nitroui-kit/activity-list";
+import { ActivityList, activityListPrimitive } from "nitro-blocks/activity-list";
 import type { CatalogRoutes } from "../src/App";
 import ActivityListDemo from "../src/demos/activity-list";
 

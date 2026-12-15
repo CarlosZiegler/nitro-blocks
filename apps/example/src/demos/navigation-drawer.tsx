@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { Text, View } from "nitro-ui-renderer";
-import { NavigationDrawer, navigationDrawerPrimitive, type NavigationDrawerItem } from "nitroui-kit/navigation-drawer";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { NavigationDrawer, navigationDrawerPrimitive, type NavigationDrawerItem } from "nitro-blocks/navigation-drawer";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoRow, DemoSection } from "../shell/DemoSection";

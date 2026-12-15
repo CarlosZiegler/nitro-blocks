@@ -3,9 +3,10 @@ title: Publish your app
 description: Build, sign and submit a NitroUI store release with Nitro Ship.
 ---
 
-`nitro-ship` comes with the NitroUI workspace tooling and is not yet published on npm. Run these commands from the NitroUI app directory.
+The private workspace package `nitro-blocks-ship` provides the `nitro-ship` command. Run these commands from the app directory.
 
 ```sh
+pnpm add -D 'nitro-blocks-ship@workspace:*'
 bun run nitro-ship init
 bun run nitro-ship doctor --platform ios
 bun run nitro-ship release --platform ios

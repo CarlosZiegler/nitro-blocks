@@ -2,15 +2,15 @@ import { ExampleSupport } from "app-examplesupport";
 import { Platform } from "nitro-ui-core";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { View, type ViewRef } from "nitro-ui-renderer";
-import { Accordion } from "nitroui-kit/accordion";
-import { AgentProvider, AgentScope, createAgentRegistry, REDACTED } from "nitroui-kit/agent";
-import { Button } from "nitroui-kit/button";
-import { Card, cardPrimitive } from "nitroui-kit/card";
-import type { ActionSource } from "nitroui-kit/core";
-import { Toolbar } from "nitroui-kit/glass-surface";
-import { Tabs } from "nitroui-kit/tabs";
-import { createTestDriver } from "nitroui-kit/testing";
-import { ThemeProvider } from "nitroui-kit/theme";
+import { Accordion } from "nitro-blocks/accordion";
+import { AgentProvider, AgentScope, createAgentRegistry, REDACTED } from "nitro-blocks/agent";
+import { Button } from "nitro-blocks/button";
+import { Card, cardPrimitive } from "nitro-blocks/card";
+import type { ActionSource } from "nitro-blocks/core";
+import { Toolbar } from "nitro-blocks/glass-surface";
+import { Tabs } from "nitro-blocks/tabs";
+import { createTestDriver } from "nitro-blocks/testing";
+import { ThemeProvider } from "nitro-blocks/theme";
 
 it("keeps a static card read-only and preserves a child action", async () => {
   const registry = createAgentRegistry();

@@ -7,7 +7,7 @@ summary: "A bar at the bottom shows the price and the primary action, and turns 
 ---
 
 ```tsx
-import { BottomActionBar } from "nitroui-kit/bottom-action-bar";
+import { BottomActionBar } from "nitro-blocks/bottom-action-bar";
 
 <BottomActionBar.Root label="Plan" price="Yearly" actionLabel="Continue" onAction={() => {}} />;
 ```

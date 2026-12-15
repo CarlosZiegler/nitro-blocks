@@ -7,7 +7,7 @@ summary: "A ListGroup row whose SF Symbol has no Android glyph used to draw an e
 ---
 
 ```tsx
-import { ListGroup } from "nitroui-kit/list-row";
+import { ListGroup } from "nitro-blocks/list-row";
 import wifi from "./icons/wifi.svg";
 
 <ListGroup.Item itemKey="wifi" label="Wi-Fi" icon="wifi" iconFallback={wifi} />;

@@ -5,7 +5,7 @@
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDisplayName</key>
-	<string>NitroUI Kit</string>
+	<string>Nitro Blocks</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Confirm an action in the fictional wallet demo.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>

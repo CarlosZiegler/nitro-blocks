@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Text, View } from "nitro-ui-renderer";
-import { Badge } from "nitroui-kit/badge";
-import { Button } from "nitroui-kit/button";
-import { LinkButton, linkButtonPrimitive, type LinkButtonSize } from "nitroui-kit/link-button";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Badge } from "nitro-blocks/badge";
+import { Button } from "nitro-blocks/button";
+import { LinkButton, linkButtonPrimitive, type LinkButtonSize } from "nitro-blocks/link-button";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoRow, DemoSection } from "../shell/DemoSection";

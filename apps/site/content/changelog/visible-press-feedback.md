@@ -7,7 +7,7 @@ summary: "Solid buttons now tint under the finger as they scale, rows and accord
 ---
 
 ```tsx
-import { Semantics } from "nitroui-kit/semantics";
+import { Semantics } from "nitro-blocks/semantics";
 
 <Semantics role="button" label="Shipping" onActivate={() => {}} pressLook="highlight" />;
 ```

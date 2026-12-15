@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { hashInstallId, sha256Hex, uuidv7 } from "nitro-cloud-contract";
+import { hashInstallId, sha256Hex, uuidv7 } from "nitro-blocks-cloud-contract";
 import { funnelsFor, getBuildDetail, getUpdateDetail, listLaunchFailures, listSessions } from "../src/data/queries.ts";
 import { uploadArtifact } from "../src/api/artifacts.ts";
 import { applyRetention } from "../src/api/retention.ts";

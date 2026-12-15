@@ -34,7 +34,7 @@ import {
   type DeviceEvent,
   type Segment,
   type SubmissionReport,
-} from "nitro-cloud-contract";
+} from "nitro-blocks-cloud-contract";
 import {
   fallbackDescriptor,
   hbcSha256,
@@ -43,9 +43,9 @@ import {
   syntheticHbc,
   verifyEnvelope,
 } from "nitro-ota-publish";
-import { main } from "../../../packages/nitro-ship/src/cli.ts";
-import { createCloudReporter } from "../../../packages/nitro-ship/src/cloud/reporter.ts";
-import type { Context } from "../../../packages/nitro-ship/src/core/types.ts";
+import { main } from "../../../packages/nitro-blocks-ship/src/cli.ts";
+import { createCloudReporter } from "../../../packages/nitro-blocks-ship/src/cloud/reporter.ts";
+import type { Context } from "../../../packages/nitro-blocks-ship/src/core/types.ts";
 
 const args = Object.fromEntries(
   process.argv.slice(3).flatMap((value, index, all) => (value.startsWith("--") ? [[value.slice(2), all[index + 1] ?? ""]] : [])),

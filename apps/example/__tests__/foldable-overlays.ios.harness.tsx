@@ -1,9 +1,9 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { View, type ViewRef } from "nitro-ui-renderer";
-import { mockWindowState, resetMockWindowLayout, setMockWindowLayout } from "nitro-foldable/testing";
-import { Dialog } from "nitroui-kit/dialog";
-import { FoldSafeOverlays } from "nitroui-kit/foldable";
-import { Popover } from "nitroui-kit/popover";
+import { mockWindowState, resetMockWindowLayout, setMockWindowLayout } from "nitro-blocks-foldable/testing";
+import { Dialog } from "nitro-blocks/dialog";
+import { FoldSafeOverlays } from "nitro-blocks/foldable";
+import { Popover } from "nitro-blocks/popover";
 
 async function mountWindow() {
   let viewport: ViewRef | null = null;

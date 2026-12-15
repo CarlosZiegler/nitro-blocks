@@ -17,7 +17,7 @@ import {
   Time,
 } from "../components/ui.tsx";
 import { DailyBars } from "../components/viz.tsx";
-import type { CrashBreakdownRow } from "nitro-cloud-contract";
+import type { CrashBreakdownRow } from "nitro-blocks-cloud-contract";
 import { crashKindLabel, describeFrame, isInAppFrame } from "../lib/crash.ts";
 import { loadCrashGroup } from "../server/fns.ts";
 

@@ -3,11 +3,11 @@ import { Platform } from "nitro-ui-core";
 import { useState } from "react";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { Text, View } from "nitro-ui-renderer";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { Button } from "nitroui-kit/button";
-import { AutoSkeleton, Skeleton, skeletonPrimitive } from "nitroui-kit/skeleton";
-import { createTestDriver } from "nitroui-kit/testing";
-import { ThemeProvider } from "nitroui-kit/theme";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { Button } from "nitro-blocks/button";
+import { AutoSkeleton, Skeleton, skeletonPrimitive } from "nitro-blocks/skeleton";
+import { createTestDriver } from "nitro-blocks/testing";
+import { ThemeProvider } from "nitro-blocks/theme";
 
 it("keeps the native pulse animation through layout and theme changes", async () => {
   if (Platform.OS !== "ios") return;

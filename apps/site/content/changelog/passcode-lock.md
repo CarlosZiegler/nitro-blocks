@@ -7,7 +7,7 @@ summary: "Masked passcode entry with confirmation, lockout and app-switcher priv
 ---
 
 ```tsx
-import { PasscodeLock, type VerifyPasscode } from "nitroui-kit/passcode-lock";
+import { PasscodeLock, type VerifyPasscode } from "nitro-blocks/passcode-lock";
 
 function WalletLock({ verify }: { verify: VerifyPasscode }) {
   return <PasscodeLock.Root label="Authorize transfer" length={4} verify={verify} />;

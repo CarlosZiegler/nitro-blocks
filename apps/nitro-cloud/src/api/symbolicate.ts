@@ -14,7 +14,7 @@ import {
   type SourceMapLookup,
   type SourceMapV3,
   type SymbolicatedFrame,
-} from "nitro-cloud-contract";
+} from "nitro-blocks-cloud-contract";
 
 type MapBindings = { DB: D1Database; ARTIFACTS: Pick<R2Bucket, "get"> };
 

@@ -1,12 +1,12 @@
 import { expect, it, render } from "nitro-ui-harness";
 import { createRef } from "react";
 import { registerView } from "nitro-ui-renderer";
-import { GenerationLoader } from "nitroui-kit/generation-loader";
-import { ThemeProvider } from "nitroui-kit/theme";
-import { VoiceGlow } from "nitroui-kit/voice-glow";
-import { EffectHost } from "../../../packages/nitroui-kit/src/native/effects/effect-view";
-import { NativeEffectView } from "../../../packages/nitroui-kit/src/native/effects/NativeEffectView.nitro";
-import { NativeSemanticsView } from "../../../packages/nitroui-kit/src/native/semantics/NativeSemanticsView.nitro";
+import { GenerationLoader } from "nitro-blocks/generation-loader";
+import { ThemeProvider } from "nitro-blocks/theme";
+import { VoiceGlow } from "nitro-blocks/voice-glow";
+import { EffectHost } from "../../../packages/nitro-blocks/src/native/effects/effect-view";
+import { NativeEffectView } from "../../../packages/nitro-blocks/src/native/effects/NativeEffectView.nitro";
+import { NativeSemanticsView } from "../../../packages/nitro-blocks/src/native/semantics/NativeSemanticsView.nitro";
 import { waitForFrames } from "./effects-support";
 
 it("renders after invalid RGBA numbers reach the native bridge", async () => {

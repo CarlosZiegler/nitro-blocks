@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { Text, View, type ViewRef } from "nitro-ui-renderer";
-import { Accordion, accordionPrimitive, type AccordionValue } from "nitroui-kit/accordion";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { Button } from "nitroui-kit/button";
-import type { ActionSource } from "nitroui-kit/core";
-import { createTestDriver } from "nitroui-kit/testing";
-import { ThemeProvider } from "nitroui-kit/theme";
+import { Accordion, accordionPrimitive, type AccordionValue } from "nitro-blocks/accordion";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { Button } from "nitro-blocks/button";
+import type { ActionSource } from "nitro-blocks/core";
+import { createTestDriver } from "nitro-blocks/testing";
+import { ThemeProvider } from "nitro-blocks/theme";
 
 function Items() {
   return (

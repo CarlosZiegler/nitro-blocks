@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { uuidv7 } from "nitro-cloud-contract";
+import { uuidv7 } from "nitro-blocks-cloud-contract";
 import { getProject, listBuilds, listLaunchFailures, listSessions } from "../src/data/queries.ts";
-import type { UpdateRow } from "nitro-cloud-contract";
+import type { UpdateRow } from "nitro-blocks-cloud-contract";
 import {
   activeDevices,
   adoptionCurves,

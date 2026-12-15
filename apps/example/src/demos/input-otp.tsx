@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { InputOTP, inputOTPPrimitive } from "nitroui-kit/input-otp";
-import { FieldError } from "nitroui-kit/field-error";
+import { InputOTP, inputOTPPrimitive } from "nitro-blocks/input-otp";
+import { FieldError } from "nitro-blocks/field-error";
 import { defineStrings, format, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoRow, DemoSection } from "../shell/DemoSection";

@@ -1,6 +1,6 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { TextArea, textAreaPrimitive } from "nitroui-kit/text-area";
-import { EditorProbe } from "../../../packages/nitroui-kit/src/native/editing/EditorProbe.nitro";
+import { TextArea, textAreaPrimitive } from "nitro-blocks/text-area";
+import { EditorProbe } from "../../../packages/nitro-blocks/src/native/editing/EditorProbe.nitro";
 
 it("keeps a full native touch target for a compact one-row area", async () => {
   const probe = new EditorProbe();

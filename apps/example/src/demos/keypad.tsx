@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Text } from "nitro-ui-renderer";
-import { Keypad } from "nitroui-kit/keypad";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Keypad } from "nitro-blocks/keypad";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, useStrings } from "../i18n";
 import { DemoPage } from "../shell/DemoPage";
 import { DemoSection } from "../shell/DemoSection";

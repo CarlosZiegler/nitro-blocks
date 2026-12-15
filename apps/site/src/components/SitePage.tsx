@@ -57,7 +57,7 @@ export function pageHead(data?: SiteData) {
   const { title, description, path, lang } = data;
   return {
     meta: [
-      { title: title + " | NitroUI Kit" },
+      { title: title + " | Nitro Blocks" },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
@@ -74,7 +74,7 @@ export function pageHead(data?: SiteData) {
       {
         rel: "alternate",
         type: atomContentType,
-        title: "NitroUI Kit · " + translate(lang, changelogTitle),
+        title: "Nitro Blocks · " + translate(lang, changelogTitle),
         href: origin + changelogFeed(lang),
       },
     ],

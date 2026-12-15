@@ -22,4 +22,4 @@ export function splitPath(pathname: string) {
   const lang = languages.includes(first) && first !== "en" ? (segments.shift() as Language) : "en";
   return { lang, path: "/" + (segments.length ? segments.join("/") + "/" : "") };
 }
-export const origin = "https://nitroui.zietec.dev";
+export const origin = "https://nitroblocks.dev";

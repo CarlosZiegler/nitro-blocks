@@ -1,13 +1,13 @@
 import { expect, it, render, waitFor } from "nitro-ui-harness";
 import { isLiquidGlassSupported } from "nitro-ui-glass";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import type { ActionSource } from "nitroui-kit/core";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import type { ActionSource } from "nitro-blocks/core";
 import {
   FloatingActionButton,
   floatingActionButtonPrimitive,
-} from "nitroui-kit/floating-action-button";
-import { createTestDriver } from "nitroui-kit/testing";
-import { defaultTokens, ThemeProvider } from "nitroui-kit/theme";
+} from "nitro-blocks/floating-action-button";
+import { createTestDriver } from "nitro-blocks/testing";
+import { defaultTokens, ThemeProvider } from "nitro-blocks/theme";
 import { capturePressables, feedbackSettles } from "./pressable-hosts";
 
 it("presses once per touch, agent and API and stays named while busy", async () => {

@@ -1,8 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Text, View, useSafeAreaInsets } from "nitro-ui-renderer";
-import { Icon } from "nitroui-kit/icon";
-import { announce, Semantics } from "nitroui-kit/semantics";
-import { textStyle, useTheme } from "nitroui-kit/theme";
+import { Icon } from "nitro-blocks/icon";
+import { announce, Semantics } from "nitro-blocks/semantics";
+import { textStyle, useTheme } from "nitro-blocks/theme";
 import { defineStrings, format, useStrings } from "../i18n";
 import { CONTROL_BAR_HEIGHT } from "./ControlBar";
 import { useKeyboardCover } from "./keyboard";

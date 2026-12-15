@@ -1,10 +1,10 @@
 import { ExampleSupport } from "app-examplesupport";
 import { Platform } from "nitro-ui-core";
 import { expect, it, render, waitFor } from "nitro-ui-harness";
-import { AgentProvider, createAgentRegistry } from "nitroui-kit/agent";
-import { Gauge, gaugePrimitive } from "nitroui-kit/gauge";
-import { createTestDriver } from "nitroui-kit/testing";
-import { ThemeProvider } from "nitroui-kit/theme";
+import { AgentProvider, createAgentRegistry } from "nitro-blocks/agent";
+import { Gauge, gaugePrimitive } from "nitro-blocks/gauge";
+import { createTestDriver } from "nitro-blocks/testing";
+import { ThemeProvider } from "nitro-blocks/theme";
 
 it("exposes a native gauge as a read-only percent and snaps when motion is reduced", async () => {
   const registry = createAgentRegistry();

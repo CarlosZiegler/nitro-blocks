@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { createApiToken } from "../src/api/auth.ts";
 import { applyRetention } from "../src/api/retention.ts";
 import { crashBreakdowns, crashFree, getCrashGroup, listCrashGroups } from "../src/data/crashes.ts";
-import { crashKind, encodeMappings, maxSourceMapLines, type Segment, uuidv7 } from "nitro-cloud-contract";
+import { crashKind, encodeMappings, maxSourceMapLines, type Segment, uuidv7 } from "nitro-blocks-cloud-contract";
 import { cachedSourceMapBytes, forgetSourceMap, maxCachedBytes, sourceMapLookup } from "../src/api/symbolicate.ts";
 import { seedProject, setupTimeout, startCloud, type TestCloud } from "./support.ts";
 

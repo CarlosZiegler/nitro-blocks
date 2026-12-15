@@ -1,0 +1,38 @@
+{
+  "name": "nitro-blocks-ota-ui",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Native NitroUI surfaces for signed over-the-air updates.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CarlosZiegler/nitro-ui-sdk.git",
+    "directory": "packages/nitro-blocks-ota-ui"
+  },
+  "files": [
+    "src",
+    "LICENSE",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./labels": "./src/labels.ts"
+  },
+  "peerDependencies": {
+    "nitro-blocks-ota": "^0.1.0",
+    "nitro-ui-renderer": "0.6.1",
+    "nitro-blocks": "^0.1.0",
+    "react": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "nitro-blocks-ota": "link:../nitro-blocks-ota",
+    "nitro-blocks": "link:../nitro-blocks",
+    "typescript": "7.0.2"
+  },
+  "scripts": {
+    "test": "bun test test",
+    "typecheck": "tsc --noEmit"
+  }
+}
