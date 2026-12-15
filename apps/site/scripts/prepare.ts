@@ -35,6 +35,7 @@ const write = (file: string, value: string) => {
   writeFileSync(file, value);
 };
 const json = (file: string, value: unknown) => write(file, JSON.stringify(value) + "\n");
+// Refresh legacy assets even when the optional compat directory was removed.
 copyOverlay("compat", "public");
 for (const directory of [".generated/docs", "public/markdown"]) {
   rmSync(directory, { recursive: true, force: true });

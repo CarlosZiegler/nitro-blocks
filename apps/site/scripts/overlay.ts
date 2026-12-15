@@ -1,27 +1,47 @@
-import { cpSync, lstatSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { copyFileSync, lstatSync, mkdirSync, readdirSync, rmSync } from "node:fs";
+import { dirname, join } from "node:path";
 
-const reserved =
-  /^(?:r|_headers|_redirects|registry\.json|markdown|search|feeds|llms\.txt|sitemap(?:-[\w-]+)?\.xml)$/i;
+// Only these two ignored public directories belong to the legacy site.
+const roots = ["_astro", "pagefind"];
+const directories = new Set([...roots, "pagefind/fragment", "pagefind/index"]);
+const allowedFiles = [
+  /^_astro\/[\w-]+(?:\.[\w-]+)*\.[\w-]{8}\.(?:css|js|woff2)$/,
+  /^pagefind\/pagefind(?:-(?:component-|modular-)?ui)?\.(?:css|js)$/,
+  /^pagefind\/pagefind-(?:highlight|worker)\.js$/,
+  /^pagefind\/pagefind-entry\.json$/,
+  /^pagefind\/pagefind\.en_[a-f0-9]{10}\.pf_meta$/,
+  /^pagefind\/wasm\.(?:en|unknown)\.pagefind$/,
+  /^pagefind\/fragment\/en_[a-f0-9]{7}\.pf_fragment$/,
+  /^pagefind\/index\/en_[a-f0-9]{7}\.pf_index$/,
+];
 
-// Check the entire tree before copying even the first file. Never follow a link
-// from either tree into a generated directory.
 export function copyOverlay(source: string, destination: string) {
-  function inspect(from: string, to: string) {
-    const stat = lstatSync(from);
-    if (
-      (!stat.isDirectory() && !stat.isFile()) ||
-      lstatSync(to, { throwIfNoEntry: false })?.isSymbolicLink()
-    ) {
-      throw new Error(`Unsafe overlay path: ${from}`);
-    }
-    if (!stat.isDirectory()) return;
-    for (const name of readdirSync(from)) {
-      if (reserved.test(name)) throw new Error(`Reserved overlay path: ${join(from, name)}`);
-      inspect(join(from, name), join(to, name));
+  const files: string[] = [];
+  function inspect(directory: string) {
+    for (const entry of readdirSync(join(source, directory), { withFileTypes: true })) {
+      const path = directory ? `${directory}/${entry.name}` : entry.name;
+      const target = lstatSync(join(destination, path), { throwIfNoEntry: false });
+      if (entry.isSymbolicLink() || target?.isSymbolicLink()) {
+        throw new Error(`Unsafe overlay path: ${path}`);
+      }
+      if (entry.isDirectory() && directories.has(path)) inspect(path);
+      else if (entry.isFile() && allowedFiles.some((pattern) => pattern.test(path)))
+        files.push(path);
+      else throw new Error(`Unexpected overlay path: ${path}`);
     }
   }
-  if (!lstatSync(source, { throwIfNoEntry: false })) return;
-  inspect(source, destination);
-  cpSync(source, destination, { recursive: true });
+
+  // Validate the entire input before changing public, including on a refresh.
+  const input = lstatSync(source, { throwIfNoEntry: false });
+  const output = lstatSync(destination, { throwIfNoEntry: false });
+  if ((input && !input.isDirectory()) || (output && !output.isDirectory())) {
+    throw new Error("Unsafe overlay root");
+  }
+  if (input) inspect("");
+  for (const root of roots) rmSync(join(destination, root), { recursive: true, force: true });
+  for (const path of files) {
+    const target = join(destination, path);
+    mkdirSync(dirname(target), { recursive: true });
+    copyFileSync(join(source, path), target);
+  }
 }
