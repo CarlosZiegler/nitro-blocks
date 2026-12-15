@@ -35,10 +35,17 @@ jobs:
       - run: pnpm --filter nitroui-kit build
       - run: pnpm --filter nitroui-kit typecheck
       - run: pnpm --filter nitroui-kit test
-      - run: pnpm --filter nitroui-kit pack:check
-      - name: Stage for owner review
+      - name: Require a stable version higher than the npm latest tag
+        run: node scripts/check-kit-version.mjs
+      - name: Pack, verify and stage the same tarball for owner review
         working-directory: packages/nitroui-kit
+        shell: bash
         env:
           # Reuse the checked bindings without running prepack again.
           NPM_CONFIG_IGNORE_SCRIPTS: 'true'
-        run: npm stage publish --provenance --access public
+        run: |
+          tarball="$RUNNER_TEMP/nitroui-kit-${GITHUB_REF_NAME#kit-v}.tgz"
+          report="$RUNNER_TEMP/pack.json"
+          npm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP" > "$report"
+          pnpm run pack:check "$tarball" "$report"
+          npm stage publish "$tarball" --provenance --access public

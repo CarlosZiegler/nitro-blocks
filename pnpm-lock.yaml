@@ -175,6 +175,12 @@ importers:
       prettier:
         specifier: 3.10.2
         version: 3.10.2
+      semver:
+        specifier: 7.8.6
+        version: 7.8.6
+      tar:
+        specifier: 8.1.8
+        version: 8.1.8
       turbo:
         specifier: 2.11.14
         version: 2.11.14
@@ -4687,6 +4693,10 @@ packages:
   tapable@2.3.4:
     resolution: {integrity: sha512-NHFiWnAbMJxNNpBwiO7jJVGDuqMxT9/oV8v57RR+fgBQShkJil5inGD8/xWy0hjLyHQyX1tu27QANhlz3KBqCg==}
     engines: {node: '>=6'}
+
+  tar@8.1.8:
+    resolution: {integrity: sha512-VXHSeNtzzt82VTI7WeGKcCtH1KiYYYcGk6aghfJpVlIlqxzM6TV9oI7cgJede3gEOkUMDHXBQZ8vnvr7ztvSLw==}
+    engines: {node: '>=22'}
 
   terser@5.51.4:
     resolution: {integrity: sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==}
@@ -9430,6 +9440,8 @@ snapshots:
   tailwindcss@4.3.5: {}
 
   tapable@2.3.4: {}
+
+  tar@8.1.8: {}
 
   terser@5.51.4:
     dependencies:

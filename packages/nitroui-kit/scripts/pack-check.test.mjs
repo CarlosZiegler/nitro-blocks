@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { createSync, WriteEntry } from "tar";
 import pkg from "../package.json" with { type: "json" };
 import { checkFile, checkManifest, checkPack } from "./pack-check.mjs";
 
@@ -28,7 +29,7 @@ test("the public manifest has no install hooks", () => {
 });
 
 test("only distribution paths pass, including the public testing entry point", () => {
-  checkFile("src/testing/index.ts", () => "export {};");
+  checkFile("src/testing/index.ts", "export {};");
   for (const path of [
     "scripts/debug.ts",
     "src/../other.ts",
@@ -48,7 +49,7 @@ test("only distribution paths pass, including the public testing entry point", (
     "src/__fixtures__/data.ts",
     "src/out.js.map",
   ]) {
-    assert.throws(() => checkFile(path, () => ""), /Forbidden filename|Outside allowlist/, path);
+    assert.throws(() => checkFile(path, ""), /Forbidden filename|Outside allowlist/, path);
   }
 });
 
@@ -68,12 +69,49 @@ test("deny local paths, private hosts, key material and inline source maps", () 
     "-----BEGIN RSA PRIVATE KEY-----",
     "//# sourceMappingURL=data:application/json;base64,e30=",
   ]) {
-    assert.throws(() => checkFile("src/index.ts", () => value), /denied content/, value);
+    assert.throws(() => checkFile("src/index.ts", value), /denied content/, value);
   }
 });
 
-test("the compressed size is bounded and exported files must be shipped", () => {
-  const pack = { id: `${pkg.name}@${pkg.version}`, files: [] };
-  assert.throws(() => checkPack({ ...pack, size: 2 ** 21 + 1 }, pkg), /tarball size/);
-  assert.throws(() => checkPack({ ...pack, size: 1 }, pkg), /Missing export/);
+function file(path, body = "") {
+  return new WriteEntry({ path: `package/${path}` }, body);
+}
+
+function archive(manifest, ...entries) {
+  const files = [file("package.json", JSON.stringify(manifest)), ...entries];
+  return Buffer.concat([...createSync({ gzip: true }, files)]);
+}
+
+test("inspect the packed manifest and contents independently of the checkout", () => {
+  const scripts = { ...pkg.scripts, postinstall: "unexpected" };
+  assert.throws(() => checkPack(archive({ ...pkg, scripts })), /lifecycle/);
+  assert.throws(() => checkPack(archive({ ...pkg, version: "9.9.9" })), /package version/);
+  assert.throws(() => checkPack(archive(pkg, file("src/index.ts", "localhost"))), /denied content/);
+  assert.throws(() => checkPack(archive(pkg, file("src/demo.test.ts"))), /Forbidden filename/);
+  assert.throws(() => checkPack(archive(pkg, file("scripts/x.ts"))), /Outside allowlist/);
+  assert.throws(() => checkPack(archive(pkg, file("package.json"))), /Duplicate path/);
+  const link = new WriteEntry({
+    path: "package/src/index.ts",
+    type: "SymbolicLink",
+    linkpath: "a",
+  });
+  assert.throws(() => checkPack(archive(pkg, link)), /Unexpected entry type/);
+});
+
+test("bound the actual compressed size and require exports and generated bindings", () => {
+  assert.throws(() => checkPack(Buffer.alloc(2 ** 21 + 1)), /tarball size/);
+  assert.throws(() => checkPack(archive(pkg)), /Missing export/);
+  const paths = new Set(Object.values(pkg.exports).map((path) => path.slice(2)));
+  const exports = [...paths].filter((path) => !path.includes("*") && path !== "package.json");
+  const files = exports.map((path) => file(path));
+  assert.throws(() => checkPack(archive(pkg, ...files)), /Missing bindings/);
+  const packed = archive(pkg, ...files, file("nitrogen/generated/hybrid-classes.json", "{}"));
+  const { size, shasum, integrity } = checkPack(packed);
+  assert.equal(size, packed.length);
+  assert.match(shasum, /^[0-9a-f]{40}$/);
+  assert.match(integrity, /^sha512-[A-Za-z0-9+/]{86}==$/);
+  for (const field of ["size", "shasum", "integrity"]) {
+    const report = [{ size, shasum, integrity, [field]: "changed" }];
+    assert.throws(() => checkPack(packed, report), new RegExp(`${field} mismatch`));
+  }
 });

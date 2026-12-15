@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { entriesSync } from "tar";
+import expected from "../package.json" with { type: "json" };
 
 const kit = join(import.meta.dirname, "..");
 const budget = 2 * 1024 * 1024;
@@ -52,50 +56,85 @@ export function checkManifest(pkg) {
   assert.equal(pkg.scripts.prepack, "nitrogen . --out nitrogen/generated");
 }
 
-export function checkFile(path, read) {
+export function checkFile(path, text) {
   assert(!forbiddenName.test(path), `Forbidden filename: ${path}`);
   assert(
     !/(?:^|\/)\.{1,2}(?:\/|$)|[\\\x00-\x1f]/.test(path) && allowed.some((rule) => rule.test(path)),
     `Outside allowlist: ${path}`,
   );
-  const contents = read(path).replaceAll("\\/", "/");
+  const contents = text.replaceAll("\\/", "/");
   assert(!denied.some((rule) => rule.test(contents)), `Local path or denied content in ${path}`);
 }
 
-export function checkPack(pack, pkg) {
-  assert.equal(pack.id, `${pkg.name}@${pkg.version}`);
-  assert(
-    pack.size > 0 && pack.size <= budget,
-    `Invalid tarball size: ${pack.size} bytes (limit ${budget})`,
-  );
-  const paths = new Set(pack.files.map(({ path }) => path));
+export function checkPack(tarball, report) {
+  const size = tarball.length;
+  assert(size > 0 && size <= budget, `Invalid tarball size: ${size} bytes (limit ${budget})`);
+  const shasum = createHash("sha1").update(tarball).digest("hex");
+  const integrity = "sha512-" + createHash("sha512").update(tarball).digest("base64");
+  if (report !== undefined) {
+    assert.equal(report.length, 1, "Expected one npm pack result");
+    assert.equal(size, report[0].size, "npm pack size mismatch");
+    assert.equal(shasum, report[0].shasum, "npm pack shasum mismatch");
+    assert.equal(integrity, report[0].integrity, "npm pack integrity mismatch");
+  }
+
+  const files = new Map();
+  let unpackedSize = 0;
+  let pkg;
+  for (const entry of entriesSync(tarball, { strict: true })) {
+    assert.equal(entry.type, "File", `Unexpected entry type: ${entry.path}`);
+    assert(entry.path.startsWith("package/"), `Unexpected archive path: ${entry.path}`);
+    const path = entry.path.slice("package/".length);
+    assert(!files.has(path), `Duplicate path: ${path}`);
+    const contents = entry.text();
+    checkFile(path, contents);
+    if (path === "package.json") {
+      pkg = JSON.parse(contents);
+      checkManifest(pkg);
+      assert.equal(pkg.version, expected.version, "Unexpected package version");
+      assert.deepEqual(pkg.exports, expected.exports, "Unexpected package exports");
+    }
+    files.set(path, entry.size);
+    unpackedSize += entry.size;
+  }
+  assert(pkg, "Missing package.json");
   for (const entry of Object.values(pkg.exports)) {
-    if (!entry.includes("*")) assert(paths.has(entry.slice(2)), `Missing export: ${entry}`);
+    if (!entry.includes("*")) assert(files.has(entry.slice(2)), `Missing export: ${entry}`);
   }
   assert(
-    paths.has("nitrogen/generated/hybrid-classes.json"),
+    files.has("nitrogen/generated/hybrid-classes.json"),
     "Missing bindings. Run the kit build first.",
   );
-  for (const { path } of pack.files) {
-    checkFile(path, (file) => readFileSync(join(kit, file), "utf8"));
-  }
+  return { id: `${pkg.name}@${pkg.version}`, files, size, unpackedSize, shasum, integrity };
+}
+
+function verify(file, report) {
+  const pack = checkPack(readFileSync(file), report);
+  for (const [path, size] of pack.files) console.log(`${size}\t${path}`);
+  console.log(
+    `${pack.id}: ${pack.files.size} files, ${pack.size}/${budget} bytes packed, ${pack.unpackedSize} unpacked`,
+  );
+  console.log(`shasum (SHA-1): ${pack.shasum}`);
+  console.log(`integrity (SHA-512): ${pack.integrity}`);
 }
 
 if (import.meta.main) {
-  const pkg = JSON.parse(readFileSync(join(kit, "package.json"), "utf8"));
-  checkManifest(pkg);
-  // CI has already generated the bindings. Disable hooks here and during staging.
-  const [pack] = JSON.parse(
-    execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], {
-      cwd: kit,
-      encoding: "utf8",
-      maxBuffer: 8 * 1024 * 1024,
-    }),
-  );
-  checkPack(pack, pkg);
-  for (const { path, size } of pack.files) console.log(`${size}\t${path}`);
-  console.log(
-    `${pack.id}: ${pack.files.length} files, ${pack.size}/${budget} bytes packed, ${pack.unpackedSize} unpacked`,
-  );
-  console.log(pack.integrity);
+  const [file, report] = process.argv.slice(2);
+  if (file) {
+    verify(file, report ? JSON.parse(readFileSync(report, "utf8")) : undefined);
+  } else {
+    // Local checks and PRs build a disposable archive. Release CI supplies its own.
+    const dest = mkdtempSync(join(tmpdir(), "nitroui-kit-"));
+    try {
+      const result = execFileSync(
+        "npm",
+        ["pack", "--ignore-scripts", "--json", "--pack-destination", dest],
+        { cwd: kit, encoding: "utf8", maxBuffer: 8 * 1024 * 1024 },
+      );
+      const pack = JSON.parse(result);
+      verify(join(dest, pack[0].filename), pack);
+    } finally {
+      rmSync(dest, { recursive: true, force: true });
+    }
+  }
 }
