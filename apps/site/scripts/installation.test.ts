@@ -72,6 +72,13 @@ test("the foldables guide packs the native peer in a checkout until its npm rele
   assert.doesNotMatch(guide, /__FOLDABLE_INSTALL__|file:|workspace:|vendor\/|npm pack/);
 });
 
+test("the foldables guide and README mark the module in progress until its npm release", () => {
+  if (foldable.npmPublished) return;
+  assert(foldables.includes("In progress: `nitro-blocks-foldable` is not on npm yet"));
+  assert(foldables.includes("## Install [#install]\n\n<Callout kind=\"note\">\n\n`nitro-blocks-foldable` is not on npm yet."));
+  assert(foldableReadme.includes("> **In progress.** This package is not on npm yet"));
+});
+
 test("the foldable README shows the same install block as the foldables guide", () => {
   const { install } = foldableInstallationFor(foldable.npmPublished);
   assert(foldableReadme.includes("```sh\n" + install + "\n```"));

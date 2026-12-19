@@ -1,5 +1,7 @@
 # nitro-blocks-foldable
 
+> **In progress.** This package is not on npm yet, and its API may change. iOS support comes first.
+
 Window size classes, fold posture, hinge status and reserved regions for [NitroUI](https://nitro-ui.com) apps on iPhone Duo, Galaxy Z Fold and Z Flip, Pixel Fold and two-screen devices. A bare Nitro module with Swift and Kotlin implementations, no React Native.
 
 ## Install
