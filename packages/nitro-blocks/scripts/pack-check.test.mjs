@@ -126,6 +126,45 @@ test("inspect the packed manifest and contents independently of the checkout", (
   assert.throws(() => checkPack(archive(pkg, link)), /Unexpected entry type/);
 });
 
+// A minimal set of generated bindings for one Swift/Kotlin class and one C++ class, listed by hand.
+const nitro = {
+  apple: { moduleName: "KitControls" },
+  android: { namespace: ["uikit"], cxxLibName: "KitControls" },
+};
+const hybridClasses = {
+  version: 2,
+  classes: {
+    Haptics: { android: { language: "kotlin" }, apple: { language: "swift" } },
+    ChartSamplesStore: { android: { language: "c++" }, apple: { language: "c++" } },
+  },
+};
+const generated = [
+  "shared/javascript/Haptics.cjs",
+  "shared/javascript/Haptics.d.cts",
+  "apple/swift/HybridHapticsSpec.swift",
+  "apple/swift/HybridHapticsSpec_cxx.swift",
+  "apple/c++/HybridHapticsSpecSwift.cpp",
+  "android/kotlin/com/margelo/nitro/uikit/HybridHapticsSpec.kt",
+  "android/c++/JHybridHapticsSpec.cpp",
+  "shared/javascript/ChartSamplesStore.cjs",
+  "shared/javascript/ChartSamplesStore.d.cts",
+  "shared/c++/HybridChartSamplesStoreSpec.cpp",
+  "apple/KitControlsAutolinking.mm",
+  "apple/KitControlsAutolinking.cpp",
+  "apple/KitControls-Swift-Cxx-Bridge.cpp",
+  "android/KitControls+autolinking.cmake",
+  "android/KitControls+autolinking.gradle",
+  "android/KitControlsOnLoad.cpp",
+].map((path) => `nitrogen/generated/${path}`);
+
+function bindings(without) {
+  return [
+    file("nitro.json", JSON.stringify(nitro)),
+    file("nitrogen/generated/hybrid-classes.json", JSON.stringify(hybridClasses)),
+    ...generated.map((path) => file(path)),
+  ].filter((entry) => entry.path !== `package/${without}`);
+}
+
 test("bound the actual compressed size and require exports and generated bindings", () => {
   assert.throws(() => checkPack(Buffer.alloc(2 ** 21 + 1)), /tarball size/);
   assert.throws(() => checkPack(archive(pkg)), /Missing export/);
@@ -133,7 +172,14 @@ test("bound the actual compressed size and require exports and generated binding
   const exports = [...paths].filter((path) => !path.includes("*") && path !== "package.json");
   const files = exports.map((path) => file(path));
   assert.throws(() => checkPack(archive(pkg, ...files)), /Missing bindings/);
-  const packed = archive(pkg, ...files, file("nitrogen/generated/hybrid-classes.json", "{}"));
+  for (const path of generated) {
+    assert.throws(() => checkPack(archive(pkg, ...files, ...bindings(path))), /Missing bindings/);
+  }
+  assert.throws(
+    () => checkPack(archive(pkg, ...files, ...bindings(), file("ios/build/x.swift"))),
+    /Build output/,
+  );
+  const packed = archive(pkg, ...files, ...bindings());
   const { size, shasum, integrity } = checkPack(packed);
   assert.equal(size, packed.length);
   assert.match(shasum, /^[0-9a-f]{40}$/);

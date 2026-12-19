@@ -100,7 +100,8 @@ test("the foldable README switches to npm together with the foldables guide", ()
   const { packageName, npmPublished } = distribution.foldable;
   const readme = read(`packages/${packageName}/README.md`);
   assert.equal(readme.includes(`bun add ${packageName}`), npmPublished);
-  assert.equal(readme.includes(`file:../nitro-blocks/packages/${packageName}`), !npmPublished);
+  assert.equal(readme.includes(`bun add ./vendor/${packageName}-`), !npmPublished);
+  assert(!readme.includes(`file:../nitro-blocks/packages/${packageName}`), "file: installs skip prepack");
 });
 
 test("registry items pin the kit range", () => {
