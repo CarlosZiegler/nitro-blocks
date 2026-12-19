@@ -102,20 +102,23 @@ function archive(manifest, ...entries) {
   return Buffer.concat([...createSync({ gzip: true }, files)]);
 }
 
+// Compares the bindings with the fixture's own `fixtureOutput` instead of running Nitrogen.
+const check = (tarball, report) => checkPack(tarball, report, () => fixtureOutput);
+
 test("inspect the packed manifest and contents independently of the checkout", () => {
   const scripts = { ...pkg.scripts, postinstall: "unexpected" };
-  assert.throws(() => checkPack(archive({ ...pkg, scripts })), /lifecycle/);
+  assert.throws(() => check(archive({ ...pkg, scripts })), /lifecycle/);
   assert.throws(
-    () => checkPack(archive({ ...pkg, directories: { bin: "src" } })),
+    () => check(archive({ ...pkg, directories: { bin: "src" } })),
     /Forbidden manifest field: directories/,
   );
-  assert.throws(() => checkPack(archive({ ...pkg, version: "9.9.9" })), /package version/);
-  assert.throws(() => checkPack(archive(pkg, file("src/index.ts", "localhost"))), /denied content/);
-  assert.throws(() => checkPack(archive(pkg, file("src/demo.test.ts"))), /Forbidden filename/);
-  assert.throws(() => checkPack(archive(pkg, file("scripts/x.ts"))), /Outside allowlist/);
-  assert.throws(() => checkPack(archive(pkg, file("package.json"))), /Duplicate path/);
+  assert.throws(() => check(archive({ ...pkg, version: "9.9.9" })), /package version/);
+  assert.throws(() => check(archive(pkg, file("src/index.ts", "localhost"))), /denied content/);
+  assert.throws(() => check(archive(pkg, file("src/demo.test.ts"))), /Forbidden filename/);
+  assert.throws(() => check(archive(pkg, file("scripts/x.ts"))), /Outside allowlist/);
+  assert.throws(() => check(archive(pkg, file("package.json"))), /Duplicate path/);
   assert.throws(
-    () => checkPack(archive(pkg, file("src/Example.ts"), file("src/example.ts"))),
+    () => check(archive(pkg, file("src/Example.ts"), file("src/example.ts"))),
     /Duplicate path/,
   );
   const link = new WriteEntry({
@@ -123,7 +126,7 @@ test("inspect the packed manifest and contents independently of the checkout", (
     type: "SymbolicLink",
     linkpath: "a",
   });
-  assert.throws(() => checkPack(archive(pkg, link)), /Unexpected entry type/);
+  assert.throws(() => check(archive(pkg, link)), /Unexpected entry type/);
 });
 
 // A minimal set of generated bindings for one Swift/Kotlin class and one C++ class, listed by hand.
@@ -144,11 +147,14 @@ const generated = [
   "apple/swift/HybridHapticsSpec.swift",
   "apple/swift/HybridHapticsSpec_cxx.swift",
   "apple/c++/HybridHapticsSpecSwift.cpp",
+  "apple/c++/include/KitControls/private/HybridHapticsSpecSwift.hpp",
   "android/kotlin/com/margelo/nitro/uikit/HybridHapticsSpec.kt",
   "android/c++/JHybridHapticsSpec.cpp",
+  "android/c++/include/KitControls/private/JHybridHapticsSpec.hpp",
   "shared/javascript/ChartSamplesStore.cjs",
   "shared/javascript/ChartSamplesStore.d.cts",
   "shared/c++/HybridChartSamplesStoreSpec.cpp",
+  "shared/c++/include/KitControls/HybridChartSamplesStoreSpec.hpp",
   "apple/KitControlsAutolinking.mm",
   "apple/KitControlsAutolinking.cpp",
   "apple/KitControls-Swift-Cxx-Bridge.cpp",
@@ -157,35 +163,52 @@ const generated = [
   "android/KitControlsOnLoad.cpp",
 ].map((path) => `nitrogen/generated/${path}`);
 
+const cmake = `target_include_directories(KitControls PRIVATE
+  "\${CMAKE_CURRENT_LIST_DIR}/../shared/c++/include"
+  "\${CMAKE_CURRENT_LIST_DIR}/c++/include"
+)
+target_sources(KitControls PRIVATE
+  "\${CMAKE_CURRENT_LIST_DIR}/KitControlsOnLoad.cpp"
+  "\${CMAKE_CURRENT_LIST_DIR}/../android/c++/JHybridHapticsSpec.cpp"
+  "\${CMAKE_CURRENT_LIST_DIR}/../shared/c++/HybridChartSamplesStoreSpec.cpp"
+)`;
+const body = (path) => (path.endsWith(".cmake") ? cmake : "");
+
 function bindings(without) {
   return [
     file("nitro.json", JSON.stringify(nitro)),
     file("nitrogen/generated/hybrid-classes.json", JSON.stringify(hybridClasses)),
-    ...generated.map((path) => file(path)),
+    ...generated.map((path) => file(path, body(path))),
   ].filter((entry) => entry.path !== `package/${without}`);
 }
 
+// What Nitrogen would generate for the fixture, so these tests need no Nitrogen run.
+const fixtureOutput = new Map([
+  ["nitrogen/generated/hybrid-classes.json", JSON.stringify(hybridClasses)],
+  ...generated.map((path) => [path, body(path)]),
+]);
+
 test("bound the actual compressed size and require exports and generated bindings", () => {
-  assert.throws(() => checkPack(Buffer.alloc(2 ** 21 + 1)), /tarball size/);
-  assert.throws(() => checkPack(archive(pkg)), /Missing export/);
+  assert.throws(() => check(Buffer.alloc(2 ** 21 + 1)), /tarball size/);
+  assert.throws(() => check(archive(pkg)), /Missing export/);
   const paths = new Set(Object.values(pkg.exports).map((path) => path.slice(2)));
   const exports = [...paths].filter((path) => !path.includes("*") && path !== "package.json");
   const files = exports.map((path) => file(path));
-  assert.throws(() => checkPack(archive(pkg, ...files)), /Missing bindings/);
+  assert.throws(() => check(archive(pkg, ...files)), /Missing bindings/);
   for (const path of generated) {
-    assert.throws(() => checkPack(archive(pkg, ...files, ...bindings(path))), /Missing bindings/);
+    assert.throws(() => check(archive(pkg, ...files, ...bindings(path))), /Missing bindings/);
   }
   assert.throws(
-    () => checkPack(archive(pkg, ...files, ...bindings(), file("ios/build/x.swift"))),
+    () => check(archive(pkg, ...files, ...bindings(), file("ios/build/x.swift"))),
     /Build output/,
   );
   const packed = archive(pkg, ...files, ...bindings());
-  const { size, shasum, integrity } = checkPack(packed);
+  const { size, shasum, integrity } = check(packed);
   assert.equal(size, packed.length);
   assert.match(shasum, /^[0-9a-f]{40}$/);
   assert.match(integrity, /^sha512-[A-Za-z0-9+/]{86}==$/);
   for (const field of ["size", "shasum", "integrity"]) {
     const report = [{ size, shasum, integrity, [field]: "changed" }];
-    assert.throws(() => checkPack(packed, report), new RegExp(`${field} mismatch`));
+    assert.throws(() => check(packed, report), new RegExp(`${field} mismatch`));
   }
 });

@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { entriesSync } from "tar";
-import { checkArchive, checkArchivePath, runPackCheck } from "../../../scripts/pack-rules.mjs";
+import {
+  checkArchive,
+  checkArchivePath,
+  generateBindings,
+  runPackCheck,
+} from "../../../scripts/pack-rules.mjs";
 import expected from "../package.json" with { type: "json" };
 
 const kit = join(import.meta.dirname, "..");
@@ -64,10 +69,12 @@ export function checkFile(path, text) {
   checkArchivePath(path, text, allowed);
 }
 
-export function checkPack(tarball, report) {
+/** `generate` defaults to running this package's Nitrogen on the packed specs. */
+export function checkPack(tarball, report, generate = (texts) => generateBindings(kit, texts)) {
   return checkArchive(tarball, report, {
     entriesSync,
     checkFile,
+    generate,
     checkManifest(pkg) {
       checkManifest(pkg);
       assert.equal(pkg.version, expected.version, "Unexpected package version");

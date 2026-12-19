@@ -4,9 +4,17 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join, posix } from "node:path";
 
 export const budget = 2 * 1024 * 1024;
 
@@ -44,7 +52,8 @@ const languages = new Set(["swift", "kotlin", "c++"]);
 /**
  * The files Nitrogen generates for the module named in `nitro.json` and each class in
  * `hybrid-classes.json`: the JS module and declarations behind `#nitro/<Class>`, the Swift and
- * Kotlin specs with their C++ bridges, and the per-platform autolinking entry points.
+ * Kotlin specs with their C++ bridges and bridge headers, and the per-platform autolinking
+ * entry points.
  */
 export function requiredBindings(nitro, hybridClasses) {
   const appleModule = nitro?.apple?.moduleName;
@@ -77,23 +86,54 @@ export function requiredBindings(nitro, hybridClasses) {
         `apple/swift/${spec}.swift`,
         `apple/swift/${spec}_cxx.swift`,
         `apple/c++/${spec}Swift.cpp`,
+        `apple/c++/include/${appleModule}/private/${spec}Swift.hpp`,
       );
     }
     if (android === "kotlin") {
-      paths.push(`android/kotlin/${kotlin}/${spec}.kt`, `android/c++/J${spec}.cpp`);
+      paths.push(
+        `android/kotlin/${kotlin}/${spec}.kt`,
+        `android/c++/J${spec}.cpp`,
+        `android/c++/include/${androidLibrary}/private/J${spec}.hpp`,
+      );
     }
-    if (apple === "c++" || android === "c++") paths.push(`shared/c++/${spec}.cpp`);
+    if (apple === "c++" || android === "c++") {
+      paths.push(`shared/c++/${spec}.cpp`, `shared/c++/include/${appleModule}/${spec}.hpp`);
+    }
   }
   return paths.map((path) => `${generated}/${path}`);
 }
 
-/** Requires the generated bindings, and a module plus declarations for every `#nitro/*` import in `src`. */
+/**
+ * Archive paths of the `target_sources` and `target_include_directories` entries in a generated
+ * `+autolinking.cmake`, resolved against the directory that holds it.
+ */
+export function cmakeInputs(path, text) {
+  const base = posix.dirname(path);
+  const block = (command) => {
+    const match = text.match(new RegExp(`\\b${command}\\([^)]*\\)`));
+    assert(match, `Missing ${command} in ${path}`);
+    return [...match[0].matchAll(/"\$\{CMAKE_CURRENT_LIST_DIR\}\/([^"]+)"/g)].map(([, entry]) => {
+      const resolved = posix.normalize(posix.join(base, entry));
+      assert(!resolved.startsWith("../"), `CMake input outside the package in ${path}: ${entry}`);
+      return resolved;
+    });
+  };
+  const sources = block("target_sources");
+  assert(sources.length, `No target_sources in ${path}`);
+  return { sources, includes: block("target_include_directories") };
+}
+
+/**
+ * Requires the generated bindings, a module plus declarations for every `#nitro/*` import in
+ * `src`, and every source file and include directory the Android autolinking CMake names.
+ */
 function checkBindings(pkg, files, texts, nitroImports) {
   const read = (path) => {
     assert(texts.has(path), `Missing bindings: ${path}. Run the package build first.`);
-    return JSON.parse(texts.get(path));
+    return texts.get(path);
   };
-  const required = requiredBindings(read("nitro.json"), read(`${generated}/hybrid-classes.json`));
+  const nitro = JSON.parse(read("nitro.json"));
+  const required = requiredBindings(nitro, JSON.parse(read(`${generated}/hybrid-classes.json`)));
   const target = pkg.imports?.["#nitro/*"];
   assert(nitroImports.size === 0 || typeof target === "string", "Missing #nitro/* import map");
   for (const name of nitroImports) {
@@ -103,13 +143,79 @@ function checkBindings(pkg, files, texts, nitroImports) {
   for (const path of required) {
     assert(files.has(path), `Missing bindings: ${path}. Run the package build first.`);
   }
+  const cmake = `${generated}/android/${nitro.android.cxxLibName}+autolinking.cmake`;
+  const { sources, includes } = cmakeInputs(cmake, read(cmake));
+  for (const path of sources) {
+    assert(files.has(path), `Missing bindings: ${path} (listed in ${cmake}).`);
+  }
+  for (const dir of includes) {
+    assert(
+      [...files.keys()].some((path) => path.startsWith(`${dir}/`)),
+      `Missing bindings: include directory ${dir} (listed in ${cmake}) is empty.`,
+    );
+  }
+}
+
+/**
+ * Requires `nitrogen/generated` in the archive to be exactly what `generate` (Nitrogen run on the
+ * packed specs) produces: no file missing, none extra, none stale.
+ */
+function checkGenerated(texts, generate) {
+  const packed = new Map([...texts].filter(([path]) => path.startsWith(`${generated}/`)));
+  const expected = generate(texts);
+  assert(expected.size, "Nitrogen generated no bindings from the packed specs");
+  for (const [path, text] of expected) {
+    assert(packed.has(path), `Missing bindings: ${path}. Run the package build first.`);
+    assert(packed.get(path) === text, `Stale bindings: ${path}. Run the package build first.`);
+  }
+  for (const path of packed.keys()) {
+    assert(expected.has(path), `Unexpected generated file: ${path}`);
+  }
+}
+
+function listFiles(root, dir = "") {
+  return readdirSync(join(root, dir), { withFileTypes: true }).flatMap((entry) => {
+    const path = dir ? `${dir}/${entry.name}` : entry.name;
+    return entry.isDirectory() ? listFiles(root, path) : [path];
+  });
+}
+
+/**
+ * Runs the package's own Nitrogen on the packed files (everything but `nitrogen/generated`) in a
+ * scratch copy that borrows the package's `node_modules`, and returns what it generates.
+ * Paths are archive-relative; callers only pass entries that `checkArchivePath` accepted.
+ */
+export function generateBindings(packageDir, texts) {
+  const dir = mkdtempSync(join(tmpdir(), "nitro-generate-"));
+  try {
+    for (const [path, text] of texts) {
+      if (path.startsWith(`${generated}/`)) continue;
+      mkdirSync(dirname(join(dir, path)), { recursive: true });
+      writeFileSync(join(dir, path), text);
+    }
+    symlinkSync(join(packageDir, "node_modules"), join(dir, "node_modules"), "dir");
+    const nitrogen = join(packageDir, "node_modules", ".bin", "nitrogen");
+    execFileSync(nitrogen, [".", "--out", generated, "--log-level", "error"], {
+      cwd: dir,
+      stdio: ["ignore", "ignore", "inherit"],
+    });
+    const out = join(dir, generated);
+    return new Map(
+      listFiles(out).map((path) => [`${generated}/${path}`, readFileSync(join(out, path), "utf8")]),
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 /**
  * Checks the size and hashes against an optional `npm pack --json` report, then every entry.
  * `checkFile(path, text)` validates each entry and `checkManifest(pkg)` the packed package.json.
+ * `generate(texts)` returns the bindings Nitrogen produces from the packed files, by path
+ * (usually `generateBindings`); `nitrogen/generated` must match it exactly.
  */
-export function checkArchive(tarball, report, { entriesSync, checkFile, checkManifest }) {
+export function checkArchive(tarball, report, { entriesSync, checkFile, checkManifest, generate }) {
+  assert.equal(typeof generate, "function", "Missing generate: bindings cannot be verified");
   const size = tarball.length;
   assert(size > 0 && size <= budget, `Invalid tarball size: ${size} bytes (limit ${budget})`);
   const shasum = createHash("sha1").update(tarball).digest("hex");
@@ -135,9 +241,7 @@ export function checkArchive(tarball, report, { entriesSync, checkFile, checkMan
     lowerPaths.add(path.toLowerCase());
     const contents = entry.text();
     checkFile(path, contents);
-    if (path === "nitro.json" || path === `${generated}/hybrid-classes.json`) {
-      texts.set(path, contents);
-    }
+    texts.set(path, contents);
     if (path.startsWith("src/")) {
       for (const [, name] of contents.matchAll(/["'\x60]#nitro\/([^"'\x60]+)["'\x60]/g)) {
         nitroImports.add(name);
@@ -155,6 +259,7 @@ export function checkArchive(tarball, report, { entriesSync, checkFile, checkMan
     if (!entry.includes("*")) assert(files.has(entry.slice(2)), `Missing export: ${entry}`);
   }
   checkBindings(pkg, files, texts, nitroImports);
+  checkGenerated(texts, generate);
   return { id: `${pkg.name}@${pkg.version}`, files, size, unpackedSize, shasum, integrity };
 }
 
