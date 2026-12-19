@@ -15,18 +15,25 @@ const manifests = globSync(workspace.packages.map((pattern) => pattern + "/packa
 const unpublished = new Set(
   manifests.map(({ name }) => name).filter((name) => !name.startsWith("@")),
 );
-if (distribution.npmPublished) unpublished.delete(distribution.packageName);
+// Each public package stays "unpublished" for the docs until its first release is verified on npm.
+const releases = [distribution, distribution.foldable];
+const publishable = new Set(releases.map(({ packageName }) => packageName));
+for (const { packageName, npmPublished } of releases) {
+  if (npmPublished) unpublished.delete(packageName);
+}
 
-test("only the kit can be published and age exemptions are explicit", () => {
-  assert.equal(typeof distribution.npmPublished, "boolean");
+test("only the kit and its foldable peer can be published and age exemptions are explicit", () => {
+  for (const { npmPublished } of releases) assert.equal(typeof npmPublished, "boolean");
   assert.equal(distribution.packageName, "nitro-blocks");
+  assert.equal(distribution.foldable.packageName, `${kit.name}-foldable`);
   assert.equal(kit.name, distribution.packageName);
-  for (const suffix of ["foldable", "observe", "ota", "ota-ui", "ship", "cloud-contract"]) {
+  assert(kit.peerDependenciesMeta[distribution.foldable.packageName].optional);
+  for (const suffix of ["observe", "ota", "ota-ui", "ship", "cloud-contract"]) {
     const name = `${kit.name}-${suffix}`;
     assert(manifests.some((pkg) => pkg.name === name && pkg.private), name);
   }
   for (const pkg of manifests) {
-    assert.equal(pkg.private, pkg.name !== distribution.packageName, pkg.name);
+    assert.equal(pkg.private, !publishable.has(pkg.name), pkg.name);
     for (const field of ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"]) {
       for (const name of Object.keys(pkg[field] ?? {})) {
         assert.doesNotMatch(name, oldName, `${pkg.name}: obsolete ${field} entry ${name}`);
@@ -87,6 +94,14 @@ test("installation docs cover the npm release and keep source builds for contrib
       file,
     );
   }
+});
+
+test("the foldable README switches to npm together with the foldables guide", () => {
+  const { packageName, npmPublished } = distribution.foldable;
+  const readme = read(`packages/${packageName}/README.md`);
+  assert.equal(readme.includes(`bun add ${packageName}`), npmPublished);
+  assert.equal(readme.includes(`bun add ./vendor/${packageName}-`), !npmPublished);
+  assert(!readme.includes(`file:../nitro-blocks/packages/${packageName}`), "file: installs skip prepack");
 });
 
 test("registry items pin the kit range", () => {
@@ -155,7 +170,7 @@ test("the rename guard covers imports, registry payloads, dependencies and insta
 });
 
 test("install checks distinguish local packages from npm names and ranges", () => {
-  for (const spec of ["nitro-blocks-ota", "nitro-blocks-observe@latest", "nitro-blocks-foldable@^0.1.0"]) {
+  for (const spec of ["nitro-blocks-ota", "nitro-blocks-observe@latest", "nitro-blocks-ota-ui@^0.1.0"]) {
     assert.throws(() => checkDocs(`pnpm add -D react '${spec}'`, "fixture"), /unpublished/);
   }
   checkDocs("pnpm add 'nitro-blocks-foldable@workspace:*' file:../packages/nitro-blocks-ota", "fixture");

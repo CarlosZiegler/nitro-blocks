@@ -1,5 +1,9 @@
 {
   "packageName": "nitro-blocks",
   "npmPublished": true,
-  "displayName": "Nitro Blocks"
+  "displayName": "Nitro Blocks",
+  "foldable": {
+    "packageName": "nitro-blocks-foldable",
+    "npmPublished": false
+  }
 }

@@ -3,14 +3,24 @@ title: Foldables & iPhone Duo
 description: Adapt NitroUI screens to iPhone Duo, Galaxy Z Fold and Z Flip with size classes, fold postures and fold-safe layouts.
 ---
 
+<Callout kind="note">
+
+In progress: `nitro-blocks-foldable` is not on npm yet, and its API may change. iOS support comes first.
+
+</Callout>
+
 `nitro-blocks-foldable` reports the app window's size classes, the fold that crosses it, the hinge status and the iPhone Duo vertical bar. The `nitro-blocks/foldable` primitives use it to place panes, media and overlays around the fold. Both work on phones without a hinge: the window is flat and nothing splits.
 
 ## Install [#install]
 
+<Callout kind="note">
+
+`nitro-blocks-foldable` is not on npm yet. Until its first release, the commands below pack it in a checkout of the repository and install the archive.
+
+</Callout>
+
 ```bash
-# Standalone app next to a checkout of nitro-blocks
-pnpm add file:../nitro-blocks/packages/nitro-blocks-foldable
-# Inside this workspace, use pnpm add 'nitro-blocks-foldable@workspace:*' instead
+__FOLDABLE_INSTALL__
 ```
 
 Rebuild the native project after adding the package. `nitro-blocks/foldable` lists `nitro-blocks-foldable` as an optional peer dependency, so apps that never import it do not need it.

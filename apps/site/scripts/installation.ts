@@ -1,5 +1,6 @@
-import { npmPublished, packageName } from "../../../packages/registry/distribution.json";
+import { foldable, npmPublished, packageName } from "../../../packages/registry/distribution.json";
 import { version } from "../../../packages/nitro-blocks/package.json";
+import { version as foldableVersion } from "../../../packages/nitro-blocks-foldable/package.json";
 
 const archive = `./vendor/${packageName}-${version}.tgz`;
 export function installationFor(published: boolean) {
@@ -34,3 +35,28 @@ export function installationFor(published: boolean) {
 }
 
 export const { install, prerequisite, installationGuide } = installationFor(npmPublished);
+
+/**
+ * The foldables guide installs the optional native peer from npm once its first release is verified.
+ * Until then it packs the module in a checkout: `npm pack` runs `prepack`, which generates the
+ * gitignored Nitro bindings, while a `file:` directory install would skip it and miss them.
+ */
+export function foldableInstallationFor(published: boolean) {
+  const name = foldable.packageName;
+  const tarball = `${name}-${foldableVersion}.tgz`;
+  const install = published
+    ? `bun add ${name}`
+    : [
+        `# Build and pack the module in a checkout of ${packageName} next to your app`,
+        `(cd ../${packageName} && pnpm install --frozen-lockfile --ignore-scripts --filter ${name}... && cd packages/${name} && npm pack)`,
+        "mkdir -p vendor",
+        `cp ../${packageName}/packages/${name}/${tarball} vendor/`,
+        `bun add ./vendor/${tarball}`,
+      ].join("\n");
+  return {
+    install,
+    foldableGuide: (source: string) => source.replace("__FOLDABLE_INSTALL__", install),
+  };
+}
+
+export const { foldableGuide } = foldableInstallationFor(foldable.npmPublished);

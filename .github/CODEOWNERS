@@ -1,5 +1,6 @@
 /.github/workflows/** @CarlosZiegler
 /packages/nitro-blocks/scripts/** @CarlosZiegler
+/packages/nitro-blocks-foldable/scripts/** @CarlosZiegler
 /packages/registry/** @CarlosZiegler
 /scripts/** @CarlosZiegler
 /registry.json @CarlosZiegler

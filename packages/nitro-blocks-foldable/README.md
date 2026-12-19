@@ -1,13 +1,19 @@
 # nitro-blocks-foldable
 
+> **In progress.** This package is not on npm yet, and its API may change. iOS support comes first.
+
 Window size classes, fold posture, hinge status and reserved regions for [NitroUI](https://nitro-ui.com) apps on iPhone Duo, Galaxy Z Fold and Z Flip, Pixel Fold and two-screen devices. A bare Nitro module with Swift and Kotlin implementations, no React Native.
 
 ## Install
 
+The [Foldables guide](https://nitroblocks.dev/docs/foldables/#install) has the current install command. Until the first npm release is verified, pack the module in a checkout of [nitro-blocks](https://github.com/CarlosZiegler/nitro-blocks) and install the archive. `npm pack` generates the Nitro bindings, which a `file:` install of the directory would leave out. Run these commands in your app:
+
 ```sh
-# Standalone app next to a checkout of nitro-blocks
-pnpm add file:../nitro-blocks/packages/nitro-blocks-foldable
-# Inside this workspace, use pnpm add 'nitro-blocks-foldable@workspace:*' instead
+# Build and pack the module in a checkout of nitro-blocks next to your app
+(cd ../nitro-blocks && pnpm install --frozen-lockfile --ignore-scripts --filter nitro-blocks-foldable... && cd packages/nitro-blocks-foldable && npm pack)
+mkdir -p vendor
+cp ../nitro-blocks/packages/nitro-blocks-foldable/nitro-blocks-foldable-0.1.0.tgz vendor/
+bun add ./vendor/nitro-blocks-foldable-0.1.0.tgz
 ```
 
 Rebuild the native project. Android registers `NitroFoldableInitializer` through the package's `nitroUI.android.activityInitializer` entry; iOS needs no setup.
