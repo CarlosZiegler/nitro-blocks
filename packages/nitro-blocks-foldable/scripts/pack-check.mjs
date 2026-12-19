@@ -23,7 +23,8 @@ const allowed = [
 export function checkManifest(pkg) {
   assert.equal(pkg.name, "nitro-blocks-foldable");
   assert.equal(pkg.private, false);
-  assert.deepEqual(pkg.publishConfig, { access: "public", provenance: true });
+  // Releases are published locally by the owner, so npm cannot produce OIDC provenance.
+  assert.deepEqual(pkg.publishConfig, { access: "public" });
   assert(pkg.files?.length, "Missing files allowlist");
   const scripts = ["build", "typecheck", "test", "prepack", "pack:check"];
   assert.deepEqual(

@@ -4,7 +4,7 @@
 
 Use [GitHub private vulnerability reporting](https://github.com/CarlosZiegler/nitro-blocks/security/advisories/new) for this repository. If the form is unavailable, open an issue asking @CarlosZiegler for a private contact channel. Keep technical details, credentials and affected user data out of public issues and pull requests.
 
-In the private report, include the affected version or commit, platform, impact and minimal steps to reproduce. For a suspected release problem, include the package version, integrity value and provenance link.
+In the private report, include the affected version or commit, platform, impact and minimal steps to reproduce. For a suspected release problem, include the package version and integrity value.
 
 ## Supported versions
 
@@ -12,8 +12,10 @@ Security fixes target the latest stable release of `nitro-blocks`. Older release
 
 ## Release integrity
 
-[Nitro Blocks 0.1.0](https://www.npmjs.com/package/nitro-blocks/v/0.1.0) was published through npm Trusted Publishing from `blocks-v0.1.0` with SLSA provenance. The owner still needs to reject the separate `0.0.0-reservation.0` stage on npmjs.com.
+Nothing in this repository runs in CI/CD. There are no GitHub Actions workflows; every check and release step runs locally.
 
-The owner creates an annotated `blocks-vX.Y.Z` tag on a reviewed commit. The [release workflow](.github/workflows/publish-kit.yml) verifies the tag, version and ancestry on `origin/main`. Its read-only build job generates bindings, typechecks and tests the kit. It accepts only stable versions that increase under SemVer when the package exists. After the owner approves the GitHub `npm-publish` environment, a separate job checks the tarball against the build's SHA-512 output and stages it with provenance via npm Trusted Publishing and GitHub OIDC. The owner checks the staged SHA-1 shasum and full SHA-512 integrity against CI before approving publication with npm 2FA. See the [release procedure](docs/RELEASING.md) for the approval steps. The optional native peer `nitro-blocks-foldable` goes through the same gates from `foldable-vX.Y.Z` tags and [its own workflow](.github/workflows/publish-foldable.yml). Check its provenance against `.github/workflows/publish-foldable.yml`.
+[Nitro Blocks 0.1.0](https://www.npmjs.com/package/nitro-blocks/v/0.1.0) was published through npm Trusted Publishing from `blocks-v0.1.0` with SLSA provenance for `.github/workflows/publish-kit.yml`. Later releases are published by the owner from their own machine, with npm 2FA, and have no npm provenance.
 
-In an npm project with the release installed and a lockfile, run `npm audit signatures` to [verify registry signatures and available attestations](https://docs.npmjs.com/verifying-registry-signatures/). Also check the version’s provenance on npmjs.com. Confirm the repository is `CarlosZiegler/nitro-blocks`, the workflow is `.github/workflows/publish-kit.yml` and the commit matches the release tag. A successful signature check alone does not establish that the expected provenance was present. Report missing or mismatched provenance before using the package.
+The owner creates an annotated `blocks-vX.Y.Z` tag on a reviewed commit of `main`. On a clean checkout of that commit they run `pnpm release:check`, which builds, typechecks and tests the kit and packs it with `pack:check`. They check the version with `check-kit-version.mjs`, which accepts only stable versions that increase under SemVer, pack one archive, check its file list, size, SHA-1 shasum and SHA-512 integrity, and publish exactly that file. After publishing they compare `dist.shasum` and `dist.integrity` on npm with the local values. See the [release procedure](docs/RELEASING.md). The optional native peer `nitro-blocks-foldable` is in progress and not published on npm; its release path uses the same local steps with `foldable-vX.Y.Z` tags.
+
+In an npm project with the release installed and a lockfile, run `npm audit signatures` to [verify registry signatures](https://docs.npmjs.com/verifying-registry-signatures/). For 0.1.0, also check the provenance on npmjs.com: the repository is `CarlosZiegler/nitro-blocks`, the workflow is `.github/workflows/publish-kit.yml` and the commit matches the release tag. Later versions have no provenance. Report a version whose integrity does not match the release tag before using it.

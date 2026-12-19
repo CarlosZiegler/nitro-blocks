@@ -34,7 +34,7 @@ test("reject executables, new dependencies and changes to the native wiring", ()
     assert.throws(() => checkManifest({ ...pkg, [key]: { ...pkg[key], extra: "unexpected" } }));
   }
   assert.throws(() => checkManifest({ ...pkg, private: true }));
-  assert.throws(() => checkManifest({ ...pkg, publishConfig: { access: "public" } }));
+  assert.throws(() => checkManifest({ ...pkg, publishConfig: { access: "public", provenance: true } }));
 });
 
 test("only the module's sources, native code and bindings pass", () => {

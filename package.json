@@ -19,7 +19,8 @@
     "format": "prettier --write \"**/*.{ts,tsx,json,css}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,json,css}\"",
     "test:release": "node --test scripts/distribution.test.mjs scripts/workflows.test.mjs packages/nitro-blocks/scripts/pack-check.test.mjs packages/nitro-blocks-foldable/scripts/pack-check.test.mjs && bun test ./apps/site/scripts/installation.test.ts ./apps/site/scripts/overlay.test.ts",
-    "pack:check": "pnpm --filter nitro-blocks build && pnpm --filter nitro-blocks pack:check && pnpm --filter nitro-blocks-foldable pack:check"
+    "pack:check": "pnpm --filter nitro-blocks build && pnpm --filter nitro-blocks pack:check && pnpm --filter nitro-blocks-foldable pack:check",
+    "release:check": "pnpm test:release && pnpm --filter component-registry test && pnpm --filter nitro-blocks build && pnpm --filter nitro-blocks typecheck && pnpm --filter nitro-blocks test && pnpm --filter nitro-blocks-foldable build && pnpm --filter nitro-blocks-foldable typecheck && pnpm --filter nitro-blocks-foldable test && pnpm pack:check"
   },
   "devDependencies": {
     "prettier": "3.10.2",

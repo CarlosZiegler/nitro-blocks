@@ -32,7 +32,7 @@ test("the public manifest has no install hooks", () => {
   assert.throws(() => checkManifest({ ...pkg, scripts: { ...pkg.scripts, build: "other" } }));
 });
 
-test("reject executables, runtime dependencies and changes to peers or provenance", () => {
+test("reject executables, runtime dependencies and changes to peers or publish settings", () => {
   for (const key of [
     "bin",
     "directories",
@@ -46,6 +46,7 @@ test("reject executables, runtime dependencies and changes to peers or provenanc
   for (const key of ["peerDependencies", "peerDependenciesMeta", "repository"]) {
     assert.throws(() => checkManifest({ ...pkg, [key]: { ...pkg[key], extra: "unexpected" } }));
   }
+  assert.throws(() => checkManifest({ ...pkg, publishConfig: { access: "public", provenance: true } }));
 });
 
 test("only distribution paths pass, including the public testing entry point", () => {
