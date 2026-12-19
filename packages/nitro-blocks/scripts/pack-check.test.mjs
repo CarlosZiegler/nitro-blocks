@@ -102,8 +102,10 @@ function archive(manifest, ...entries) {
   return Buffer.concat([...createSync({ gzip: true }, files)]);
 }
 
-// Compares the bindings with the fixture's own `fixtureOutput` instead of running Nitrogen.
-const check = (tarball, report) => checkPack(tarball, report, () => fixtureOutput);
+// Compares the bindings with the fixture's own `fixtureOutput` instead of running Nitrogen,
+// which leaves the packed specs as they are.
+const check = (tarball, report) =>
+  checkPack(tarball, report, (specs) => new Map([...specs, ...fixtureOutput]));
 
 test("inspect the packed manifest and contents independently of the checkout", () => {
   const scripts = { ...pkg.scripts, postinstall: "unexpected" };
@@ -184,8 +186,8 @@ function bindings(without) {
 
 // What Nitrogen would generate for the fixture, so these tests need no Nitrogen run.
 const fixtureOutput = new Map([
-  ["nitrogen/generated/hybrid-classes.json", JSON.stringify(hybridClasses)],
-  ...generated.map((path) => [path, body(path)]),
+  ["nitrogen/generated/hybrid-classes.json", Buffer.from(JSON.stringify(hybridClasses))],
+  ...generated.map((path) => [path, Buffer.from(body(path))]),
 ]);
 
 test("bound the actual compressed size and require exports and generated bindings", () => {

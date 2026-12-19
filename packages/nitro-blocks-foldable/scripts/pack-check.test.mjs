@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { createSync, WriteEntry } from "tar";
-import { generateBindings } from "../../../scripts/pack-rules.mjs";
+import { generateBindings, requiredBindings } from "../../../scripts/pack-rules.mjs";
 import pkg from "../package.json" with { type: "json" };
 import { checkFile, checkManifest, checkPack } from "./pack-check.mjs";
 
@@ -121,10 +121,12 @@ function bindings({ without, classes = hybridClasses } = {}) {
 
 // What Nitrogen would generate for the fixture, so these tests need no Nitrogen run.
 const fixtureOutput = new Map([
-  ["nitrogen/generated/hybrid-classes.json", JSON.stringify(hybridClasses)],
-  ...generated.map((path) => [path, body(path)]),
+  ["nitrogen/generated/hybrid-classes.json", Buffer.from(JSON.stringify(hybridClasses))],
+  ...generated.map((path) => [path, Buffer.from(body(path))]),
 ]);
-const check = (tarball, report) => checkPack(tarball, report, () => fixtureOutput);
+// Nitrogen leaves the packed specs as they are and adds `output`.
+const generator = (output) => (specs) => new Map([...specs, ...output]);
+const check = (tarball, report) => checkPack(tarball, report, generator(fixtureOutput));
 
 function sources() {
   return Object.values(pkg.exports).map((path) =>
@@ -186,10 +188,18 @@ test("the build output must match what Nitrogen generates from the packed specs"
     () => check(archive(pkg, ...sources(), ...bindings(), extra)),
     /Unexpected generated file: nitrogen\/generated\/shared\/c\+\+\/Extra\.cpp/,
   );
-  const missing = new Map([...fixtureOutput, ["nitrogen/generated/apple/swift/Extra.swift", ""]]);
+  const missing = new Map([
+    ...fixtureOutput,
+    ["nitrogen/generated/apple/swift/Extra.swift", Buffer.from("")],
+  ]);
   assert.throws(
-    () => checkPack(archive(pkg, ...sources(), ...bindings()), undefined, () => missing),
+    () => checkPack(archive(pkg, ...sources(), ...bindings()), undefined, generator(missing)),
     /Missing bindings: nitrogen\/generated\/apple\/swift\/Extra\.swift/,
+  );
+  const created = new Map([...fixtureOutput, ["src/created.ts", Buffer.from("export {};")]]);
+  assert.throws(
+    () => checkPack(archive(pkg, ...sources(), ...bindings()), undefined, generator(created)),
+    /File created by generator outside nitrogen\/generated: src\/created\.ts/,
   );
   const extraSource = `${cmake.slice(0, -1)}  "\${CMAKE_CURRENT_LIST_DIR}/c++/JExtra.cpp"\n)`;
   const cmakePath = "nitrogen/generated/android/NitroFoldable+autolinking.cmake";
@@ -221,24 +231,30 @@ function packedSources() {
     files
       .map(({ path }) => path)
       .filter((path) => !path.startsWith("nitrogen/generated/"))
-      .map((path) => [path, readFileSync(join(root, path), "utf8")]),
+      .map((path) => [path, readFileSync(join(root, path))]),
   );
 }
 
+const bom = Buffer.from([0xef, 0xbb, 0xbf]);
+const spec = "src/WindowLayout.nitro.ts";
+
 test("a real archive passes only with every file Nitrogen generates from its specs", () => {
-  const texts = packedSources();
-  const output = generateBindings(root, texts);
-  const real = (without, replace) =>
+  const sources = packedSources();
+  // Every file after the run: the specs as Nitrogen left them and the generated bindings.
+  const output = generateBindings(root, sources);
+  const generatedOutput = [...output].filter(([path]) => path.startsWith("nitrogen/generated/"));
+  // `edits` maps a path to a function of its packed bytes.
+  const real = (without, edits = {}) =>
     Buffer.concat([
       ...createSync(
         { gzip: true },
-        [...texts, ...output]
+        [...sources, ...generatedOutput]
           .filter(([path]) => path !== without)
-          .map(([path, text]) => file(path, path === replace ? `${text}\n// stale` : text)),
+          .map(([path, bytes]) => file(path, edits[path]?.(bytes) ?? bytes)),
       ),
     ]);
   // The default runs Nitrogen again on the packed specs.
-  assert.equal(checkPack(real()).files.size, texts.size + output.size);
+  assert.equal(checkPack(real()).files.size, output.size);
   // Native compilation inputs the earlier rules let through, and ones only Nitrogen's output names.
   const removed = [
     "shared/c++/NitroFoldableCxxModule.cpp",
@@ -254,10 +270,67 @@ test("a real archive passes only with every file Nitrogen generates from its spe
     assert(output.has(path), `Nitrogen no longer generates ${path}`);
     assert.throws(() => checkPack(real(path), undefined, () => output), /Missing bindings/, path);
   }
+  const stale = { [removed[0]]: (bytes) => `${bytes}\n// stale` };
   assert.throws(
-    () => checkPack(real(undefined, removed[0]), undefined, () => output),
+    () => checkPack(real(undefined, stale), undefined, () => output),
     /Stale bindings: nitrogen\/generated\/shared\/c\+\+\/NitroFoldableCxxModule\.cpp/,
   );
+  // Nitrogen adds a missing `#nitro/*` re-export back to the spec it reads; the archive keeps the
+  // broken spec, so the change must fail the check, not pass unnoticed.
+  const reexport = 'export * from "#nitro/WindowLayout";\n';
+  assert(sources.get(spec).includes(reexport));
+  const broken = { [spec]: (bytes) => `${bytes}`.replace(reexport, "") };
+  assert.throws(
+    () => checkPack(real(undefined, broken)),
+    /Spec changed by generator: src\/WindowLayout\.nitro\.ts/,
+  );
+  // A byte order mark must not be decoded away before the comparison or the JSON reads.
+  const withBom = (bytes) => Buffer.concat([bom, bytes]);
+  const cjs = "nitrogen/generated/shared/javascript/WindowLayout.cjs";
+  assert.throws(
+    () => checkPack(real(undefined, { [cjs]: withBom }), undefined, () => output),
+    /Stale bindings: nitrogen\/generated\/shared\/javascript\/WindowLayout\.cjs/,
+  );
+  for (const path of ["nitrogen/generated/hybrid-classes.json", "nitro.json"]) {
+    assert.throws(
+      () => checkPack(real(undefined, { [path]: withBom }), undefined, () => output),
+      new RegExp(`Invalid JSON: ${path.replaceAll(".", "\\.")}`),
+      path,
+    );
+  }
+});
+
+test("the Android bridge headers live under the Apple module name, as Nitrogen writes them", () => {
+  const separate = {
+    apple: { moduleName: "NitroFoldable" },
+    android: { namespace: ["foldable"], cxxLibName: "SeparateAndroid" },
+  };
+  const paths = requiredBindings(separate, hybridClasses);
+  assert(paths.includes("nitrogen/generated/android/SeparateAndroid+autolinking.cmake"));
+  assert(
+    paths.includes(
+      "nitrogen/generated/android/c++/include/NitroFoldable/private/JHybridWindowLayoutSpec.hpp",
+    ),
+  );
+  assert(!paths.some((path) => path.includes("include/SeparateAndroid/")));
+  // The real generator agrees: an archive regenerated with the separate name passes.
+  const sources = packedSources();
+  const nitroJson = JSON.parse(`${sources.get("nitro.json")}`);
+  nitroJson.android.cxxLibName = "SeparateAndroid";
+  sources.set("nitro.json", Buffer.from(JSON.stringify(nitroJson, null, 2)));
+  const output = generateBindings(root, sources);
+  assert(
+    output.has(
+      "nitrogen/generated/android/c++/include/NitroFoldable/private/JHybridWindowLayoutSpec.hpp",
+    ),
+  );
+  const tarball = Buffer.concat([
+    ...createSync(
+      { gzip: true },
+      [...output].map(([path, bytes]) => file(path, bytes)),
+    ),
+  ]);
+  assert.equal(checkPack(tarball, undefined, () => output).files.size, output.size);
 });
 
 test("reject build output nested inside allowed directories", () => {

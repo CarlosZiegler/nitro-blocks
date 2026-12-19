@@ -93,7 +93,8 @@ export function requiredBindings(nitro, hybridClasses) {
       paths.push(
         `android/kotlin/${kotlin}/${spec}.kt`,
         `android/c++/J${spec}.cpp`,
-        `android/c++/include/${androidLibrary}/private/J${spec}.hpp`,
+        // Nitrogen names every C++ header directory after the Apple module, Android's included.
+        `android/c++/include/${appleModule}/private/J${spec}.hpp`,
       );
     }
     if (apple === "c++" || android === "c++") {
@@ -132,8 +133,17 @@ function checkBindings(pkg, files, texts, nitroImports) {
     assert(texts.has(path), `Missing bindings: ${path}. Run the package build first.`);
     return texts.get(path);
   };
-  const nitro = JSON.parse(read("nitro.json"));
-  const required = requiredBindings(nitro, JSON.parse(read(`${generated}/hybrid-classes.json`)));
+  // Strict JSON, as Nitrogen reads it: a leading byte order mark is invalid.
+  const json = (path) => {
+    try {
+      return JSON.parse(read(path));
+    } catch (error) {
+      if (error instanceof SyntaxError) assert.fail(`Invalid JSON: ${path}`);
+      throw error;
+    }
+  };
+  const nitro = json("nitro.json");
+  const required = requiredBindings(nitro, json(`${generated}/hybrid-classes.json`));
   const target = pkg.imports?.["#nitro/*"];
   assert(nitroImports.size === 0 || typeof target === "string", "Missing #nitro/* import map");
   for (const name of nitroImports) {
@@ -156,20 +166,36 @@ function checkBindings(pkg, files, texts, nitroImports) {
   }
 }
 
+const isGenerated = (path) => path.startsWith(`${generated}/`);
+
 /**
- * Requires `nitrogen/generated` in the archive to be exactly what `generate` (Nitrogen run on the
- * packed specs) produces: no file missing, none extra, none stale.
+ * Runs `generate` on the packed files outside `nitrogen/generated` and compares bytes: the
+ * generator must leave every packed file as it is and create nothing outside
+ * `nitrogen/generated`, and `nitrogen/generated` in the archive must be exactly what it produces,
+ * with no file missing, none extra and none stale.
  */
-function checkGenerated(texts, generate) {
-  const packed = new Map([...texts].filter(([path]) => path.startsWith(`${generated}/`)));
-  const expected = generate(texts);
-  assert(expected.size, "Nitrogen generated no bindings from the packed specs");
-  for (const [path, text] of expected) {
-    assert(packed.has(path), `Missing bindings: ${path}. Run the package build first.`);
-    assert(packed.get(path) === text, `Stale bindings: ${path}. Run the package build first.`);
+function checkGenerated(bytes, generate) {
+  const output = generate(new Map([...bytes].filter(([path]) => !isGenerated(path))));
+  for (const [path, contents] of bytes) {
+    if (isGenerated(path)) {
+      assert(output.has(path), `Unexpected generated file: ${path}`);
+    } else {
+      const after = output.get(path);
+      assert(after && contents.equals(after), `Spec changed by generator: ${path}`);
+    }
   }
-  for (const path of packed.keys()) {
-    assert(expected.has(path), `Unexpected generated file: ${path}`);
+  const expected = [...output].filter(([path]) => isGenerated(path));
+  assert(expected.length, "Nitrogen generated no bindings from the packed specs");
+  for (const [path, contents] of output) {
+    if (!isGenerated(path)) {
+      assert(bytes.has(path), `File created by generator outside ${generated}: ${path}`);
+      continue;
+    }
+    assert(bytes.has(path), `Missing bindings: ${path}. Run the package build first.`);
+    assert(
+      bytes.get(path).equals(contents),
+      `Stale bindings: ${path}. Run the package build first.`,
+    );
   }
 }
 
@@ -181,17 +207,18 @@ function listFiles(root, dir = "") {
 }
 
 /**
- * Runs the package's own Nitrogen on the packed files (everything but `nitrogen/generated`) in a
- * scratch copy that borrows the package's `node_modules`, and returns what it generates.
+ * Runs the package's own Nitrogen on the packed files (everything but `nitrogen/generated`, as raw
+ * bytes) in a scratch copy that borrows the package's `node_modules`, and returns every file in
+ * that copy afterwards as raw bytes: the inputs as Nitrogen left them plus what it generated.
  * Paths are archive-relative; callers only pass entries that `checkArchivePath` accepted.
  */
-export function generateBindings(packageDir, texts) {
+export function generateBindings(packageDir, files) {
   const dir = mkdtempSync(join(tmpdir(), "nitro-generate-"));
   try {
-    for (const [path, text] of texts) {
-      if (path.startsWith(`${generated}/`)) continue;
+    for (const [path, contents] of files) {
+      if (isGenerated(path)) continue;
       mkdirSync(dirname(join(dir, path)), { recursive: true });
-      writeFileSync(join(dir, path), text);
+      writeFileSync(join(dir, path), contents);
     }
     symlinkSync(join(packageDir, "node_modules"), join(dir, "node_modules"), "dir");
     const nitrogen = join(packageDir, "node_modules", ".bin", "nitrogen");
@@ -199,9 +226,10 @@ export function generateBindings(packageDir, texts) {
       cwd: dir,
       stdio: ["ignore", "ignore", "inherit"],
     });
-    const out = join(dir, generated);
     return new Map(
-      listFiles(out).map((path) => [`${generated}/${path}`, readFileSync(join(out, path), "utf8")]),
+      listFiles(dir)
+        .filter((path) => path !== "node_modules")
+        .map((path) => [path, readFileSync(join(dir, path))]),
     );
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -211,8 +239,9 @@ export function generateBindings(packageDir, texts) {
 /**
  * Checks the size and hashes against an optional `npm pack --json` report, then every entry.
  * `checkFile(path, text)` validates each entry and `checkManifest(pkg)` the packed package.json.
- * `generate(texts)` returns the bindings Nitrogen produces from the packed files, by path
- * (usually `generateBindings`); `nitrogen/generated` must match it exactly.
+ * `generate(files)` gets the packed files outside `nitrogen/generated` as raw bytes and returns
+ * every file after Nitrogen ran on them, by path (usually `generateBindings`); the archive must
+ * match it byte for byte.
  */
 export function checkArchive(tarball, report, { entriesSync, checkFile, checkManifest, generate }) {
   assert.equal(typeof generate, "function", "Missing generate: bindings cannot be verified");
@@ -229,6 +258,7 @@ export function checkArchive(tarball, report, { entriesSync, checkFile, checkMan
 
   const files = new Map();
   const texts = new Map();
+  const bytes = new Map();
   const nitroImports = new Set();
   const lowerPaths = new Set();
   let unpackedSize = 0;
@@ -239,9 +269,12 @@ export function checkArchive(tarball, report, { entriesSync, checkFile, checkMan
     const path = entry.path.slice("package/".length);
     assert(!lowerPaths.has(path.toLowerCase()), `Duplicate path: ${path}`);
     lowerPaths.add(path.toLowerCase());
-    const contents = entry.text();
+    // Raw bytes for the generator comparison; `entry.text()` would drop a leading BOM.
+    const raw = Buffer.from(entry.bytes());
+    const contents = raw.toString("utf8");
     checkFile(path, contents);
     texts.set(path, contents);
+    bytes.set(path, raw);
     if (path.startsWith("src/")) {
       for (const [, name] of contents.matchAll(/["'\x60]#nitro\/([^"'\x60]+)["'\x60]/g)) {
         nitroImports.add(name);
@@ -259,7 +292,7 @@ export function checkArchive(tarball, report, { entriesSync, checkFile, checkMan
     if (!entry.includes("*")) assert(files.has(entry.slice(2)), `Missing export: ${entry}`);
   }
   checkBindings(pkg, files, texts, nitroImports);
-  checkGenerated(texts, generate);
+  checkGenerated(bytes, generate);
   return { id: `${pkg.name}@${pkg.version}`, files, size, unpackedSize, shasum, integrity };
 }
 
