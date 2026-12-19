@@ -539,9 +539,15 @@ importers:
       '@types/react':
         specifier: 19.3.3
         version: 19.3.3
+      nitrogen:
+        specifier: 1.0.0-alpha.nightly.137.gd4793c40b8b8
+        version: 1.0.0-alpha.nightly.137.gd4793c40b8b8
       react:
         specifier: 19.3.0
         version: 19.3.0
+      tar:
+        specifier: 8.1.8
+        version: 8.1.8
       typescript:
         specifier: 7.0.2
         version: 7.0.2

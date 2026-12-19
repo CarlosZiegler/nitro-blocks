@@ -63,3 +63,59 @@ Keep `CarlosZiegler/nitro-blocks` public for [npm provenance](https://docs.npmjs
    Once both match, select the reviewed version alone, click **Approve**, and complete 2FA. An authenticated owner can also use `npm stage list nitro-blocks`, `npm stage view <stage-id>`, `npm stage approve <stage-id>` or `npm stage reject <stage-id>`. Use the website to avoid local CLI credentials.
 5. Check `npm view "nitro-blocks@$version" dist.shasum dist.integrity dist.attestations` against the CI output and confirm `npm view nitro-blocks dist-tags.latest` matches the release. In a clean npm project with the version installed and a lockfile, run `npm audit signatures`. Check the provenance on npmjs.com for `CarlosZiegler/nitro-blocks`, `.github/workflows/publish-kit.yml` and the commit tagged `blocks-vX.Y.Z`.
 6. Run `pnpm --filter component-registry test:e2e` against the published package. Run `pnpm test:release` and `pnpm --filter site build` before updating the docs through the normal site process.
+
+## Release nitro-blocks-foldable
+
+`nitro-blocks` declares the native module `nitro-blocks-foldable` as an optional peer `^0.1.0`, so it ships through the same gates from its own workflow, [`publish-foldable.yml`](../.github/workflows/publish-foldable.yml). Annotated tags `foldable-vX.Y.Z` on `main` trigger **Stage nitro-blocks-foldable**. Its read-only `build` job generates the module's bindings, typechecks and tests it, requires a stable version above `npm view nitro-blocks-foldable version`, and checks one archive with `pnpm --filter nitro-blocks-foldable pack:check`. Only the `stage` job, behind the `npm-publish` environment, requests an OIDC token and runs `npm stage publish`. `pnpm pack:check` and CI check the foldable archive on every PR.
+
+The [distribution settings](../packages/registry/distribution.json) keep `foldable.npmPublished` false until the first release is live and verified. Until then the [Foldables guide](https://nitroblocks.dev/docs/foldables/#install) and the package README install from a checkout. A reserved name or a staged package does not count.
+
+### First release only: reserve the name
+
+[npm trust requires an existing package](https://docs.npmjs.com/cli/v11/commands/npm-trust/#prerequisites), and trusted publishing is configured under the package's settings. Reserve `nitro-blocks-foldable` the way `nitro-blocks` was reserved. Staging a new package creates the public [`0.0.0-stage` placeholder](https://docs.npmjs.com/staged-publishing/) while the submission stays private.
+
+Check on npmjs.com that nobody else owns the name. In a trusted disposable environment outside the checkout, with Node 24 and npm 11.15.0 or newer, sign in interactively as the 2FA-enabled owner. Never create an automation token or put credentials in the repository or CI.
+
+```sh
+mkdir nitro-blocks-foldable-reservation
+cd nitro-blocks-foldable-reservation
+printf '%s\n' '{"name":"nitro-blocks-foldable","version":"0.0.0-reservation.0","license":"MIT"}' > package.json
+npm whoami
+npm pack --dry-run --json --ignore-scripts
+npm stage publish --access public --tag reservation --ignore-scripts
+```
+
+Record the stage ID. **Never approve this reservation.** Sign out and discard the environment. Reject it in **Staged Packages** with 2FA once `0.1.0` is live.
+
+### Configure both approval gates
+
+1. In GitHub **Settings → Environments → npm-publish**, add `foldable-v*.*.*` to the selected deployment **tags** next to `blocks-v*.*.*`. Add `foldable-v*.*.*` to the tag ruleset that protects release tags.
+2. Open **npmjs.com → Packages → nitro-blocks-foldable → Settings → Trusted publishing** and add GitHub Actions with these values.
+
+   | Field | Value |
+   | --- | --- |
+   | Organization or user | `CarlosZiegler` |
+   | Repository | `nitro-blocks` |
+   | Workflow filename | `publish-foldable.yml` |
+   | Environment | `npm-publish` |
+   | Allowed actions | Only `npm stage publish`. Leave direct publishing and dist-tag management disabled. |
+
+3. Under **Publishing access**, choose **Require two-factor authentication and disallow tokens** and save with **Update Package Settings**. The new configuration must complete its first publish within two days.
+
+### Release a version
+
+1. Bump `packages/nitro-blocks-foldable/package.json` in a reviewed PR (the first release stays at `0.1.0`). Keep it inside the kit's `^0.1.0` peer range or bump that range in the same PR. Run `pnpm test:release` and `pnpm pack:check`, which prints the foldable file list, size and both hashes.
+2. After merge, tag the reviewed commit in a clean tree.
+
+   ```sh
+   git status --short
+   git rev-parse HEAD
+   version=$(node -p "require('./packages/nitro-blocks-foldable/package.json').version")
+   git tag -a "foldable-v$version" -m "Release nitro-blocks-foldable $version"
+   git push origin "refs/tags/foldable-v$version"
+   ```
+
+3. In GitHub Actions, open **Stage nitro-blocks-foldable**, verify the tag, commit and `build` logs, then **Review deployments → npm-publish → Approve and deploy**.
+4. Save the stage ID and both hashes from the `pack:check` log. In **npmjs.com → Staged Packages**, match the stage ID, name `nitro-blocks-foldable`, version and `latest` tag to the run. Compare the **SHASUM** with the CI `shasum (SHA-1)`, download the staged tarball and check both hashes as described for the kit above. Then select that version alone, click **Approve** and complete 2FA. Never approve `0.0.0-reservation.0`.
+5. Check `npm view "nitro-blocks-foldable@$version" dist.shasum dist.integrity dist.attestations` against CI and the provenance on npmjs.com for `CarlosZiegler/nitro-blocks`, `.github/workflows/publish-foldable.yml` and the tagged commit.
+6. After the first release is verified, set `foldable.npmPublished` to `true` in [distribution.json](../packages/registry/distribution.json) and replace the checkout install block in [the package README](../packages/nitro-blocks-foldable/README.md) with the Bun install from npm that the Foldables guide renders. `pnpm test:release` fails until both agree. Run `pnpm --filter site build` and deploy the docs through the normal site process. The Foldables guide then installs from npm.

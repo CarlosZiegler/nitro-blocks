@@ -4,6 +4,8 @@ Window size classes, fold posture, hinge status and reserved regions for [NitroU
 
 ## Install
 
+The [Foldables guide](https://nitroblocks.dev/docs/foldables/#install) has the current install command. Until the first npm release is verified, install the module from a checkout of [nitro-blocks](https://github.com/CarlosZiegler/nitro-blocks):
+
 ```sh
 # Standalone app next to a checkout of nitro-blocks
 pnpm add file:../nitro-blocks/packages/nitro-blocks-foldable

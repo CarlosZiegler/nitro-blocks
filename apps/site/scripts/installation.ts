@@ -1,4 +1,4 @@
-import { npmPublished, packageName } from "../../../packages/registry/distribution.json";
+import { foldable, npmPublished, packageName } from "../../../packages/registry/distribution.json";
 import { version } from "../../../packages/nitro-blocks/package.json";
 
 const archive = `./vendor/${packageName}-${version}.tgz`;
@@ -34,3 +34,20 @@ export function installationFor(published: boolean) {
 }
 
 export const { install, prerequisite, installationGuide } = installationFor(npmPublished);
+
+/** The foldables guide installs the optional native peer from npm once its first release is verified. */
+export function foldableInstallationFor(published: boolean) {
+  const install = published
+    ? `bun add ${foldable.packageName}`
+    : [
+        `# Standalone app next to a checkout of ${packageName}`,
+        `pnpm add file:../${packageName}/packages/${foldable.packageName}`,
+        `# Inside this workspace, use pnpm add '${foldable.packageName}@workspace:*' instead`,
+      ].join("\n");
+  return {
+    install,
+    foldableGuide: (source: string) => source.replace("__FOLDABLE_INSTALL__", install),
+  };
+}
+
+export const { foldableGuide } = foldableInstallationFor(foldable.npmPublished);

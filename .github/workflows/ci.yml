@@ -41,4 +41,7 @@ jobs:
       - run: pnpm --filter nitro-blocks build
       - run: pnpm --filter nitro-blocks typecheck
       - run: pnpm --filter nitro-blocks test
+      - run: pnpm --filter nitro-blocks-foldable typecheck
+      - run: pnpm --filter nitro-blocks-foldable test
+      - run: pnpm --filter nitro-blocks-foldable pack:check
       - run: pnpm --filter nitro-blocks pack:check
