@@ -104,7 +104,21 @@ export function ProfileForm({
 
 - An `onPress` that returns a promise keeps the Button busy until it settles, and a busy Button refuses further presses (`src/components/button/primitive.ts`).
 - A `danger` or `danger-soft` Button without `confirm` still appears to agents but has no `press` action (`buttonAgentActions` in the same file).
-- Custom anatomy: pass children, like `<Button.Root label={labels.share}><Button.Leading symbol="square.and.arrow.up" /><Button.Label /></Button.Root>`. `Button.Label` defaults to the root's `label`.
+
+To customize the button’s anatomy, pass children. `Button.Label` defaults to the root’s `label`.
+
+```tsx
+import { Button } from "nitro-blocks/button";
+
+export function ShareButton({ label, share }: { label: string; share(): void }) {
+  return (
+    <Button.Root label={label} onPress={share}>
+      <Button.Leading symbol="square.and.arrow.up" />
+      <Button.Label />
+    </Button.Root>
+  );
+}
+```
 
 ## 4. Values and controllers
 
