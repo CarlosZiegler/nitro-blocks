@@ -9,11 +9,11 @@ creating Hermes. The app always retains its embedded bundle.
 
 In a workspace app, run `pnpm add 'nitro-blocks-ota@workspace:*'` and then `bun run nitro-ui prepare`. Add
 `nitro-ota.json` to the Release app resources. The example's
-[build integration](../../apps/example/ota/README.md) shows the required
+[build integration](https://github.com/CarlosZiegler/nitro-blocks/blob/main/apps/example/ota/README.md) shows the required
 descriptor, channel, public key map and HTTPS base URL. The
 [manifest protocol](spec/manifest-v1.md) defines the signed payload.
 
-For signing, rollout and rollback commands, see [Ship a JavaScript update](https://nitroblocks.dev/docs/ota-updates/). For the optional native UI, see [nitro-blocks-ota-ui](../nitro-blocks-ota-ui/README.md).
+For signing, rollout and rollback commands, see [Ship a JavaScript update](https://nitroblocks.dev/docs/ota-updates/). For the optional native UI, see [nitro-blocks-ota-ui](https://github.com/CarlosZiegler/nitro-blocks/blob/main/packages/nitro-blocks-ota-ui/README.md).
 
 Call `NitroOtaRuntime.selectReleaseBundle` from the Release selection hook.
 NitroUI calls that hook for the launch and for each in-process runtime reload.
@@ -30,7 +30,7 @@ it before bundle selection to see selection's rejections and rollbacks.
 Failure details are stable codes such as `quarantined`, `network` or `other`.
 After selection, `launchUpdateId` and `launchBundleSha256` describe the
 running bundle; `runtimeFingerprint` and `channel` come from the resource.
-[NitroObserve](../nitro-blocks-observe/README.md) uses this hook.
+[NitroObserve](https://github.com/CarlosZiegler/nitro-blocks/blob/main/packages/nitro-blocks-observe/README.md) uses this hook.
 
 ## JavaScript
 

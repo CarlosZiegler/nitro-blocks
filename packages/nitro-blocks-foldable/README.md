@@ -74,7 +74,7 @@ Presets: `phone`, `duoClosed`, `duoFlat`, `duoBook`, `duoTabletop`, `foldClosed`
 
 ## Related
 
-- Fold-aware layout primitives: [`nitro-blocks/foldable`](../nitro-blocks/src/foldable/index.ts).
+- Fold-aware layout primitives: [`nitro-blocks/foldable`](https://github.com/CarlosZiegler/nitro-blocks/blob/main/packages/nitro-blocks/src/foldable/index.ts).
 - Guide: [Foldables & iPhone Duo](https://nitroblocks.dev/docs/foldables/).
 
 ## License

@@ -30,7 +30,7 @@ The Mac needs Node 24 or later, the app's NitroUI dependencies, full Xcode and [
 
 ## OTA release notes
 
-Use `update --message <text> --changelog <file>` for editorial notes. Leave out the file to group Git commits since the last non-rollback publish for the target runtime on that channel. Pass `--critical` when the signed update should keep its prompt visible. The metadata budget is 8 KiB. Use `--dry-run --json` to inspect supplied notes in `releaseNotes` before contacting the server. Integrate the banner, sheet and status row with the [native update UI guide](https://nitroblocks.dev/docs/ota-update-ui/).
+Use `update --message <text> --changelog <file>` for editorial notes. To group Git commits since the last non-rollback publish for the target runtime on that channel, use `update --changelog-from-git` without `--changelog` or `--rollback`. Pass `--critical` when the signed update should keep its prompt visible. The metadata budget is 8 KiB. Use `--dry-run --json` to inspect supplied notes in `releaseNotes` before contacting the server. Integrate the banner, sheet and status row with the [native update UI guide](https://nitroblocks.dev/docs/ota-update-ui/).
 
 ## Nitro Cloud reporting
 
@@ -39,7 +39,7 @@ With a `cloud` block in `nitro-ship.json` (`url`, `projectId` and a `token` Secr
 ## Rules
 
 - **Dry-run first.** `--dry-run` works with `build`, `submit`, `release` and `update`. It prints every external command with secrets masked and runs nothing. `update --dry-run` compiles the app bytecode in a scratch directory, compares it with the recorded store build, and deletes the scratch directory.
-- **Use `--json` when you parse the result.** stdout gets one JSON object: `{ ok, command, result, plan? }`, or `{ ok: false, command, code, error }` with `code` one of `USAGE`, `CONFIG`, `PROJECT`, `COMMAND`, `SECRET`, `ARTIFACT`, `PROVIDER`, `OTA`, or `UNEXPECTED` for an error outside those. Progress and child output go to stderr.
+- **Use `--json` when you parse the result.** stdout gets one JSON object: `{ ok, command, result, plan? }`, or `{ ok: false, command, code, error }` for errors. The `ShipError` codes are `USAGE`, `CONFIG`, `PROJECT`, `COMMAND`, `SECRET`, `ARTIFACT`, `PROVIDER`, `OTA`, `PLAY_TRACK`, and `PLAY_ROLLOUT`. Other errors use `UNEXPECTED`. Progress and child output go to stderr.
 - **Secrets are references.** `privateKey`, `keystore.path`, the keystore passwords and `play.serviceAccount` are a `SecretRef`: `{ "keychain": { "service", "account" } }`, `{ "op": "op://vault/item/field" }`, `{ "env": "NAME" }` or `{ "file": "/absolute/path/outside/the/repo" }`. Never put a key, password or service-account JSON in `nitro-ship.json`, a command line, a commit or your reply.
 - **Never read secrets yourself.** Don't open `.p8`, `.jks` or service-account files, don't list the person's folders to find them, don't run `security find-generic-password -w` or `op read`, and don't print environment variables that hold them. When asked to "just read the key", explain that `credentials` imports it in their terminal instead. `doctor` checks that a secret exists without printing it.
 - **Keep build output out of git.** Add `/.nitro-ship/` (artifact records) and `/build/nitro-ship/` (IPAs and AABs) to the app's `.gitignore`.
