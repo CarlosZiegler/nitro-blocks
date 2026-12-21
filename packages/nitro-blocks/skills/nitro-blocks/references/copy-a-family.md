@@ -2,7 +2,7 @@
 
 The kit ships a [shadcn](https://ui.shadcn.com) registry. Copying a family writes its controller, parts, styles and component code to the app's `src/ui/<slug>/`, so you can edit them. The copies still import the shared agent registry, tokens, theme, semantics and native view registrations from the installed package, so the package stays installed and `ThemeProvider` still comes from `nitro-blocks/theme`.
 
-Copy a family only when the task needs to change its code. To change only how it looks, use its `styles` prop; to change its theme, use `createTokens`.
+Copy a family only when the task needs to change its code. To change only how it looks, use its `styles` prop; to change its theme, use `createTheme`.
 
 ## Steps
 

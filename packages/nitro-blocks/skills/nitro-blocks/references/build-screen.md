@@ -109,7 +109,7 @@ export function ProfileForm({
 ## 4. Values and controllers
 
 - `onValueChange(value, details)` runs before the change, for every source. In controlled mode, render the new `value` or the control stays where it was.
-- Ranges (Slider) report every step through `onValueChange` and one `onValueCommit` when the drag ends. Save in the commit. When the parent must be able to change the value later (a server sync, a reset), control it with `value` and `onValueChange` and still save in `onValueCommit`.
+- Slider reports drag changes through `onValueChange`. A completed drag fires `onValueCommit` once if the accepted value differs from the starting value. Save in the commit. When the parent must be able to change the value later (a server sync, a reset), control it with `value` and `onValueChange` and still save in `onValueCommit`.
 - A controller call on a controlled family can return `"requested"`: the owner hasn't rendered the new value yet. The statuses are `accepted`, `disabled`, `refused`, `unavailable` and `requested` (`ActionStatus` and `ChangeStatus` in `src/core/index.ts`).
 
 ```tsx
@@ -122,17 +122,17 @@ export function Volume({ label, persist }: { label: string; persist(value: numbe
 }
 ```
 
-Elsewhere, `volume.current?.increment()` runs the same action as a drag step, with `source: "api"`.
+Inside `Volume`, a handler can call `volume.current?.increment()` to request one step with `source: "api"`.
 
 ## 5. Theme and tokens
 
-`ThemeProvider` (`src/theme/index.ts`) takes `scheme` (required), `tokens` (default `defaultTokens`), `glass` (default `true`), `reducedMotion` (default `false`) and `reducedTransparency` (default `false`). The provider follows the system's Reduce Motion (iOS) and removed animations (Android) and Reduce Transparency live; the two props only add the app's own request. Put one at the app root:
+`ThemeProvider` (`src/theme/index.ts`) requires `scheme`. Pass a design system as `theme` or omit it to use `defaultTokens`. The `glass` prop overrides the theme’s glass setting, which defaults to `true`. Both `reducedMotion` and `reducedTransparency` default to `false`. The provider follows the system's Reduce Motion (iOS) and removed animations (Android) and Reduce Transparency live; the two props only add the app's own request. Put one at the app root:
 
 ```tsx
 import type { ReactNode } from "react";
-import { ThemeProvider, createTokens } from "nitro-blocks/theme";
+import { ThemeProvider, createTheme } from "nitro-blocks/theme";
 
-const brand = createTokens({
+const brand = createTheme({
   light: { accent: "#1D4ED8", accentForeground: "#FFFFFF", focus: "#1D4ED8", link: "#1D4ED8" },
   dark: { accent: "#60A5FA", accentForeground: "#0B1220", focus: "#60A5FA", link: "#93C5FD" },
   radius: { control: 10, field: 10 },
@@ -140,15 +140,15 @@ const brand = createTokens({
 
 export function AppTheme({ scheme, children }: { scheme: "light" | "dark"; children: ReactNode }) {
   return (
-    <ThemeProvider scheme={scheme} tokens={brand}>
+    <ThemeProvider scheme={scheme} theme={brand}>
       {children}
     </ThemeProvider>
   );
 }
 ```
 
-- `createTokens` overrides colors per scheme and radii, and keeps every other token (`src/theme/tokens.ts`). Create it once, outside render. Override a fill with its `Foreground` pair, and usually `focus` and `link`.
-- Colors name intent: a fill (`accent`, `success`, `warning`, `danger`, `default`, `surface`, `overlay`) and its `Foreground`; each intent also has `Soft` and `SoftForeground`. Text uses `foreground` and `muted`. The legacy names (`text`, `textSecondary`, `primary`, `onPrimary`, `surfaceElevated`, `dangerText`, `dangerFill`, `onDanger`) still resolve; don't use them in new code.
+- `createTheme` merges overrides into a base theme (`src/theme/create-theme.ts`). The older `createTokens` alias and provider prop `tokens` still work. Pass only one of `theme` and `tokens`. Create it once, outside render. Override a fill with its `Foreground` pair, and usually `focus` and `link`.
+- Pair fills with their `Foreground` colors. Only `accent`, `success`, `warning` and `danger` also have `Soft` and `SoftForeground` variants. Text uses `foreground` and `muted`. The legacy names (`text`, `textSecondary`, `primary`, `onPrimary`, `surfaceElevated`, `dangerText`, `dangerFill`, `onDanger`) still resolve; don't use them in new code.
 - Type: `textStyle(tokens, "footnote", tokens.colors.muted)` gives props to spread on NitroUI `Text`. Variants are Apple's text styles, `largeTitle` to `caption2`.
 - Motion: `motionDuration(theme, "fast")` returns zero when `reducedMotion` is on. Durations are seconds. A component prop may ask for more reduction (`reducedMotionFor(theme, local)`), never less. When the preference turns on mid-animation, stop the running animator and apply the final state.
 - Native pickers and sheets follow `Appearance.setColorScheme(scheme)` from `nitro-ui-renderer`; call it when the app's scheme changes.
