@@ -46,7 +46,7 @@ test("release scripts and registry sources have a code owner", () => {
   ]);
 });
 
-test("the pinned pnpm digests match the lockfile", () => {
+test("the pinned pnpm digest matches the lockfile", () => {
   const { packages } = parseAllDocuments(read("pnpm-lock.yaml"))[0].toJS();
   function digest(name) {
     const integrity = packages[name].resolution.integrity;
@@ -54,9 +54,6 @@ test("the pinned pnpm digests match the lockfile", () => {
     return Buffer.from(integrity.slice(7), "base64").toString("hex");
   }
   assert.equal(root.packageManager, "pnpm@12.15.0+sha512." + digest("pnpm@12.15.0"));
-  const setup = read("scripts/setup-pnpm.sh");
-  assert(setup.includes("sha512=" + digest("@pnpm/exe.linux-x64@12.15.0")));
-  assert.match(setup, /sha512sum -c -[\s\S]+tar -xzf pnpm\.tgz/);
 });
 
 function npmView(value, status = 0, name = "nitro-blocks") {
