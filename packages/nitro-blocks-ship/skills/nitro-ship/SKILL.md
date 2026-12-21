@@ -1,6 +1,6 @@
 ---
 name: nitro-ship
-description: Use when a NitroUI app needs a signed iOS or Android release built on the Mac and submitted to TestFlight or Google Play with nitro-ship, when the user mentions nitro-ship, nitro-ship.json, TestFlight, App Store Connect API keys, Play service accounts or upload keystores for a NitroUI app, or when a nitro-ship command (init, doctor, credentials, version, build, submit, release, update, devices) fails or needs its first-time store setup.
+description: Use when a NitroUI app needs a signed iOS or Android release built on the Mac and submitted to TestFlight or Google Play with nitro-ship, a signed OTA update or rollback, or release reports in Nitro Cloud; when the user mentions nitro-ship, nitro-ship.json, TestFlight, App Store Connect API keys, Play service accounts or upload keystores for a NitroUI app; or when a nitro-ship command (init, doctor, credentials, version, build, submit, release, update, devices, cloud, mcp) fails or needs its first-time store setup.
 ---
 
 # Release a NitroUI app with nitro-ship
@@ -14,7 +14,7 @@ nitro-ship is a local EAS-style CLI. It builds a signed release on this Mac with
 - A store's first-time setup (developer accounts, app records, API keys) is mostly the person's work in a browser: [references/first-release.md](references/first-release.md) splits it into the person's steps and yours.
 - The public guide with the console screens step by step: https://nitroblocks.dev/docs/publish-your-app/.
 
-Run the CLI from the app directory. In a pnpm workspace that depends on it, use `pnpm exec nitro-ship <command>`.
+`nitro-blocks-ship` is a private workspace package of the [nitro-blocks repository](https://github.com/CarlosZiegler/nitro-blocks), not an npm release. An app in that workspace adds it with `pnpm add -D 'nitro-blocks-ship@workspace:*'`. Run the CLI from the app directory with `pnpm exec nitro-ship <command>` or `bun run nitro-ship <command>`.
 
 The Mac needs Node 24 or later, the app's NitroUI dependencies, full Xcode and [asc](https://github.com/rorkai/App-Store-Connect-CLI) 5.9.1 or later for iOS, and for Android a JDK the Gradle wrapper supports, the Android SDK and NDK, and bundletool. `doctor` reports what is missing. Ask before installing tools on the person's machine.
 
@@ -31,6 +31,10 @@ The Mac needs Node 24 or later, the app's NitroUI dependencies, full Xcode and [
 ## OTA release notes
 
 Use `update --message <text> --changelog <file>` for editorial notes. Leave out the file to group Git commits since the last non-rollback publish for the target runtime on that channel. Pass `--critical` when the signed update should keep its prompt visible. The metadata budget is 8 KiB. Use `--dry-run --json` to inspect supplied notes in `releaseNotes` before contacting the server. Integrate the banner, sheet and status row with the [native update UI guide](https://nitroblocks.dev/docs/ota-update-ui/).
+
+## Nitro Cloud reporting
+
+With a `cloud` block in `nitro-ship.json` (`url`, `projectId` and a `token` SecretRef), every build, submission and OTA publication is reported to a self-hosted [Nitro Cloud](https://nitroblocks.dev/docs/nitro-cloud/). `NITRO_CLOUD_TOKEN` overrides `cloud.token`. The project token needs `builds:write` for builds and submissions and `updates:write` for OTA publications. A Cloud outage never fails a release: undelivered reports wait in `.nitro-ship/cloud-outbox` and go out on the next run. Read results with a `read` token through `nitro-ship cloud builds list`, `submissions list`, `updates list` and `health get`, or run `nitro-ship mcp --config <absolute path>` for the same tools over stdio. The store's review and distribution status is checked in the store console. Setting up projects, apps and tokens is the [Nitro Cloud agent guide](https://nitroblocks.dev/docs/nitro-cloud-agents/).
 
 ## Rules
 
