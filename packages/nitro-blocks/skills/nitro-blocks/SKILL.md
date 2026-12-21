@@ -28,7 +28,7 @@ The optional `nitro-blocks/foldable` entry needs the separate `nitro-blocks-fold
 
 Use an Apple Silicon Mac with Bun, Xcode 27 and an iOS Simulator runtime. Boot the target and find its UDID with `xcrun simctl list devices booted`. Run `bun run start` in the app directory. In a second terminal there, run `bun run ios --device <UDID>` with that ID. The `i` shortcut prefers the first booted simulator whose name starts with `iPhone`, so it can skip a renamed device.
 
-The dev server defaults to port 8081. To change it, set `NITRO_DEV_SERVER_URL=http://localhost:<port>` for **both** commands. For example, run `export NITRO_DEV_SERVER_URL=http://localhost:8099` in each terminal before starting the server and building the app.
+The dev server defaults to port 8081. To change it, export `NITRO_DEV_SERVER_URL=http://localhost:<port>` in both terminals before running `bun run start` and `bun run ios`. Replace `<port>` with the same free port in each terminal, for example `8099`.
 
 The installation screen can show a “Text renderer” hint from `Switch.Label` in Debug. This is expected. Tap the switch to verify that it toggles.
 

@@ -94,6 +94,15 @@ test("deny local paths, private hosts, key material and inline source maps", () 
   }
 });
 
+test("only the kit skill can show the simulator URL placeholder", () => {
+  const skill = "skills/nitro-blocks/SKILL.md";
+  const example = "`NITRO_DEV_SERVER_URL=http://localhost:<port>`";
+  checkFile(skill, example);
+  assert.throws(() => checkFile("src/index.ts", example), /denied content/);
+  assert.throws(() => checkFile(skill, example.replace("<port>", "8099")), /denied content/);
+  assert.throws(() => checkFile(skill, example + " http://localhost:8099"), /denied content/);
+});
+
 function file(path, body = "") {
   return new WriteEntry({ path: `package/${path}` }, body);
 }

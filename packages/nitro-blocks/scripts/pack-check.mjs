@@ -67,6 +67,10 @@ export function checkManifest(pkg) {
 }
 
 export function checkFile(path, text) {
+  // The simulator guide documents a placeholder. Concrete local URLs still fail the check.
+  if (path === "skills/nitro-blocks/SKILL.md") {
+    text = text.replace("`NITRO_DEV_SERVER_URL=http://localhost:<port>`", "`NITRO_DEV_SERVER_URL`");
+  }
   checkArchivePath(path, text, allowed);
 }
 
