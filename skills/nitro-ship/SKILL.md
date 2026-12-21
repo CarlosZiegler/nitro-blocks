@@ -1,17 +1,23 @@
 ---
 name: nitro-ship
-description: Build, submit and publish NitroUI app releases with nitro-ship, including signed OTA updates and Nitro Cloud reporting.
+description: Use when a NitroUI app needs a signed iOS or Android release built on the Mac and submitted to TestFlight or Google Play with nitro-ship, a signed OTA update or rollback, or release reports in Nitro Cloud; when the user mentions nitro-ship, nitro-ship.json, TestFlight, App Store Connect API keys, Play service accounts or upload keystores for a NitroUI app; or when a nitro-ship command (init, doctor, credentials, version, build, submit, release, update, devices, cloud, mcp) fails or needs its first-time store setup.
 ---
 
 # Ship a NitroUI release
 
-Run `nitro-ship --help` from the app directory. Use the installed workspace binary, for example `pnpm exec nitro-ship`. Use `--json` in scripts and check both the exit code and `ok`.
+This is the short, standalone copy that `npx skills add` installs. The full skill ships with the CLI and matches its version. Read it first:
 
-1. Select the app, platform and profile. Run `nitro-ship init` if setup is missing, then `nitro-ship doctor --platform ios` or `--platform android`. Resolve the credential and native tool checks before shipping.
-2. Add `cloud.url`, `cloud.projectId` and `cloud.token` to `nitro-ship.json`. Use a token reference from Keychain, 1Password, an environment variable or an external private file. The project token needs `builds:write` for builds and submissions and `updates:write` for OTA reports. `NITRO_CLOUD_TOKEN` overrides the reference. Keep store and signing credentials in their own references.
-3. Releases run on this machine: `build`, `submit`, `release` and `update` are local commands that use this Mac's Xcode or Gradle and the credential references in `nitro-ship.json`.
-4. Use `nitro-ship build --platform ios --dry-run --json` to inspect the plan. Run without `--dry-run` to build. Use `submit --platform ios` for an existing local artifact or `release --platform ios` for the combined run. Substitute `android` for Play and select the intended `--track`.
-5. Use `nitro-ship update --platform ios --channel staging --rollout 5 --dry-run --json` for an OTA compatibility check. Publish without `--dry-run` after confirming the app, runtime, channel and rollout. For rollback, use `update --rollback <update-id>` or `--rollback embedded` with the correct runtime inputs.
-6. Check results with a project read credential through `nitro-ship cloud builds list`, `submissions list`, `updates list` and `health get`. A Cloud outage queues reports in `.nitro-ship/cloud-outbox` for the next run. Check the store separately for review and distribution status.
+- in an app that depends on the CLI: `node_modules/nitro-blocks-ship/skills/nitro-ship/SKILL.md`, with `references/commands.md` and `references/first-release.md` beside it;
+- in a checkout of [nitro-blocks](https://github.com/CarlosZiegler/nitro-blocks): `packages/nitro-blocks-ship/skills/nitro-ship/SKILL.md`.
 
-See the platform release guides. [Publish your app](https://nitroblocks.dev/docs/publish-your-app/) · [Ship a JavaScript update](https://nitroblocks.dev/docs/ota-updates/)
+`nitro-blocks-ship` is a private workspace package, not an npm release. An app in the nitro-blocks workspace adds it with `pnpm add -D 'nitro-blocks-ship@workspace:*'`. Run `pnpm exec nitro-ship --help` from the app directory for the commands of the installed version.
+
+If neither copy is available, follow these rules from it:
+
+1. Releases run on this Mac with its Xcode or Gradle. There is no hosted build service. `nitro-ship init` writes `nitro-ship.json`; `nitro-ship doctor --platform ios|android` must pass before a release.
+2. Secrets are references only (`keychain`, `op`, `env` or `file` outside the repo). The person imports keys with `nitro-ship credentials --platform <p>` in their own terminal. Never open key files or print secrets.
+3. Dry-run first: `build`, `submit`, `release` and `update` take `--dry-run`. Use `--json` when you parse the result and check both the exit code and `ok`.
+4. Run the real `release`, or an `update` without `--dry-run`, only after the person approves the plan. For an OTA rollback use `update --rollback <update-id>` or `--rollback embedded`.
+5. Nitro Cloud reporting needs `cloud.url`, `cloud.projectId` and a `cloud.token` reference in `nitro-ship.json`; `NITRO_CLOUD_TOKEN` overrides it. Undelivered reports wait in `.nitro-ship/cloud-outbox`. Check results with `nitro-ship cloud builds list`, `submissions list`, `updates list` and `health get`. Use the `nitro-cloud` skill to set up projects and tokens.
+
+Guides: [Publish your app](https://nitroblocks.dev/docs/publish-your-app/) · [Ship a JavaScript update](https://nitroblocks.dev/docs/ota-updates/) · [Nitro Cloud for agents](https://nitroblocks.dev/docs/nitro-cloud-agents/)

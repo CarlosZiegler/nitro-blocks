@@ -72,6 +72,17 @@ pnpm smoke:external-app --platform android --device "$ANDROID_SERIAL" --out "$SM
 
 `--out` saves screenshots and accessibility data, plus the launch console on iOS. Use `--keep` to retain the scratch app after a successful run. Failed runs retain it automatically.
 
+## Checks before a PR or merge
+
+Nothing runs in CI/CD; there are no GitHub Actions workflows. Run the checks locally before opening or merging a PR:
+
+```sh
+pnpm release:check   # release tests, registry tests, kit and foldable build, typecheck and tests, pack:check
+pnpm check:all       # the full non-native suite, including the docs site
+```
+
+`release:check` runs what the removed CI workflow ran. Releases are published by hand by the owner; see [docs/RELEASING.md](docs/RELEASING.md).
+
 ## Component model
 
 Each interactive family exposes named parts and typed styles. A controller drives the mounted control, and the foreground agent registry exposes its supported actions.

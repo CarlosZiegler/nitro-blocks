@@ -3,8 +3,8 @@
 NitroObserve is a bare Nitro module that records launch and OTA health events
 natively, before JavaScript starts, plus crashes and JavaScript errors, and
 uploads them in batches to Nitro Cloud. The wire format is the device envelope
-(schema 2) in [nitro-blocks-cloud-contract](../nitro-blocks-cloud-contract/src/events.ts) and
-[crashes.ts](../nitro-blocks-cloud-contract/src/crashes.ts).
+(schema 2) in [nitro-blocks-cloud-contract](https://github.com/CarlosZiegler/nitro-blocks/blob/main/packages/nitro-blocks-cloud-contract/src/events.ts) and
+[crashes.ts](https://github.com/CarlosZiegler/nitro-blocks/blob/main/packages/nitro-blocks-cloud-contract/src/crashes.ts).
 
 ## App integration
 
@@ -27,8 +27,8 @@ HTTP to `127.0.0.1` on the iOS simulator and `10.0.2.2` on Android. Events go
 to `POST {endpoint}/v1/ingest/events` with the `x-nitro-ingest-key` header.
 
 Call the host hooks in this order. The example's
-[AppDelegate](../../apps/example/ios/NitroUI/AppDelegate.swift) and
-[MainActivity](../../apps/example/android/app/src/main/java/com/example/nitroui/MainActivity.kt)
+[AppDelegate](https://github.com/CarlosZiegler/nitro-blocks/blob/main/apps/example/ios/NitroUI/AppDelegate.swift) and
+[MainActivity](https://github.com/CarlosZiegler/nitro-blocks/blob/main/apps/example/android/app/src/main/java/com/example/nitroui/MainActivity.kt)
 show both platforms.
 
 1. `NitroObserveRuntime.start(runtimeFingerprint:channel:)` (Android: with a

@@ -18,6 +18,8 @@ git clone __KIT_REPOSITORY_URL__.git
 
 Install [Bun](https://bun.sh/) and the [NitroUI platform tools](https://nitro-ui.com/). The kit targets NitroUI 0.6.1.
 
+For iOS, use an Apple Silicon Mac with Xcode 27 and an iOS Simulator runtime.
+
 ```sh
 bunx create-nitro-ui@0.6.1 MyApp
 cd MyApp
@@ -80,6 +82,10 @@ bun run start
 ```
 
 Press `i` to build and open Debug on an iOS simulator, or `a` with an Android emulator or device connected. You should see a Notifications switch that starts on and toggles when tapped. Keep the dev server running while the Debug app is open.
+
+To target a specific simulator, boot it and run `xcrun simctl list devices booted` in a second terminal. From the app directory, run `bun run ios --device <UDID>` with its ID. The `i` shortcut prefers the first booted simulator whose name starts with `iPhone`.
+
+The dev server uses port 8081 by default. To change it, set `NITRO_DEV_SERVER_URL=http://localhost:<port>` for both `bun run start` and `bun run ios`. For example, run `export NITRO_DEV_SERVER_URL=http://localhost:8099` in both terminals before starting either command.
 
 If the screen is blank, check the dev server for bundling errors and the Xcode console or Android Studio Logcat for startup errors. Check that `src/index.tsx` still calls `registerApp(App)`. If native modules are missing, run `bun run nitro-ui prepare` and rebuild. Reproduce Release startup failures in Debug to see JavaScript errors in the dev server.
 

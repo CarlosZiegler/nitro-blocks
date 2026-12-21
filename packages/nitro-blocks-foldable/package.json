@@ -1,14 +1,21 @@
 {
   "name": "nitro-blocks-foldable",
-  "private": true,
+  "private": false,
   "version": "0.1.0",
   "description": "Window size classes, fold posture, hinge and reserved regions for NitroUI apps on foldables and iPhone Duo.",
   "type": "module",
   "license": "MIT",
+  "homepage": "https://nitroblocks.dev/docs/foldables/",
+  "bugs": {
+    "url": "https://github.com/CarlosZiegler/nitro-blocks/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/CarlosZiegler/nitro-blocks.git",
     "directory": "packages/nitro-blocks-foldable"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "files": [
     "src",
@@ -37,7 +44,9 @@
   "devDependencies": {
     "@types/bun": "1.4.5",
     "@types/react": "19.3.3",
+    "nitrogen": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
     "react": "19.3.0",
+    "tar": "8.1.8",
     "typescript": "7.0.2"
   },
   "nitroUI": {
@@ -46,7 +55,10 @@
     }
   },
   "scripts": {
+    "build": "nitrogen . --out nitrogen/generated",
+    "typecheck": "tsc --noEmit",
     "test": "bun test test",
-    "typecheck": "tsc --noEmit"
+    "prepack": "nitrogen . --out nitrogen/generated",
+    "pack:check": "node scripts/pack-check.mjs"
   }
 }

@@ -15,6 +15,12 @@ The author generated these with AI image tools. They are released under the repo
 
 The screenshots and videos under `apps/site/public/shots/`, `apps/site/public/videos/` and `apps/site/public/landing/` are recordings of the example app in the iOS Simulator and the Android Emulator. They show the system interface the app runs in.
 
+## Captures of a local Nitro Cloud
+
+The screenshots under `apps/site/public/cloud-screenshots/` were captured from a local development instance of Nitro Cloud (`apps/nitro-cloud`, served on `127.0.0.1:8790` with the local D1 database and the local developer sign-in, shown as `local-dev`). The data is fictional demo data seeded into local D1, as the [self-hosting guide](apps/site/content/docs/self-host-nitro-cloud.mdx) states: the projects Acme Notes and Acme Field, the bundle ID `com.example.notes`, and made-up builds, updates, installs, crashes and token names. Identifiers are placeholders: `example.com` hosts, `nik_demo…` ingest keys, token values cut to their prefix and a redacted one-time token. `mcp-*.webp` shows a local MCP client session against the same instance.
+
+The current [demo seed](apps/nitro-cloud/scripts/seed-demo.ts) (`pnpm --filter nitro-cloud db:seed:local`) fills local D1 with the same kind of deterministic data but names the projects Lumen Notes and Atlas Field and uses `com.lumen.notes`, so new captures from it will not match these names.
+
 ## Fonts
 
 - `apps/example/src/assets/fonts/AtkinsonHyperlegible-*.ttf`: Atkinson Hyperlegible, under the SIL Open Font License 1.1 ([`OFL-AtkinsonHyperlegible.txt`](apps/example/src/assets/fonts/OFL-AtkinsonHyperlegible.txt)).

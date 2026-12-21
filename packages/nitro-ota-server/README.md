@@ -1,6 +1,6 @@
 # nitro-ota-server
 
-This package implements the Cloudflare Worker for NitroUI JavaScript updates and includes a minimal Wrangler configuration with no account ID or secrets. You can configure and deploy it directly with Wrangler. The [OTA server app](../../apps/ota-server/README.md) wraps the same Worker and provides a deployment template with a custom domain and public key configuration.
+This package implements the Cloudflare Worker for NitroUI JavaScript updates and includes a minimal Wrangler configuration with no account ID or secrets. You can configure and deploy it directly with Wrangler. The [OTA server app](https://github.com/CarlosZiegler/nitro-blocks/blob/main/apps/ota-server/README.md) wraps the same Worker and provides a deployment template with a custom domain and public key configuration.
 
 ## Endpoints
 

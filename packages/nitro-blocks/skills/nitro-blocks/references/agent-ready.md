@@ -2,11 +2,11 @@
 
 ## How the registry sees a screen
 
-The registry is a list of the controls that are mounted right now. Each family adds itself while it sits under an `AgentProvider`, and removes itself when it unmounts. Three ideas decide what an agent can reach:
+The registry is a list of the controls that are mounted right now. Controls that call `useAgentControl` register under an `AgentProvider` and unregister on unmount. Check the family’s Agent API for read-only entries and controls that stay private. Three ideas decide what an agent can reach:
 
 - **Route.** Every `AgentProvider` names a route. Only the route in the foreground hands out refs; controls on other routes stay registered but can't be addressed. The app moves the foreground with `registry.setForeground(route)`, and clears it with `setForeground(null)`.
 - **Scope.** `AgentScope` nests an id around a region. A snapshot entry reports its innermost scope (or the route when there is none), and `query({ within })` filters by route or by any enclosing scope.
-- **Presentation.** ActionSheet, DatePicker, Dialog, Menu, Popover, Select and Sheet put their content inside `AgentPresentation`. While one is open it becomes the foreground and the route behind it is suspended. Content you present yourself needs the same wrapper.
+- **Presentation.** Presentations such as Dialog, Menu and Sheet wrap their content in `AgentPresentation`. While one is open it becomes the foreground and the route behind it is suspended. Content you present yourself needs the same wrapper.
 
 An agent never taps. It reads the list with `snapshot()` or `query()`, then asks for actions with `act()`. Those actions are the ones the family's controller already has, and they reach your handlers with `details.source === "agent"`. The work on a screen is to make sure every control is in that list under a name a person would use, and that the app keeps the final say.
 
@@ -84,7 +84,7 @@ People are never asked to confirm their own taps.
 
 ## Recycled rows
 
-A native list reuses cells. When a cell starts showing a different record, give the family a new `agentId` (the record's id works). The old ref then goes stale instead of acting on the wrong record.
+A native list reuses cells. When a cell starts showing a different record, give families that support `agentId` a new one (the record's id works). The old ref then goes stale instead of acting on the wrong record.
 
 ## Reading the results
 

@@ -49,3 +49,12 @@ test("the skill keeps account identifiers out of its examples", () => {
   for (const page of [...skillPages, "llms.txt"])
     for (const identifier of identifiers) expect(read(page)).not.toContain(identifier);
 });
+
+test("the repository's installable nitro-ship skill points at this one", () => {
+  const frontmatter = (text: string) => text.match(/^---\n([\s\S]+?)\n---\n/)?.[1];
+  const packaged = read("skills/nitro-ship/SKILL.md");
+  const installable = read("../../skills/nitro-ship/SKILL.md");
+  expect(frontmatter(installable)).toBe(frontmatter(packaged)!);
+  expect(installable).toContain("node_modules/nitro-blocks-ship/skills/nitro-ship/SKILL.md");
+  expect(installable).toContain("packages/nitro-blocks-ship/skills/nitro-ship/SKILL.md");
+});

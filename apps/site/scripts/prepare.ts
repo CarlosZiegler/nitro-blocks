@@ -22,7 +22,7 @@ import { clip, shots } from "./media";
 import { languages, origin, pathFor } from "../src/lib/languages";
 import { tokenTable } from "./tables";
 import { familyDocument } from "./family";
-import { install, installationGuide } from "./installation";
+import { foldableGuide, install, installationGuide } from "./installation";
 import { localizeMarkdown } from "./markdown";
 import { iconGallery } from "./icons";
 import { localizeChangelog, readChangelog } from "./changelog";
@@ -59,7 +59,13 @@ const pages: Page[] = readdirSync("content/docs")
   .sort()
   .map((f) => {
     const [, meta, raw] = readFileSync("content/docs/" + f, "utf8").split(/^---\s*$/m);
-    const body = (f === "installation.mdx" ? installationGuide(raw) : raw)
+    const guide =
+      f === "installation.mdx"
+        ? installationGuide
+        : f === "foldables.mdx"
+          ? foldableGuide
+          : (source: string) => source;
+    const body = guide(raw)
       .replace("<ColorTokens />", () => tokenTable("color"))
       .replace(/<ScaleTokens kind="(\w+)" \/>/g, (_, kind) => tokenTable(kind));
     return {

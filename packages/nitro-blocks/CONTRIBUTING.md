@@ -86,7 +86,7 @@ Use English everywhere. Code samples must compile against the current API.
 
 ## Example demo
 
-`apps/example/src/demos/<slug>.tsx` default-exports the demo component. Follow the [demo page conventions](../../apps/example/src/demos/CONVENTIONS.md) for the intro, section order and spacing, including demos with their own scroll container. Put visible strings in the demo's `defineStrings`/`useStrings` catalog.
+`apps/example/src/demos/<slug>.tsx` default-exports the demo component. Follow the [demo page conventions](https://github.com/CarlosZiegler/nitro-blocks/blob/main/apps/example/src/demos/CONVENTIONS.md) for the intro, section order and spacing, including demos with their own scroll container. Put visible strings in the demo's `defineStrings`/`useStrings` catalog.
 
 ## Native builds
 
@@ -101,4 +101,4 @@ Harness tests can call native helpers directly. When a behavior depends on the p
 
 On iOS, a loading `AutoSkeleton` traces on layout and caps scheduled traces at 15 tree walks per second. It reuses TextKit results while a label's text and layout inputs stay the same. Reduce Motion stops the display link. A four-per-second probe still picks up descendant changes that never request wrapper layout. Each probe walks the visible view tree, and explicit alpha masks are refreshed at the same cadence.
 
-Run `pnpm check:all` from the repository root before opening a PR. It includes the kit unit tests, the family README audit, the skill snippet check, and the documentation site checks. See the [root README](../../README.md#develop) for the required tools. Package typechecks and unit tests run freely.
+Nothing runs in CI, so run `pnpm release:check` and `pnpm check:all` from the repository root before opening a PR (see [Checks before a PR or merge](https://github.com/CarlosZiegler/nitro-blocks/blob/main/README.md#checks-before-a-pr-or-merge)). `check:all` includes the kit unit tests, the family README audit, the skill snippet check, and the documentation site checks. See the [root README](https://github.com/CarlosZiegler/nitro-blocks/blob/main/README.md#develop) for the required tools. Package typechecks and unit tests run freely.

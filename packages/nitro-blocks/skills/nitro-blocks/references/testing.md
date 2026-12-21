@@ -49,9 +49,9 @@ Harness files live in the app as `__tests__/<name>.harness.tsx` and import `rend
 bun run nitro-ui test --platform ios --device "$SIMULATOR_UDID" profile
 ```
 
-The command builds the app first, so Xcode and an iOS 26 simulator must be installed.
+The command builds the app first. Use the [iOS simulator prerequisites](../SKILL.md#run-on-an-ios-simulator) and set `SIMULATOR_UDID` to the target device ID.
 
-Controllers can be exercised here as well. Make one with `switchPrimitive.createApi()`, pass it as `api`, and call `api.current?.toggle()`: it returns `"accepted"`, or `"disabled"` after a `rerender` with `disabled`. After `unmount`, `api.current` is `undefined`.
+Controllers can be exercised here as well. Make one with `switchPrimitive.createApi()`, pass it as `api`, and call `api.current?.toggle()`: an enabled, uncontrolled Switch without a veto returns `"accepted"`. After a `rerender` with `disabled`, it returns `"disabled"`. After `unmount`, `api.current` is `undefined`.
 
 ## Left for a person
 
