@@ -22,7 +22,7 @@ The website mirrors these docs at https://nitroblocks.dev/docs/.
 
 If the app uses NitroUI 0.6.1 and React 19.3.0 and the kit is missing, [install it from npm](../../INSTALL.md#install-the-package) with `bun add nitro-blocks nitro-ui-glass@0.6.1 nitro-links@0.6.1`. Run `bun run nitro-ui prepare` and rebuild the native app.
 
-The optional `nitro-blocks/foldable` entry needs the separate `nitro-blocks-foldable` native module. It is **in progress** and unreleased. Follow the [Foldables guide](https://nitroblocks.dev/docs/foldables/#install) for the checkout build.
+The optional `nitro-blocks/foldable` entry needs the separate `nitro-blocks-foldable` native module. It is **in progress** and unreleased. Run `npm pack` in the checkout’s `packages/nitro-blocks-foldable` directory and install the resulting archive in the app. A direct directory install skips binding generation. See the [Foldables guide](https://nitroblocks.dev/docs/foldables/) for layout examples.
 
 ## Run on an iOS simulator
 
