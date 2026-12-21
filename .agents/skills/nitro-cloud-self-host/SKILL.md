@@ -1,11 +1,11 @@
 ---
 name: nitro-cloud-self-host
-description: Configure a self-hosted Nitro Cloud dashboard with EU storage, GitHub sign-in, scoped Nitro Ship reporting and native NitroObserve events.
+description: Use when setting up, deploying or debugging a self-hosted Nitro Cloud dashboard from a Nitro Blocks checkout: local run, EU D1 and R2 storage, GitHub sign-in and administrators, scoped Nitro Ship reporting tokens and NitroObserve events from a Release app.
 ---
 
 # Self-host Nitro Cloud
 
-Read [Self-host Nitro Cloud](https://nitroblocks.dev/docs/self-host-nitro-cloud/) and [Nitro Cloud](https://nitroblocks.dev/docs/nitro-cloud/). Use Node.js 26, Bun 1.4.4 and pnpm 12.15.0. In a repository checkout, run `pnpm install --frozen-lockfile`; Wrangler 4.169.1 is pinned.
+Read [Self-host Nitro Cloud](https://nitroblocks.dev/docs/self-host-nitro-cloud/) and [Nitro Cloud](https://nitroblocks.dev/docs/nitro-cloud/). Use Node.js 26, Bun 1.4.4 and pnpm 12.15.0. In a repository checkout, run `pnpm install --frozen-lockfile`; Wrangler 4.173.1 is pinned.
 
 1. Run `pnpm --filter nitro-cloud test`. Copy `apps/nitro-cloud/.dev.vars.example` to an unoccupied `.dev.vars`, then run `pnpm --filter nitro-cloud db:migrate:local` and `pnpm --filter nitro-cloud dev`. Verify `http://127.0.0.1:8790/healthz`, use local developer sign-in and create a test project. The migration and test path needs no cloud account. Keep `DEV_LOGIN=1` on loopback.
 2. Confirm account, hostname, jurisdiction and approval before any remote operation. From `apps/nitro-cloud`, have the owner authenticate with `pnpm exec wrangler login` and verify `pnpm exec wrangler whoami`. Create D1 with `pnpm exec wrangler d1 create nitro-cloud --jurisdiction eu` and private R2 with `pnpm exec wrangler r2 bucket create nitro-cloud-artifacts --jurisdiction eu`. Bind `DB` to the database UUID and `ARTIFACTS` to the bucket name with R2 jurisdiction set to `eu`. Keep the cron and rate limits. Add a custom domain and keep `workers_dev` false.

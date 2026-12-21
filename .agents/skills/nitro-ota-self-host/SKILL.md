@@ -1,11 +1,11 @@
 ---
 name: nitro-ota-self-host
-description: Set up a NitroUI OTA Worker and private R2 bucket, configure app trust and release baselines, and verify or rotate signed update delivery.
+description: Use when setting up, deploying or debugging a self-hosted NitroUI OTA Worker from a Nitro Blocks checkout: the private R2 bucket, signing keys and app trust pins, release baselines, dry-run and live `nitro-ship update` publishing, and admin or signing key rotation.
 ---
 
 # Self-host NitroUI OTA
 
-Read [Self-host OTA updates](https://nitroblocks.dev/docs/self-host-ota/) and the [OTA lifecycle](https://nitroblocks.dev/docs/ota-updates/). Work in a Nitro Blocks checkout. Use Node.js 26, Bun 1.4.4 and pnpm 12.15.0. Install the locked workspace with `pnpm install --frozen-lockfile`; Wrangler 4.169.1 comes with it. For a test binary use Xcode 27 on macOS, or Java 17 and the app's Android SDK and NDK.
+Read [Self-host OTA updates](https://nitroblocks.dev/docs/self-host-ota/) and the [OTA lifecycle](https://nitroblocks.dev/docs/ota-updates/). Work in a Nitro Blocks checkout. Use Node.js 26, Bun 1.4.4 and pnpm 12.15.0. Install the locked workspace with `pnpm install --frozen-lockfile`; Wrangler 4.173.1 comes with it. For a test binary use Xcode 27 on macOS, or Java 17 and the app's Android SDK and NDK.
 
 1. Find the app ID, platforms, native startup and readiness hooks, `nitro-ota.json` resource generation and `ota` in `nitro-ship.json`. Inventory existing channels, public pins and store baselines before making changes.
 2. Run `pnpm --filter nitro-ota-server test`, `pnpm --filter nitro-ota-publish test` and `pnpm --filter nitro-ota-server exec wrangler deploy --dry-run`. Copy the server's `.dev.vars.example` to an unoccupied `.dev.vars` and start `pnpm --filter nitro-ota-server dev`. A valid unknown channel query to `http://127.0.0.1:8787/v1/com.example.myapp/ios/beta/latest?fingerprint=0000000000000000000000000000000000000000000000000000000000000000&install=local-proof` should return 204. Keep the fixture key on loopback.

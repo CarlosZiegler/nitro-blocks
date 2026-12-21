@@ -1,6 +1,6 @@
 ---
 name: nitro-cloud
-description: Manage a Nitro Cloud installation through MCP or nitro-ship cloud. Use it to bootstrap projects, enroll app bundles, manage tokens and OTA settings, inspect crash stacks or validate release health.
+description: Use when an agent operates a Nitro Cloud installation through its MCP server or `nitro-ship cloud`: bootstrapping projects, registering app bundles and ingest keys, creating or revoking tokens, setting OTA servers and channels, inspecting builds, updates and crash stacks, or checking release health.
 ---
 
 # Operate Nitro Cloud
