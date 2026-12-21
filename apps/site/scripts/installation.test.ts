@@ -72,14 +72,21 @@ test("the foldables guide packs the native peer in a checkout until its npm rele
   assert.doesNotMatch(guide, /__FOLDABLE_INSTALL__|file:|workspace:|vendor\/|npm pack/);
 });
 
-test("the foldables guide and README mark the module in progress until its npm release", () => {
+test("the foldables guide marks the module in progress until its npm release", () => {
   if (foldable.npmPublished) return;
   assert(foldables.includes("In progress: `nitro-blocks-foldable` is not on npm yet"));
   assert(foldables.includes("## Install [#install]\n\n<Callout kind=\"note\">\n\n`nitro-blocks-foldable` is not on npm yet."));
-  assert(foldableReadme.includes("> **In progress.** This package is not on npm yet"));
 });
 
-test("the foldable README shows the same install block as the foldables guide", () => {
-  const { install } = foldableInstallationFor(foldable.npmPublished);
-  assert(foldableReadme.includes("```sh\n" + install + "\n```"));
+// The README is packed into the first release, so it must stay true before and after publishing.
+test("the foldable README is in progress without claiming an npm status", () => {
+  assert(foldableReadme.includes("> **In progress.** The API may change"));
+  assert.doesNotMatch(foldableReadme, /not (?:on|published (?:on|to)) npm/i);
+});
+
+test("the foldable README shows the npm and checkout install blocks of the foldables guide", () => {
+  for (const published of [true, false]) {
+    const { install } = foldableInstallationFor(published);
+    assert(foldableReadme.includes("```sh\n" + install + "\n```"), `published: ${published}`);
+  }
 });

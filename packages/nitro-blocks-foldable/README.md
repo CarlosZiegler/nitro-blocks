@@ -1,12 +1,18 @@
 # nitro-blocks-foldable
 
-> **In progress.** This package is not on npm yet, and its API may change. iOS support comes first.
+> **In progress.** The API may change, and iOS support comes first. The [Foldables guide](https://nitroblocks.dev/docs/foldables/#install) shows whether a release is on npm.
 
 Window size classes, fold posture, hinge status and reserved regions for [NitroUI](https://nitro-ui.com) apps on iPhone Duo, Galaxy Z Fold and Z Flip, Pixel Fold and two-screen devices. A bare Nitro module with Swift and Kotlin implementations, no React Native.
 
 ## Install
 
-The [Foldables guide](https://nitroblocks.dev/docs/foldables/#install) has the current install command. Until the first npm release is verified, pack the module in a checkout of [nitro-blocks](https://github.com/CarlosZiegler/nitro-blocks) and install the archive. `npm pack` generates the Nitro bindings, which a `file:` install of the directory would leave out. Run these commands in your app:
+When `npm view nitro-blocks-foldable version` prints a version, install the release in your app:
+
+```sh
+bun add nitro-blocks-foldable
+```
+
+Before the first npm release, pack the module in a checkout of [nitro-blocks](https://github.com/CarlosZiegler/nitro-blocks) and install the archive. `npm pack` generates the Nitro bindings, which a `file:` install of the directory would leave out. Run these commands in your app:
 
 ```sh
 # Build and pack the module in a checkout of nitro-blocks next to your app
