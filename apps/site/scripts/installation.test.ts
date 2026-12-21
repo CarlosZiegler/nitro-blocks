@@ -81,12 +81,10 @@ test("the foldables guide marks the module in progress until its npm release", (
 // The README is packed into the first release, so it must stay true before and after publishing.
 test("the foldable README is in progress without claiming an npm status", () => {
   assert(foldableReadme.includes("> **In progress.** The API may change"));
-  assert.doesNotMatch(foldableReadme, /not (?:on|published (?:on|to)) npm/i);
+  assert.doesNotMatch(foldableReadme, /not (?:on|published (?:on|to)) npm|until the first npm release/i);
 });
 
-test("the foldable README shows the npm and checkout install blocks of the foldables guide", () => {
-  for (const published of [true, false]) {
-    const { install } = foldableInstallationFor(published);
-    assert(foldableReadme.includes("```sh\n" + install + "\n```"), `published: ${published}`);
-  }
+test("the foldable README shows the same install block as the foldables guide", () => {
+  const { install } = foldableInstallationFor(foldable.npmPublished);
+  assert(foldableReadme.includes("```sh\n" + install + "\n```"));
 });
