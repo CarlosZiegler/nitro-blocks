@@ -70,6 +70,23 @@ function checkDocs(text, file, checkPublished = true) {
   }
 }
 
+test("every agent skill has readable YAML metadata matching its directory", () => {
+  const skills = globSync([
+    ".agents/skills/*/SKILL.md",
+    "apps/*/.agents/skills/*/SKILL.md",
+    "packages/*/skills/*/SKILL.md",
+    "skills/*/SKILL.md",
+  ]);
+  assert(skills.length > 0);
+  for (const file of skills) {
+    const header = read(file).match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
+    assert(header, file);
+    const { name, description } = parse(header[1]);
+    assert.equal(name, file.split(/[\\/]/).at(-2), file);
+    assert(typeof description === "string" && description.trim(), file);
+  }
+});
+
 test("installation docs cover the npm release and keep source builds for contributors", () => {
   const command = `bun add ${kit.name} nitro-ui-glass@${kit.peerDependencies["nitro-ui-glass"]} nitro-links@${kit.peerDependencies["nitro-links"]}`;
   for (const file of [

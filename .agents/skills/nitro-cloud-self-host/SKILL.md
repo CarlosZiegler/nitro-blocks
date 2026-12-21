@@ -1,6 +1,6 @@
 ---
 name: nitro-cloud-self-host
-description: Use when setting up, deploying or debugging a self-hosted Nitro Cloud dashboard from a Nitro Blocks checkout: local run, EU D1 and R2 storage, GitHub sign-in and administrators, scoped Nitro Ship reporting tokens and NitroObserve events from a Release app.
+description: Use when setting up, deploying or debugging a self-hosted Nitro Cloud dashboard, configuring EU D1 and R2 storage, GitHub sign-in or administrator access, or connecting Nitro Ship and NitroObserve.
 ---
 
 # Self-host Nitro Cloud

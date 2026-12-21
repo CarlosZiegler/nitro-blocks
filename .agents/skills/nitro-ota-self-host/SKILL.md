@@ -1,6 +1,6 @@
 ---
 name: nitro-ota-self-host
-description: Use when setting up, deploying or debugging a self-hosted NitroUI OTA Worker from a Nitro Blocks checkout: the private R2 bucket, signing keys and app trust pins, release baselines, dry-run and live `nitro-ship update` publishing, and admin or signing key rotation.
+description: Use when setting up, deploying or debugging a self-hosted NitroUI OTA Worker, configuring R2, signing keys and app trust pins, validating release baselines, publishing updates with nitro-ship or rotating keys.
 ---
 
 # Self-host NitroUI OTA
