@@ -306,8 +306,9 @@ function print(pack) {
 }
 
 /**
- * CLI entry point: `pack-check [tarball report]`. Release CI passes its own archive and report.
- * Without arguments, local checks and PRs pack a disposable archive of `cwd`.
+ * CLI entry point: `pack-check [tarball report]`. The owner's local release passes the archive
+ * it will publish and its `npm pack --json` report. Without arguments, `pnpm pack:check` packs a
+ * disposable archive of `cwd`.
  */
 export function runPackCheck(cwd, checkPack, [file, report] = process.argv.slice(2)) {
   if (file) {
