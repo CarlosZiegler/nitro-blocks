@@ -14,7 +14,8 @@ Do these on the websites with 2FA. Agents do not do them.
 2. In **npmjs.com → Packages → nitro-blocks → Settings → Trusted publishing**, remove the GitHub Actions entry for `publish-kit.yml`. If `nitro-blocks-foldable` has a Trusted publishing entry for `publish-foldable.yml`, remove it too. Those workflows no longer exist.
 3. Under **Publishing access** for each package, keep **Require two-factor authentication and disallow tokens**. Check that no other publisher or maintainer is listed.
 4. In GitHub **Settings → Environments**, delete the `npm-publish` environment.
-5. Optional: in GitHub **Settings → Actions → General**, choose **Disable actions**. Keep or adjust the tag ruleset that protects `blocks-v*.*.*` and `foldable-v*.*.*`.
+5. In GitHub **Settings → Rules → Rulesets → protect-main**, remove the required status check `check`. The deleted CI workflow reported it, so every PR into `main` now waits for it and shows as blocked. Keep the ruleset's other rules.
+6. Optional: in GitHub **Settings → Actions → General**, choose **Disable actions**. Keep or adjust the tag ruleset that protects `blocks-v*.*.*` and `foldable-v*.*.*`.
 
 ## Checks before a PR or merge
 
@@ -82,7 +83,7 @@ It runs every check the removed CI workflow ran: `pnpm test:release`, `pnpm --fi
 
 `nitro-blocks-foldable` is **in progress**. It is not published on npm and is not a promised part of the kit yet. Its API may change, and iOS comes first. `nitro-blocks` declares it as an optional peer `^0.1.0`, so `pnpm release:check` and `pnpm pack:check` check the foldable archive on every run, and the release path below stays ready.
 
-The [distribution settings](../packages/registry/distribution.json) keep `foldable.npmPublished` false until the owner decides to release it and the first release is live and verified. Until then the [Foldables guide](https://nitroblocks.dev/docs/foldables/#install) and the package README install an archive packed from a checkout. A reserved name or a staged package does not count.
+The [distribution settings](../packages/registry/distribution.json) keep `foldable.npmPublished` false until the owner decides to release it and the first release is live and verified. Until then the [Foldables guide](https://nitroblocks.dev/docs/foldables/#install) installs an archive packed from a checkout. A reserved name or a staged package does not count. The [package README](../packages/nitro-blocks-foldable/README.md) is packed into the release, so it makes no npm claim: it shows the npm install and the checkout install, and `pnpm test:release` checks both against the guide.
 
 ### First release only: check the name
 
@@ -112,4 +113,4 @@ The flow matches the kit, with the foldable paths and the `foldable-v` tag prefi
    Check the file list and size, and write down both hashes.
 5. `npm publish "$dest/nitro-blocks-foldable-$version.tgz" --access public --ignore-scripts` and enter the 2FA one-time password.
 6. Check `npm view "nitro-blocks-foldable@$version" dist.shasum dist.integrity` against step 4 and confirm `npm view nitro-blocks-foldable dist-tags.latest`. Run `npm audit signatures` in a clean npm project with the version installed.
-7. Only after every check in step 6 passes, set `foldable.npmPublished` to `true` in [distribution.json](../packages/registry/distribution.json), replace the checkout install block in [the package README](../packages/nitro-blocks-foldable/README.md) with the Bun install from npm that the Foldables guide renders, and update the in-progress notes in the guide, the README and this file. `pnpm test:release` fails until the README and guide agree. Run `pnpm --filter site build` and deploy the docs through the normal site process.
+7. Only after every check in step 6 passes, set `foldable.npmPublished` to `true` in [distribution.json](../packages/registry/distribution.json). Then update every "not on npm yet" note: the Foldables guide and its translations, the kit's `llms.txt` (generated from `packages/nitro-blocks/scripts/skill-reference.ts` by `pnpm --filter nitro-blocks skill:reference`), [SECURITY.md](../SECURITY.md) and this file. The package README needs no change for the release; drop its checkout install in a later version if you like. Run `pnpm test:release` and `pnpm --filter site build`, and deploy the docs through the normal site process.
