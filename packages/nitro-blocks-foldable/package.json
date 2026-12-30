@@ -46,7 +46,7 @@
     "@types/react": "19.3.3",
     "nitrogen": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
     "react": "19.3.0",
-    "tar": "8.1.8",
+    "tar": "8.2.2",
     "typescript": "7.0.2"
   },
   "nitroUI": {
